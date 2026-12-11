@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-10-20T07:18:24.144595+00:00",
+  "passed": true,
+  "slides_reviewed": 13,
+  "report_pages_reviewed": 10,
+  "video_frames_seconds": [
+    32,
+    78,
+    100
+  ],
+  "observation": "Reviewed final-PDF regenerated contact sheets after detecting stale draft montages. Actual final files show real task/report screenshots,409/97/14 counts,117.8 seconds and explicit limits; no observed overflow. Video decoded successfully.",
+  "files": {
+    "output/论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": "c05619492d952c40962e50b1152e458aad042fea2ace448ac729a5d058088df8",
+    "output/技术报告.pdf": "0257e4b396484280b583f0241f24b5395c11e0e3128fee859edb82d8ba72de4e",
+    "output/论衡_DEMO_实际编排与作者复核.mp4": "6581f23ba2b8d218dcff2fa407c94b4d9e58734d4f0acc0ebb3c8df750e740ae"
+  }
+}

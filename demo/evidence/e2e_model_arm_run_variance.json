@@ -1,0 +1,367 @@
+{
+  "schema": "lunheng.e2e-model-arm-variance.v1",
+  "purpose": "Report the spread of the model-arm numbers across every recorded frozen-cohort execution. The final number must always be quoted together with this spread, because a model arm is a single run per case and is not reproducible by construction.",
+  "how_to_verify": "Every row below is read from a shipped evidence file under evidence/; the row keeps the file path and the start time so the numbers can be re-derived.",
+  "frozen_executions_recorded": 30,
+  "runs": [
+    {
+      "file": "evidence/e2e_deterministic_all_validation.json",
+      "arm": "deterministic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:31:01.154681+00:00",
+      "superseded": false,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_deterministic_v2_validation.json",
+      "arm": "deterministic",
+      "cohort": "v2",
+      "started_at_utc": "2026-10-20T13:30:59.439118+00:00",
+      "superseded": false,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_deterministic_v3_validation.json",
+      "arm": "deterministic",
+      "cohort": "v3",
+      "started_at_utc": "2026-10-20T13:30:40.050541+00:00",
+      "superseded": false,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_deterministic_validation.json",
+      "arm": "deterministic",
+      "cohort": "v4",
+      "started_at_utc": "2026-10-20T13:30:38.343166+00:00",
+      "superseded": false,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision1_superseded/e2e_deterministic_all_validation.json",
+      "arm": "deterministic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T12:01:53.369565+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision1_superseded/e2e_deterministic_v2_validation.json",
+      "arm": "deterministic",
+      "cohort": "v2",
+      "started_at_utc": "2026-10-20T12:01:39.964770+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision1_superseded/e2e_deterministic_v3_validation.json",
+      "arm": "deterministic",
+      "cohort": "v3",
+      "started_at_utc": "2026-10-20T12:01:23.297528+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision1_superseded/e2e_deterministic_validation.json",
+      "arm": "deterministic",
+      "cohort": "v4",
+      "started_at_utc": "2026-10-20T12:01:12.181693+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision2_superseded/e2e_deterministic_all_validation.json",
+      "arm": "deterministic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T12:06:46.082960+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision2_superseded/e2e_deterministic_v2_validation.json",
+      "arm": "deterministic",
+      "cohort": "v2",
+      "started_at_utc": "2026-10-20T12:06:25.506279+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision2_superseded/e2e_deterministic_v3_validation.json",
+      "arm": "deterministic",
+      "cohort": "v3",
+      "started_at_utc": "2026-10-20T12:06:05.835883+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision2_superseded/e2e_deterministic_validation.json",
+      "arm": "deterministic",
+      "cohort": "v4",
+      "started_at_utc": "2026-10-20T12:05:43.409566+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision2_superseded/e2e_semantic_all_validation.json",
+      "arm": "semantic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T12:07:05.015523+00:00",
+      "superseded": true,
+      "provider_calls": 36,
+      "candidates_total": 26,
+      "located_at_expected_paragraph": 18,
+      "localisation_rate_on_actionable": 0.947368,
+      "candidates_on_clean_cases": 5,
+      "token_usage": {
+        "input_tokens": 34037,
+        "output_tokens": 23620
+      }
+    },
+    {
+      "file": "evidence/e2e_history/revision3_superseded/e2e_deterministic_all_validation.json",
+      "arm": "deterministic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T12:32:53.418151+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision3_superseded/e2e_deterministic_v2_validation.json",
+      "arm": "deterministic",
+      "cohort": "v2",
+      "started_at_utc": "2026-10-20T12:32:27.678530+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision3_superseded/e2e_deterministic_v3_validation.json",
+      "arm": "deterministic",
+      "cohort": "v3",
+      "started_at_utc": "2026-10-20T12:32:00.368402+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision3_superseded/e2e_deterministic_validation.json",
+      "arm": "deterministic",
+      "cohort": "v4",
+      "started_at_utc": "2026-10-20T12:31:42.778585+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision3_superseded/e2e_semantic_all_validation.json",
+      "arm": "semantic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T12:59:44.693419+00:00",
+      "superseded": true,
+      "provider_calls": 36,
+      "candidates_total": 25,
+      "located_at_expected_paragraph": 19,
+      "localisation_rate_on_actionable": 1.0,
+      "candidates_on_clean_cases": 3,
+      "token_usage": {
+        "input_tokens": 27923,
+        "output_tokens": 22958
+      }
+    },
+    {
+      "file": "evidence/e2e_history/revision4_superseded/e2e_deterministic_all_validation.json",
+      "arm": "deterministic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:11:20.000367+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision4_superseded/e2e_deterministic_v2_validation.json",
+      "arm": "deterministic",
+      "cohort": "v2",
+      "started_at_utc": "2026-10-20T13:11:18.336545+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision4_superseded/e2e_deterministic_v3_validation.json",
+      "arm": "deterministic",
+      "cohort": "v3",
+      "started_at_utc": "2026-10-20T13:10:45.492057+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision4_superseded/e2e_deterministic_validation.json",
+      "arm": "deterministic",
+      "cohort": "v4",
+      "started_at_utc": "2026-10-20T13:10:43.765745+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision4_superseded/e2e_semantic_all_validation.json",
+      "arm": "semantic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:11:39.268524+00:00",
+      "superseded": true,
+      "provider_calls": 36,
+      "candidates_total": 27,
+      "located_at_expected_paragraph": 19,
+      "localisation_rate_on_actionable": 1.0,
+      "candidates_on_clean_cases": 6,
+      "token_usage": {
+        "input_tokens": 22897,
+        "output_tokens": 24117
+      }
+    },
+    {
+      "file": "evidence/e2e_history/revision5_superseded/e2e_deterministic_all_validation.json",
+      "arm": "deterministic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:21:29.765559+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision5_superseded/e2e_deterministic_v2_validation.json",
+      "arm": "deterministic",
+      "cohort": "v2",
+      "started_at_utc": "2026-10-20T13:21:28.117826+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision5_superseded/e2e_deterministic_v3_validation.json",
+      "arm": "deterministic",
+      "cohort": "v3",
+      "started_at_utc": "2026-10-20T13:21:09.290578+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision5_superseded/e2e_deterministic_validation.json",
+      "arm": "deterministic",
+      "cohort": "v4",
+      "started_at_utc": "2026-10-20T13:21:07.613582+00:00",
+      "superseded": true,
+      "provider_calls": 0
+    },
+    {
+      "file": "evidence/e2e_history/revision5_superseded/e2e_semantic_all_validation.json",
+      "arm": "semantic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:21:55.209026+00:00",
+      "superseded": true,
+      "provider_calls": 36,
+      "candidates_total": 24,
+      "located_at_expected_paragraph": 17,
+      "localisation_rate_on_actionable": 0.894737,
+      "candidates_on_clean_cases": 5,
+      "token_usage": {
+        "input_tokens": 18613,
+        "output_tokens": 21472
+      }
+    },
+    {
+      "file": "evidence/e2e_panel_all_validation.json",
+      "arm": "panel",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:36:20.997018+00:00",
+      "superseded": false,
+      "provider_calls": 168,
+      "panel_seeded_defect_detection_rate": 0.263158,
+      "panel_clean_false_positive_rate": 0.083333,
+      "panel_disagreement_rate": 0.555556,
+      "combined_detection_rate": 0.473684,
+      "panel_model_calls": {
+        "blind": 144,
+        "cross_examination": 24,
+        "total": 168
+      },
+      "panel_token_usage": {
+        "input_tokens": 98646,
+        "output_tokens": 56956
+      },
+      "panel_elapsed_ms_per_case": 20372.583,
+      "panel_failed_cases": 32,
+      "panel_cases": 36
+    },
+    {
+      "file": "evidence/e2e_semantic_all_validation.json",
+      "arm": "semantic",
+      "cohort": "all",
+      "started_at_utc": "2026-10-20T13:31:18.506713+00:00",
+      "superseded": false,
+      "provider_calls": 36,
+      "candidates_total": 24,
+      "located_at_expected_paragraph": 19,
+      "localisation_rate_on_actionable": 1.0,
+      "candidates_on_clean_cases": 3,
+      "token_usage": {
+        "input_tokens": 18691,
+        "output_tokens": 20214
+      }
+    }
+  ],
+  "spread": {
+    "semantic.localisation_rate_on_actionable": {
+      "runs": 5,
+      "min": 0.894737,
+      "max": 1.0,
+      "values": [
+        0.894737,
+        0.947368,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "semantic.candidates_total": {
+      "runs": 5,
+      "min": 24,
+      "max": 27,
+      "values": [
+        24,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "semantic.candidates_on_clean_cases": {
+      "runs": 5,
+      "min": 3,
+      "max": 6,
+      "values": [
+        3,
+        3,
+        5,
+        5,
+        6
+      ]
+    },
+    "panel.panel_seeded_defect_detection_rate": {
+      "runs": 1,
+      "min": 0.263158,
+      "max": 0.263158,
+      "values": [
+        0.263158
+      ]
+    },
+    "panel.panel_clean_false_positive_rate": {
+      "runs": 1,
+      "min": 0.083333,
+      "max": 0.083333,
+      "values": [
+        0.083333
+      ]
+    },
+    "panel.panel_disagreement_rate": {
+      "runs": 1,
+      "min": 0.555556,
+      "max": 0.555556,
+      "values": [
+        0.555556
+      ]
+    }
+  },
+  "deterministic_arm_note": "The deterministic arm produced identical numbers in every recorded execution. That equality is the evidence that no threshold, repair rule or scoring choice was moved in response to a frozen outcome."
+}

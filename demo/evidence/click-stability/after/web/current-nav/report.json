@@ -1,0 +1,1533 @@
+{
+  "selector": ".sidebar .nav[data-tab=\"review\"]",
+  "device_scale_factor": 1,
+  "frames": [
+    {
+      "file": "frame-0000.png",
+      "received_at": 0.032,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.325581,
+        "monotonicTimestamp": 618621.778117
+      },
+      "changed_from_baseline": 0.0
+    },
+    {
+      "file": "frame-0001.png",
+      "received_at": 0.048,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.368268,
+        "monotonicTimestamp": 618621.820804
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0002.png",
+      "received_at": 0.062,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.384934,
+        "monotonicTimestamp": 618621.83747
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0003.png",
+      "received_at": 0.0784,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.4016,
+        "monotonicTimestamp": 618621.854136
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0004.png",
+      "received_at": 0.0954,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.418266,
+        "monotonicTimestamp": 618621.870802
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0005.png",
+      "received_at": 0.1139,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.434932,
+        "monotonicTimestamp": 618621.887468
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0006.png",
+      "received_at": 0.1285,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.451598,
+        "monotonicTimestamp": 618621.904134
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0007.png",
+      "received_at": 0.1452,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.468264,
+        "monotonicTimestamp": 618621.9208
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0008.png",
+      "received_at": 0.1665,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.48493,
+        "monotonicTimestamp": 618621.937466
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0009.png",
+      "received_at": 0.1815,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.501596,
+        "monotonicTimestamp": 618621.954132
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0010.png",
+      "received_at": 0.1964,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.518262,
+        "monotonicTimestamp": 618621.970798
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0011.png",
+      "received_at": 0.216,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.534928,
+        "monotonicTimestamp": 618621.987464
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0012.png",
+      "received_at": 0.23,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.551594,
+        "monotonicTimestamp": 618622.00413
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0013.png",
+      "received_at": 0.2458,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.56826,
+        "monotonicTimestamp": 618622.020796
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0014.png",
+      "received_at": 0.2627,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.584926,
+        "monotonicTimestamp": 618622.037462
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0015.png",
+      "received_at": 0.278,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.601592,
+        "monotonicTimestamp": 618622.054128
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0016.png",
+      "received_at": 0.2936,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.618258,
+        "monotonicTimestamp": 618622.070794
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0017.png",
+      "received_at": 0.3125,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.634924,
+        "monotonicTimestamp": 618622.08746
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0018.png",
+      "received_at": 0.3273,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.65159,
+        "monotonicTimestamp": 618622.104126
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0019.png",
+      "received_at": 0.3448,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.668256,
+        "monotonicTimestamp": 618622.120792
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0020.png",
+      "received_at": 0.3628,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.684922,
+        "monotonicTimestamp": 618622.137458
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0021.png",
+      "received_at": 0.378,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.701588,
+        "monotonicTimestamp": 618622.154124
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0022.png",
+      "received_at": 0.3951,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.718254,
+        "monotonicTimestamp": 618622.17079
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0023.png",
+      "received_at": 0.4099,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.73492,
+        "monotonicTimestamp": 618622.187456
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0024.png",
+      "received_at": 0.4282,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.751586,
+        "monotonicTimestamp": 618622.204122
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0025.png",
+      "received_at": 0.4437,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.768252,
+        "monotonicTimestamp": 618622.220788
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0026.png",
+      "received_at": 0.4609,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.784918,
+        "monotonicTimestamp": 618622.237454
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0027.png",
+      "received_at": 0.4787,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.801584,
+        "monotonicTimestamp": 618622.25412
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0028.png",
+      "received_at": 0.4955,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.81825,
+        "monotonicTimestamp": 618622.270786
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0029.png",
+      "received_at": 0.5101,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.834916,
+        "monotonicTimestamp": 618622.287452
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0030.png",
+      "received_at": 0.5275,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.851581,
+        "monotonicTimestamp": 618622.304118
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0031.png",
+      "received_at": 0.5432,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.868248,
+        "monotonicTimestamp": 618622.320784
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0032.png",
+      "received_at": 0.5614,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.884914,
+        "monotonicTimestamp": 618622.33745
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0033.png",
+      "received_at": 0.5791,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.90158,
+        "monotonicTimestamp": 618622.354116
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0034.png",
+      "received_at": 0.6006,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.918246,
+        "monotonicTimestamp": 618622.370782
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0035.png",
+      "received_at": 0.6173,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.934912,
+        "monotonicTimestamp": 618622.387448
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0036.png",
+      "received_at": 0.6323,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.951578,
+        "monotonicTimestamp": 618622.404114
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0037.png",
+      "received_at": 0.6491,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.968244,
+        "monotonicTimestamp": 618622.42078
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0038.png",
+      "received_at": 0.661,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892103.98491,
+        "monotonicTimestamp": 618622.437446
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0039.png",
+      "received_at": 0.6778,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.001576,
+        "monotonicTimestamp": 618622.454112
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0040.png",
+      "received_at": 0.694,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.018242,
+        "monotonicTimestamp": 618622.470778
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0041.png",
+      "received_at": 0.7105,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.034908,
+        "monotonicTimestamp": 618622.487444
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0042.png",
+      "received_at": 0.7285,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.051574,
+        "monotonicTimestamp": 618622.50411
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0043.png",
+      "received_at": 0.7436,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.06824,
+        "monotonicTimestamp": 618622.520776
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0044.png",
+      "received_at": 0.761,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.084906,
+        "monotonicTimestamp": 618622.537442
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0045.png",
+      "received_at": 0.7783,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796892104.101572,
+        "monotonicTimestamp": 618622.554108
+      },
+      "changed_from_baseline": 0.0
+    }
+  ],
+  "significant_frames": [],
+  "final_nonlocal_changed_ratio": 0.0,
+  "diagnostics": {
+    "mutations": [
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 2015.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 2016
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 2066.7999999523163
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 1,
+        "removed": 0,
+        "at": 2099.600000023842
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 1,
+        "removed": 0,
+        "at": 2317.2999999523163
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 0,
+        "removed": 1,
+        "at": 2429.6999999284744
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 1,
+        "removed": 0,
+        "at": 2532.600000023842
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 0,
+        "removed": 1,
+        "at": 2647.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 0,
+        "removed": 1,
+        "at": 2846.1999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 3222.6999999284744
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 3261.600000023842
+      }
+    ],
+    "animations": [
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 2129.7999999523163
+      },
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 2346.2999999523163
+      },
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 2562.899999976158
+      }
+    ],
+    "transitions": [
+      {
+        "property": "border-top-color",
+        "target": "run-review",
+        "pseudo": "",
+        "at": 1813.7999999523163
+      },
+      {
+        "property": "transform",
+        "target": "run-review",
+        "pseudo": "",
+        "at": 1813.7999999523163
+      },
+      {
+        "property": "border-bottom-color",
+        "target": "run-review",
+        "pseudo": "",
+        "at": 1813.7999999523163
+      },
+      {
+        "property": "border-left-color",
+        "target": "run-review",
+        "pseudo": "",
+        "at": 1813.7999999523163
+      },
+      {
+        "property": "border-right-color",
+        "target": "run-review",
+        "pseudo": "",
+        "at": 1813.7999999523163
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2113
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2113
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2329.7999999523163
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2329.7999999523163
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2546.5
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2546.5
+      }
+    ]
+  },
+  "browser_errors": []
+}

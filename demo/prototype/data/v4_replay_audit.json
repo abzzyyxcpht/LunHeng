@@ -1,0 +1,741 @@
+{
+  "format": "lunheng.audit.v4",
+  "project": "论衡 LunHeng",
+  "team": "不爱吃冻梨",
+  "scope": "规则审计；DOI仅元数据核验；模型候选与必要性复核均非真值；作者处置不自动关闭规则工单",
+  "reviews": [
+    {
+      "schema_version": "1.0",
+      "version": 1,
+      "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+      "input_snapshot": {
+        "manuscript": {
+          "title": "合成案例：先复算，再提出修改意见",
+          "claim_scope": "local",
+          "paragraphs": [
+            {
+              "id": "PG1-P1",
+              "text": "# 合成案例：先复算，再提出修改意见",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 1,
+                "line_start": 1,
+                "line_end": 1
+              }
+            },
+            {
+              "id": "PG1-P2",
+              "text": "本例是自建教学用二分类账本，仅核对当前十二条测试记录。训练与测试编号互不重复，不涉及真实用户、实际模型训练或外部人群。",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 2,
+                "line_start": 3,
+                "line_end": 3
+              }
+            },
+            {
+              "id": "PG1-P3",
+              "text": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 3,
+                "line_start": 5,
+                "line_end": 5
+              }
+            },
+            {
+              "id": "PG1-P4",
+              "text": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。作者需要先核对计数，再决定如何修订。",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 4,
+                "line_start": 7,
+                "line_end": 7
+              }
+            }
+          ]
+        },
+        "experiment": {
+          "train_ids": [
+            "K01-T01",
+            "K01-T02",
+            "K01-T03",
+            "K01-T04"
+          ],
+          "test_rows": [
+            {
+              "id": "K01-E01",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "K01-E02",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "K01-E03",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "K01-E04",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "K01-E05",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "K01-E06",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "K01-E07",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "K01-E08",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "K01-E09",
+              "y_true": 1,
+              "y_pred": 0
+            },
+            {
+              "id": "K01-E10",
+              "y_true": 0,
+              "y_pred": 1
+            },
+            {
+              "id": "K01-E11",
+              "y_true": 1,
+              "y_pred": 0
+            },
+            {
+              "id": "K01-E12",
+              "y_true": 0,
+              "y_pred": 1
+            }
+          ],
+          "reported_accuracy": 0.8332999999999999,
+          "reported_accuracy_decimals": 2,
+          "sites": [
+            "synthetic-ledger-v4"
+          ]
+        },
+        "references": []
+      },
+      "mode": "openjiuwen-workflow",
+      "roles": [
+        {
+          "id": "data",
+          "name": "数据完整性审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {
+            "data.leakage": "clear"
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "统计复核员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "confirmed",
+              "severity": "high",
+              "title": "报告准确率与逐行复算不一致",
+              "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.reported_accuracy",
+                  "label": "表 1 报告准确率"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "报告准确率",
+                  "value": 0.8332999999999999
+                },
+                {
+                  "label": "复算准确率",
+                  "value": 0.6666666666666666
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 12
+                }
+              ],
+              "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+            }
+          ],
+          "checks": {
+            "statistics.accuracy": "confirmed"
+          }
+        },
+        {
+          "id": "scope",
+          "name": "主张边界审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {
+            "scope.generalization": "clear"
+          }
+        },
+        {
+          "id": "references",
+          "name": "引文证据审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {}
+        }
+      ],
+      "findings": [
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "confirmed",
+          "severity": "high",
+          "title": "报告准确率与逐行复算不一致",
+          "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.reported_accuracy",
+              "label": "表 1 报告准确率"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "报告准确率",
+              "value": 0.8332999999999999
+            },
+            {
+              "label": "复算准确率",
+              "value": 0.6666666666666666
+            },
+            {
+              "label": "测试样本量",
+              "value": 12
+            }
+          ],
+          "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+        }
+      ],
+      "summary": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "metrics": {
+        "computed_accuracy": 0.6666666666666666,
+        "reported_accuracy": 0.8332999999999999,
+        "test_n": 12,
+        "overlap_ids": []
+      },
+      "limitations": [
+        "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+        "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+        "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "action": "initial-review",
+          "version": 1,
+          "mode": "openjiuwen-workflow",
+          "timestamp": "2026-10-18T11:34:55.418107+00:00",
+          "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+          "result_hash": "13d988ef73e08602fcfa5587044f3d06eb0fcfb79e9c84009ab23a28bf0f7391",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "d5c9997a14c35f9998641f85096ba7beae206f99d221c5f5075694e24596e0be"
+        }
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "result_hash": "13d988ef73e08602fcfa5587044f3d06eb0fcfb79e9c84009ab23a28bf0f7391",
+        "chain_head": "d5c9997a14c35f9998641f85096ba7beae206f99d221c5f5075694e24596e0be",
+        "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+      }
+    }
+  ],
+  "reference_checks": [],
+  "semantic": {
+    "schema_version": "lunheng.semantic.v4",
+    "status": "completed",
+    "generation_contract": "v4",
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "usage": {
+      "input_tokens": 1358,
+      "output_tokens": 452,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1024
+    },
+    "elapsed_ms": 5670,
+    "request_id": "0723e1e98f7d80f105b25b0f30c99807",
+    "stop_reason": "end_turn",
+    "findings": [
+      {
+        "title": "测试准确数与报告值不一致",
+        "severity": "high",
+        "paragraph_id": "PG1-P3",
+        "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+        "reason": "按当前计算事实，12条测试记录中正确数为8，实际准确率为66.66666666666667%；报告的83.33%对应正确数10条，与逐条预测结果及既定计数规则不相容。",
+        "suggested_action": "核对测试表的y_pred与y_true计数，并将准确率、正确数及相关正文统一修订为当前记录对应的8/12和66.67%；如83.33%另有数据范围，请明确界定其分母与记录。",
+        "category": "statistics",
+        "basis": "direct_conflict",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P3",
+            "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+              "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+            }
+          },
+          {
+            "paragraph_id": "PG1-P4",
+            "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+            "role": "context",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P4",
+              "paragraph_id": "PG1-P4",
+              "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+              "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+            }
+          }
+        ],
+        "fact_ids": [
+          "accuracy",
+          "accuracy.reported_comparison"
+        ],
+        "id": "semantic.01904c87fd30a6e1d0e1",
+        "status": "candidate",
+        "facts_hash": "3c204019232872fd2ee3a331f21f5084f85c411095afcf06bfe2e4cf2ae0ff69",
+        "source_anchor": {
+          "kind": "paragraph",
+          "ref": "PG1-P3",
+          "paragraph_id": "PG1-P3",
+          "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+          "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+        },
+        "anchors": [
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P3",
+            "paragraph_id": "PG1-P3",
+            "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+            "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+          },
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P4",
+            "paragraph_id": "PG1-P4",
+            "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+            "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+          }
+        ],
+        "evidence_level": "source-anchored-candidate",
+        "source_candidate_hash": "e20d0a6a707b108aa4ad131ac7ee674d067f83bd2499133f1c9777a1b87a59cf",
+        "original_basis": "direct_conflict",
+        "assessment": "keep",
+        "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。"
+      }
+    ],
+    "rejected_findings": [],
+    "limitations": [
+      "本结果是待人工复核的模型候选意见，不能关闭、解决或替代已有规则工单。",
+      "精确引文只验证其存在于输入段落；不证明数据真实性、推理正确性或结论成立。",
+      "DOI/引文元数据核验不等于全文核验，也不等于对稿件主张的支持关系成立。",
+      "未发现候选问题不代表稿件无误；未取得的全文、实验记录和外部证据均未核验。",
+      "direct_conflict（明确矛盾）仍是模型对材料的判断，不是已证实的事实；必要性复核也不提供真值认证。",
+      "计算事实仅来自当前上传记录；fact_ids仅表示引用对应计算，不认证候选推理或数据真实性，空数组表示未引用计算事实。",
+      "审查范围仅限当前上传记录和所提供的稿件段落；未验证数据真实性、统计显著性或外部科学结论。",
+      "训练集与测试集编号互不重叠的计算事实未显示为问题，因此未据此提出候选意见。"
+    ],
+    "decision": "需人工复核",
+    "rule_tickets_unchanged": true,
+    "validation_gates": [
+      "schema",
+      "exact-source-quote",
+      "all-evidence-source-hashes",
+      "explicit-arithmetic-and-accuracy",
+      "deterministic-computed-facts",
+      "fact-id-binding",
+      "independent-necessity-review"
+    ],
+    "computed_facts": {
+      "schema_version": "lunheng.computed-facts.v1",
+      "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+      "facts": [
+        {
+          "id": "accuracy",
+          "correct_count": 8,
+          "total_count": 12,
+          "exact_fraction": "8/12",
+          "ratio": 0.6666666666666666,
+          "percent": 66.66666666666667,
+          "evidence": {
+            "path": "experiment.test_rows",
+            "fields": [
+              "id",
+              "y_true",
+              "y_pred"
+            ],
+            "row_count": 12,
+            "rows_hash": "00adc2abfaa50b76b87a4b51bb753e6a2d82dd681f05fa9544b127a6b2895f97",
+            "selection": "all submitted rows, no sampling"
+          }
+        },
+        {
+          "id": "confusion.label.0",
+          "label": 0,
+          "true_positive": 4,
+          "false_positive": 2,
+          "false_negative": 2,
+          "true_negative": 4,
+          "support_count": 6,
+          "predicted_count": 6,
+          "recall": {
+            "exact_fraction": "4/6",
+            "ratio": 0.6666666666666666,
+            "percent": 66.66666666666667
+          },
+          "evidence": {
+            "path": "experiment.test_rows",
+            "fields": [
+              "id",
+              "y_true",
+              "y_pred"
+            ],
+            "row_count": 12,
+            "rows_hash": "00adc2abfaa50b76b87a4b51bb753e6a2d82dd681f05fa9544b127a6b2895f97",
+            "selection": "all submitted rows, no sampling"
+          }
+        },
+        {
+          "id": "confusion.label.1",
+          "label": 1,
+          "true_positive": 4,
+          "false_positive": 2,
+          "false_negative": 2,
+          "true_negative": 4,
+          "support_count": 6,
+          "predicted_count": 6,
+          "recall": {
+            "exact_fraction": "4/6",
+            "ratio": 0.6666666666666666,
+            "percent": 66.66666666666667
+          },
+          "evidence": {
+            "path": "experiment.test_rows",
+            "fields": [
+              "id",
+              "y_true",
+              "y_pred"
+            ],
+            "row_count": 12,
+            "rows_hash": "00adc2abfaa50b76b87a4b51bb753e6a2d82dd681f05fa9544b127a6b2895f97",
+            "selection": "all submitted rows, no sampling"
+          }
+        },
+        {
+          "id": "split.overlap",
+          "train_count": 4,
+          "test_count": 12,
+          "overlap_count": 0,
+          "overlap_sample": [],
+          "overlap_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "sample_limit": 10,
+          "sample_truncated": false,
+          "status": "clear",
+          "evidence": {
+            "test_rows": {
+              "path": "experiment.test_rows",
+              "fields": [
+                "id",
+                "y_true",
+                "y_pred"
+              ],
+              "row_count": 12,
+              "rows_hash": "00adc2abfaa50b76b87a4b51bb753e6a2d82dd681f05fa9544b127a6b2895f97",
+              "selection": "all submitted rows, no sampling"
+            },
+            "train_ids": {
+              "path": "experiment.train_ids",
+              "fields": [
+                "id"
+              ],
+              "row_count": 4,
+              "rows_hash": "39aec35aa4bb9933345b0be2061b85e854426b8447d25d77e487d9485c84c5b6"
+            },
+            "operation": "sorted unique exact-id intersection; does not detect near duplicates"
+          }
+        },
+        {
+          "id": "accuracy.reported_comparison",
+          "reported_ratio": 0.8332999999999999,
+          "reported_percent": 83.33,
+          "reported_accuracy_decimals": 2,
+          "actual_ratio": 0.6666666666666666,
+          "actual_percent": 66.66666666666667,
+          "mode": "declared_rounding",
+          "tolerance_percent": 0.005,
+          "compatible": false,
+          "status": "confirmed",
+          "evidence": {
+            "test_rows": {
+              "path": "experiment.test_rows",
+              "fields": [
+                "id",
+                "y_true",
+                "y_pred"
+              ],
+              "row_count": 12,
+              "rows_hash": "00adc2abfaa50b76b87a4b51bb753e6a2d82dd681f05fa9544b127a6b2895f97",
+              "selection": "all submitted rows, no sampling"
+            },
+            "reported_path": "experiment.reported_accuracy",
+            "precision_path": "experiment.reported_accuracy_decimals"
+          }
+        }
+      ],
+      "boundary": "仅由当前上传记录确定性计算；不验证数据真实性、全文覆盖、统计显著性或科学结论。",
+      "facts_hash": "3c204019232872fd2ee3a331f21f5084f85c411095afcf06bfe2e4cf2ae0ff69"
+    },
+    "facts_hash": "3c204019232872fd2ee3a331f21f5084f85c411095afcf06bfe2e4cf2ae0ff69",
+    "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "review_input_hash": "701c7a385926ffaa02318e02ecfd1deec27f90bb2006aaf81276bd949b1c41bb",
+    "source_anchors": [
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P1",
+        "paragraph_id": "PG1-P1",
+        "content_hash": "3ef01edb91fbeb84e62b189d9ea60fe4da256161b7ab58aa84c790227e194999"
+      },
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P2",
+        "paragraph_id": "PG1-P2",
+        "content_hash": "db5698e21b5ef9cde2b07c6ac3876708d0f66d2ab3036c59e033298d802897b5"
+      },
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P3",
+        "paragraph_id": "PG1-P3",
+        "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+      },
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P4",
+        "paragraph_id": "PG1-P4",
+        "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+      }
+    ],
+    "input_characters": 2861,
+    "input_truncated": false,
+    "model_output_text": "{\"findings\":[{\"title\":\"测试准确数与报告值不一致\",\"severity\":\"high\",\"paragraph_id\":\"PG1-P3\",\"quote\":\"原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。\",\"reason\":\"按当前计算事实，12条测试记录中正确数为8，实际准确率为66.66666666666667%；报告的83.33%对应正确数10条，与逐条预测结果及既定计数规则不相容。\",\"suggested_action\":\"核对测试表的y_pred与y_true计数，并将准确率、正确数及相关正文统一修订为当前记录对应的8/12和66.67%；如83.33%另有数据范围，请明确界定其分母与记录。\",\"category\":\"statistics\",\"basis\":\"direct_conflict\",\"evidence\":[{\"paragraph_id\":\"PG1-P3\",\"quote\":\"原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。\",\"role\":\"claim\"},{\"paragraph_id\":\"PG1-P4\",\"quote\":\"这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。\",\"role\":\"context\"}],\"fact_ids\":[\"accuracy\",\"accuracy.reported_comparison\"]}],\"limitations\":[\"审查范围仅限当前上传记录和所提供的稿件段落；未验证数据真实性、统计显著性或外部科学结论。\",\"训练集与测试集编号互不重叠的计算事实未显示为问题，因此未据此提出候选意见。\"]}",
+    "generated_findings": [
+      {
+        "title": "测试准确数与报告值不一致",
+        "severity": "high",
+        "paragraph_id": "PG1-P3",
+        "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+        "reason": "按当前计算事实，12条测试记录中正确数为8，实际准确率为66.66666666666667%；报告的83.33%对应正确数10条，与逐条预测结果及既定计数规则不相容。",
+        "suggested_action": "核对测试表的y_pred与y_true计数，并将准确率、正确数及相关正文统一修订为当前记录对应的8/12和66.67%；如83.33%另有数据范围，请明确界定其分母与记录。",
+        "category": "statistics",
+        "basis": "direct_conflict",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P3",
+            "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+              "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+            }
+          },
+          {
+            "paragraph_id": "PG1-P4",
+            "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+            "role": "context",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P4",
+              "paragraph_id": "PG1-P4",
+              "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+              "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+            }
+          }
+        ],
+        "fact_ids": [
+          "accuracy",
+          "accuracy.reported_comparison"
+        ],
+        "id": "semantic.01904c87fd30a6e1d0e1",
+        "status": "candidate",
+        "facts_hash": "3c204019232872fd2ee3a331f21f5084f85c411095afcf06bfe2e4cf2ae0ff69",
+        "source_anchor": {
+          "kind": "paragraph",
+          "ref": "PG1-P3",
+          "paragraph_id": "PG1-P3",
+          "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+          "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+        },
+        "anchors": [
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P3",
+            "paragraph_id": "PG1-P3",
+            "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+            "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+          },
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P4",
+            "paragraph_id": "PG1-P4",
+            "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+            "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+          }
+        ],
+        "evidence_level": "source-anchored-candidate",
+        "source_candidate_hash": "e20d0a6a707b108aa4ad131ac7ee674d067f83bd2499133f1c9777a1b87a59cf"
+      }
+    ],
+    "withheld_findings": [],
+    "quality": {
+      "status": "completed",
+      "decisions": [
+        {
+          "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+          "verdict": "keep",
+          "reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2574,
+        "output_tokens": 111,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 188
+      },
+      "elapsed_ms": 3597,
+      "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.01904c87fd30a6e1d0e1\",\"verdict\":\"keep\",\"reason\":\"当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。\"}]}",
+      "attempted": true,
+      "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "candidates_hash": "4e6e8ae78150fd587655da8c1426b9e0cd7bdd6c5714642320e35c746290eae9",
+      "facts_hash": "3c204019232872fd2ee3a331f21f5084f85c411095afcf06bfe2e4cf2ae0ff69",
+      "input_characters": 4969,
+      "review_input_hash": "c09ecdee5b2f89ddae0cfd019dd3573326dc1014ea43e7245a192021a267da3e",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "request_id": "0723e1f0e86c8d930bb62de7bf053cb2",
+      "stop_reason": "end_turn",
+      "model_output_characters": 182,
+      "model_output_sha256": "9f749e1761901ee04f8ff161e8dfcc40afc97a24b35fe95b521abafdd3f98966",
+      "model_output_retained": true
+    },
+    "total_usage": {
+      "input_tokens": 3932,
+      "output_tokens": 563,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1212
+    },
+    "total_elapsed_ms": 9267,
+    "model_calls": {
+      "generation": 1,
+      "necessity": 1
+    },
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "computed_facts",
+          "output_hash": "e0d8414d132c048add553523d707162f8e7a25c2bf847410e76f5945ed72d813",
+          "facts_hash": "3c204019232872fd2ee3a331f21f5084f85c411095afcf06bfe2e4cf2ae0ff69"
+        },
+        {
+          "component": "semantic_reviewer",
+          "output_hash": "6cae7298566aa4da485da314e882b05dfd9ea6a2e8578e921f8bec3c944a7588"
+        },
+        {
+          "component": "necessity_reviewer",
+          "output_hash": "4e1488616c525dfd68c7f5e6e5db7c1ef2f57748e0aff6bd2596817ed9e99976",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "triage": [
+    {
+      "sequence": 1,
+      "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+      "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+      "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+      "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+      "action": "accept",
+      "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+      "created_at": "2026-10-18T11:35:17.940206+00:00",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+    }
+  ],
+  "provenance": {
+    "filename": "v4_showcase_manuscript.md",
+    "sha256": "0e2d7e962962568e14056e6a586b3c480fa09f6be982451d2094afc1598130bc",
+    "size_bytes": 547,
+    "media_type": "text/markdown",
+    "extraction_method": "utf8-text",
+    "page_count": 1,
+    "page_semantics": "logical-single-page",
+    "text_char_count": 197,
+    "paragraph_count": 4
+  }
+}

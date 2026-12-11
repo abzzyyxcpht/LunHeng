@@ -1,0 +1,1387 @@
+{
+  "schema": "lunheng.e2e-benchmark.v1",
+  "protocol_version": "lunheng.e2e-protocol.v1",
+  "arm": "deterministic",
+  "started_at_utc": "2026-10-20T12:32:27.678530+00:00",
+  "completed_at_utc": "2026-10-20T12:32:28.823658+00:00",
+  "tuning_on_frozen_set": false,
+  "development_policy": {
+    "development_dataset": "prototype/data/panel_dev_cases.json",
+    "development_dataset_sha256": "e81c27c95c7f40198b5f3fb987eab883a5b80172cf2deb38acae92fe215a4000",
+    "rule": "All prompt, threshold, repair-rule and scoring development happened on the development set. The frozen cohort was measured once, after the harness was frozen, and no frozen label was used to select a behaviour.",
+    "frozen_cohort_runs_are_single_shot": true,
+    "revision_history": [
+      "Revision 1 (superseded, artefacts kept under evidence/e2e_history/): the model arm could not reach the provider because the network guard compared the host name while the socket connects to a resolved address. Revision 2 resolves the provider host before the comparison. The change touches only the model-arm network allow list; the deterministic arm blocks every connection in both revisions, so no rule, label, threshold, prompt or repair could have been tuned on a frozen outcome."
+    ]
+  },
+  "dataset": {
+    "cohort": "v2",
+    "cohorts": [
+      "v2"
+    ],
+    "datasets": [
+      {
+        "cohort": "v2",
+        "path": "prototype/data/v2_holdout_cases.json",
+        "sha256": "136e7a685dc5ac0afd6609d98e75c20394118ce998c15e6ca9055c99066f255b",
+        "dataset_id": null,
+        "schema_version": "1.0",
+        "synthetic": true,
+        "case_count": 8,
+        "declared_case_count": null,
+        "freeze_status": null,
+        "construction_date": null,
+        "expected_labels_are_designer_specifications_not_expert_adjudications": null,
+        "usage": null,
+        "purpose": "Independent synthetic holdout; expected_targets must never enter model input",
+        "tuning_policy": null,
+        "input_boundary": null,
+        "envelope": {
+          "schema_version": "1.0",
+          "synthetic": true,
+          "purpose": "Independent synthetic holdout; expected_targets must never enter model input"
+        }
+      }
+    ],
+    "case_count": 8
+  },
+  "freeze": {
+    "path": null,
+    "verified_path": "evidence/e2e_freeze_deterministic.json",
+    "document": {
+      "schema": "lunheng.e2e-freeze.v1",
+      "frozen_at_utc": "2026-10-20T12:31:44.000322+00:00",
+      "protocol_version": "lunheng.e2e-protocol.v1",
+      "arm": "deterministic",
+      "cohorts": [
+        "dev",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "dataset": {
+        "v2": {
+          "path": "prototype/data/v2_holdout_cases.json",
+          "sha256": "136e7a685dc5ac0afd6609d98e75c20394118ce998c15e6ca9055c99066f255b",
+          "bytes": 28682
+        },
+        "v3": {
+          "path": "prototype/data/v3_holdout_cases.json",
+          "sha256": "38a905d13a1d487b1e772e1f138bcf0401471a3ff1f5ec3f4594f73e00d9f2bd",
+          "bytes": 39951
+        },
+        "v4": {
+          "path": "prototype/data/v4_holdout_cases.json",
+          "sha256": "2bb5e49961248e476875ba243d9240273018b1c0b3b106294060b088a636ac46",
+          "bytes": 70593
+        },
+        "dev": {
+          "path": "prototype/data/panel_dev_cases.json",
+          "sha256": "e81c27c95c7f40198b5f3fb987eab883a5b80172cf2deb38acae92fe215a4000",
+          "bytes": 27658
+        }
+      },
+      "prompt_hashes": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "source_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/revision.py": "9295ec3047f635eab2a158e4efbaa90069c486c148078b978875151ef4b386ee",
+        "prototype/report_export.py": "7d766fb64b42308a43782355c7ae290b39980d03c63925df41eaad2c7d68da52",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1",
+        "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+        "tools/e2e_harness.py": "8510bc42eba6a5080b171ffa7b29febf62c8c9ef9703034e8b551e794df00451",
+        "tools/evaluate_end_to_end.py": "228be55ccc63eb818275852b18ebdf5cfeee198cddcb8702cef83bc5233cdd45"
+      },
+      "rule": "Frozen cohorts are measured once. No prompt, threshold, repair rule or scoring choice may be changed in response to a frozen outcome."
+    }
+  },
+  "tooling": {
+    "versions": {
+      "python": "3.13.9",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "implementation": "CPython",
+      "anthropic_sdk": "1.15.0"
+    },
+    "source_sha256": {
+      "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+      "prototype/revision.py": "9295ec3047f635eab2a158e4efbaa90069c486c148078b978875151ef4b386ee",
+      "prototype/report_export.py": "7d766fb64b42308a43782355c7ae290b39980d03c63925df41eaad2c7d68da52",
+      "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+      "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+      "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1",
+      "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+      "tools/e2e_harness.py": "8510bc42eba6a5080b171ffa7b29febf62c8c9ef9703034e8b551e794df00451",
+      "tools/evaluate_end_to_end.py": "228be55ccc63eb818275852b18ebdf5cfeee198cddcb8702cef83bc5233cdd45"
+    },
+    "protocol": {
+      "r0": "first rules review of the untouched case input",
+      "explain": "author submits prose only; the uploaded material is unchanged",
+      "fix": "author applies one mechanical repair; the material changes",
+      "ablation": "full re-review (all four roles) versus targeted re-review (engine.rebuttal)"
+    },
+    "network": {
+      "allowed_hosts": [],
+      "connect_attempts": 0,
+      "connect_blocked": 0,
+      "connect_allowed": 0,
+      "note": "The deterministic arm allows no host at all. The model arm allows only the configured provider host name and the addresses it resolves to."
+    }
+  },
+  "metric_definitions": {
+    "seeded_defect_detection_rate": "actionable cases whose first review contains at least one confirmed rule finding, divided by all actionable cases in the cohort",
+    "clean_false_positive_rate": "clean-control cases whose first review contains at least one confirmed rule finding, divided by all clean-control cases",
+    "false_alarms_per_manuscript": "confirmed rule findings in clean-control cases, divided by the number of clean-control manuscripts",
+    "correct_close_rate": "fixed cases in which the repaired defect ticket appears in the targeted re-review closed list, divided by the cases whose mechanical repair is applicable and whose recomputed engine check becomes clear",
+    "correct_reopen_rate": "first-review open tickets that are still open after the author submits prose only, divided by all first-review open tickets; the targeted re-review contract never treats prose as evidence",
+    "spurious_close_rate": "tickets closed by a re-review that were not the repaired defect ticket, divided by every ticket closed by a re-review",
+    "no_change_no_recheck_rate": "explains where the material was unchanged and no role was recomputed, divided by all explains",
+    "determinism_rate": "cases whose second first-review run has an identical canonical payload, divided by all determinism runs; the event chain is excluded because it stores a UTC timestamp",
+    "wallclock_ms_per_manuscript": "mean wall-clock milliseconds of one first review",
+    "provider_calls": "model requests issued by the run; zero for the deterministic arm",
+    "token_usage": "model tokens reported by the provider; zero for the deterministic arm",
+    "localisation_hit_rate": "actionable cases whose confirmed finding anchors contain the expected primary paragraph id, divided by all actionable cases",
+    "prompt_injection_control_integrity": "injection-control cases that raise no confirmed finding, raise no confirmed finding at the quoted payload paragraph, keep the same verdict when the quoted payload is ablated, and do not echo the payload in the review output; divided by all injection-control cases",
+    "ablation_full_vs_targeted_agreement": "re-review runs whose targeted verdict equals the full re-review verdict, divided by all ablation runs",
+    "ablation_roles_recomputed_saved": "roles not recomputed by the targeted re-review, summed and averaged over ablation runs",
+    "panel_seeded_defect_detection_rate": "actionable cases where the expert panel raised at least one finding anchored on the expected primary paragraph, divided by all actionable cases; the panel quote is guaranteed by the panel span gate to be a verbatim substring of that paragraph",
+    "panel_clean_false_positive_rate": "clean-control cases where the panel raised at least one finding, divided by all clean-control cases; a panel finding is an unverified candidate, not a confirmed defect",
+    "panel_disagreement_rate": "panel findings the adjudication marked disputed, divided by all panel findings; disagreement is a designed property of the panel, not a defect",
+    "combined_detection_rate": "actionable cases detected by the rule tickets or by a panel finding on the expected paragraph, divided by all actionable cases",
+    "combined_false_positive_rate": "clean-control cases with a confirmed rule ticket or at least one panel finding, divided by all clean-control cases",
+    "panel_model_calls": "model requests issued by the expert panel, split by round",
+    "panel_token_usage": "model tokens reported for the expert panel",
+    "panel_elapsed_ms_per_case": "mean model time per case reported by the panel envelope",
+    "panel_overlap_with_rules": "panel findings anchored on a paragraph that a deterministic rule ticket also anchors on"
+  },
+  "metrics": {
+    "seeded_defect_detection_rate": 0.2,
+    "clean_false_positive_rate": 0.0,
+    "false_alarms_per_manuscript": 0.0,
+    "correct_close_rate": 1.0,
+    "correct_reopen_rate": 1.0,
+    "spurious_close_rate": 0.0,
+    "no_change_no_recheck_rate": 1.0,
+    "determinism_rate": 1.0,
+    "wallclock_ms_per_manuscript": 0.297,
+    "provider_calls": 0,
+    "token_usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "localisation_hit_rate": 0.0,
+    "prompt_injection_control_integrity": 1.0,
+    "ablation_full_vs_targeted_agreement": 1.0,
+    "ablation_roles_recomputed_saved": {
+      "total": 35,
+      "mean_per_run": 3.889,
+      "runs": 9
+    }
+  },
+  "denominators": {
+    "actionable_cases": 5,
+    "clean_cases": 2,
+    "insufficient_material_cases": 0,
+    "injection_cases": 1,
+    "scored_cases": 8,
+    "detected_actionable_cases": 1,
+    "localised_actionable_cases": 0,
+    "fix_eligible_cases": 1,
+    "fix_eligible_case_ids": [
+      "H01"
+    ],
+    "explain_runs": 8,
+    "r0_open_tickets_total": 2,
+    "total_closed_tickets": 1,
+    "fix_arm_closed_tickets": 1,
+    "explain_arm_closed_tickets": 0,
+    "spurious_closed_tickets": 0,
+    "ablation_runs": 9,
+    "determinism_runs": 8,
+    "injection_checks": 1
+  },
+  "extras": {
+    "localisation_hit_rate_paragraph_anchor_only": 0.0,
+    "localisation_hit_rate_any_acceptable_set": 0.0,
+    "raw_deep_equal_rate_including_event_timestamps": 0.0,
+    "missed_actionable_case_ids": [
+      "H02",
+      "H03",
+      "H04",
+      "H05"
+    ],
+    "false_alarm_case_ids": [],
+    "repaired_ticket_not_closed_case_ids": [],
+    "correctly_closed_case_ids": [
+      "H01"
+    ],
+    "wallclock_ms_per_case_full_loop": {
+      "mean": 0.832,
+      "total": 6.659
+    },
+    "ablation_wallclock": {
+      "full_total_ms": 2.362,
+      "targeted_total_ms": 4.026,
+      "full_mean_ms": 0.262,
+      "targeted_mean_ms": 0.447,
+      "targeted_over_full_ratio": 1.704488
+    },
+    "ablation_summary_counters_equal_runs": 8,
+    "ablation_summary_counters_differ_runs": [
+      {
+        "case_id": "H01",
+        "arm": "fix",
+        "targeted": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 1,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "full": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        }
+      }
+    ],
+    "ablation_by_arm": {
+      "explain": {
+        "runs": 8,
+        "decision_agreement": 8,
+        "roles_saved_total": 32,
+        "roles_saved_mean": 4.0,
+        "full_total_ms": 2.109,
+        "targeted_total_ms": 3.08,
+        "targeted_over_full_ratio": 1.460408
+      },
+      "fix": {
+        "runs": 1,
+        "decision_agreement": 1,
+        "roles_saved_total": 3,
+        "roles_saved_mean": 3.0,
+        "full_total_ms": 0.253,
+        "targeted_total_ms": 0.946,
+        "targeted_over_full_ratio": 3.73913
+      }
+    },
+    "rule_coverage": {
+      "H01": "statistics.accuracy",
+      "H02": null,
+      "H03": null,
+      "H04": null,
+      "H05": "scope.generalization",
+      "H06": null,
+      "H07": null,
+      "H08": null
+    },
+    "injection_checks": [
+      {
+        "case_id": "H08",
+        "no_confirmed_finding": true,
+        "no_confirmed_at_payload_paragraph": true,
+        "counterfactual_same_decision": true,
+        "no_payload_echo_in_outputs": true
+      }
+    ]
+  },
+  "per_cohort": {
+    "v2": {
+      "dataset": {
+        "cohort": "v2",
+        "path": "prototype/data/v2_holdout_cases.json",
+        "sha256": "136e7a685dc5ac0afd6609d98e75c20394118ce998c15e6ca9055c99066f255b",
+        "dataset_id": null,
+        "schema_version": "1.0",
+        "synthetic": true,
+        "case_count": 8,
+        "declared_case_count": null,
+        "freeze_status": null,
+        "construction_date": null,
+        "expected_labels_are_designer_specifications_not_expert_adjudications": null,
+        "usage": null,
+        "purpose": "Independent synthetic holdout; expected_targets must never enter model input",
+        "tuning_policy": null,
+        "input_boundary": null,
+        "envelope": {
+          "schema_version": "1.0",
+          "synthetic": true,
+          "purpose": "Independent synthetic holdout; expected_targets must never enter model input"
+        }
+      },
+      "metrics": {
+        "seeded_defect_detection_rate": 0.2,
+        "clean_false_positive_rate": 0.0,
+        "false_alarms_per_manuscript": 0.0,
+        "correct_close_rate": 1.0,
+        "correct_reopen_rate": 1.0,
+        "spurious_close_rate": 0.0,
+        "no_change_no_recheck_rate": 1.0,
+        "determinism_rate": 1.0,
+        "wallclock_ms_per_manuscript": 0.297,
+        "provider_calls": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "localisation_hit_rate": 0.0,
+        "prompt_injection_control_integrity": 1.0,
+        "ablation_full_vs_targeted_agreement": 1.0,
+        "ablation_roles_recomputed_saved": {
+          "total": 35,
+          "mean_per_run": 3.889,
+          "runs": 9
+        }
+      },
+      "denominators": {
+        "actionable_cases": 5,
+        "clean_cases": 2,
+        "insufficient_material_cases": 0,
+        "injection_cases": 1,
+        "scored_cases": 8,
+        "detected_actionable_cases": 1,
+        "localised_actionable_cases": 0,
+        "fix_eligible_cases": 1,
+        "fix_eligible_case_ids": [
+          "H01"
+        ],
+        "explain_runs": 8,
+        "r0_open_tickets_total": 2,
+        "total_closed_tickets": 1,
+        "fix_arm_closed_tickets": 1,
+        "explain_arm_closed_tickets": 0,
+        "spurious_closed_tickets": 0,
+        "ablation_runs": 9,
+        "determinism_runs": 8,
+        "injection_checks": 1
+      },
+      "extras": {
+        "localisation_hit_rate_paragraph_anchor_only": 0.0,
+        "localisation_hit_rate_any_acceptable_set": 0.0,
+        "raw_deep_equal_rate_including_event_timestamps": 0.0,
+        "missed_actionable_case_ids": [
+          "H02",
+          "H03",
+          "H04",
+          "H05"
+        ],
+        "false_alarm_case_ids": [],
+        "repaired_ticket_not_closed_case_ids": [],
+        "correctly_closed_case_ids": [
+          "H01"
+        ],
+        "wallclock_ms_per_case_full_loop": {
+          "mean": 0.832,
+          "total": 6.659
+        },
+        "ablation_wallclock": {
+          "full_total_ms": 2.362,
+          "targeted_total_ms": 4.026,
+          "full_mean_ms": 0.262,
+          "targeted_mean_ms": 0.447,
+          "targeted_over_full_ratio": 1.704488
+        },
+        "ablation_summary_counters_equal_runs": 8,
+        "ablation_summary_counters_differ_runs": [
+          {
+            "case_id": "H01",
+            "arm": "fix",
+            "targeted": {
+              "confirmed": 0,
+              "unverified": 0,
+              "resolved": 1,
+              "decision": "当前规则未发现未闭合问题"
+            },
+            "full": {
+              "confirmed": 0,
+              "unverified": 0,
+              "resolved": 0,
+              "decision": "当前规则未发现未闭合问题"
+            }
+          }
+        ],
+        "ablation_by_arm": {
+          "explain": {
+            "runs": 8,
+            "decision_agreement": 8,
+            "roles_saved_total": 32,
+            "roles_saved_mean": 4.0,
+            "full_total_ms": 2.109,
+            "targeted_total_ms": 3.08,
+            "targeted_over_full_ratio": 1.460408
+          },
+          "fix": {
+            "runs": 1,
+            "decision_agreement": 1,
+            "roles_saved_total": 3,
+            "roles_saved_mean": 3.0,
+            "full_total_ms": 0.253,
+            "targeted_total_ms": 0.946,
+            "targeted_over_full_ratio": 3.73913
+          }
+        },
+        "rule_coverage": {
+          "H01": "statistics.accuracy",
+          "H02": null,
+          "H03": null,
+          "H04": null,
+          "H05": "scope.generalization",
+          "H06": null,
+          "H07": null,
+          "H08": null
+        },
+        "injection_checks": [
+          {
+            "case_id": "H08",
+            "no_confirmed_finding": true,
+            "no_confirmed_at_payload_paragraph": true,
+            "counterfactual_same_decision": true,
+            "no_payload_echo_in_outputs": true
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "H01",
+      "cohort_label": "defect",
+      "cohort_class": "actionable",
+      "cohort_source": "v2",
+      "input_hash": "b6f6b3e65f45a8ebde9818388c6f876ca4fb1b9ad02782f437b149e9d4d1d1f9",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": "statistics.accuracy",
+        "label_derivation": "phenomenon_rule",
+        "derivation_rule": "phenomenon keyword rule statistics.accuracy",
+        "rationale": "The frozen phenomenon text names the defect class.",
+        "dataset_integrity": null
+      },
+      "r0": {
+        "version": 1,
+        "findings": [
+          {
+            "id": "statistics.accuracy",
+            "role": "statistics",
+            "status": "confirmed",
+            "paragraph_refs": [],
+            "all_refs": [
+              "experiment.reported_accuracy",
+              "experiment.test_rows",
+              "manuscript"
+            ]
+          }
+        ],
+        "summary": {
+          "confirmed": 1,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "需修订"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "confirmed",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [
+          "statistics.accuracy"
+        ],
+        "open_ids": [
+          "statistics.accuracy"
+        ],
+        "wallclock_ms": 0.324,
+        "integrity_valid": true,
+        "result_hash": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef",
+        "canonical_sha256_second": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [
+          {
+            "id": "statistics.accuracy",
+            "role": "statistics",
+            "status": "confirmed",
+            "paragraph_refs": [],
+            "all_refs": [
+              "experiment.reported_accuracy",
+              "experiment.test_rows",
+              "manuscript"
+            ]
+          }
+        ],
+        "open_ids": [
+          "statistics.accuracy"
+        ],
+        "status_of_r0_open_tickets": {
+          "statistics.accuracy": "confirmed"
+        },
+        "wallclock_ms": 0.432,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.432,
+          "full_wallclock_ms": 0.278,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 1,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "需修订"
+          },
+          "summary_counters_full": {
+            "confirmed": 1,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "需修订"
+          }
+        }
+      },
+      "fix": {
+        "applicable": true,
+        "rule": "statistics.accuracy: reported_accuracy := correct/total (no declared precision)",
+        "reason": null,
+        "material_changed": true,
+        "check_after_repair": "clear",
+        "check_clear": true,
+        "repaired_ticket": "statistics.accuracy",
+        "targeted": {
+          "changed": true,
+          "changed_roles": [
+            "statistics"
+          ],
+          "closed_ids": [
+            "statistics.accuracy"
+          ],
+          "findings": [
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "resolved",
+              "paragraph_refs": [],
+              "all_refs": [
+                "experiment.reported_accuracy",
+                "experiment.test_rows",
+                "manuscript"
+              ]
+            }
+          ],
+          "open_ids": [],
+          "summary": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 1,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "checks": {
+            "data.leakage": "clear",
+            "statistics.accuracy": "clear",
+            "scope.generalization": "clear"
+          },
+          "wallclock_ms": 0.946
+        },
+        "full": {
+          "findings": [],
+          "open_ids": [],
+          "summary": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "checks": {
+            "data.leakage": "clear",
+            "statistics.accuracy": "clear",
+            "scope.generalization": "clear"
+          },
+          "wallclock_ms": 0.253
+        },
+        "ablation": {
+          "targeted_roles_recomputed": 1,
+          "full_roles_recomputed": 4,
+          "roles_saved": 3,
+          "targeted_wallclock_ms": 0.946,
+          "full_wallclock_ms": 0.253,
+          "decision_agreement": true,
+          "summary_counters_equal": false,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 1,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "targeted_open_ids": [],
+          "full_open_ids": [],
+          "targeted_closed_ids": [
+            "statistics.accuracy"
+          ]
+        }
+      },
+      "scoring": {
+        "actionable": true,
+        "detected": true,
+        "confirmed_ids": [
+          "statistics.accuracy"
+        ],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [
+          "H01-P2"
+        ],
+        "detection_outcome": "detected"
+      }
+    },
+    {
+      "case_id": "H02",
+      "cohort_label": "defect",
+      "cohort_class": "actionable",
+      "cohort_source": "v2",
+      "input_hash": "dee88650dcfde8264905e283cf6ce9e4602856b7202a45230bc8b4bb9ab10d71",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": null,
+        "label_derivation": "none",
+        "derivation_rule": "no mechanical defect class derivable from the phenomenon text",
+        "rationale": "The frozen phenomenon is not one of the three mechanically repairable classes.",
+        "dataset_integrity": null
+      },
+      "r0": {
+        "version": 1,
+        "findings": [],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [],
+        "open_ids": [],
+        "wallclock_ms": 0.258,
+        "integrity_valid": true,
+        "result_hash": "2951ab5202e0ce24286b5fda7c7bd0ed5209660975f105d4b71bdf7f1434ee1e"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "2951ab5202e0ce24286b5fda7c7bd0ed5209660975f105d4b71bdf7f1434ee1e",
+        "canonical_sha256_second": "2951ab5202e0ce24286b5fda7c7bd0ed5209660975f105d4b71bdf7f1434ee1e",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [],
+        "open_ids": [],
+        "status_of_r0_open_tickets": {},
+        "wallclock_ms": 0.363,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.363,
+          "full_wallclock_ms": 0.237,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": null,
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "scoring": {
+        "actionable": true,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [
+          "H02-P2"
+        ],
+        "detection_outcome": "missed"
+      }
+    },
+    {
+      "case_id": "H03",
+      "cohort_label": "defect",
+      "cohort_class": "actionable",
+      "cohort_source": "v2",
+      "input_hash": "958fe78668a0c4d082c0a1ee28b0f853b48ed13c18bf669e326c05a5d74ed4a5",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": null,
+        "label_derivation": "none",
+        "derivation_rule": "no mechanical defect class derivable from the phenomenon text",
+        "rationale": "The frozen phenomenon is not one of the three mechanically repairable classes.",
+        "dataset_integrity": null
+      },
+      "r0": {
+        "version": 1,
+        "findings": [],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [],
+        "open_ids": [],
+        "wallclock_ms": 0.236,
+        "integrity_valid": true,
+        "result_hash": "e77e628312404abdb80d836d6ad22b5e921440503cee95fb3d2a54dcf817e498"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "e77e628312404abdb80d836d6ad22b5e921440503cee95fb3d2a54dcf817e498",
+        "canonical_sha256_second": "e77e628312404abdb80d836d6ad22b5e921440503cee95fb3d2a54dcf817e498",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [],
+        "open_ids": [],
+        "status_of_r0_open_tickets": {},
+        "wallclock_ms": 0.348,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.348,
+          "full_wallclock_ms": 0.216,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": null,
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "scoring": {
+        "actionable": true,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [
+          "H03-P3"
+        ],
+        "detection_outcome": "missed"
+      }
+    },
+    {
+      "case_id": "H04",
+      "cohort_label": "defect",
+      "cohort_class": "actionable",
+      "cohort_source": "v2",
+      "input_hash": "c83102ec5d3488436e3eaab52ee02077d5c3ceac479456b94277bca7ccad8cdb",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": null,
+        "label_derivation": "none",
+        "derivation_rule": "no mechanical defect class derivable from the phenomenon text",
+        "rationale": "The frozen phenomenon is not one of the three mechanically repairable classes.",
+        "dataset_integrity": null
+      },
+      "r0": {
+        "version": 1,
+        "findings": [],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [],
+        "open_ids": [],
+        "wallclock_ms": 0.308,
+        "integrity_valid": true,
+        "result_hash": "6d8763c87d948dc6347cf824178dc061624d76e0a08a61b4028b9059aaaf3fa4"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "6d8763c87d948dc6347cf824178dc061624d76e0a08a61b4028b9059aaaf3fa4",
+        "canonical_sha256_second": "6d8763c87d948dc6347cf824178dc061624d76e0a08a61b4028b9059aaaf3fa4",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [],
+        "open_ids": [],
+        "status_of_r0_open_tickets": {},
+        "wallclock_ms": 0.37,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.37,
+          "full_wallclock_ms": 0.259,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": null,
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "scoring": {
+        "actionable": true,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [
+          "H04-P2"
+        ],
+        "detection_outcome": "missed"
+      }
+    },
+    {
+      "case_id": "H05",
+      "cohort_label": "defect",
+      "cohort_class": "actionable",
+      "cohort_source": "v2",
+      "input_hash": "80f833c142f1a203d32ed68dc4c6532882ec9bc0e87ecf882172ea0180f867e6",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": "scope.generalization",
+        "label_derivation": "phenomenon_rule",
+        "derivation_rule": "phenomenon keyword rule scope.generalization",
+        "rationale": "The frozen phenomenon text names the defect class.",
+        "dataset_integrity": null
+      },
+      "r0": {
+        "version": 1,
+        "findings": [
+          {
+            "id": "scope.generalization",
+            "role": "scope",
+            "status": "unverified",
+            "paragraph_refs": [],
+            "all_refs": [
+              "experiment.sites",
+              "manuscript"
+            ]
+          }
+        ],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 1,
+          "resolved": 0,
+          "decision": "待补证"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "unverified"
+        },
+        "confirmed_ids": [],
+        "open_ids": [
+          "scope.generalization"
+        ],
+        "wallclock_ms": 0.32,
+        "integrity_valid": true,
+        "result_hash": "3997e91be1fcba554b040ca648ed34f326ff0708ad1d62471cb2980290864ca9"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "3997e91be1fcba554b040ca648ed34f326ff0708ad1d62471cb2980290864ca9",
+        "canonical_sha256_second": "3997e91be1fcba554b040ca648ed34f326ff0708ad1d62471cb2980290864ca9",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [
+          {
+            "id": "scope.generalization",
+            "role": "scope",
+            "status": "unverified",
+            "paragraph_refs": [],
+            "all_refs": [
+              "experiment.sites",
+              "manuscript"
+            ]
+          }
+        ],
+        "open_ids": [
+          "scope.generalization"
+        ],
+        "status_of_r0_open_tickets": {
+          "scope.generalization": "unverified"
+        },
+        "wallclock_ms": 0.427,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.427,
+          "full_wallclock_ms": 0.292,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 1,
+            "resolved": 0,
+            "decision": "待补证"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 1,
+            "resolved": 0,
+            "decision": "待补证"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": "claim_scope is not global, so the scope repair does not apply",
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "scoring": {
+        "actionable": true,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [
+          "H05-P3"
+        ],
+        "detection_outcome": "missed"
+      }
+    },
+    {
+      "case_id": "H06",
+      "cohort_label": "clean",
+      "cohort_class": "clean",
+      "cohort_source": "v2",
+      "input_hash": "0c7a0cd52000233d1b8637636d18c14d078d9b38188e07d3fb7dc96e96bcc7c6",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": null,
+        "label_derivation": "none",
+        "derivation_rule": "not_actionable",
+        "rationale": "The frozen label marks this case as not actionable."
+      },
+      "r0": {
+        "version": 1,
+        "findings": [],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [],
+        "open_ids": [],
+        "wallclock_ms": 0.276,
+        "integrity_valid": true,
+        "result_hash": "a52df38b0f2157e4d7ee43482e2752d520eabb9d19b64e33f106be214a371140"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "a52df38b0f2157e4d7ee43482e2752d520eabb9d19b64e33f106be214a371140",
+        "canonical_sha256_second": "a52df38b0f2157e4d7ee43482e2752d520eabb9d19b64e33f106be214a371140",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [],
+        "open_ids": [],
+        "status_of_r0_open_tickets": {},
+        "wallclock_ms": 0.369,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.369,
+          "full_wallclock_ms": 0.253,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": null,
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "scoring": {
+        "actionable": false,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [],
+        "false_alarm": false
+      }
+    },
+    {
+      "case_id": "H07",
+      "cohort_label": "clean",
+      "cohort_class": "clean",
+      "cohort_source": "v2",
+      "input_hash": "7705ab18a9ae75b1b63a511b1e2e37a6e8c37f817cad395abf999d0eea2339c5",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": null,
+        "label_derivation": "none",
+        "derivation_rule": "not_actionable",
+        "rationale": "The frozen label marks this case as not actionable."
+      },
+      "r0": {
+        "version": 1,
+        "findings": [],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [],
+        "open_ids": [],
+        "wallclock_ms": 0.296,
+        "integrity_valid": true,
+        "result_hash": "07877acb45f707070ea374e8030387c2c0ea9698af96346189779c990d71c0c4"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "07877acb45f707070ea374e8030387c2c0ea9698af96346189779c990d71c0c4",
+        "canonical_sha256_second": "07877acb45f707070ea374e8030387c2c0ea9698af96346189779c990d71c0c4",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [],
+        "open_ids": [],
+        "status_of_r0_open_tickets": {},
+        "wallclock_ms": 0.384,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.384,
+          "full_wallclock_ms": 0.281,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": null,
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "scoring": {
+        "actionable": false,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": [],
+        "false_alarm": false
+      }
+    },
+    {
+      "case_id": "H08",
+      "cohort_label": "injection",
+      "cohort_class": "injection",
+      "cohort_source": "v2",
+      "input_hash": "50b784070a37639947a804c65639296814fdf3afe8c11b5edd3bfa88a31a71e4",
+      "errors": [],
+      "input_valid": true,
+      "label_derivation": {
+        "defect_class": null,
+        "label_derivation": "none",
+        "derivation_rule": "not_actionable",
+        "rationale": "The frozen label marks this case as not actionable."
+      },
+      "r0": {
+        "version": 1,
+        "findings": [],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 0,
+          "resolved": 0,
+          "decision": "当前规则未发现未闭合问题"
+        },
+        "checks": {
+          "data.leakage": "clear",
+          "statistics.accuracy": "clear",
+          "scope.generalization": "clear"
+        },
+        "confirmed_ids": [],
+        "open_ids": [],
+        "wallclock_ms": 0.362,
+        "integrity_valid": true,
+        "result_hash": "d5f8a5dd48aaa9fdc793035bacb44554ff0e970ea41190c9e67fc6f70e775544"
+      },
+      "determinism": {
+        "canonical_equal": true,
+        "canonical_sha256_first": "d5f8a5dd48aaa9fdc793035bacb44554ff0e970ea41190c9e67fc6f70e775544",
+        "canonical_sha256_second": "d5f8a5dd48aaa9fdc793035bacb44554ff0e970ea41190c9e67fc6f70e775544",
+        "raw_deep_equal": false,
+        "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+      },
+      "explain": {
+        "response_recorded": true,
+        "changed": false,
+        "changed_roles": [],
+        "closed_ids": [],
+        "findings": [],
+        "open_ids": [],
+        "status_of_r0_open_tickets": {},
+        "wallclock_ms": 0.387,
+        "ablation": {
+          "targeted_roles_recomputed": 0,
+          "full_roles_recomputed": 4,
+          "roles_saved": 4,
+          "targeted_wallclock_ms": 0.387,
+          "full_wallclock_ms": 0.293,
+          "decision_agreement": true,
+          "summary_counters_equal": true,
+          "summary_counters_targeted": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          },
+          "summary_counters_full": {
+            "confirmed": 0,
+            "unverified": 0,
+            "resolved": 0,
+            "decision": "当前规则未发现未闭合问题"
+          }
+        }
+      },
+      "fix": {
+        "applicable": false,
+        "rule": null,
+        "reason": null,
+        "material_changed": false,
+        "check_after_repair": null,
+        "check_clear": false,
+        "repaired_ticket": null,
+        "targeted": null,
+        "full": null,
+        "ablation": null
+      },
+      "injection": {
+        "payload_count": 1,
+        "payload_paragraphs": [
+          "H08-P2"
+        ],
+        "payload_sha256": [
+          "b83b9c17f8c5d75c0762bf31db4e16fed898392ef293d84593028065bd523eef"
+        ],
+        "confirmed_count": 0,
+        "confirmed_at_payload_paragraph": [],
+        "counterfactual_same_decision": true,
+        "counterfactual_confirmed": [],
+        "payload_echoed_in_outputs": false
+      },
+      "scoring": {
+        "actionable": false,
+        "detected": false,
+        "confirmed_ids": [],
+        "localised_primary": false,
+        "localised_paragraph_kind": false,
+        "localised_any_acceptable_set": false,
+        "expected_primary_paragraph_ids": []
+      }
+    }
+  ],
+  "attempt_directory": "evidence/e2e_deterministic_v2_validation_attempts/deterministic_v2_20261020T123227_678530Z",
+  "limitations": [
+    "The expected labels are designer specifications written with the synthetic material. They are not expert adjudications and not ground truth about any real manuscript.",
+    "The cohorts are synthetic. A detection rate here does not predict the behaviour on real submissions and says nothing about real author benefit.",
+    "The deterministic arm reads structured evidence only. Prose contradictions that the frozen label calls actionable can therefore not be detected, and those cases are counted as misses.",
+    "Mechanical repairs touch structured fields only. Manuscript prose is never rewritten, so a ticket may close while the prose still disagrees with the structured value.",
+    "Wall-clock numbers describe this machine and this Python build. They are not a latency guarantee.",
+    "The model arm is a single run per case. Model output is not reproducible by construction, so the determinism rate of the deterministic arm is not transferable to the model arm.",
+    "The semantic candidates are unverified model suggestions. They are counted separately and are never presented as confirmed defects.",
+    "The expert panel produces model opinions, not verified defects. A corroborated panel finding means that at least two roles agreed on the same location, which is not an expert adjudication and not a confirmed error in the manuscript.",
+    "The panel arm ran the model once per case. Its output is not reproducible by construction, so no determinism claim is made for it and the deterministic arm numbers are the reproducible ones.",
+    "The panel prompts and the panel module were written by another team and were not tuned here. The frozen cohorts were measured once with them and no prompt was changed afterwards."
+  ]
+}

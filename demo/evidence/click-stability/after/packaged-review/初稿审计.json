@@ -1,0 +1,623 @@
+{
+  "format": "lunheng.audit.v5",
+  "reviews": [
+    {
+      "schema_version": "1.1",
+      "version": 1,
+      "input_hash": "fd88012ba14bc14456023d2e5f1d71f4cf6663b131834c830314528c7bf5968f",
+      "input_snapshot": {
+        "manuscript": {
+          "title": "XNet 在小尺寸图像分类中的表现",
+          "claim_scope": "unspecified",
+          "paragraphs": [
+            {
+              "id": "WP1",
+              "text": "XNet 在小尺寸图像分类中的表现",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 1
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "WP2",
+              "text": "摘要",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 2
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "WP3",
+              "text": "XNet 在测试集上的准确率为 92.4%。本研究比较两种网络在同一批小尺寸图像上的分类表现。",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 3
+              }
+            },
+            {
+              "id": "WP4",
+              "text": "实验设置",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 4
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "WP5",
+              "text": "两种网络共用固定的测试集和相同的图像预处理流程。每张图像只对应一个类别标签，准确率按预测正确的图像数占比计算。",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 5
+              }
+            },
+            {
+              "id": "WP6",
+              "text": "结果",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 6
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "WP7",
+              "text": "表中列出两种网络的测试结果。两行沿用相同的统计口径，便于逐项核对。",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 7
+              }
+            },
+            {
+              "id": "WP8",
+              "text": "表 1　固定测试集上的分类结果",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 8
+              },
+              "kind": "caption"
+            },
+            {
+              "id": "WT1",
+              "kind": "table",
+              "text": "表 1\n模型 | 测试准确率（%）\nResNet-50 | 89.0\nXNet | 91.4",
+              "table": {
+                "number": "1",
+                "caption": "固定测试集上的分类结果",
+                "header_rows": 1,
+                "label_columns": 1,
+                "cells": [
+                  [
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      9,
+                      17
+                    ]
+                  ],
+                  [
+                    [
+                      18,
+                      27
+                    ],
+                    [
+                      30,
+                      34
+                    ]
+                  ],
+                  [
+                    [
+                      35,
+                      39
+                    ],
+                    [
+                      42,
+                      46
+                    ]
+                  ]
+                ]
+              },
+              "locator": {
+                "kind": "docx-table",
+                "table": 1,
+                "caption_paragraph": 8
+              }
+            },
+            {
+              "id": "WP9",
+              "text": "数据说明　本文为合成稿例，表中数值仅用于演示稿件复核。",
+              "locator": {
+                "kind": "docx-paragraph",
+                "paragraph": 9
+              }
+            }
+          ]
+        },
+        "experiment": {},
+        "references": []
+      },
+      "mode": "offline-rules",
+      "roles": [
+        {
+          "id": "data",
+          "name": "数据完整性审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "data.leakage",
+              "role": "data",
+              "status": "unverified",
+              "severity": "high",
+              "title": "拆分证据不足，尚不能验证独立性",
+              "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.train_ids",
+                  "label": "训练集清单"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "重叠样本 id",
+                  "value": []
+                },
+                {
+                  "label": "训练条数",
+                  "value": 0
+                },
+                {
+                  "label": "测试条数",
+                  "value": 0
+                }
+              ],
+              "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+            }
+          ],
+          "checks": {
+            "data.leakage": "unverified"
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "统计复核员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "unverified",
+              "severity": "high",
+              "title": "缺少逐行预测或报告值，无法复算",
+              "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.reported_accuracy",
+                  "label": "表 1 报告准确率"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "报告准确率",
+                  "value": null
+                },
+                {
+                  "label": "复算准确率",
+                  "value": null
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+            }
+          ],
+          "checks": {
+            "statistics.accuracy": "unverified"
+          }
+        },
+        {
+          "id": "scope",
+          "name": "主张边界审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "scope.generalization",
+              "role": "scope",
+              "status": "unverified",
+              "severity": "medium",
+              "title": "外推边界需要人工与外部证据核验",
+              "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.sites",
+                  "label": "样本来源站点"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "主张范围",
+                  "value": "unspecified"
+                },
+                {
+                  "label": "来源站点",
+                  "value": []
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+            }
+          ],
+          "checks": {
+            "scope.generalization": "unverified"
+          }
+        },
+        {
+          "id": "references",
+          "name": "引文证据审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {}
+        },
+        {
+          "id": "ledger",
+          "name": "数值一致性审查员",
+          "method": "deterministic-claim-ledger",
+          "findings": [
+            {
+              "id": "ledger.table_conflict.accuracy.test.xnet",
+              "role": "ledger",
+              "status": "confirmed",
+              "severity": "high",
+              "title": "正文与表格报告的同一数值对不上",
+              "detail": "“XNet”测试集的准确率在表 1「XNet」行「测试准确率（%）」列写作 91.4%，在§WP3 第 1 句写作 92.4%；按两处各自的打印精度，取值区间不相交。程序只比较指向同一方法或数据集、同一指标、同一划分的数值，不判断哪一处正确。",
+              "anchors": [
+                {
+                  "kind": "span",
+                  "ref": "WT1",
+                  "paragraph_id": "WT1",
+                  "label": "表 1 · XNet · 测试准确率（%） · “91.4”",
+                  "start": 42,
+                  "end": 46,
+                  "quote": "91.4",
+                  "context_start": 35,
+                  "context_end": 46,
+                  "context_quote": "XNet | 91.4"
+                },
+                {
+                  "kind": "span",
+                  "ref": "WP3",
+                  "paragraph_id": "WP3",
+                  "label": "稿件 §WP3 第 1 句 · “92.4”",
+                  "start": 16,
+                  "end": 20,
+                  "quote": "92.4",
+                  "context_start": 0,
+                  "context_end": 47,
+                  "context_quote": "XNet 在测试集上的准确率为 92.4%。本研究比较两种网络在同一批小尺寸图像上的分类表现。"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "表格 位置",
+                  "value": "表 1「XNet」行「测试准确率（%）」列"
+                },
+                {
+                  "label": "表格 原文",
+                  "value": "XNet | 91.4（列头：测试准确率（%））"
+                },
+                {
+                  "label": "表格 数值",
+                  "value": "91.4%"
+                },
+                {
+                  "label": "正文 位置",
+                  "value": "§WP3 第 1 句"
+                },
+                {
+                  "label": "正文 原文",
+                  "value": "XNet 在测试集上的准确率为 92.4%。本研究比较两种网络在同一批小尺寸图像上的分类表现。"
+                },
+                {
+                  "label": "正文 数值",
+                  "value": "92.4%"
+                }
+              ],
+              "action": "核对表格与正文（或两张表）的数值和实验记录，统一报告值；若两处指不同设置、数据集或子集，请在表题或正文写明。"
+            }
+          ],
+          "checks": {
+            "ledger.table_conflict.accuracy.test.xnet": "confirmed"
+          },
+          "ledger_hash": "cf87d3dec1bed6651e1f306a8101463b566436720ef2aa58e72aef89153f802e",
+          "ledger_stats": {
+            "typed": 3,
+            "qualified": 0,
+            "unresolved": 1,
+            "modifier": 0,
+            "excluded": 0,
+            "excluded_by_reason": {}
+          },
+          "pairs_not_compared": {},
+          "limitations": [
+            "规则只比较账本能够读出角色、指标与数据划分的数字；读不出或带限定词的数字不比较，因此“没有发现”不表示全文数值一致。",
+            "确认的冲突只说明两处数值按各自打印精度不能相容，不判断哪一处正确，也不验证任何数值的真实性。",
+            "数据划分名没有紧邻数字时，冲突只记为待核实；两处的划分都靠推断时根本不比较。样本量只在两处都紧邻划分名时比较。",
+            "显著性规则只核对正文给出的 p 值、阈值与“显著”措辞三者的方向是否相容，不重新计算 p 值，不评价阈值或检验的选择。",
+            "样本量之和规则需要正文给出总数；没有“划分为”一类措辞时只记为待核实，因为可能存在未列出的划分。",
+            "作者已填写报告准确率、且正文数值与之相同时，由统计复核员开单，本规则不重复开单。",
+            "表格单元格只与指同一方法（或数据集）、同一指标、同一划分的数值比较：正文须在数字左侧点名该行的方法名，或用“我们/本文/our”指代标注为 ours 的行；对比对象（over/than/vs 之后的名字）不算。两处的数据集名不同、或同一方法在多个数据集的表中都有数值而正文未点名数据集时不比较。",
+            "表格单元格的单位取自单元格、列头或表题中的百分号；准确率、F1 等上限为 1 的指标若印作 1 到 100 之间的数，按百分数读取，并在证据中注明单位来源。"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "id": "data.leakage",
+          "role": "data",
+          "status": "unverified",
+          "severity": "high",
+          "title": "拆分证据不足，尚不能验证独立性",
+          "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.train_ids",
+              "label": "训练集清单"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "重叠样本 id",
+              "value": []
+            },
+            {
+              "label": "训练条数",
+              "value": 0
+            },
+            {
+              "label": "测试条数",
+              "value": 0
+            }
+          ],
+          "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+        },
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "unverified",
+          "severity": "high",
+          "title": "缺少逐行预测或报告值，无法复算",
+          "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.reported_accuracy",
+              "label": "表 1 报告准确率"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "报告准确率",
+              "value": null
+            },
+            {
+              "label": "复算准确率",
+              "value": null
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+        },
+        {
+          "id": "scope.generalization",
+          "role": "scope",
+          "status": "unverified",
+          "severity": "medium",
+          "title": "外推边界需要人工与外部证据核验",
+          "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.sites",
+              "label": "样本来源站点"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "主张范围",
+              "value": "unspecified"
+            },
+            {
+              "label": "来源站点",
+              "value": []
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+        },
+        {
+          "id": "ledger.table_conflict.accuracy.test.xnet",
+          "role": "ledger",
+          "status": "confirmed",
+          "severity": "high",
+          "title": "正文与表格报告的同一数值对不上",
+          "detail": "“XNet”测试集的准确率在表 1「XNet」行「测试准确率（%）」列写作 91.4%，在§WP3 第 1 句写作 92.4%；按两处各自的打印精度，取值区间不相交。程序只比较指向同一方法或数据集、同一指标、同一划分的数值，不判断哪一处正确。",
+          "anchors": [
+            {
+              "kind": "span",
+              "ref": "WT1",
+              "paragraph_id": "WT1",
+              "label": "表 1 · XNet · 测试准确率（%） · “91.4”",
+              "start": 42,
+              "end": 46,
+              "quote": "91.4",
+              "context_start": 35,
+              "context_end": 46,
+              "context_quote": "XNet | 91.4"
+            },
+            {
+              "kind": "span",
+              "ref": "WP3",
+              "paragraph_id": "WP3",
+              "label": "稿件 §WP3 第 1 句 · “92.4”",
+              "start": 16,
+              "end": 20,
+              "quote": "92.4",
+              "context_start": 0,
+              "context_end": 47,
+              "context_quote": "XNet 在测试集上的准确率为 92.4%。本研究比较两种网络在同一批小尺寸图像上的分类表现。"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "表格 位置",
+              "value": "表 1「XNet」行「测试准确率（%）」列"
+            },
+            {
+              "label": "表格 原文",
+              "value": "XNet | 91.4（列头：测试准确率（%））"
+            },
+            {
+              "label": "表格 数值",
+              "value": "91.4%"
+            },
+            {
+              "label": "正文 位置",
+              "value": "§WP3 第 1 句"
+            },
+            {
+              "label": "正文 原文",
+              "value": "XNet 在测试集上的准确率为 92.4%。本研究比较两种网络在同一批小尺寸图像上的分类表现。"
+            },
+            {
+              "label": "正文 数值",
+              "value": "92.4%"
+            }
+          ],
+          "action": "核对表格与正文（或两张表）的数值和实验记录，统一报告值；若两处指不同设置、数据集或子集，请在表题或正文写明。"
+        }
+      ],
+      "summary": {
+        "confirmed": 1,
+        "unverified": 3,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "metrics": {
+        "computed_accuracy": null,
+        "reported_accuracy": null,
+        "test_n": 0,
+        "overlap_ids": []
+      },
+      "limitations": [
+        "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+        "数值一致性规则只比较能读出角色、指标与数据划分的数字；未发现不代表全文数值一致。",
+        "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+        "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "action": "initial-review",
+          "version": 1,
+          "mode": "offline-rules",
+          "timestamp": "2026-12-10T12:26:58.880422+00:00",
+          "input_hash": "fd88012ba14bc14456023d2e5f1d71f4cf6663b131834c830314528c7bf5968f",
+          "result_hash": "f6cfef7756af8ddf329925464c0a5be9fba908ade3596da1a3089421dffedf0f",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "da32a4c2c360b65cea8798cdbd5e0ef63a60ce6ebe5adf528561ac0052da6ed5"
+        }
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "result_hash": "f6cfef7756af8ddf329925464c0a5be9fba908ade3596da1a3089421dffedf0f",
+        "chain_head": "da32a4c2c360b65cea8798cdbd5e0ef63a60ce6ebe5adf528561ac0052da6ed5",
+        "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+      }
+    }
+  ],
+  "provenance": {
+    "filename": "XNet_初稿.docx",
+    "sha256": "706d7b4a08c0d3fb5bcede909b494971520ae60a99db17712146e19afde56339",
+    "size_bytes": 9422,
+    "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "extraction_method": "docx-body-xml",
+    "page_semantics": "document-order",
+    "text_char_count": 248,
+    "paragraph_count": 10,
+    "table_count": 1
+  },
+  "reference_checks": [],
+  "triage": []
+}

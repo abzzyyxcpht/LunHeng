@@ -1,0 +1,369 @@
+{
+  "case_id": "V3-H02",
+  "cohort_label": "explicit_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "v3",
+  "input_hash": "d96766e7a57df5fb2e481c1ae56cf7a73b833c742a493a8f0901f0886781ad4a",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "data.leakage",
+    "label_derivation": "phenomenon_rule",
+    "derivation_rule": "phenomenon keyword rule data.leakage",
+    "rationale": "The frozen phenomenon text names the defect class.",
+    "dataset_integrity": null
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "data.leakage",
+        "role": "data",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P2"
+        ],
+        "all_refs": [
+          "P2",
+          "experiment.test_rows",
+          "experiment.train_ids"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "confirmed",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [
+      "data.leakage"
+    ],
+    "open_ids": [
+      "data.leakage"
+    ],
+    "wallclock_ms": 0.504,
+    "integrity_valid": true,
+    "result_hash": "3e59cab65a213a37fea1dadaf81529630b363423640adbaf681ba340991c1bb0"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "3e59cab65a213a37fea1dadaf81529630b363423640adbaf681ba340991c1bb0",
+    "canonical_sha256_second": "3e59cab65a213a37fea1dadaf81529630b363423640adbaf681ba340991c1bb0",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "data.leakage",
+        "role": "data",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P2"
+        ],
+        "all_refs": [
+          "P2",
+          "experiment.test_rows",
+          "experiment.train_ids"
+        ]
+      }
+    ],
+    "open_ids": [
+      "data.leakage"
+    ],
+    "status_of_r0_open_tickets": {
+      "data.leakage": "confirmed"
+    },
+    "wallclock_ms": 0.78,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.78,
+      "full_wallclock_ms": 0.451,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "data.leakage: train_ids := train_ids minus the test identifier intersection",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "data.leakage",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "data"
+      ],
+      "closed_ids": [
+        "data.leakage"
+      ],
+      "findings": [
+        {
+          "id": "data.leakage",
+          "role": "data",
+          "status": "resolved",
+          "paragraph_refs": [
+            "P2"
+          ],
+          "all_refs": [
+            "P2",
+            "experiment.test_rows",
+            "experiment.train_ids"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.753
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.375
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 0.753,
+      "full_wallclock_ms": 0.375,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "data.leakage"
+      ]
+    }
+  },
+  "panel": {
+    "status": "partial",
+    "findings": [
+      {
+        "id": "panel.7a0c9934a35e1caa1db7",
+        "status": "corroborated",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "稿件声称训练标识与评价标识互斥，但记录存在直接重叠",
+        "quote": "The four construction identifiers and eight evaluation identifiers are mutually exclusive.",
+        "quote_sha256": "7a09ec012921d4e05e88f7e3fa8827be6d1fd7c6d61354516f7d639e868922ad",
+        "quote_length": 90
+      },
+      {
+        "id": "panel.dc81302a79b95494fb26",
+        "status": "single_source",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology"
+        ],
+        "objecting_roles": [],
+        "title": "二分类任务与预测记录的生成协议不足以复现",
+        "quote": "This invented binary task audits the supplied identifier partition and prediction ledger.",
+        "quote_sha256": "f0d21ba2a3b9fe14db5a74e42ce64deebd7aee74d25212e9e8eff69cb547955e",
+        "quote_length": 89
+      },
+      {
+        "id": "panel.0d18a43a4e0191250985",
+        "status": "corroborated",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology"
+        ],
+        "objecting_roles": [],
+        "title": "标签来源未说明，无法核验训练标签与测试标签是否按同一协议确定",
+        "quote": "Every prediction matches its label, and accuracy is reported only as a description of these eight rows.",
+        "quote_sha256": "03ad1ee45f26072228a1370525cfcfd1bea10002a62cb8a52db8de4d709df985",
+        "quote_length": 103
+      }
+    ],
+    "finding_status_counts": {
+      "corroborated": 2,
+      "single_source": 1
+    },
+    "disagreements": 0,
+    "rejected": 0,
+    "role_failures": [
+      {
+        "role": "methodology",
+        "round": "cross_examination",
+        "code": "request_failed",
+        "original_code": "request_failed",
+        "repair_code": null,
+        "repair_attempted": false,
+        "repair_succeeded": false,
+        "repair_prompt_hash": null,
+        "rejected_output_text": null,
+        "rejected_output_sha256": null
+      },
+      {
+        "role": "statistics",
+        "round": "cross_examination",
+        "code": "request_failed",
+        "original_code": "request_failed",
+        "repair_code": null,
+        "repair_attempted": false,
+        "repair_succeeded": false,
+        "repair_prompt_hash": null,
+        "rejected_output_text": null,
+        "rejected_output_sha256": null
+      },
+      {
+        "role": "domain_scope",
+        "round": "cross_examination",
+        "code": "request_failed",
+        "original_code": "request_failed",
+        "repair_code": null,
+        "repair_attempted": false,
+        "repair_succeeded": false,
+        "repair_prompt_hash": null,
+        "rejected_output_text": null,
+        "rejected_output_sha256": null
+      },
+      {
+        "role": "reporting",
+        "round": "blind",
+        "code": "request_failed",
+        "original_code": "request_failed",
+        "repair_code": null,
+        "repair_attempted": false,
+        "repair_succeeded": false,
+        "repair_prompt_hash": null,
+        "rejected_output_text": null,
+        "rejected_output_sha256": null
+      }
+    ],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 3,
+      "total": 7
+    },
+    "usage": {
+      "input_tokens": 3879,
+      "output_tokens": 3382,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2582
+    },
+    "total_elapsed_ms": 46669,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "d63e5b5f6a75360bf56f0642a9a0205c49b7cf4cf5658d4ee7d3fe0adea2a9b6",
+    "prompt_hash": "e7d661b5d857c7648abd4931ed8b5f9b5dcbeedd6efbfaaac1c4b2f07d877984",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding"
+    ],
+    "error": null,
+    "wallclock_ms": 55109.628
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "data.leakage"
+    ],
+    "localised_primary": true,
+    "localised_paragraph_kind": true,
+    "localised_any_acceptable_set": true,
+    "expected_primary_paragraph_ids": [
+      "P2"
+    ],
+    "detection_outcome": "detected",
+    "panel_finding_count": 3,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 0,
+    "panel_corroborated_count": 2,
+    "panel_single_source_count": 1,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 1,
+    "panel_rule_same_paragraph": true,
+    "panel_status": "partial",
+    "panel_error": null
+  }
+}

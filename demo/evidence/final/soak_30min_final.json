@@ -1,0 +1,149 @@
+{
+  "schema": "lunheng.final-soak.v1",
+  "started_at_utc": "2026-12-06T15:03:04.391261+00:00",
+  "completed_at_utc": "2026-12-06T15:08:01.174172+00:00",
+  "requested_seconds": 1800,
+  "elapsed_seconds": 296.7829190000193,
+  "cycles": 25,
+  "judges": [
+    "评委 A",
+    "评委 B"
+  ],
+  "errors": [
+    {
+      "cycle": 26,
+      "error": "Command '['E:\\\\machinedeeplearning\\\\HUAWEI云\\\\openJiuwen智能体创新大赛\\\\demo\\\\.local\\\\final-release\\\\app\\\\runtime\\\\python.exe', '-B', '-X', 'utf8', 'E:\\\\machinedeeplearning\\\\HUAWEI云\\\\openJiuwen智能体创新大赛\\\\demo\\\\tools\\\\windows_desktop\\\\verify_actions.py', '--data-dir', 'C:\\\\Users\\\\lenovo\\\\AppData\\\\Local\\\\Temp\\\\lunheng-final-soak-byrtsqkl\\\\评委-B']' timed out after 90 seconds"
+    }
+  ],
+  "launcher_alive_at_end": false,
+  "memory_samples": [
+    {
+      "cycle": 1,
+      "elapsed_seconds": 9.98545199999353,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 2,
+      "elapsed_seconds": 17.52378410001984,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 3,
+      "elapsed_seconds": 24.83638079999946,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 4,
+      "elapsed_seconds": 32.3457144999993,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 5,
+      "elapsed_seconds": 40.8612147999811,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 6,
+      "elapsed_seconds": 48.69818070001202,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 7,
+      "elapsed_seconds": 56.57605690002674,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 8,
+      "elapsed_seconds": 65.2812165999785,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 9,
+      "elapsed_seconds": 74.91487239999697,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 10,
+      "elapsed_seconds": 83.44834290002473,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 11,
+      "elapsed_seconds": 93.40679420001106,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 12,
+      "elapsed_seconds": 100.87044070003321,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 13,
+      "elapsed_seconds": 108.26890830002958,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 14,
+      "elapsed_seconds": 115.67658450000454,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 15,
+      "elapsed_seconds": 123.67278000002261,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 16,
+      "elapsed_seconds": 131.19762250001077,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 17,
+      "elapsed_seconds": 138.6736011999892,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 18,
+      "elapsed_seconds": 146.10544280003523,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 19,
+      "elapsed_seconds": 153.5026874000323,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 20,
+      "elapsed_seconds": 160.93737340002554,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 21,
+      "elapsed_seconds": 169.15464060002705,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 22,
+      "elapsed_seconds": 176.38751219998812,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 23,
+      "elapsed_seconds": 185.32740150002064,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 24,
+      "elapsed_seconds": 194.59122930001467,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 25,
+      "elapsed_seconds": 204.22188359999564,
+      "launcher_working_set_bytes": null
+    }
+  ],
+  "provider_calls": 0,
+  "passed": false,
+  "meets_competition_30_minutes": false
+}

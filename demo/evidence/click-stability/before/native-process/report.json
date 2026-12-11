@@ -1,0 +1,889 @@
+{
+  "actions": [
+    "navigate-current",
+    "select-current",
+    "navigate-current",
+    "select-current",
+    "navigate-current",
+    "select-current",
+    "navigate-current",
+    "select-current"
+  ],
+  "frames": 105,
+  "significant_frames": [
+    {
+      "index": 9,
+      "at": 0.2099,
+      "ratio": 0.010916,
+      "file": "frame-0009.png"
+    },
+    {
+      "index": 10,
+      "at": 0.2402,
+      "ratio": 0.066019,
+      "file": "frame-0010.png"
+    },
+    {
+      "index": 11,
+      "at": 0.2706,
+      "ratio": 0.061069,
+      "file": "frame-0011.png"
+    },
+    {
+      "index": 12,
+      "at": 0.3012,
+      "ratio": 0.062054,
+      "file": "frame-0012.png"
+    },
+    {
+      "index": 13,
+      "at": 0.3335,
+      "ratio": 0.075409,
+      "file": "frame-0013.png"
+    },
+    {
+      "index": 14,
+      "at": 0.3672,
+      "ratio": 0.085232,
+      "file": "frame-0014.png"
+    },
+    {
+      "index": 15,
+      "at": 0.4027,
+      "ratio": 0.093444,
+      "file": "frame-0015.png"
+    },
+    {
+      "index": 16,
+      "at": 0.4418,
+      "ratio": 0.09719,
+      "file": "frame-0016.png"
+    },
+    {
+      "index": 17,
+      "at": 0.4808,
+      "ratio": 0.061323,
+      "file": "frame-0017.png"
+    },
+    {
+      "index": 18,
+      "at": 0.5186,
+      "ratio": 0.017076,
+      "file": "frame-0018.png"
+    },
+    {
+      "index": 36,
+      "at": 0.9142,
+      "ratio": 0.010748,
+      "file": "frame-0036.png"
+    },
+    {
+      "index": 37,
+      "at": 0.9459,
+      "ratio": 0.058,
+      "file": "frame-0037.png"
+    },
+    {
+      "index": 38,
+      "at": 0.9752,
+      "ratio": 0.061769,
+      "file": "frame-0038.png"
+    },
+    {
+      "index": 39,
+      "at": 1.0066,
+      "ratio": 0.061069,
+      "file": "frame-0039.png"
+    },
+    {
+      "index": 40,
+      "at": 1.0364,
+      "ratio": 0.062073,
+      "file": "frame-0040.png"
+    },
+    {
+      "index": 41,
+      "at": 1.0687,
+      "ratio": 0.075409,
+      "file": "frame-0041.png"
+    },
+    {
+      "index": 42,
+      "at": 1.1018,
+      "ratio": 0.086271,
+      "file": "frame-0042.png"
+    },
+    {
+      "index": 43,
+      "at": 1.1371,
+      "ratio": 0.094483,
+      "file": "frame-0043.png"
+    },
+    {
+      "index": 44,
+      "at": 1.1761,
+      "ratio": 0.096469,
+      "file": "frame-0044.png"
+    },
+    {
+      "index": 45,
+      "at": 1.2141,
+      "ratio": 0.041338,
+      "file": "frame-0045.png"
+    },
+    {
+      "index": 54,
+      "at": 1.5674,
+      "ratio": 0.00623,
+      "file": "frame-0054.png"
+    },
+    {
+      "index": 55,
+      "at": 1.5989,
+      "ratio": 0.058,
+      "file": "frame-0055.png"
+    },
+    {
+      "index": 56,
+      "at": 1.6292,
+      "ratio": 0.060527,
+      "file": "frame-0056.png"
+    },
+    {
+      "index": 57,
+      "at": 1.6607,
+      "ratio": 0.061069,
+      "file": "frame-0057.png"
+    },
+    {
+      "index": 58,
+      "at": 1.6912,
+      "ratio": 0.062747,
+      "file": "frame-0058.png"
+    },
+    {
+      "index": 59,
+      "at": 1.7239,
+      "ratio": 0.075409,
+      "file": "frame-0059.png"
+    },
+    {
+      "index": 60,
+      "at": 1.7566,
+      "ratio": 0.088804,
+      "file": "frame-0060.png"
+    },
+    {
+      "index": 61,
+      "at": 1.7928,
+      "ratio": 0.099037,
+      "file": "frame-0061.png"
+    },
+    {
+      "index": 62,
+      "at": 1.8298,
+      "ratio": 0.085182,
+      "file": "frame-0062.png"
+    },
+    {
+      "index": 63,
+      "at": 1.8667,
+      "ratio": 0.039171,
+      "file": "frame-0063.png"
+    },
+    {
+      "index": 80,
+      "at": 2.2345,
+      "ratio": 0.010748,
+      "file": "frame-0080.png"
+    },
+    {
+      "index": 81,
+      "at": 2.2643,
+      "ratio": 0.066665,
+      "file": "frame-0081.png"
+    },
+    {
+      "index": 82,
+      "at": 2.294,
+      "ratio": 0.061769,
+      "file": "frame-0082.png"
+    },
+    {
+      "index": 83,
+      "at": 2.3244,
+      "ratio": 0.061646,
+      "file": "frame-0083.png"
+    },
+    {
+      "index": 84,
+      "at": 2.3544,
+      "ratio": 0.074461,
+      "file": "frame-0084.png"
+    },
+    {
+      "index": 85,
+      "at": 2.3861,
+      "ratio": 0.077695,
+      "file": "frame-0085.png"
+    },
+    {
+      "index": 86,
+      "at": 2.4192,
+      "ratio": 0.091921,
+      "file": "frame-0086.png"
+    },
+    {
+      "index": 87,
+      "at": 2.4546,
+      "ratio": 0.102393,
+      "file": "frame-0087.png"
+    },
+    {
+      "index": 88,
+      "at": 2.4913,
+      "ratio": 0.07308,
+      "file": "frame-0088.png"
+    },
+    {
+      "index": 89,
+      "at": 2.5277,
+      "ratio": 0.038852,
+      "file": "frame-0089.png"
+    }
+  ],
+  "max_changed_ratio": 0.102393,
+  "final_changed_ratio": 0.0016563192418226093,
+  "frame_records": [
+    {
+      "index": 0,
+      "at": 0.0,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 1,
+      "at": 0.0202,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 2,
+      "at": 0.0394,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 3,
+      "at": 0.0605,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 4,
+      "at": 0.0794,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 5,
+      "at": 0.0993,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 6,
+      "at": 0.1189,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 7,
+      "at": 0.139,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 8,
+      "at": 0.1604,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 9,
+      "at": 0.2099,
+      "ratio": 0.010916,
+      "file": "frame-0009.png"
+    },
+    {
+      "index": 10,
+      "at": 0.2402,
+      "ratio": 0.066019,
+      "file": "frame-0010.png"
+    },
+    {
+      "index": 11,
+      "at": 0.2706,
+      "ratio": 0.061069,
+      "file": "frame-0011.png"
+    },
+    {
+      "index": 12,
+      "at": 0.3012,
+      "ratio": 0.062054,
+      "file": "frame-0012.png"
+    },
+    {
+      "index": 13,
+      "at": 0.3335,
+      "ratio": 0.075409,
+      "file": "frame-0013.png"
+    },
+    {
+      "index": 14,
+      "at": 0.3672,
+      "ratio": 0.085232,
+      "file": "frame-0014.png"
+    },
+    {
+      "index": 15,
+      "at": 0.4027,
+      "ratio": 0.093444,
+      "file": "frame-0015.png"
+    },
+    {
+      "index": 16,
+      "at": 0.4418,
+      "ratio": 0.09719,
+      "file": "frame-0016.png"
+    },
+    {
+      "index": 17,
+      "at": 0.4808,
+      "ratio": 0.061323,
+      "file": "frame-0017.png"
+    },
+    {
+      "index": 18,
+      "at": 0.5186,
+      "ratio": 0.017076,
+      "file": "frame-0018.png"
+    },
+    {
+      "index": 19,
+      "at": 0.5363,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 20,
+      "at": 0.5568,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 21,
+      "at": 0.5771,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 22,
+      "at": 0.5978,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 23,
+      "at": 0.6185,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 24,
+      "at": 0.6393,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 25,
+      "at": 0.6619,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 26,
+      "at": 0.6848,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 27,
+      "at": 0.7068,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 28,
+      "at": 0.7247,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 29,
+      "at": 0.7442,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 30,
+      "at": 0.7643,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 31,
+      "at": 0.7853,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 32,
+      "at": 0.8048,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 33,
+      "at": 0.826,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 34,
+      "at": 0.8468,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 35,
+      "at": 0.8675,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 36,
+      "at": 0.9142,
+      "ratio": 0.010748,
+      "file": "frame-0036.png"
+    },
+    {
+      "index": 37,
+      "at": 0.9459,
+      "ratio": 0.058,
+      "file": "frame-0037.png"
+    },
+    {
+      "index": 38,
+      "at": 0.9752,
+      "ratio": 0.061769,
+      "file": "frame-0038.png"
+    },
+    {
+      "index": 39,
+      "at": 1.0066,
+      "ratio": 0.061069,
+      "file": "frame-0039.png"
+    },
+    {
+      "index": 40,
+      "at": 1.0364,
+      "ratio": 0.062073,
+      "file": "frame-0040.png"
+    },
+    {
+      "index": 41,
+      "at": 1.0687,
+      "ratio": 0.075409,
+      "file": "frame-0041.png"
+    },
+    {
+      "index": 42,
+      "at": 1.1018,
+      "ratio": 0.086271,
+      "file": "frame-0042.png"
+    },
+    {
+      "index": 43,
+      "at": 1.1371,
+      "ratio": 0.094483,
+      "file": "frame-0043.png"
+    },
+    {
+      "index": 44,
+      "at": 1.1761,
+      "ratio": 0.096469,
+      "file": "frame-0044.png"
+    },
+    {
+      "index": 45,
+      "at": 1.2141,
+      "ratio": 0.041338,
+      "file": "frame-0045.png"
+    },
+    {
+      "index": 46,
+      "at": 1.2515,
+      "ratio": 0.001656,
+      "file": "frame-0046.png"
+    },
+    {
+      "index": 47,
+      "at": 1.2897,
+      "ratio": 0.001656,
+      "file": "frame-0047.png"
+    },
+    {
+      "index": 48,
+      "at": 1.3345,
+      "ratio": 0.001656,
+      "file": "frame-0048.png"
+    },
+    {
+      "index": 49,
+      "at": 1.3764,
+      "ratio": 0.001656,
+      "file": "frame-0049.png"
+    },
+    {
+      "index": 50,
+      "at": 1.4134,
+      "ratio": 0.001656,
+      "file": "frame-0050.png"
+    },
+    {
+      "index": 51,
+      "at": 1.4505,
+      "ratio": 0.001656,
+      "file": "frame-0051.png"
+    },
+    {
+      "index": 52,
+      "at": 1.4892,
+      "ratio": 0.001656,
+      "file": "frame-0052.png"
+    },
+    {
+      "index": 53,
+      "at": 1.5283,
+      "ratio": 0.001656,
+      "file": "frame-0053.png"
+    },
+    {
+      "index": 54,
+      "at": 1.5674,
+      "ratio": 0.00623,
+      "file": "frame-0054.png"
+    },
+    {
+      "index": 55,
+      "at": 1.5989,
+      "ratio": 0.058,
+      "file": "frame-0055.png"
+    },
+    {
+      "index": 56,
+      "at": 1.6292,
+      "ratio": 0.060527,
+      "file": "frame-0056.png"
+    },
+    {
+      "index": 57,
+      "at": 1.6607,
+      "ratio": 0.061069,
+      "file": "frame-0057.png"
+    },
+    {
+      "index": 58,
+      "at": 1.6912,
+      "ratio": 0.062747,
+      "file": "frame-0058.png"
+    },
+    {
+      "index": 59,
+      "at": 1.7239,
+      "ratio": 0.075409,
+      "file": "frame-0059.png"
+    },
+    {
+      "index": 60,
+      "at": 1.7566,
+      "ratio": 0.088804,
+      "file": "frame-0060.png"
+    },
+    {
+      "index": 61,
+      "at": 1.7928,
+      "ratio": 0.099037,
+      "file": "frame-0061.png"
+    },
+    {
+      "index": 62,
+      "at": 1.8298,
+      "ratio": 0.085182,
+      "file": "frame-0062.png"
+    },
+    {
+      "index": 63,
+      "at": 1.8667,
+      "ratio": 0.039171,
+      "file": "frame-0063.png"
+    },
+    {
+      "index": 64,
+      "at": 1.8838,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 65,
+      "at": 1.9041,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 66,
+      "at": 1.9243,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 67,
+      "at": 1.9449,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 68,
+      "at": 1.9642,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 69,
+      "at": 1.9853,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 70,
+      "at": 2.0056,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 71,
+      "at": 2.0265,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 72,
+      "at": 2.0472,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 73,
+      "at": 2.0673,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 74,
+      "at": 2.0878,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 75,
+      "at": 2.1079,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 76,
+      "at": 2.1282,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 77,
+      "at": 2.1493,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 78,
+      "at": 2.1692,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 79,
+      "at": 2.1898,
+      "ratio": 0.0,
+      "file": null
+    },
+    {
+      "index": 80,
+      "at": 2.2345,
+      "ratio": 0.010748,
+      "file": "frame-0080.png"
+    },
+    {
+      "index": 81,
+      "at": 2.2643,
+      "ratio": 0.066665,
+      "file": "frame-0081.png"
+    },
+    {
+      "index": 82,
+      "at": 2.294,
+      "ratio": 0.061769,
+      "file": "frame-0082.png"
+    },
+    {
+      "index": 83,
+      "at": 2.3244,
+      "ratio": 0.061646,
+      "file": "frame-0083.png"
+    },
+    {
+      "index": 84,
+      "at": 2.3544,
+      "ratio": 0.074461,
+      "file": "frame-0084.png"
+    },
+    {
+      "index": 85,
+      "at": 2.3861,
+      "ratio": 0.077695,
+      "file": "frame-0085.png"
+    },
+    {
+      "index": 86,
+      "at": 2.4192,
+      "ratio": 0.091921,
+      "file": "frame-0086.png"
+    },
+    {
+      "index": 87,
+      "at": 2.4546,
+      "ratio": 0.102393,
+      "file": "frame-0087.png"
+    },
+    {
+      "index": 88,
+      "at": 2.4913,
+      "ratio": 0.07308,
+      "file": "frame-0088.png"
+    },
+    {
+      "index": 89,
+      "at": 2.5277,
+      "ratio": 0.038852,
+      "file": "frame-0089.png"
+    },
+    {
+      "index": 90,
+      "at": 2.5651,
+      "ratio": 0.001656,
+      "file": "frame-0090.png"
+    },
+    {
+      "index": 91,
+      "at": 2.6021,
+      "ratio": 0.001656,
+      "file": "frame-0091.png"
+    },
+    {
+      "index": 92,
+      "at": 2.6389,
+      "ratio": 0.001656,
+      "file": "frame-0092.png"
+    },
+    {
+      "index": 93,
+      "at": 2.6757,
+      "ratio": 0.001656,
+      "file": "frame-0093.png"
+    },
+    {
+      "index": 94,
+      "at": 2.7128,
+      "ratio": 0.001656,
+      "file": "frame-0094.png"
+    },
+    {
+      "index": 95,
+      "at": 2.7504,
+      "ratio": 0.001656,
+      "file": "frame-0095.png"
+    },
+    {
+      "index": 96,
+      "at": 2.7881,
+      "ratio": 0.001656,
+      "file": "frame-0096.png"
+    },
+    {
+      "index": 97,
+      "at": 2.8262,
+      "ratio": 0.001656,
+      "file": "frame-0097.png"
+    },
+    {
+      "index": 98,
+      "at": 2.8658,
+      "ratio": 0.001656,
+      "file": "frame-0098.png"
+    },
+    {
+      "index": 99,
+      "at": 2.9035,
+      "ratio": 0.001656,
+      "file": "frame-0099.png"
+    },
+    {
+      "index": 100,
+      "at": 2.9415,
+      "ratio": 0.001656,
+      "file": "frame-0100.png"
+    },
+    {
+      "index": 101,
+      "at": 2.9795,
+      "ratio": 0.001656,
+      "file": "frame-0101.png"
+    },
+    {
+      "index": 102,
+      "at": 3.0184,
+      "ratio": 0.001656,
+      "file": "frame-0102.png"
+    },
+    {
+      "index": 103,
+      "at": 3.0576,
+      "ratio": 0.001656,
+      "file": "frame-0103.png"
+    },
+    {
+      "index": 104,
+      "at": 3.0945,
+      "ratio": 0.001656,
+      "file": "frame-0104.png"
+    }
+  ]
+}

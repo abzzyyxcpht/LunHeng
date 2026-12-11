@@ -1,0 +1,479 @@
+{
+  "schema": "lunheng.real-sources.v1",
+  "protocol": "real-source-audit-v2",
+  "papers": [
+    {
+      "id": "2105-03011",
+      "arxiv": "2105.03011v1",
+      "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+      "authors": [
+        "Pradeep Dasigi",
+        "Kyle Lo",
+        "Iz Beltagy",
+        "Arman Cohan",
+        "Noah A. Smith",
+        "Matt Gardner"
+      ],
+      "cohort": "dev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2105.03011v1",
+      "publication_url": "https://arxiv.org/abs/2105.03011v1",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "dev/2105-03011/original.zip",
+      "mutated": "dev/2105-03011/mutated.zip",
+      "repaired": "dev/2105-03011/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "8fbd56d7c0d5938c8ee95da0cac16244e3b28c37ce698b9c7cb91cc6479bed77",
+        "mutated": "09f20e8373b9017af86829cbaa74dc7ac171e0149b096c09d8549cd34a95cc1a",
+        "repaired": "a25f95c28dec2b485d6322637d77ba2c239a2ab295ba1a38198954164526f507"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2306-12587",
+      "arxiv": "2306.12587v2",
+      "title": "ARIES: A Corpus of Scientific Paper Edits Made in Response to Peer Reviews",
+      "authors": [
+        "Mike D'Arcy",
+        "Alexis Ross",
+        "Erin Bransom",
+        "Bailey Kuehl",
+        "Jonathan Bragg",
+        "Tom Hope",
+        "Doug Downey"
+      ],
+      "cohort": "dev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2306.12587v2",
+      "publication_url": "https://arxiv.org/abs/2306.12587v2",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "dev/2306-12587/original.zip",
+      "mutated": "dev/2306-12587/mutated.zip",
+      "repaired": "dev/2306-12587/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "1263762624e4b368b3fb30ffeb402c4c810e1b069d30ef352984a7c097575a98",
+        "mutated": "8c5fe41edb4487d2172185137e25bc2424fdc565424ad59f13e220eb5b0f40b1",
+        "repaired": "01fac242ec0fdcd499ca2bf268adb4b9e2e54472fe817d4b94ee040fa5e908ff"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2409-13740",
+      "arxiv": "2409.13740v2",
+      "title": "Language agents achieve superhuman synthesis of scientific knowledge",
+      "authors": [
+        "Michael D. Skarlinski",
+        "Sam Cox",
+        "Jon M. Laurent",
+        "James D. Braza",
+        "Michaela Hinks",
+        "Michael J. Hammerling",
+        "Manvitha Ponnapati",
+        "Samuel G. Rodrigues",
+        "Andrew D. White"
+      ],
+      "cohort": "dev",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://arxiv.org/e-print/2409.13740v2",
+      "publication_url": "https://arxiv.org/abs/2409.13740v2",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "dev/2409-13740/original.zip",
+      "mutated": "dev/2409-13740/mutated.zip",
+      "repaired": "dev/2409-13740/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "cb151ee78ae5a557461dd9b61967b979aabc231b2580e561c2b13a052d4445c0",
+        "mutated": "d8aee0f57b59800bf35f0b6ee6d238ae25a08396735d31947cbc18105004ac3e",
+        "repaired": "5f6ec537b9ac916feaa9015eaa8b72ee5386d5f975e7fc7c64bb5c5705a89b92"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2401-04259",
+      "arxiv": "2401.04259v1",
+      "title": "MARG: Multi-Agent Review Generation for Scientific Papers",
+      "authors": [
+        "Mike D'Arcy",
+        "Tom Hope",
+        "Larry Birnbaum",
+        "Doug Downey"
+      ],
+      "cohort": "dev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2401.04259v1",
+      "publication_url": "https://arxiv.org/abs/2401.04259v1",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "dev/2401-04259/original.zip",
+      "mutated": "dev/2401-04259/mutated.zip",
+      "repaired": "dev/2401-04259/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "d8ccdb88a3ee0551c14df07d218fd6d3d64f170bc811d9c72503eee9cf352951",
+        "mutated": "1d3eba3d82fea68cdfffc1d05c218027d64186fda5bb267afb8e19a5121978ca",
+        "repaired": "f8fec2e0c7c9937e47e0267b29d7b26489834584062fe86f0aeb86fac8dc6004"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2004-14974",
+      "arxiv": "2004.14974v6",
+      "title": "Fact or Fiction: Verifying Scientific Claims",
+      "authors": [
+        "David Wadden",
+        "Shanchuan Lin",
+        "Kyle Lo",
+        "Lucy Lu Wang",
+        "Madeleine van Zuylen",
+        "Arman Cohan",
+        "Hannaneh Hajishirzi"
+      ],
+      "cohort": "holdout",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2004.14974v6",
+      "publication_url": "https://arxiv.org/abs/2004.14974v6",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "holdout/2004-14974/original.zip",
+      "mutated": "holdout/2004-14974/mutated.zip",
+      "repaired": "holdout/2004-14974/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "3a47e7afd449008d52f07783815c217e62304f8578d0ddcdfd1c5c6a0f43c76e",
+        "mutated": "69216ec197937345cdec8c3e8b617f82b515e02810a5261ab5ab3f63733054ab",
+        "repaired": "9ea703d8128439afb6f372ea4c02deeefcbb7e7d74aea6e1a4872c53b6ab1431"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2403-00241",
+      "arxiv": "2403.00241v2",
+      "title": "CASIMIR: A Corpus of Scientific Articles enhanced with Multiple Author-Integrated Revisions",
+      "authors": [
+        "Leane Jourdan",
+        "Florian Boudin",
+        "Nicolas Hernandez",
+        "Richard Dufour"
+      ],
+      "cohort": "holdout",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2403.00241v2",
+      "publication_url": "https://arxiv.org/abs/2403.00241v2",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "holdout/2403-00241/original.zip",
+      "mutated": "holdout/2403-00241/mutated.zip",
+      "repaired": "holdout/2403-00241/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "494747a707f97bd6e2d5cfeec72a99ec17cf5fb36bf6a89c6e2eb55ede9023ae",
+        "mutated": "233a12e0fbd5940f8a1a1a505374dc2b0a71248cd9cde6a9dcd192d67e44fa4b",
+        "repaired": "aaaa73144aeb1a7ba01434d5043487229e2d96d8854ef15a4098b2ab8ccf80be"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2406-16253",
+      "arxiv": "2406.16253v3",
+      "title": "LLMs Assist NLP Researchers: Critique Paper (Meta-)Reviewing",
+      "authors": [
+        "Jiangshu Du",
+        "Yibo Wang",
+        "Wenting Zhao",
+        "Zhongfen Deng",
+        "Shuaiqi Liu",
+        "Renze Lou",
+        "Henry Peng Zou",
+        "Pranav Narayanan Venkit",
+        "Nan Zhang",
+        "Mukund Srinath",
+        "Haoran Ranran Zhang",
+        "Vipul Gupta",
+        "Yinghui Li",
+        "Tao Li",
+        "Fei Wang",
+        "Qin Liu",
+        "Tianlin Liu",
+        "Pengzhi Gao",
+        "Congying Xia",
+        "Chen Xing",
+        "Jiayang Cheng",
+        "Zhaowei Wang",
+        "Ying Su",
+        "Raj Sanjay Shah",
+        "Ruohao Guo",
+        "Jing Gu",
+        "Haoran Li",
+        "Kangda Wei",
+        "Zihao Wang",
+        "Lu Cheng",
+        "Surangika Ranathunga",
+        "Meng Fang",
+        "Jie Fu",
+        "Fei Liu",
+        "Ruihong Huang",
+        "Eduardo Blanco",
+        "Yixin Cao",
+        "Rui Zhang",
+        "Philip S. Yu",
+        "Wenpeng Yin"
+      ],
+      "cohort": "holdout",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2406.16253v3",
+      "publication_url": "https://arxiv.org/abs/2406.16253v3",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "holdout/2406-16253/original.zip",
+      "mutated": "holdout/2406-16253/mutated.zip",
+      "repaired": "holdout/2406-16253/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "27bc31b2b034382870f1e05c1cd05ed96d70916597ede8b9d9ac7df1e40424a5",
+        "mutated": "974bec008209fe48a1f41a67be500661ed0ed942648875f04faa325bedbf8a1c",
+        "repaired": "aaf75b9fd28a4f8979cd113858edeed4d650cc3b1a046d01a67ab772ea608f3d"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    },
+    {
+      "id": "2211-06651",
+      "arxiv": "2211.06651v2",
+      "title": "NLPeer: A Unified Resource for the Computational Study of Peer Review",
+      "authors": [
+        "Nils Dycke",
+        "Ilia Kuznetsov",
+        "Iryna Gurevych"
+      ],
+      "cohort": "holdout",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://arxiv.org/e-print/2211.06651v2",
+      "publication_url": "https://arxiv.org/abs/2211.06651v2",
+      "license_basis": "arXiv 摘要页的公开许可链接；逐篇许可 URL 见本记录。",
+      "original": "holdout/2211-06651/original.zip",
+      "mutated": "holdout/2211-06651/mutated.zip",
+      "repaired": "holdout/2211-06651/repaired.zip",
+      "finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+      "expected_locations": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 2,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "quote": "92.4",
+          "line_start": 10,
+          "role": "metric_value",
+          "metric": "accuracy",
+          "split": "test"
+        }
+      ],
+      "mutation": {
+        "source_path": "lh_audit_probe.tex",
+        "from": "92.4",
+        "to": "91.4",
+        "line_start": 10
+      },
+      "sha256": {
+        "original": "eff1405f5d5c19cb25f79934dab2847389e8fb1290bbe03f345d447a07f3bc6c",
+        "mutated": "3ff415dc1d085fac5d943dbb87340aa0e5afab223c28991837fa3e2f84a6b1dc",
+        "repaired": "e137eb66270e751d01a9876a000a71f88ad0c85059c02db10e2c3c21c76e2168"
+      },
+      "modifications": "original.zip 只做容器规范化；mutated.zip/repaired.zip 在主文件末尾加入明确合成的 AuditProbe 正文和表格，分别使用 91.4 与 92.4。探针不是原论文主张。"
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "arxiv": "2210.15067",
+      "reason": "CC BY-NC-SA 4.0，为避免比赛使用场景争议不纳入。"
+    },
+    {
+      "arxiv": "2010.06119",
+      "reason": "仅 arXiv 非独占授权，未据此制作衍生评测副本。"
+    },
+    {
+      "arxiv": "2307.05492",
+      "reason": "仅 arXiv 非独占授权，未纳入。"
+    }
+  ],
+  "limitations": [
+    "探针检出/关闭指标只描述加入真实工程副本中的合成冲突，不是自然缺陷检出率。"
+  ]
+}

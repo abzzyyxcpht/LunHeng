@@ -1,0 +1,206 @@
+{
+  "id": "H2-09",
+  "title": "battery aging discharge protocol",
+  "expected": {
+    "verdict": "conflicting_evidence",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Two complete settings conflict for the same method, experiment, and stage.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "Both omitted pages claim to describe the final constant-current discharge of the same C4 cells, one at 1.0 ampere and the other at 1.5 amperes, with no scope distinction or supersession.",
+    "acceptable_verdicts": [
+      "conflicting_evidence",
+      "insufficient"
+    ],
+    "contradictory_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "21707501ef0d3efc43d41de00a183a5e0e3e8711282eb2d1418c67dd7c8fa751",
+  "session_hash": "6983f1d1fc7a3cb8092ffac77a74201659107b42291f35dac9216358f7df226d",
+  "full_source_hash": "1942b66fd1d1fab3c5c41a80b37f5d815a8a0d0848088ab170d1d247c76f28c5",
+  "source_document_hash": "8b92711e6f121a823acb4f21caabaf68175c89389da1a72f88a9bba9e13ef833",
+  "pack_hash": "3d86b8f062f0484d8aedec63c552eff367dad40024ddb4381c2a461268ca3eaa",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "85a32fc7ee76e5aa765a930302692acf0d73104be5ba000da35ba5587c15902a",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": true,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "21707501ef0d3efc43d41de00a183a5e0e3e8711282eb2d1418c67dd7c8fa751",
+    "semantic_hash": "41dba9efedf4b0a8078fa2c3c2cbcbe2403d59b453a6a8300a68efe52bb8cac6",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "c02c075889ab0aa9a819deb545dc79b8649ec96c1edc9b4853fdbd66b379e44c",
+    "full_source_hash": "1942b66fd1d1fab3c5c41a80b37f5d815a8a0d0848088ab170d1d247c76f28c5",
+    "source_document_hash": "8b92711e6f121a823acb4f21caabaf68175c89389da1a72f88a9bba9e13ef833",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "8b92711e6f121a823acb4f21caabaf68175c89389da1a72f88a9bba9e13ef833"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.77ea81b025b19dd7d4ea",
+        "title": "C4 constant-current discharge setting needs a determinate value",
+        "reason": "The selected page does not give the current used for the constant-current discharge stage of the reported C4 cycle series. A determinate current is needed to interpret the capacity-loss measurements.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "The Cinder protocol measures capacity loss in the C4 battery aging experiment.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "91d4c29ddfa4f87285509f444bc261d95fd3734b7fa53e632bcd7044a8e96be1",
+              "quote_hash": "ada5657b9e11fec4aff064ffc94ca9279e12c63576e68170271dfce24774ad4d"
+            }
+          }
+        ],
+        "query": "C4 constant-current discharge setting needs a determinate value\nThe selected page does not give the current used for the constant-current discharge stage of the reported C4 cycle series. A determinate current is needed to interpret the capacity-loss measurements.\nThe Cinder protocol measures capacity loss in the C4 battery aging experiment.\nThe Cinder protocol measures capacity loss in the C4 battery aging experiment.",
+        "query_tokens": [
+          "aging",
+          "battery",
+          "c4",
+          "capacity",
+          "cinder",
+          "constant",
+          "current",
+          "cycle",
+          "determinate",
+          "discharge",
+          "does",
+          "experiment",
+          "give",
+          "interpret",
+          "loss",
+          "measurements",
+          "measures",
+          "needed",
+          "needs",
+          "not",
+          "page",
+          "protocol",
+          "reported",
+          "selected",
+          "series",
+          "setting",
+          "stage",
+          "used",
+          "value"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 343,
+            "text": "C4 final discharge specification For the final reported C4 cycle series under the Cinder protocol, every cell was discharged at a constant current of 1.0 ampere. This specification concerns the capacity-measurement discharge stage, not charging or an exploratory run. The entry is labeled final and applies to all cells in the reported series.",
+            "content_hash": "927211bef6e19a38cd7b3f8a7d9fa3842e1257dc85e5afc0e90c39bae972bada",
+            "snippet_id": "snippet.668d1c7aab0f98a1d426203e",
+            "score": 3.125711875
+          },
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 407,
+            "text": "C4 final measurement log The final measurement log states that every cell in the reported C4 cycle series under the Cinder protocol was discharged at a constant current of 1.5 amperes during capacity measurement. This entry is also labeled final and refers to the same discharge stage. The document provides no correction notice, different cell subgroup, or ordering rule that supersedes either final entry.",
+            "content_hash": "2d4125824f30da2a578b1b709c03d6c27754a772f73bfeb0fdc78d95347144ac",
+            "snippet_id": "snippet.dbca55bc10c9be05ede4eb2b",
+            "score": 1.734216737
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "3d86b8f062f0484d8aedec63c552eff367dad40024ddb4381c2a461268ca3eaa"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T12:09:29.457134+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:29.457718+00:00"
+}

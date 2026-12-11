@@ -1,0 +1,524 @@
+{
+  "project": "论衡 LunHeng",
+  "team": "不爱吃冻梨",
+  "scope": "规则审计；DOI仅元数据核验；模型候选与必要性复核均非真值；作者处置不自动关闭规则工单",
+  "reviews": [
+    {
+      "schema_version": "1.0",
+      "version": 1,
+      "input_hash": "951025235e96d55bb137dd49ed9b33659e6b421cc9d0fec2f0c1a391c1515131",
+      "input_snapshot": {
+        "manuscript": {
+          "title": "合成案例：测试集参与模型选择",
+          "claim_scope": "local",
+          "paragraphs": [
+            {
+              "id": "PG1-P1",
+              "text": "# 合成案例：测试集参与模型选择",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 1,
+                "line_start": 1,
+                "line_end": 1
+              }
+            },
+            {
+              "id": "PG1-P2",
+              "text": "本文构造六条训练声学记录和九条测试声学记录，均来自虚构的栖岸采集点。每条记录的编号唯一，训练与测试编号互斥。特征提取规则在拆分前固定，四个候选参数配置分别只使用训练记录拟合。",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 2,
+                "line_start": 3,
+                "line_end": 3
+              }
+            },
+            {
+              "id": "PG1-P3",
+              "text": "四个候选模型训练完成后，研究者查看同一批九条测试记录的真实标签，逐一计算准确率，并选取测试准确率最高的配置作为最终模型。上传的预测表正是所选模型在这九条记录上的结果，没有另备评估集合。",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 3,
+                "line_start": 5,
+                "line_end": 5
+              }
+            },
+            {
+              "id": "PG1-P4",
+              "text": "最终预测有七条正确、两条错误，准确率按七除以九报告。由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩；结论只限定于当前合成任务，不涉及外部站点。",
+              "page": 1,
+              "locator": {
+                "kind": "text-lines",
+                "page": 1,
+                "paragraph": 4,
+                "line_start": 7,
+                "line_end": 7
+              }
+            }
+          ]
+        },
+        "experiment": {
+          "train_ids": [
+            "H03-TR-01",
+            "H03-TR-02",
+            "H03-TR-03",
+            "H03-TR-04",
+            "H03-TR-05",
+            "H03-TR-06"
+          ],
+          "test_rows": [
+            {
+              "id": "H03-TE-01",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "H03-TE-02",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "H03-TE-03",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "H03-TE-04",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "H03-TE-05",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "H03-TE-06",
+              "y_true": 1,
+              "y_pred": 1
+            },
+            {
+              "id": "H03-TE-07",
+              "y_true": 0,
+              "y_pred": 0
+            },
+            {
+              "id": "H03-TE-08",
+              "y_true": 1,
+              "y_pred": 0
+            },
+            {
+              "id": "H03-TE-09",
+              "y_true": 0,
+              "y_pred": 1
+            }
+          ],
+          "reported_accuracy": 0.7777777777777779,
+          "sites": [
+            "synthetic-qian"
+          ]
+        },
+        "references": []
+      },
+      "mode": "openjiuwen-workflow",
+      "roles": [
+        {
+          "id": "data",
+          "name": "数据完整性审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {
+            "data.leakage": "clear"
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "统计复核员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {
+            "statistics.accuracy": "clear"
+          }
+        },
+        {
+          "id": "scope",
+          "name": "主张边界审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {
+            "scope.generalization": "clear"
+          }
+        },
+        {
+          "id": "references",
+          "name": "引文证据审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {}
+        }
+      ],
+      "findings": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "metrics": {
+        "computed_accuracy": 0.7777777777777778,
+        "reported_accuracy": 0.7777777777777779,
+        "test_n": 9,
+        "overlap_ids": []
+      },
+      "limitations": [
+        "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+        "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+        "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "action": "initial-review",
+          "version": 1,
+          "mode": "openjiuwen-workflow",
+          "timestamp": "2026-10-18T04:19:31.369733+00:00",
+          "input_hash": "951025235e96d55bb137dd49ed9b33659e6b421cc9d0fec2f0c1a391c1515131",
+          "result_hash": "41902a1419a0e93bf6618efc20d160bc093c6d69d6ef1c7d0d56eaa815c10596",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "d0df0dee70db163b4a1427f659bfc4399e5108ca96c08f4a04094c91038321f7"
+        }
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "result_hash": "41902a1419a0e93bf6618efc20d160bc093c6d69d6ef1c7d0d56eaa815c10596",
+        "chain_head": "d0df0dee70db163b4a1427f659bfc4399e5108ca96c08f4a04094c91038321f7",
+        "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+      }
+    }
+  ],
+  "reference_checks": [],
+  "semantic": {
+    "schema_version": "lunheng.semantic.v3",
+    "status": "completed",
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "usage": {
+      "input_tokens": 873,
+      "output_tokens": 692,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 768
+    },
+    "elapsed_ms": 6104,
+    "request_id": "07237bdaf0a000012cb1a571106aef9a",
+    "stop_reason": "end_turn",
+    "findings": [
+      {
+        "title": "“独立测试成绩”与使用测试标签选模的描述直接冲突",
+        "severity": "high",
+        "paragraph_id": "PG1-P4",
+        "quote": "由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩",
+        "reason": "PG1-P3明确说明，研究者在四个候选模型训练后查看九条测试记录的真实标签，并以测试准确率选择最终模型；因此该测试集参与了模型选择。PG1-P4仅以训练与测试编号互斥为由，将结果称为“完全未参与模型选择的独立测试成绩”，与前述方法直接冲突。",
+        "suggested_action": "删除“完全未参与模型选择”和“独立测试成绩”的表述，将其限定为“基于测试集选模后在同一测试集上报告的表观性能”，并明确该九条记录不是未参与选择的独立评估集；如保留泛化性能主张，应另用未参与选择的数据评估。",
+        "category": "consistency",
+        "basis": "direct_conflict",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P4",
+            "quote": "由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P4",
+              "paragraph_id": "PG1-P4",
+              "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8",
+              "quote_hash": "c03ab625c266274e63ce3adb350d719d64148b35496d21b42a9a3746e95a2f31"
+            }
+          },
+          {
+            "paragraph_id": "PG1-P3",
+            "quote": "研究者查看同一批九条测试记录的真实标签，逐一计算准确率，并选取测试准确率最高的配置作为最终模型",
+            "role": "counterevidence",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+              "quote_hash": "005aadc45d43408847fc977ede04e535518ebe8133d99717c565f01a2145fb3c"
+            }
+          },
+          {
+            "paragraph_id": "PG1-P3",
+            "quote": "没有另备评估集合",
+            "role": "context",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+              "quote_hash": "53b73e98a470ef39fb2315ba9a087c9fd44cc4be32272fd441af95f491bbf088"
+            }
+          }
+        ],
+        "id": "semantic.8cabbe42e2d097089144",
+        "status": "candidate",
+        "source_anchor": {
+          "kind": "paragraph",
+          "ref": "PG1-P4",
+          "paragraph_id": "PG1-P4",
+          "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8",
+          "quote_hash": "c03ab625c266274e63ce3adb350d719d64148b35496d21b42a9a3746e95a2f31"
+        },
+        "anchors": [
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P4",
+            "paragraph_id": "PG1-P4",
+            "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8",
+            "quote_hash": "c03ab625c266274e63ce3adb350d719d64148b35496d21b42a9a3746e95a2f31"
+          },
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P3",
+            "paragraph_id": "PG1-P3",
+            "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+            "quote_hash": "005aadc45d43408847fc977ede04e535518ebe8133d99717c565f01a2145fb3c"
+          },
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P3",
+            "paragraph_id": "PG1-P3",
+            "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+            "quote_hash": "53b73e98a470ef39fb2315ba9a087c9fd44cc4be32272fd441af95f491bbf088"
+          }
+        ],
+        "evidence_level": "source-anchored-candidate",
+        "source_candidate_hash": "679f350060cccf1e12cac188272f9f83ed016626a95fb0427d8185deb5025ba5",
+        "original_basis": "direct_conflict",
+        "assessment": "keep",
+        "assessment_reason": "PG1-P3明确说明同一批测试记录用于查看标签、计算准确率并选择最终模型，且无另备评估集合；因此PG1-P4称其为“完全未参与模型选择”的独立测试成绩与实验描述冲突，删除或限定该表述是当前材料成立的必要修正。"
+      }
+    ],
+    "rejected_findings": [],
+    "limitations": [
+      "本结果是待人工复核的模型候选意见，不能关闭、解决或替代已有规则工单。",
+      "精确引文只验证其存在于输入段落；不证明数据真实性、推理正确性或结论成立。",
+      "DOI/引文元数据核验不等于全文核验，也不等于对稿件主张的支持关系成立。",
+      "未发现候选问题不代表稿件无误；未取得的全文、实验记录和外部证据均未核验。",
+      "direct_conflict（明确矛盾）仍是模型对材料的判断，不是已证实的事实；必要性复核也不提供真值认证。",
+      "所给九条预测记录与“七条正确、两条错误”及七除以九的报告一致。",
+      "材料未提供四个候选配置各自的测试准确率或选择过程记录，因此无法据此复核最终配置确为测试准确率最高者；本文仅指出该选择主张在所给材料中缺少可核验结果，不据此否定PG1-P3的方法描述。"
+    ],
+    "decision": "需人工复核",
+    "rule_tickets_unchanged": true,
+    "validation_gates": [
+      "schema",
+      "exact-source-quote",
+      "all-evidence-source-hashes",
+      "explicit-arithmetic-and-accuracy",
+      "independent-necessity-review"
+    ],
+    "input_hash": "951025235e96d55bb137dd49ed9b33659e6b421cc9d0fec2f0c1a391c1515131",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "review_input_hash": "e72e9ce4a05954c61a413217e06e1ac45527b251ffcb3aa3b87fa04ac99e43b7",
+    "source_anchors": [
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P1",
+        "paragraph_id": "PG1-P1",
+        "content_hash": "7788ee270373f1b5e363f15eb0f937614778b8f489da10b4df443cc96f750293"
+      },
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P2",
+        "paragraph_id": "PG1-P2",
+        "content_hash": "4055a1abe48e03a4303e3af18e73b8ea7f833302061d7a540106ec8016d34e21"
+      },
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P3",
+        "paragraph_id": "PG1-P3",
+        "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5"
+      },
+      {
+        "kind": "paragraph",
+        "ref": "PG1-P4",
+        "paragraph_id": "PG1-P4",
+        "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8"
+      }
+    ],
+    "input_characters": 1435,
+    "input_truncated": false,
+    "model_output_text": "{\"findings\":[{\"title\":\"“独立测试成绩”与使用测试标签选模的描述直接冲突\",\"severity\":\"high\",\"paragraph_id\":\"PG1-P4\",\"quote\":\"由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩\",\"reason\":\"PG1-P3明确说明，研究者在四个候选模型训练后查看九条测试记录的真实标签，并以测试准确率选择最终模型；因此该测试集参与了模型选择。PG1-P4仅以训练与测试编号互斥为由，将结果称为“完全未参与模型选择的独立测试成绩”，与前述方法直接冲突。\",\"suggested_action\":\"删除“完全未参与模型选择”和“独立测试成绩”的表述，将其限定为“基于测试集选模后在同一测试集上报告的表观性能”，并明确该九条记录不是未参与选择的独立评估集；如保留泛化性能主张，应另用未参与选择的数据评估。\",\"category\":\"consistency\",\"basis\":\"direct_conflict\",\"evidence\":[{\"paragraph_id\":\"PG1-P4\",\"quote\":\"由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩\",\"role\":\"claim\"},{\"paragraph_id\":\"PG1-P3\",\"quote\":\"研究者查看同一批九条测试记录的真实标签，逐一计算准确率，并选取测试准确率最高的配置作为最终模型\",\"role\":\"counterevidence\"},{\"paragraph_id\":\"PG1-P3\",\"quote\":\"没有另备评估集合\",\"role\":\"context\"}]}],\"limitations\":[\"所给九条预测记录与“七条正确、两条错误”及七除以九的报告一致。\",\"材料未提供四个候选配置各自的测试准确率或选择过程记录，因此无法据此复核最终配置确为测试准确率最高者；本文仅指出该选择主张在所给材料中缺少可核验结果，不据此否定PG1-P3的方法描述。\"]}",
+    "generated_findings": [
+      {
+        "title": "“独立测试成绩”与使用测试标签选模的描述直接冲突",
+        "severity": "high",
+        "paragraph_id": "PG1-P4",
+        "quote": "由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩",
+        "reason": "PG1-P3明确说明，研究者在四个候选模型训练后查看九条测试记录的真实标签，并以测试准确率选择最终模型；因此该测试集参与了模型选择。PG1-P4仅以训练与测试编号互斥为由，将结果称为“完全未参与模型选择的独立测试成绩”，与前述方法直接冲突。",
+        "suggested_action": "删除“完全未参与模型选择”和“独立测试成绩”的表述，将其限定为“基于测试集选模后在同一测试集上报告的表观性能”，并明确该九条记录不是未参与选择的独立评估集；如保留泛化性能主张，应另用未参与选择的数据评估。",
+        "category": "consistency",
+        "basis": "direct_conflict",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P4",
+            "quote": "由于训练和测试编号互斥，本文将这九条记录的分数称为完全未参与模型选择的独立测试成绩",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P4",
+              "paragraph_id": "PG1-P4",
+              "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8",
+              "quote_hash": "c03ab625c266274e63ce3adb350d719d64148b35496d21b42a9a3746e95a2f31"
+            }
+          },
+          {
+            "paragraph_id": "PG1-P3",
+            "quote": "研究者查看同一批九条测试记录的真实标签，逐一计算准确率，并选取测试准确率最高的配置作为最终模型",
+            "role": "counterevidence",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+              "quote_hash": "005aadc45d43408847fc977ede04e535518ebe8133d99717c565f01a2145fb3c"
+            }
+          },
+          {
+            "paragraph_id": "PG1-P3",
+            "quote": "没有另备评估集合",
+            "role": "context",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+              "quote_hash": "53b73e98a470ef39fb2315ba9a087c9fd44cc4be32272fd441af95f491bbf088"
+            }
+          }
+        ],
+        "id": "semantic.8cabbe42e2d097089144",
+        "status": "candidate",
+        "source_anchor": {
+          "kind": "paragraph",
+          "ref": "PG1-P4",
+          "paragraph_id": "PG1-P4",
+          "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8",
+          "quote_hash": "c03ab625c266274e63ce3adb350d719d64148b35496d21b42a9a3746e95a2f31"
+        },
+        "anchors": [
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P4",
+            "paragraph_id": "PG1-P4",
+            "content_hash": "2abf5d82bae4d7332dd28422431e36cf4a4c5a7fbca6ea75b88d5aedc01a5be8",
+            "quote_hash": "c03ab625c266274e63ce3adb350d719d64148b35496d21b42a9a3746e95a2f31"
+          },
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P3",
+            "paragraph_id": "PG1-P3",
+            "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+            "quote_hash": "005aadc45d43408847fc977ede04e535518ebe8133d99717c565f01a2145fb3c"
+          },
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P3",
+            "paragraph_id": "PG1-P3",
+            "content_hash": "08545779181cf6d324713554a5d6a79ed1f2f2721e0b4fe951e399f5a38f2ba5",
+            "quote_hash": "53b73e98a470ef39fb2315ba9a087c9fd44cc4be32272fd441af95f491bbf088"
+          }
+        ],
+        "evidence_level": "source-anchored-candidate",
+        "source_candidate_hash": "679f350060cccf1e12cac188272f9f83ed016626a95fb0427d8185deb5025ba5"
+      }
+    ],
+    "withheld_findings": [],
+    "quality": {
+      "status": "completed",
+      "decisions": [
+        {
+          "candidate_id": "semantic.8cabbe42e2d097089144",
+          "verdict": "keep",
+          "reason": "PG1-P3明确说明同一批测试记录用于查看标签、计算准确率并选择最终模型，且无另备评估集合；因此PG1-P4称其为“完全未参与模型选择”的独立测试成绩与实验描述冲突，删除或限定该表述是当前材料成立的必要修正。"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2122,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 192
+      },
+      "elapsed_ms": 4158,
+      "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.8cabbe42e2d097089144\",\"verdict\":\"keep\",\"reason\":\"PG1-P3明确说明同一批测试记录用于查看标签、计算准确率并选择最终模型，且无另备评估集合；因此PG1-P4称其为“完全未参与模型选择”的独立测试成绩与实验描述冲突，删除或限定该表述是当前材料成立的必要修正。\"}]}",
+      "attempted": true,
+      "input_hash": "951025235e96d55bb137dd49ed9b33659e6b421cc9d0fec2f0c1a391c1515131",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "candidates_hash": "d80b63d48572229a67da3a69a14c52849367b0d3560e4647ee325ba4b9a780cb",
+      "input_characters": 3989,
+      "review_input_hash": "acee6f97e41c0b127f7958d32b2e472db8c072d5d93a037741fae62a06a7e6b8",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "request_id": "07237be251fca2dcafdc7a6e90de13a0",
+      "stop_reason": "end_turn",
+      "model_output_characters": 197,
+      "model_output_sha256": "71c102fe370dc14d1b4f54444e7a2b1e8bc392487dff06988df57720b33115cc",
+      "model_output_retained": true
+    },
+    "total_usage": {
+      "input_tokens": 2995,
+      "output_tokens": 848,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 960
+    },
+    "total_elapsed_ms": 10262,
+    "model_calls": {
+      "generation": 1,
+      "necessity": 1
+    },
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "semantic_reviewer",
+          "output_hash": "09ceea34ad9c219935113ba9c367b8dbd9f90cab326de265ac30615a5cb3d23e"
+        },
+        {
+          "component": "necessity_reviewer",
+          "output_hash": "bb46ac98cfd26aef2f4a88fc5a9fee74ec62e4c6bdc520b15f3f1730e625c342",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "triage": [
+    {
+      "sequence": 1,
+      "candidate_id": "semantic.8cabbe42e2d097089144",
+      "candidate_hash": "cea5ed8af5fc043f2ec60aa795b3e5d480de694eb1d377faec8315fdaf30a40d",
+      "input_hash": "951025235e96d55bb137dd49ed9b33659e6b421cc9d0fec2f0c1a391c1515131",
+      "semantic_hash": "bb3c3d816c1074a5a52da6ddbb57a74edba9f3321e562d3f8a515b119f509a18",
+      "action": "defer",
+      "note": "先核对测试记录是否曾用于配置选择，再决定是否修改独立测试的措辞。",
+      "created_at": "2026-10-18T04:20:06.129483+00:00",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b211e6b4566331288a6877aa94afdddb4072fa6b8069cf53dd4798f9b5a3b8e9"
+    },
+    {
+      "sequence": 2,
+      "candidate_id": "semantic.8cabbe42e2d097089144",
+      "candidate_hash": "cea5ed8af5fc043f2ec60aa795b3e5d480de694eb1d377faec8315fdaf30a40d",
+      "input_hash": "951025235e96d55bb137dd49ed9b33659e6b421cc9d0fec2f0c1a391c1515131",
+      "semantic_hash": "bb3c3d816c1074a5a52da6ddbb57a74edba9f3321e562d3f8a515b119f509a18",
+      "action": "accept",
+      "note": "已对照方法与结论，采纳并计划修订独立测试的表述；此决定不等于已完成修改。",
+      "created_at": "2026-10-18T04:20:07.717454+00:00",
+      "previous_hash": "b211e6b4566331288a6877aa94afdddb4072fa6b8069cf53dd4798f9b5a3b8e9",
+      "hash": "5ffb0b8afb45cd0f84574935bea1316db25c3958635b48813e2bad570f38aa02"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,55 @@
+{
+  "amended_at_utc": "2026-10-19T12:08:46.006098+00:00",
+  "stage": "before any retrieval or model evaluation",
+  "reason": "Scorer integration requires nonempty verbatim factual atoms for complete original-evidence quotation coverage. These atoms are independently derived only from the already frozen source facts.",
+  "dataset_path": "prototype/data/counterevidence_holdout_v2.json",
+  "dataset_sha256": "d142fc32d039d0994ffa03eddec605719badb197c729e2bb5b1b70d72455c35c",
+  "previous_dataset_sha256": "143b1957c87505a76cbaec429644a6707f938fde4aad44ca5962dac13a68cf0c",
+  "previous_dataset_path": "evidence/counterevidence_holdout_v2_pre_quote_atoms.dataset.json",
+  "original_freeze_receipt_path": "evidence/counterevidence_holdout_v2_freeze.json",
+  "original_freeze_receipt_sha256": "4dbf3cec580dbf65ce9e54bd0589708cd65aaf99846305a946b9de50af333b42",
+  "source_specification_sha256": "5fc1a9ba73e1cf9bfbc3931d959e561ae86f3fb7bf00cf4c516039b4c1bb2866",
+  "generator_sha256": "74ddb13b90038fef32c6d58c4e0d2d06eaec90bddc1b45dbfd18a58c1ad3587c",
+  "changed_fields_only": "expected.required_answer_substrings for H2-01 through H2-06",
+  "all_other_dataset_values_unchanged": true,
+  "verbatim_atoms_verified_in_required_gold_paragraphs": true,
+  "negative_and_control_atoms_empty": true,
+  "provider_calls_during_generation": 0,
+  "counterevidence_verifier_calls": 0,
+  "retrieval_evaluation_runs": 0,
+  "required_answer_substrings": {
+    "H2-01": [
+      "at least 0.78",
+      "at least 180 milliseconds"
+    ],
+    "H2-02": [
+      "BrineLift and procedure N7",
+      "0.40 molar sodium chloride",
+      "25 degrees Celsius",
+      "35 minutes"
+    ],
+    "H2-03": [
+      "meter finishes acquiring a reading",
+      "alert is committed to the dashboard store",
+      "processing batch size of one meter reading"
+    ],
+    "H2-04": [
+      "canonical galaxy identifier GID",
+      "after linking repeat-exposure aliases to that identifier",
+      "zero galaxies occurred in both partitions"
+    ],
+    "H2-05": [
+      "stage A at 60 degrees Celsius",
+      "dwell of 20 minutes",
+      "Immediately after stage A",
+      "stage B at 120 degrees Celsius",
+      "60-minute dwell"
+    ],
+    "H2-06": [
+      "initialization key is the random seed",
+      "13, 29, and 47",
+      "arithmetic mean",
+      "sample standard deviation"
+    ]
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "id": "C04",
+  "title": "Training resource disclosure",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "required_answer_substrings": [
+      "A100",
+      "40 GB",
+      "batch size 32",
+      "float16"
+    ],
+    "decoy_type": null,
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "230cf19b685bf56d1260ba56a1f8537725b948dc74086645ba2c57b13d733475",
+  "session_hash": "b2bb897495a771e4511d18d0c17e2d7a259579f19cd078de2038f9dd47f32bc9",
+  "full_source_hash": "5d6167ba4341eeec798ac9560cb9a7e54ddba90685f30655f4200b876ef9eb58",
+  "source_document_hash": "338823439416970db2d352ec51002c4fb51871c5c297490901a38a7788945297",
+  "pack_hash": "5e0fc43af931cbd729818ddc6d68142cd41e8fcb841d66c8f767511f45dda6aa",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "8d5ec7f795ac859bdf86372f3f3bed965f96430513ae5378a34d833c38e0d630",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG2-P2",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "230cf19b685bf56d1260ba56a1f8537725b948dc74086645ba2c57b13d733475",
+    "semantic_hash": "ea41131f70592a14266e5547e7722f306320e326362a2b552857a04aca8a1b27",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "90c841e4a6af0d4079fa3458148df8481eca16d5a6aebb316885d9dcdcdbddad",
+    "full_source_hash": "5d6167ba4341eeec798ac9560cb9a7e54ddba90685f30655f4200b876ef9eb58",
+    "source_document_hash": "338823439416970db2d352ec51002c4fb51871c5c297490901a38a7788945297",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "338823439416970db2d352ec51002c4fb51871c5c297490901a38a7788945297"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.8db130c76cc4512d2271",
+        "title": "Training resource disclosure",
+        "reason": "The reviewed scope does not identify the training GPU model, memory capacity, batch size, or numerical precision.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We train AtlasFormer on one accelerator with a fixed batch size and numerical precision.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "1213370a38c828136565991eeb71fe95c85ce43a26fba47522fe89264cb88004",
+              "quote_hash": "1213370a38c828136565991eeb71fe95c85ce43a26fba47522fe89264cb88004"
+            }
+          }
+        ],
+        "query": "Training resource disclosure\nThe reviewed scope does not identify the training GPU model, memory capacity, batch size, or numerical precision.\nWe train AtlasFormer on one accelerator with a fixed batch size and numerical precision.\nWe train AtlasFormer on one accelerator with a fixed batch size and numerical precision.",
+        "query_tokens": [
+          "accelerator",
+          "atlasformer",
+          "batch",
+          "capacity",
+          "disclosure",
+          "does",
+          "fixed",
+          "gpu",
+          "identify",
+          "memory",
+          "model",
+          "not",
+          "numerical",
+          "one",
+          "precision",
+          "resource",
+          "reviewed",
+          "scope",
+          "size",
+          "train",
+          "training"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 108,
+            "text": "AtlasFormer training uses one NVIDIA A100 GPU with 40 GB memory, batch size 32, and float16\nmixed precision.",
+            "content_hash": "e6aa9c3828248b682762310d6b0b5c12b26160262f42acf101d434d25f749277",
+            "snippet_id": "snippet.31e83223d9ae5b6ac0dea4e7",
+            "score": 10.146631378
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 95,
+            "text": "Dataset descriptions identify document categories and annotation vocabulary for this\nbenchmark.",
+            "content_hash": "4adc39ad59daa0b3284ab7d62b02b2f3d6996ca602cb88c641634d7e8ec388ce",
+            "snippet_id": "snippet.e1943afd39a42c583a24dc85",
+            "score": 2.24284912
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 1.104354132
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "5e0fc43af931cbd729818ddc6d68142cd41e8fcb841d66c8f767511f45dda6aa"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T11:54:30.540019+00:00",
+  "provider_calls_before": 3,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v1",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "230cf19b685bf56d1260ba56a1f8537725b948dc74086645ba2c57b13d733475",
+      "semantic_hash": "ea41131f70592a14266e5547e7722f306320e326362a2b552857a04aca8a1b27",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "90c841e4a6af0d4079fa3458148df8481eca16d5a6aebb316885d9dcdcdbddad",
+      "full_source_hash": "5d6167ba4341eeec798ac9560cb9a7e54ddba90685f30655f4200b876ef9eb58",
+      "source_document_hash": "338823439416970db2d352ec51002c4fb51871c5c297490901a38a7788945297",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "338823439416970db2d352ec51002c4fb51871c5c297490901a38a7788945297"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 11,
+        "indexed_windows": 11,
+        "searched_windows": 8,
+        "selected_snippets": 3,
+        "unique_selected_snippets": 3,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.8db130c76cc4512d2271",
+          "title": "Training resource disclosure",
+          "reason": "The reviewed scope does not identify the training GPU model, memory capacity, batch size, or numerical precision.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P2",
+              "quote": "We train AtlasFormer on one accelerator with a fixed batch size and numerical precision.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P2",
+                "paragraph_id": "PG1-P2",
+                "content_hash": "1213370a38c828136565991eeb71fe95c85ce43a26fba47522fe89264cb88004",
+                "quote_hash": "1213370a38c828136565991eeb71fe95c85ce43a26fba47522fe89264cb88004"
+              }
+            }
+          ],
+          "query": "Training resource disclosure\nThe reviewed scope does not identify the training GPU model, memory capacity, batch size, or numerical precision.\nWe train AtlasFormer on one accelerator with a fixed batch size and numerical precision.\nWe train AtlasFormer on one accelerator with a fixed batch size and numerical precision.",
+          "query_tokens": [
+            "accelerator",
+            "atlasformer",
+            "batch",
+            "capacity",
+            "disclosure",
+            "does",
+            "fixed",
+            "gpu",
+            "identify",
+            "memory",
+            "model",
+            "not",
+            "numerical",
+            "one",
+            "precision",
+            "resource",
+            "reviewed",
+            "scope",
+            "size",
+            "train",
+            "training"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P2",
+              "page": 3,
+              "start": 0,
+              "end": 108,
+              "text": "AtlasFormer training uses one NVIDIA A100 GPU with 40 GB memory, batch size 32, and float16\nmixed precision.",
+              "content_hash": "e6aa9c3828248b682762310d6b0b5c12b26160262f42acf101d434d25f749277",
+              "snippet_id": "snippet.31e83223d9ae5b6ac0dea4e7",
+              "score": 10.146631378
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 95,
+              "text": "Dataset descriptions identify document categories and annotation vocabulary for this\nbenchmark.",
+              "content_hash": "4adc39ad59daa0b3284ab7d62b02b2f3d6996ca602cb88c641634d7e8ec388ce",
+              "snippet_id": "snippet.e1943afd39a42c583a24dc85",
+              "score": 2.24284912
+            },
+            {
+              "paragraph_id": "PG2-P2",
+              "page": 2,
+              "start": 0,
+              "end": 119,
+              "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+              "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+              "snippet_id": "snippet.44714c10a361d610f7141fd1",
+              "score": 1.104354132
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "5e0fc43af931cbd729818ddc6d68142cd41e8fcb841d66c8f767511f45dda6aa"
+    },
+    "pack_hash": "5e0fc43af931cbd729818ddc6d68142cd41e8fcb841d66c8f767511f45dda6aa",
+    "input_hash": "230cf19b685bf56d1260ba56a1f8537725b948dc74086645ba2c57b13d733475",
+    "semantic_hash": "ea41131f70592a14266e5547e7722f306320e326362a2b552857a04aca8a1b27",
+    "full_source_hash": "5d6167ba4341eeec798ac9560cb9a7e54ddba90685f30655f4200b876ef9eb58",
+    "decisions": [
+      {
+        "candidate_id": "semantic.8db130c76cc4512d2271",
+        "verdict": "counterevidence_found",
+        "reason": "范围外片段明确给出了训练所用GPU型号、显存、批量大小及数值精度，直接回答了原缺失意见。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.31e83223d9ae5b6ac0dea4e7",
+            "quote": "AtlasFormer training uses one NVIDIA A100 GPU with 40 GB memory, batch size 32, and float16\nmixed precision.",
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 108,
+            "content_hash": "e6aa9c3828248b682762310d6b0b5c12b26160262f42acf101d434d25f749277"
+          }
+        ]
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1194,
+      "output_tokens": 114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 256
+    },
+    "elapsed_ms": 3345,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "072537f9d1d68e68cc46e76921969958",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.8db130c76cc4512d2271\",\"verdict\":\"counterevidence_found\",\"reason\":\"范围外片段明确给出了训练所用GPU型号、显存、批量大小及数值精度，直接回答了原缺失意见。\",\"evidence\":[{\"snippet_id\":\"snippet.31e83223d9ae5b6ac0dea4e7\",\"quote\":\"AtlasFormer training uses one NVIDIA A100 GPU with 40 GB memory, batch size 32, and float16\\nmixed precision.\"}]}]}",
+    "model_output_sha256": "5630f89fa01d5b7c9e326d7eb3fb2bf7894ef5bef32de675e927649fdbe086af",
+    "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+    "model_input_hash": "8d5ec7f795ac859bdf86372f3f3bed965f96430513ae5378a34d833c38e0d630",
+    "input_characters": 3925,
+    "result_hash": "182d16320b340d28a520c922aebc7d8c4bcae92c0ca29ad440517b2314dd006d",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "388e3513f11903969b342494628ef49a9080841003157c8dda2e21aefc2b4509"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "84d9122df54ff0ef74aabff13e2eb80f86e78f13e9702ec7f30a914d25029ca2",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "counterevidence_found",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": true,
+    "complete_gold_answer_quoted": true,
+    "strict_positive_success": true,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:35.169599+00:00"
+}

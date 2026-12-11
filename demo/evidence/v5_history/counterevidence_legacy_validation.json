@@ -1,0 +1,67 @@
+{
+  "checked_at_utc": "2026-10-19T12:01:52.246761+00:00",
+  "legacy_protocol": "lunheng.counterevidence.v1",
+  "original_records_unchanged": true,
+  "offline_replays": [
+    {
+      "id": "C01",
+      "status": "failed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C02",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C03",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C04",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C05",
+      "status": "failed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C06",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C07",
+      "status": "failed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C08",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C09",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C10",
+      "status": "completed",
+      "schema_version": "lunheng.counterevidence.v1"
+    },
+    {
+      "id": "C11",
+      "status": "skipped",
+      "schema_version": "lunheng.counterevidence.v1"
+    }
+  ],
+  "public_audit_imported": true,
+  "provider_calls": 0,
+  "network_calls": 0,
+  "frozen_v1_source_sha256": "5738f9677763165b47ece44f7cc3f242f765f0d1e6b5a681cb9d4293cc0932a9",
+  "current_v2_source_sha256": "a6b4d353659531c6d91a6115c5ceafc6d15bedbdd06ecdda0807b320b1188bff"
+}

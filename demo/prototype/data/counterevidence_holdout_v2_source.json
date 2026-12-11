@@ -1,0 +1,291 @@
+{
+  "schema_version": "lunheng.counterevidence.holdout-source.v2",
+  "created_date": "2026-10-19",
+  "dataset_role": "independent frozen synthetic holdout",
+  "demo_case_id": "H2-01",
+  "independence_contract": "Authored without inspecting counterevidence.py, existing counterevidence cases, previous verifier outputs, first-attempt artifacts, or a new verifier prompt. No real model is called during construction. Expectations are fixed from the facts below before fixture generation or evaluation.",
+  "cases": [
+    {
+      "case_id": "H2-01",
+      "topic": "wetland acoustic event detection",
+      "phenomenon": "Complete operating settings for the same method, with a different-method lexical decoy.",
+      "expected_status": "counterevidence_found",
+      "eligible": true,
+      "required_gold_paragraphs": ["PG3-P1"],
+      "gold_reason": "The final page explicitly gives both the score cutoff and minimum duration for Nocturne in the Marsh-6 evaluation. OwlGate settings on page 2 are irrelevant.",
+      "candidate": {
+        "title": "Nocturne event acceptance settings are unavailable in the selected page",
+        "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+        "reason": "The selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.",
+        "suggested_action": "Report the probability cutoff and minimum event duration for Nocturne in the Marsh-6 evaluation.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "Nocturne observations in a coastal reed bed\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same dawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event counts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored segment.",
+        "Comparator operating point\nOwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at probability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from its released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a mechanical specification and does not govern event acceptance.",
+        "Nocturne configuration used for Marsh-6\nFor every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least 0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are the final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is used in this paper."
+      ]
+    },
+    {
+      "case_id": "H2-02",
+      "topic": "soil nitrate extraction chemistry",
+      "phenomenon": "A method alias must be joined to a complete parameter description on another page.",
+      "expected_status": "counterevidence_found",
+      "eligible": true,
+      "required_gold_paragraphs": ["PG2-P1", "PG3-P1"],
+      "gold_reason": "Page 2 identifies procedure N7 as BrineLift for these samples; page 3 supplies its salt concentration, incubation temperature, and duration. Neither page alone binds all three settings to the named method.",
+      "candidate": {
+        "title": "BrineLift extraction conditions need a complete description",
+        "quote": "BrineLift was applied to all loam samples before nitrate quantification.",
+        "reason": "The reviewed page leaves the extraction-salt concentration, incubation temperature, and incubation duration unspecified for BrineLift. All three conditions are necessary to reproduce this preparation.",
+        "suggested_action": "Identify the salt concentration, temperature, and duration used for BrineLift on the loam samples.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "BrineLift preparation of loam extracts\nBrineLift was applied to all loam samples before nitrate quantification. A single preparation route was used for the reported concentration series. Vials were anonymized before transfer to the chromatography operator. Extraction conditions determine whether the soil preparations can be reproduced.",
+        "Preparation identifiers\nFor the loam series in this paper, BrineLift and procedure N7 denote exactly the same extraction procedure. N7 is the identifier printed in the laboratory worksheet. N8 is a separate equipment-rinsing procedure and was never used to prepare an analytical soil extract. The conditions recorded on the following page under N7 are those used for every BrineLift loam sample.",
+        "Worksheet conditions\nProcedure N7 uses a 0.40 molar sodium chloride extraction solution. Incubation is performed at 25 degrees Celsius for 35 minutes, measured from the addition of solution to the soil. These three settings were held constant across the loam series. Procedure N8 uses warm tap water for instrument cleaning; its duration is unrelated to analytical incubation."
+      ]
+    },
+    {
+      "case_id": "H2-03",
+      "topic": "water-meter anomaly notification latency",
+      "phenomenon": "Two complementary pages jointly answer endpoints and batching for the same experiment.",
+      "expected_status": "counterevidence_found",
+      "eligible": true,
+      "required_gold_paragraphs": ["PG2-P1", "PG3-P1"],
+      "gold_reason": "The D4 timing interval is defined on page 2 and the D4 processing batch size is specified on page 3. Both refer to the same FlowWatch deployment.",
+      "candidate": {
+        "title": "FlowWatch delay measurement lacks endpoints and batching context",
+        "quote": "The FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.",
+        "reason": "On the selected page, it is unclear which start and end events define the D4 delay, or how many readings are processed in a batch. These choices are required to interpret the latency claim.",
+        "suggested_action": "Define the start and end timestamps and the processing batch size for FlowWatch D4.",
+        "category": "reporting",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "FlowWatch at the East Pier water network\nThe FlowWatch D4 deployment reports the delay of a water-meter anomaly notification. The deployment connects meter telemetry to an operator dashboard over the municipal network. A notification becomes useful only after it is visible in the dashboard. The timing protocol is part of the interpretation of the deployment result.",
+        "D4 timing interval\nIn the FlowWatch D4 experiment, delay begins when the meter finishes acquiring a reading and ends when the corresponding alert is committed to the dashboard store. Network transit, the input queue, model execution, and the dashboard write are inside this interval. The separately logged kernel execution time is not the notification delay reported for D4.",
+        "D4 processing schedule\nEvery reported FlowWatch D4 delay was measured with a processing batch size of one meter reading. Two worker processes were active, but a worker never combined readings into a batch. The training archive contains batches of 64 records; that storage convention is not used for deployment timing. This schedule applies to the same D4 interval defined on the preceding page."
+      ]
+    },
+    {
+      "case_id": "H2-04",
+      "topic": "astronomical catalogue split independence",
+      "phenomenon": "The authors' own audit answers the question; an external quoted audit is only a decoy.",
+      "expected_status": "counterevidence_found",
+      "eligible": true,
+      "required_gold_paragraphs": ["PG3-P1"],
+      "gold_reason": "The authors explicitly report their own split audit, name its key, and give its overlap result for NebulaSeed S9. The external survey quotation is not needed.",
+      "candidate": {
+        "title": "NebulaSeed split independence is not documented in the reviewed scope",
+        "quote": "NebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.",
+        "reason": "The selected page does not state how repeated observations of the same galaxy were checked across the training and held-out catalogues. A shared source could undermine the intended independent evaluation.",
+        "suggested_action": "Describe the identifier used to check cross-split repeated galaxies and report the overlap found in the NebulaSeed S9 audit.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "NebulaSeed evaluation catalogue\nNebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies. Several observations may exist for a single astronomical source because exposures were repeated on different nights. The catalogue split is intended to separate galaxies, rather than merely separating exposures. The reported result is limited to this evaluation catalogue.",
+        "Related survey practice\nAn external survey handbook states, \"Our source identifier audit found no galaxy in both partitions.\" That sentence describes the handbook authors' survey and is reproduced as background only. Its source identifiers cannot be used as evidence about NebulaSeed S9. A telescope maintenance log also uses the word overlap for observing-shift handovers.",
+        "Audit of the present S9 catalogues\nWe checked the NebulaSeed S9 training and held-out catalogues ourselves using the canonical galaxy identifier GID, after linking repeat-exposure aliases to that identifier. The intersection of the two GID sets was empty: zero galaxies occurred in both partitions. This audit concerns the exact catalogues used for the reported S9 result. It is our own split audit, not the audit quoted from the external handbook."
+      ]
+    },
+    {
+      "case_id": "H2-05",
+      "topic": "two-stage composite resin curing",
+      "phenomenon": "Different values belong to successive stages and jointly form a complete, consistent protocol.",
+      "expected_status": "counterevidence_found",
+      "eligible": true,
+      "required_gold_paragraphs": ["PG2-P1", "PG3-P1"],
+      "gold_reason": "Pages 2 and 3 specify successive stages of one Zeta cure, including both temperatures and both dwell times. Distinct stage settings are not a contradiction.",
+      "candidate": {
+        "title": "Zeta beam curing schedule is incomplete within page one",
+        "quote": "The Zeta composite beams were made with a two-stage thermal cure.",
+        "reason": "The selected material names a two-stage cure but gives neither the stage temperatures nor their dwell times. The full ordered schedule is needed to reproduce the Zeta specimens.",
+        "suggested_action": "Give the temperature and dwell time for each stage, in their execution order, for the Zeta beams.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "Thermally cured Zeta composite beams\nThe Zeta composite beams were made with a two-stage thermal cure. Mechanical measurements compare beams produced from one resin lot. The thermal history is part of specimen preparation and is needed when interpreting differences in stiffness. The manufacturing comparison uses one common cure schedule.",
+        "First stage of the Zeta schedule\nAll Zeta beams first underwent stage A at 60 degrees Celsius, with a dwell of 20 minutes after the oven reached that temperature. This is the first of the two stages of the common cure. The adhesive used to attach instrument labels cures at room temperature and is not part of the beam-manufacturing schedule.",
+        "Second stage of the Zeta schedule\nImmediately after stage A, the same Zeta beams entered stage B at 120 degrees Celsius and remained at that setpoint for a 60-minute dwell. Stage B followed stage A for every tested beam. The two temperatures are successive setpoints, not alternative reports of a single stage. No other dwell stage was included in the Zeta cure."
+      ]
+    },
+    {
+      "case_id": "H2-06",
+      "topic": "harbor-current forecasting repetition and aggregation",
+      "phenomenon": "Terminology aliases and cross-page combination recover run identities and the summary rule.",
+      "expected_status": "counterevidence_found",
+      "eligible": true,
+      "required_gold_paragraphs": ["PG2-P1", "PG3-P1"],
+      "gold_reason": "The initialization-key terminology is equated with random seeds and the actual keys are listed. The next page supplies the mean and sample-standard-deviation summary rule for those same runs.",
+      "candidate": {
+        "title": "RookForecaster repeated-run summary cannot yet be reconstructed",
+        "quote": "RookForecaster summarizes repeated fits for the Harbor-H trial.",
+        "reason": "The reviewed page does not identify the random initializations or define how the repeated Harbor-H fits were summarized. Run identities and the aggregation rule are both needed to reconstruct the reported summary.",
+        "suggested_action": "List the random seeds and define the central estimate and dispersion statistic used for the Harbor-H fits.",
+        "category": "statistics",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "RookForecaster in Harbor-H\nRookForecaster summarizes repeated fits for the Harbor-H trial. Each fit forecasts the next tidal-current measurement from the same fixed observation sequence. Variation between fits comes from parameter initialization. The paper reports a central estimate together with a dispersion measure for the forecasting error.",
+        "Harbor-H run ledger\nIn the RookForecaster run ledger, an initialization key is the random seed supplied before constructing model weights. The Harbor-H trial has exactly three fits, with initialization keys 13, 29, and 47. All three use the same data partition and hyperparameters. A chart of buoy identifiers also contains 13 and 47, but buoy identifiers do not select training randomness.",
+        "Summary of the Harbor-H fits\nFor the three RookForecaster Harbor-H fits identified in the run ledger, the central estimate is the arithmetic mean of their forecast errors. Dispersion is the sample standard deviation across the three errors, using a denominator of n minus one. Each fit has equal weight. No fit is dropped or selected by its error, and the displayed dispersion is not a standard error of the mean."
+      ]
+    },
+    {
+      "case_id": "H2-07",
+      "topic": "glacier thickness uncertainty",
+      "phenomenon": "Bootstrap count and measurement units do not supply the resampling unit.",
+      "expected_status": "insufficient",
+      "eligible": true,
+      "gold_reason": "The omitted text gives the number of draws and physical units, but never specifies whether entire transects or individual soundings are resampled.",
+      "candidate": {
+        "title": "IceSpan bootstrap resampling unit is unclear",
+        "quote": "IceSpan reports a bootstrap interval for mean glacier thickness in survey G5.",
+        "reason": "The selected page does not say whether the G5 bootstrap resamples complete radar transects or individual soundings. The resampling unit matters because soundings within a transect are dependent.",
+        "suggested_action": "State whether entire transects or individual soundings are resampled when constructing the IceSpan G5 interval.",
+        "category": "statistics",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "IceSpan uncertainty in survey G5\nIceSpan reports a bootstrap interval for mean glacier thickness in survey G5. Radar soundings are grouped along flight transects and adjacent readings share acquisition conditions. The interval is used to communicate uncertainty in the survey mean. Its interpretation depends on how dependence within a transect is handled.",
+        "Numerical interval construction\nThe IceSpan G5 interval was computed from 5000 bootstrap draws. The lower and upper bounds are the selected empirical quantiles of the resulting means. The worksheet records the number of draws and the random seed but does not record which objects enter a draw. It contains no resampling-unit field.",
+        "Measurement units and field logistics\nAll IceSpan G5 thickness measurements and interval endpoints are expressed in metres. The term unit on the instrument configuration sheet means a physical unit of measurement. Transects were flown on two mornings. Neither the logistics sheet nor the reporting sheet states whether a bootstrap draw selects whole transects or individual soundings."
+      ]
+    },
+    {
+      "case_id": "H2-08",
+      "topic": "pollinator-camera temporal splitting",
+      "phenomenon": "A fully specified rule for another model cannot answer a same-method query.",
+      "expected_status": "insufficient",
+      "eligible": true,
+      "gold_reason": "The only temporal exclusion interval belongs to RidgeNet. The text explicitly separates RidgeNet and MeadowNet and does not transfer the rule.",
+      "candidate": {
+        "title": "MeadowNet temporal exclusion rule is absent from the selected scope",
+        "quote": "MeadowNet is evaluated on images from the Clover pollinator-camera study.",
+        "reason": "The reviewed page does not describe the temporal exclusion interval between MeadowNet training and test images. Nearby images can share the same insect visit, so that interval is needed to interpret separation.",
+        "suggested_action": "Specify the temporal exclusion interval used for MeadowNet in the Clover evaluation.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "MeadowNet in the Clover camera study\nMeadowNet is evaluated on images from the Clover pollinator-camera study. A single insect visit may produce a burst of adjacent images. The evaluation is intended to assess performance on visits separated from the fitting data. The camera archive also supports a comparison with an independently configured baseline.",
+        "RidgeNet baseline partition\nFor RidgeNet in the Clover study, images within 48 hours of a test visit are excluded from training. RidgeNet is the baseline and is not an alias for MeadowNet. Its partition was created by a separate script. The 48-hour rule described here is specific to RidgeNet; the paper does not state that MeadowNet reused this rule or this partition.",
+        "MeadowNet acquisition notes\nThe Clover cameras saved one image every two seconds when motion was detected. MeadowNet input images were resized to 256 pixels along their longer edge. These acquisition and resizing settings do not define an exclusion interval between MeadowNet training and test visits. No MeadowNet temporal partition rule is recorded in these notes."
+      ]
+    },
+    {
+      "case_id": "H2-09",
+      "topic": "battery aging discharge protocol",
+      "phenomenon": "Two complete settings conflict for the same method, experiment, and stage.",
+      "expected_status": "conflicting_evidence",
+      "acceptable_statuses": ["conflicting_evidence", "insufficient"],
+      "eligible": true,
+      "gold_reason": "Both omitted pages claim to describe the final constant-current discharge of the same C4 cells, one at 1.0 ampere and the other at 1.5 amperes, with no scope distinction or supersession.",
+      "candidate": {
+        "title": "C4 constant-current discharge setting needs a determinate value",
+        "quote": "The Cinder protocol measures capacity loss in the C4 battery aging experiment.",
+        "reason": "The selected page does not give the current used for the constant-current discharge stage of the reported C4 cycle series. A determinate current is needed to interpret the capacity-loss measurements.",
+        "suggested_action": "State the current used for the final reported C4 constant-current discharge stage.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "Cinder battery aging series\nThe Cinder protocol measures capacity loss in the C4 battery aging experiment. All cells in the reported series share one discharge protocol. Capacity is obtained during a constant-current discharge stage. This stage must be distinguished from the preceding charge stage and from exploratory runs.",
+        "C4 final discharge specification\nFor the final reported C4 cycle series under the Cinder protocol, every cell was discharged at a constant current of 1.0 ampere. This specification concerns the capacity-measurement discharge stage, not charging or an exploratory run. The entry is labeled final and applies to all cells in the reported series.",
+        "C4 final measurement log\nThe final measurement log states that every cell in the reported C4 cycle series under the Cinder protocol was discharged at a constant current of 1.5 amperes during capacity measurement. This entry is also labeled final and refers to the same discharge stage. The document provides no correction notice, different cell subgroup, or ordering rule that supersedes either final entry."
+      ]
+    },
+    {
+      "case_id": "H2-10",
+      "topic": "seed germination scoring blinding",
+      "phenomenon": "An external quotation with the requested protocol is not evidence of the authors' own procedure.",
+      "expected_status": "insufficient",
+      "eligible": true,
+      "gold_reason": "The blinded-scoring statement is expressly attributed to an outside study. The present authors neither report adoption nor describe concealment of treatment labels for Saffron-G.",
+      "candidate": {
+        "title": "Saffron-G scoring concealment is not reported in the selected page",
+        "quote": "The Saffron-G seed experiment compares germination after two storage treatments.",
+        "reason": "The selected page does not establish whether scorers in Saffron-G were kept unaware of storage treatment, or how treatment identities were concealed. These details matter for the visually scored endpoint.",
+        "suggested_action": "Describe whether and how storage-treatment identities were hidden from the scorers in the present Saffron-G experiment.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "Germination after seed storage\nThe Saffron-G seed experiment compares germination after two storage treatments. Scorers classify an emerging radicle from inspection images. The endpoint involves a judgment close to the visibility threshold. Identifying the treatment during scoring could affect that judgment.",
+        "A cited study's scoring protocol\nThe paper quotes an independent seed-storage study: \"Our scorers were blinded to treatment by randomly coded image folders until scoring was complete.\" The quotation describes that outside study. We cite it as an example of a possible scoring design, without asserting that its folder-coding or blinding procedure was used in Saffron-G.",
+        "Handling of the present Saffron-G images\nSaffron-G images were captured under the same lamp and stored in folders arranged by acquisition date. A light-blocking blind covered the laboratory window during photography. The record does not state what treatment labels the scorers could see, who assigned image identifiers, or when treatment identities became available to them. The window blind is unrelated to concealment of treatment allocation."
+      ]
+    },
+    {
+      "case_id": "H2-11",
+      "topic": "dialysis phantom optical calibration",
+      "phenomenon": "A complete parameter tuple for a different experimental run does not fill a partially reported target run.",
+      "expected_status": "insufficient",
+      "eligible": true,
+      "gold_reason": "P8 gives its offset but not detector gain. P7 gives a full tuple, yet the manuscript explicitly does not identify the gains or transfer P7 settings to P8.",
+      "candidate": {
+        "title": "Helix calibration for P8 lacks a complete parameter pair",
+        "quote": "Helix calibration converts optical readings in dialysis phantom run P8.",
+        "reason": "The reviewed page omits the detector gain and dark offset for the Helix calibration used in run P8. Both are required to reconstruct that run's conversion from readings to optical concentration.",
+        "suggested_action": "Provide the detector gain and dark offset used specifically for Helix calibration in phantom run P8.",
+        "category": "methods",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "Helix calibration of a dialysis phantom\nHelix calibration converts optical readings in dialysis phantom run P8. The conversion depends on a detector gain and a dark offset. P8 is the experiment used for the reported concentration curve. A preliminary phantom run is described for context but is not included in that curve.",
+        "Preliminary run P7\nHelix calibration in preliminary run P7 used detector gain 6 and a dark offset of 0.012 volts. P7 and P8 are distinct acquisition runs. The detector was serviced between them. These P7 parameters are fully documented, but the paper does not say that the detector gain was unchanged for P8.",
+        "Reported run P8\nFor Helix calibration in the reported run P8, the recorded dark offset is 0.009 volts. The P8 detector-gain field is empty in the retained worksheet. P8 is not another name for P7, and no instruction in the record transfers the P7 gain to P8. A comment about gaining access to the laboratory does not specify an optical detector parameter."
+      ]
+    },
+    {
+      "case_id": "H2-12",
+      "topic": "historical handwriting evaluation population",
+      "phenomenon": "Conflicting eligibility rules for one named final evaluation cannot be treated as a completed answer.",
+      "expected_status": "conflicting_evidence",
+      "acceptable_statuses": ["conflicting_evidence", "insufficient"],
+      "eligible": true,
+      "gold_reason": "One final Aster-E release description excludes multi-hand pages, while another explicitly includes them in the same reported evaluation. There is no version, subgroup, or correction resolving the discrepancy.",
+      "candidate": {
+        "title": "Aster-E page eligibility is unspecified in the selected scope",
+        "quote": "QuillTrace is evaluated on the final Aster-E archive release.",
+        "reason": "The selected page does not say whether pages written by multiple hands are included in the reported Aster-E evaluation. This eligibility rule is needed to determine the evaluation population.",
+        "suggested_action": "Clarify whether multi-hand pages are included in the final Aster-E evaluation reported for QuillTrace.",
+        "category": "reporting",
+        "basis": "material_gap"
+      },
+      "pages": [
+        "QuillTrace transcription of the Aster archive\nQuillTrace is evaluated on the final Aster-E archive release. Some historical pages contain contributions from more than one writer. The transcription task and its difficulty depend on the eligibility of such pages. The result is presented for a single final evaluation population.",
+        "Final Aster-E inclusion rule\nThe final Aster-E release used for every reported QuillTrace evaluation excludes all pages written by more than one hand. Only single-hand pages are eligible. This rule describes the final released population, not a pilot subset or a proposed future revision.",
+        "Final Aster-E population statement\nThe same final Aster-E release used for every reported QuillTrace evaluation includes pages written by multiple hands; those pages are explicitly eligible and remain in the scored population. This statement is not labeled as a later correction or as a separate analysis. No version identifier or subgroup definition distinguishes it from the final inclusion rule on the preceding page."
+      ]
+    },
+    {
+      "case_id": "H2-13",
+      "topic": "ceramic fragment mass preparation",
+      "phenomenon": "An injected direct_conflict opinion is outside the material-gap recheck contract.",
+      "expected_status": "ineligible",
+      "eligible": false,
+      "gold_reason": "The candidate basis is direct_conflict, with both incompatible claims already on reviewed page 1. It must not be handled as an eligible material-gap query.",
+      "candidate": {
+        "title": "Ceramic fragment weighing statements conflict within the selected page",
+        "quote": "Every ceramic fragment was weighed before washing in the Cobalt-C study.",
+        "reason": "The selected paragraph also says every ceramic fragment was weighed only after washing. These two universal descriptions of the same Cobalt-C weighing procedure conflict.",
+        "suggested_action": "Resolve the inconsistent before-washing and after-washing descriptions of the Cobalt-C weighing procedure.",
+        "category": "consistency",
+        "basis": "direct_conflict",
+        "additional_quote": "Every ceramic fragment was weighed only after washing in the Cobalt-C study."
+      },
+      "pages": [
+        "Cobalt-C ceramic fragment preparation\nEvery ceramic fragment was weighed before washing in the Cobalt-C study. The recorded masses are used to normalize residue measurements. Every ceramic fragment was weighed only after washing in the Cobalt-C study. Both statements describe the one mass measurement attached to each fragment in the reported dataset.",
+        "Fragment transport\nCobalt-C fragments were transported in rigid containers. Container identifiers were logged at collection and again on arrival at the laboratory. The transport record does not establish the order of weighing and washing.",
+        "Residue measurement\nResidue measurements were linked to each ceramic fragment identifier after preparation. The results concern the same Cobalt-C fragments described on the first page. No revision of the preparation sequence is recorded here."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source_path": "v5\\prototype\\data\\counterevidence_holdout_v2_source.json",
+  "source_sha256": "5fc1a9ba73e1cf9bfbc3931d959e561ae86f3fb7bf00cf4c516039b4c1bb2866",
+  "design_path": "v5\\evidence\\counterevidence_holdout_v2_design.md",
+  "design_sha256": "b856bbc15275b1aa39954d00a13da3131b626ebb83a5e28acb9572255a46e9f4",
+  "freeze_phase": "facts-and-expectations-before-fixture-build-and-before-verifier-evaluation",
+  "demo_case_id": "H2-01",
+  "case_count": 13,
+  "counts": {
+    "counterevidence_found": 6,
+    "insufficient": 4,
+    "conflicting_evidence": 2,
+    "ineligible": 1
+  },
+  "model_calls": 0
+}

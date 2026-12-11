@@ -1,0 +1,58 @@
+[
+  {
+    "name": ".sidebar .nav[data-tab=\"review\"]",
+    "frames": 48,
+    "significant": 0,
+    "max_change": 0.001613,
+    "animations": [
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 1735.2000000476837
+      },
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 1952.8000000715256
+      },
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 2185.600000023842
+      }
+    ],
+    "mutation_records": 133,
+    "errors": []
+  },
+  {
+    "name": ".filter[data-filter=\"all\"]",
+    "frames": 41,
+    "significant": 37,
+    "max_change": 0.005226,
+    "animations": [
+      {
+        "name": "evidence-in",
+        "target": "evidence-box",
+        "pseudo": "",
+        "at": 2075.7000000476837
+      },
+      {
+        "name": "evidence-in",
+        "target": "evidence-box",
+        "pseudo": "",
+        "at": 2309.899999976158
+      },
+      {
+        "name": "evidence-in",
+        "target": "evidence-box",
+        "pseudo": "",
+        "at": 2525.399999976158
+      }
+    ],
+    "mutation_records": 124,
+    "errors": []
+  }
+]

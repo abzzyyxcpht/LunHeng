@@ -1,0 +1,53 @@
+{
+  "checked_at_utc": "2026-12-10T08:50:18.910008+00:00",
+  "checks": [
+    "editorial_typography_and_manuscript_first_layout",
+    "command_bar_labels_remain_single_line_at_1440",
+    "report_uses_publication_typography_not_dashboard_chrome",
+    "desktop_real_views_and_assistant_captured",
+    "palette_catalog_and_error_state_captured",
+    "actual_dpr_100_125_150_pass_all_routes",
+    "mobile_390_passes_all_routes",
+    "no_browser_errors_or_provider_calls"
+  ],
+  "matrix": [
+    {
+      "device_scale_factor": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "routes": 9,
+      "horizontal_overflow": false
+    },
+    {
+      "device_scale_factor": 1.25,
+      "viewport": [
+        1280,
+        800
+      ],
+      "routes": 9,
+      "horizontal_overflow": false
+    },
+    {
+      "device_scale_factor": 1.5,
+      "viewport": [
+        960,
+        640
+      ],
+      "routes": 9,
+      "horizontal_overflow": false
+    },
+    {
+      "device_scale_factor": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "routes": 9,
+      "horizontal_overflow": false
+    }
+  ],
+  "browser_errors": [],
+  "provider_calls": 0
+}

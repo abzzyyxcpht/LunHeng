@@ -1,0 +1,102 @@
+{
+  "checked_at_utc": "2026-11-07T09:47:12.006947+00:00",
+  "passed": true,
+  "archive": "【openJiuwen创新大赛创意作品】不爱吃冻梨队.zip",
+  "sha256": "cd109f78032fd2cb82ea75093a669a34c6b75ea7d58328b480c906d523cb7b90",
+  "bytes": 24749495,
+  "files": 1485,
+  "zip_manifest_crc_verified": true,
+  "credential_pattern_scan_passed": true,
+  "extracted_backend_tests": 578,
+  "cleanup_tool_tests": 4,
+  "release_tool_tests": 37,
+  "quickstart_tool_tests": 3,
+  "extracted_release_tool_bindings_passed": true,
+  "extracted_browser_checks": [
+    {
+      "script": "verify_v4_ui.py",
+      "checks": 47,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_v5_ui.py",
+      "checks": 18,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_counterevidence_ui.py",
+      "checks": 18,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_demo_ui.py",
+      "checks": 42,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_panel_ui.py",
+      "checks": 19,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_workbench_ui.py",
+      "checks": 25,
+      "provider_calls": 0
+    }
+  ],
+  "extracted_ui_total": 169,
+  "new_provider_calls": 0,
+  "submitted_v5_files_unchanged": 572,
+  "submitted_v5_baseline": {
+    "scope": "verified_original_files",
+    "verified_files": 572,
+    "recorded_files": 572,
+    "note": "Every original V5 file was checked against the submitted baseline."
+  },
+  "extracted_submitted_v5_baseline": {
+    "scope": "inherited_record_only",
+    "verified_files": 0,
+    "recorded_files": 572,
+    "note": "Original V5 files are absent; inherited hashes were not rechecked against originals."
+  },
+  "extracted_material_bindings_passed": true,
+  "extracted_evidence_rebuild_passed": true,
+  "extracted_material_rebuild_scripts": [],
+  "guide_links": {
+    "local_links_checked": 21,
+    "unique_local_targets": 18
+  },
+  "guide_video_metadata": {
+    "duration": 129.48,
+    "width": 1440,
+    "height": 1000,
+    "error": null,
+    "playback_verified": true
+  },
+  "video_full_decode_passed": true,
+  "video_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "duration": "129.480000"
+    }
+  },
+  "environment_boundary": "A newly extracted source copy tested using separately installed pinned application and WorkSwarm runtimes. Optional material rebuilding also needs material dependencies and PowerPoint. Dependency binaries are not bundled; this is not an offline first-install claim.",
+  "material_rebuild_environment": {
+    "requested": false,
+    "python": null,
+    "scope": "Used only for the five optional material scripts; application tests and extracted evidence finalization use --app-python."
+  }
+}

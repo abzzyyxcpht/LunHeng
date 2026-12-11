@@ -1,0 +1,55 @@
+{
+  "checked_at_utc": "2026-10-25T12:49:02.321752+00:00",
+  "video_sha256": "796ca30720b3ed73f82d088cde4e2b23265e63f2bfa25ccf1e28b8c76ac0d2ad",
+  "sync_method": "first stable visible caption frame",
+  "trim_seconds": 0.0,
+  "average_frame_rate": "25/1",
+  "scene_frames_reviewed": 7,
+  "scenes": [
+    {
+      "id": "guide",
+      "title": "从材料到报告，沿步骤完成核查",
+      "sampled_at": 1.0,
+      "caption_bar_present": true
+    },
+    {
+      "id": "inherited",
+      "title": "论衡：从证据核查到作者修订",
+      "sampled_at": 16.1,
+      "caption_bar_present": true
+    },
+    {
+      "id": "start",
+      "title": "实际并行核查，等待作者补证",
+      "sampled_at": 33.07,
+      "caption_bar_present": true
+    },
+    {
+      "id": "resume",
+      "title": "刷新后恢复，解释不会自动关闭问题",
+      "sampled_at": 53.74,
+      "caption_bar_present": true
+    },
+    {
+      "id": "revision",
+      "title": "实际修订材料，再执行定向复核",
+      "sampled_at": 71.85,
+      "caption_bar_present": true
+    },
+    {
+      "id": "report",
+      "title": "把结果交付给作者和导师",
+      "sampled_at": 91.95,
+      "caption_bar_present": true
+    },
+    {
+      "id": "ending",
+      "title": "每一次变化，都有可检查的记录",
+      "sampled_at": 109.63,
+      "caption_bar_present": true
+    }
+  ],
+  "review_evidence": "evidence/release/previews/video_overview.png",
+  "observation": "The published video was trimmed at encoding time to the first stable caption frame; re-deriving that marker on the published file finds it at 0 seconds, and a caption bar is programmatically confirmed inside every scene. The seven-scene montage was visually matched to each scene caption during the 2026-10-25 rebuild.",
+  "passed": true
+}

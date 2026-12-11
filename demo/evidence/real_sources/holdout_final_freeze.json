@@ -1,0 +1,35 @@
+{
+  "schema": "lunheng.real-sources-freeze.v1",
+  "protocol": "real-source-audit-v1",
+  "cohorts": [
+    "holdout"
+  ],
+  "manifest": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\prototype\\data\\real_sources\\manifest.json",
+  "manifest_sha256": "af2b21643e2ba77ea58ea3d7100434c9b6fcf206c2061aaa1cc0f5e165f70fbf",
+  "archives": {
+    "holdout/2004-14974/original.zip": "3a47e7afd449008d52f07783815c217e62304f8578d0ddcdfd1c5c6a0f43c76e",
+    "holdout/2004-14974/mutated.zip": "69216ec197937345cdec8c3e8b617f82b515e02810a5261ab5ab3f63733054ab",
+    "holdout/2004-14974/repaired.zip": "9ea703d8128439afb6f372ea4c02deeefcbb7e7d74aea6e1a4872c53b6ab1431",
+    "holdout/2403-00241/original.zip": "494747a707f97bd6e2d5cfeec72a99ec17cf5fb36bf6a89c6e2eb55ede9023ae",
+    "holdout/2403-00241/mutated.zip": "233a12e0fbd5940f8a1a1a505374dc2b0a71248cd9cde6a9dcd192d67e44fa4b",
+    "holdout/2403-00241/repaired.zip": "aaaa73144aeb1a7ba01434d5043487229e2d96d8854ef15a4098b2ab8ccf80be",
+    "holdout/2406-16253/original.zip": "27bc31b2b034382870f1e05c1cd05ed96d70916597ede8b9d9ac7df1e40424a5",
+    "holdout/2406-16253/mutated.zip": "974bec008209fe48a1f41a67be500661ed0ed942648875f04faa325bedbf8a1c",
+    "holdout/2406-16253/repaired.zip": "aaf75b9fd28a4f8979cd113858edeed4d650cc3b1a046d01a67ab772ea608f3d",
+    "holdout/2211-06651/original.zip": "eff1405f5d5c19cb25f79934dab2847389e8fb1290bbe03f345d447a07f3bc6c",
+    "holdout/2211-06651/mutated.zip": "3ff415dc1d085fac5d943dbb87340aa0e5afab223c28991837fa3e2f84a6b1dc",
+    "holdout/2211-06651/repaired.zip": "e137eb66270e751d01a9876a000a71f88ad0c85059c02db10e2c3c21c76e2168"
+  },
+  "source_sha256": {
+    "prototype/ingest.py": "fa74b9137545bc8aa29056530f2a7632df04d8c8a61c619161a43979fbedef78",
+    "prototype/latex_project.py": "6915d4ff41f53b52a1e43c11018de0a78e5ca9ad47cb03ae21fa6bba40c1489c",
+    "prototype/latex_import.py": "01a01c0fef8459e225aa6803f8bb0cf4e2b204e352e118d210f78b2016221efc",
+    "prototype/tables.py": "621bd2552a45e899505acd31fd37c7ebe2743e1f4ad0edc283a777e148b38b3d",
+    "prototype/claim_ledger.py": "b6b674baa1c466205f6e5b6ebc6b659f313b4c7a32b9127b6f03f3fb88de495d",
+    "prototype/ledger_rules.py": "4973e24ca9e5dd627f20f222e56d0b710127d739f0b5fee3b35fbc021b9d6bec",
+    "prototype/engine.py": "5cebc8b0d9b9a3d1d22c708bafec7a99f36eac3857966c43d2c93e1a899a3ead",
+    "tools/real_source_harness.py": "7000f120b9e9a532b316d9c27c3f63bb155ea4b1914a227ebfcbee5ec6f82f53",
+    "tools/evaluate_real_sources.py": "0d31ef8f63a7a617542d151d3fe8cbe047786fa5004ae128601a53839336230b"
+  },
+  "frozen_at_utc": "2026-12-06T10:39:26.630914+00:00"
+}

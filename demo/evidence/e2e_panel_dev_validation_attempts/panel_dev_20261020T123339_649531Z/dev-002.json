@@ -1,0 +1,414 @@
+{
+  "case_id": "dev-002",
+  "cohort_label": "actionable_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "dev",
+  "input_hash": "b25bdfb0e8a752984f1642b69601ee0621ec820caf553984378f6c22013121e4",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "statistics.accuracy",
+    "label_derivation": "source_params",
+    "derivation_rule": "source_params seeded a reported accuracy incompatible with the rows",
+    "rationale": "The reported value is incompatible with the recomputed rows at the declared precision.",
+    "dataset_integrity": {
+      "checks": {
+        "test_row_count_matches": true,
+        "correct_row_count_matches": true,
+        "train_row_count_matches": true,
+        "overlapping_identifier_count_matches": true,
+        "declared_accuracy_decimal_places_matches": true
+      },
+      "all_match": true,
+      "recomputed_correct_count": 7,
+      "recomputed_test_count": 9,
+      "recomputed_overlap_ids": []
+    }
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "experiment.reported_accuracy",
+          "experiment.test_rows"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "confirmed",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "wallclock_ms": 0.599,
+    "integrity_valid": true,
+    "result_hash": "c918e1da0ab27519bfc899be36339869c506f6cc737f7db093ab9ecc6e74d57a"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "c918e1da0ab27519bfc899be36339869c506f6cc737f7db093ab9ecc6e74d57a",
+    "canonical_sha256_second": "c918e1da0ab27519bfc899be36339869c506f6cc737f7db093ab9ecc6e74d57a",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "experiment.reported_accuracy",
+          "experiment.test_rows"
+        ]
+      }
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "status_of_r0_open_tickets": {
+      "statistics.accuracy": "confirmed"
+    },
+    "wallclock_ms": 1.009,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 1.009,
+      "full_wallclock_ms": 0.478,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "statistics.accuracy: reported_accuracy := correct/total (no declared precision)",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "statistics.accuracy",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "statistics"
+      ],
+      "closed_ids": [
+        "statistics.accuracy"
+      ],
+      "findings": [
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "resolved",
+          "paragraph_refs": [
+            "P3"
+          ],
+          "all_refs": [
+            "P3",
+            "experiment.reported_accuracy",
+            "experiment.test_rows"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.693
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.26
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 0.693,
+      "full_wallclock_ms": 0.26,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "statistics.accuracy"
+      ]
+    }
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.b936cf0278e5a296691b",
+        "status": "disputed",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "reporting",
+          "statistics"
+        ],
+        "title": "稿件准确率与上传评测记录不相容",
+        "quote": "The reported accuracy is 0.8 for the table above.",
+        "quote_sha256": "8f2c1b327a684cd60fab719b6b9916394da88dbbe27ba1b471ec7c5b9c851f24",
+        "quote_length": 49
+      },
+      {
+        "id": "panel.3d6c9c14ba3107f960d6",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "开发用夹具上的评测是否独立未获说明",
+        "quote": "A second synthetic fixture used only while developing the offline harness.",
+        "quote_sha256": "0f6be08c1b0a4292002347bf6c333da8922e2a73681e4f6d1bfa35e8fd378131",
+        "quote_length": 74
+      },
+      {
+        "id": "panel.f93f5951c1b3183b0f76",
+        "status": "disputed",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "title": "任务定义与标签来源不足以复现评测",
+        "quote": "Nine evaluation rows are listed and every row is weighted the same.",
+        "quote_sha256": "dee357082aefeee24bec121631f5db04bf4c92cc3c591fe35163826aca98d769",
+        "quote_length": 67
+      },
+      {
+        "id": "panel.8aac7fd4024876d9c740",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "离线测试工具的软件及版本信息缺失",
+        "quote": "offline harness",
+        "quote_sha256": "0b070a0317e709e5b74c3e82aebac48cedb20ff7bc6f38839d5f5160a8264b69",
+        "quote_length": 15
+      },
+      {
+        "id": "panel.a8beb87e3a4bdeec638c",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "模型配置和超参数未说明",
+        "quote": "used only while developing the offline harness",
+        "quote_sha256": "09e9e553582f8c7be8cf368edacfbbc939fed3d782716728998a66c331df86dd",
+        "quote_length": 46
+      },
+      {
+        "id": "panel.11f97fe9bbaddebaaad4",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "合成夹具的取得与保存方式不明确",
+        "quote": "synthetic fixture",
+        "quote_sha256": "ab94ec319d9f7574e41c10b15b3fdfeb39cf322877ec00d5b269c15c853c7b7a",
+        "quote_length": 17
+      }
+    ],
+    "finding_status_counts": {
+      "disputed": 6
+    },
+    "disagreements": 6,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 18199,
+      "output_tokens": 13400,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 8551
+    },
+    "total_elapsed_ms": 165472,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "9c099eec10743ab86082b4f816c9ce807b186eaf3519b43e74e921bd7db51541",
+    "prompt_hash": "5b01c99cc798e92f1453a092f77743a8468a2b513d6e24d0e66d9499173e3df5",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 175658.142
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "localised_primary": true,
+    "localised_paragraph_kind": true,
+    "localised_any_acceptable_set": true,
+    "expected_primary_paragraph_ids": [
+      "P3"
+    ],
+    "detection_outcome": "detected",
+    "panel_finding_count": 6,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 6,
+    "panel_corroborated_count": 0,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 1,
+    "panel_rule_same_paragraph": true,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

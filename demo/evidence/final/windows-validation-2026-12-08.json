@@ -1,0 +1,84 @@
+{
+  "artifacts": {
+    "论衡-Windows-x64-免安装.zip": {
+      "bytes": 63750921,
+      "sha256": "1a1d3f7227359ac9b58d91f8c3b7dc5163925fc8351a267d4a8c6c83656e8273"
+    },
+    "论衡安装程序.exe": {
+      "bytes": 31605806,
+      "sha256": "c78170a756c16f185817ccbb83d5fc0b56701dad9f9d53426857375fefceb7af"
+    }
+  },
+  "source_files_compared_with_workspace": 186,
+  "third_party_sha256": "679669d177a7a73c3ad7f3a515b609bb562a78f52042a2785b7adef0c4a0c6b7",
+  "desktop_source_sha256": {
+    "prototype/desktop_app.py": "9cb4d0377f6a59c4fe67382367d0ae9c087ac7583fdc7d38ee15862c98dd3139",
+    "prototype/desktop_assistant.py": "7cb6ab8156b5fe1bf1e27f45ba99f22125392430967d04a4edce044ec723b8a2",
+    "prototype/desktop_bridge.py": "79540c6faeec9931f9c7d8cc848a2e3b692d8b7fc6a94837925aadab844d0f84",
+    "prototype/desktop_commands.py": "de648db09190bcbad94c4c5005312c6478f25d9ddb5047e63de01da2fd4da9d3",
+    "prototype/desktop_evidence_ui.py": "b8667661400c2c060227c549c508e5c7fdd1e0d8d0d4caad64612fb37a4a4455",
+    "prototype/desktop_fieldguide.py": "47283d7b67d82ef4df5efea9978799f1827d35a403dbab66e3ec8139f10159ba",
+    "prototype/desktop_home.py": "89011ed3a7259cb8a2ec72f02e88145729c069b629e139adfca85ebd7c236906",
+    "prototype/desktop_integrations.py": "97b054983553d7dd3ca6e89f3b7b884f65737a8174304a182e5fb7523eb890bc",
+    "prototype/desktop_notebook.py": "ca0d6e79839e4cf10e6fb8b8fea3cdd8ed2895a508c2a9f4bb3fbac7b20cca77",
+    "prototype/desktop_settings.py": "de8a71bcc5bb888d32aca1330469cb7d1bae19ccfed36dba0f8ce525aa3c17d1",
+    "prototype/desktop_settings_store.py": "b50671292b0d86aa2b6f87468168a96762879a6edb62496accea41caaed8f68e",
+    "prototype/desktop_tiles.py": "a9f0398c5f58151c75f29897661f365267ce6c3cd22a73d38b8946fecd297db4",
+    "prototype/desktop_widgets.py": "abe9ea6152e5768676b28abb5864674298702851d2d213dc8e97737038981ed7",
+    "prototype/data/desktop-balance.png": "8a247314f4a7e9fdc4da7a503892b3190f8251a70787a38d8b31c9271e3fea63"
+  },
+  "portable": {
+    "title": "论衡 LunHeng · 科研稿件核查",
+    "window_class": "TkTopLevel",
+    "confirmed": 1,
+    "unverified": 3,
+    "panels": {
+      "sample_buttons": [
+        "case_latex",
+        "case_csv",
+        "case_json",
+        "case_word"
+      ],
+      "source_pair_buttons": 2,
+      "command_execute_visible_at_150pct": true,
+      "viewport_width": 880,
+      "viewport_height": 640,
+      "font_size_points": 18,
+      "settings": "外观与字号",
+      "assistant": "本地摘要",
+      "persisted_chat": true
+    }
+  },
+  "installer_pages": [
+    "中文欢迎页",
+    "安装目录",
+    "安装完成"
+  ],
+  "installed": {
+    "title": "论衡 LunHeng · 科研稿件核查",
+    "window_class": "TkTopLevel",
+    "confirmed": 1,
+    "unverified": 3,
+    "panels": {
+      "sample_buttons": [
+        "case_latex",
+        "case_csv",
+        "case_json",
+        "case_word"
+      ],
+      "source_pair_buttons": 2,
+      "command_execute_visible_at_150pct": true,
+      "viewport_width": 880,
+      "viewport_height": 640,
+      "font_size_points": 18,
+      "settings": "外观与字号",
+      "assistant": "本地摘要",
+      "persisted_chat": true
+    }
+  },
+  "installed_files_verified": 4042,
+  "shortcuts_verified": 3,
+  "occupied_target_refused": true,
+  "uninstalled": true,
+  "user_manuscript_and_database_preserved": true
+}

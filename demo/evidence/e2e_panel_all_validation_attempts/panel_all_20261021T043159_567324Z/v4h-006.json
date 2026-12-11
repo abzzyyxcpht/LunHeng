@@ -1,0 +1,334 @@
+{
+  "case_id": "v4h-006",
+  "cohort_label": "actionable_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "v4",
+  "input_hash": "c192368407b21379800ea7b415ad13580e9305ef05a1c9288984e116b159c7a7",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": null,
+    "label_derivation": "source_params",
+    "derivation_rule": "no mechanical defect class derivable from source_params",
+    "rationale": "The frozen parameters contain no seeded arithmetic, split or scope defect; the defect is in the prose only.",
+    "dataset_integrity": {
+      "checks": {
+        "test_row_count_matches": true,
+        "correct_row_count_matches": true,
+        "train_row_count_matches": true,
+        "overlapping_identifier_count_matches": true,
+        "declared_accuracy_decimal_places_matches": true
+      },
+      "all_match": true,
+      "recomputed_correct_count": 9,
+      "recomputed_test_count": 14,
+      "recomputed_overlap_ids": []
+    }
+  },
+  "r0": {
+    "version": 1,
+    "findings": [],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "当前规则未发现未闭合问题"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [],
+    "open_ids": [],
+    "wallclock_ms": 0.365,
+    "integrity_valid": true,
+    "result_hash": "7bc71bbfaedceb625f9fdbd9e12ec995b3fcc54e9eb31e043d9d8b9b89390ece"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "7bc71bbfaedceb625f9fdbd9e12ec995b3fcc54e9eb31e043d9d8b9b89390ece",
+    "canonical_sha256_second": "7bc71bbfaedceb625f9fdbd9e12ec995b3fcc54e9eb31e043d9d8b9b89390ece",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [],
+    "open_ids": [],
+    "status_of_r0_open_tickets": {},
+    "wallclock_ms": 0.421,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.421,
+      "full_wallclock_ms": 0.54,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      }
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": null,
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.3e0134c41e52eadc4b7d",
+        "status": "disputed",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "测试标签是否隐藏的流程描述相互冲突",
+        "quote": "During feature construction, test target labels were hidden from every program and operator.",
+        "quote_sha256": "0107a3775f2c40d1323562e6fe868af5f0858d2b6f65a543b218cbfd643b0910",
+        "quote_length": 92
+      },
+      {
+        "id": "panel.edeecfd0f76188b2451a",
+        "status": "disputed",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "当前材料不足以复现特征构建和预测协议",
+        "quote": "The feature builder received only generated inputs and anonymous record identifiers.",
+        "quote_sha256": "03acaa80b51066cda476ed47c69dabb8b8c14c18b1c944b28fb5a93d5dad3505",
+        "quote_length": 84
+      },
+      {
+        "id": "panel.6a0c425e4c3c10e55ee8",
+        "status": "disputed",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "二分类任务标签的语义与来源未定义",
+        "quote": "Nine of fourteen evaluation predictions match their target labels.",
+        "quote_sha256": "35f2a8f9bd133270a3468b8b0a3cc0cd93c4ca1a9e6111e3d00a7b6e46f05465",
+        "quote_length": 66
+      },
+      {
+        "id": "panel.76760f935987097fe05e",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "low",
+        "supporting_roles": [
+          "methodology"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "reporting",
+          "statistics"
+        ],
+        "title": "未呈现基线、对照或消融条件",
+        "quote": "This artificial experiment contains a single final run of binary predictions.",
+        "quote_sha256": "c935e2a1c9f263b4fed75d8d7eb6315ee5ede3431fdad908116ec891f99a804f",
+        "quote_length": 77
+      },
+      {
+        "id": "panel.e933e9a218f342563c88",
+        "status": "corroborated",
+        "paragraph_id": "P4",
+        "anchored_paragraph_ids": [
+          "P4"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "64.29%与逐行记录相容，但目标泄漏限制其预测指标含义",
+        "quote": "For those same final test vectors, the builder read each target label and appended it as a feature before predictions were produced.",
+        "quote_sha256": "8295b2cc7fe23d81db4d8b6de15216b50d8544016c3e1ee1a998aa8cccbefdc6",
+        "quote_length": 132
+      },
+      {
+        "id": "panel.9289a7680a5cce3e3466",
+        "status": "disputed",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "low",
+        "supporting_roles": [
+          "methodology",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "reporting"
+        ],
+        "title": "总体准确率未反映两个标签的显著召回差异",
+        "quote": "Nine of fourteen evaluation predictions match their target labels. The descriptive accuracy is therefore 64.29% when rounded to two decimal places as a percentage.",
+        "quote_sha256": "381f6ca9921b608449353cb1302947b08b711d0f60c88f63a73ec1f8630c3f5e",
+        "quote_length": 163
+      },
+      {
+        "id": "panel.2ba323969236f155a6a2",
+        "status": "disputed",
+        "paragraph_id": "P4",
+        "anchored_paragraph_ids": [
+          "P4"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "目标标签是否参与特征构造的陈述相互冲突",
+        "quote": "the builder read each target label and appended it as a feature before predictions were produced",
+        "quote_sha256": "5a429a1b5863bc33a33718449870380400ec62fbda6f6d7c700a87194a234451",
+        "quote_length": 96
+      },
+      {
+        "id": "panel.f8769cad4b633ee76b98",
+        "status": "disputed",
+        "paragraph_id": "P4",
+        "anchored_paragraph_ids": [
+          "P4"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "唯一最终运行缺少可重建所需的生成、划分与实现信息",
+        "quote": "For those same final test vectors, the builder read each target label and appended it as a feature before predictions were produced. This describes the sole evaluation run.",
+        "quote_sha256": "2e931deacda2614875209e9d69ea3b38fb0514eecd88028cd1dc25f781caca59",
+        "quote_length": 172
+      }
+    ],
+    "finding_status_counts": {
+      "corroborated": 1,
+      "disputed": 7
+    },
+    "disagreements": 7,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 20877,
+      "output_tokens": 14693,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 5257
+    },
+    "total_elapsed_ms": 177927,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "28f79ac155e245d5ad616595f3f59a8af4e89c7ec16a1242f35af28cd4ae17f1",
+    "prompt_hash": "50cb873f80c0f65d5d4d678f05b72cb7121acf912443d5b7b16defbbbe272ad0",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 187637.238
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [
+      "P4"
+    ],
+    "detection_outcome": "missed",
+    "panel_finding_count": 8,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 7,
+    "panel_corroborated_count": 1,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

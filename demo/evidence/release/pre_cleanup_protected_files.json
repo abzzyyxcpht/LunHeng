@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-11-07T09:41:54.523492+00:00",
+  "scope": "Formal deliverables and UI evidence screenshots protected from cleanup. The submission archive is intentionally excluded: a ZIP cannot contain its own hash; its SHA-256 is recorded in evidence/release/package_validation.json delivered beside the package.",
+  "files": {
+    "output/00_提交说明.txt": "e99a4cdfbd681c84ced9fc9cc06dcc9c65266dd3c819029ab221099bdb3a03cf",
+    "output/DEMO_作者修订审计包.json": "c0244ee95f46b7652442bc520e3d7dcfa400d6744a025aeb568e37d5c535b295",
+    "output/DEMO_多角色评审团真实运行记录.json": "f7420251c75ccb546fce57bf5124b83d6d3c7f8039936be2b0ae422e975a6e94",
+    "output/DEMO_真实SwarmFlow运行记录.json": "63aa41fc1efe037709b30b5009b1d7691d872973a9a3f6dca2c1dd884138bfea",
+    "output/作者核查报告_真实任务示例.html": "43f19dcc8e1442dc3863e729852c483c6b60bddbb14aaeceef9fefc7fc89b7ed",
+    "output/技术报告.md": "6d829c251461deb793fbaf264755d6455b6c6a848080b554a910c9e38d654fe5",
+    "output/技术报告.pdf": "19ad7bb203f5d80b479a37bc7ee0b6fff237ea6cde525b223baae4a4d9054dcc",
+    "output/报告插图/demo_report.png": "18d2ba46afbefc2b897a0d76eb7e380dd743d4e10629bdf780d914273ce1896c",
+    "output/报告插图/demo_task.png": "1dd2f7d57e634883588b9e7e4227c72d9dd17c39ee240722de4b09a62d362b05",
+    "output/报告插图/panel_review.png": "6001c17b03691267aa13db10282d7e74984827eed94989fc032f691f010aedc6",
+    "output/答辩讲稿.md": "86cb1c60660b20d53045870a74f396cc1fe877683384f34c09b820e9c5f7933f",
+    "output/论衡_DEMO_实际编排与作者复核.mp4": "796ca30720b3ed73f82d088cde4e2b23265e63f2bfa25ccf1e28b8c76ac0d2ad",
+    "output/论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": "8890d1286abc8521748ee5d2efc02f435c4282fab1f1fd186c47163b20f3dd23",
+    "output/论衡LunHeng_不爱吃冻梨_DEMO答辩.pptx": "02c652b0830d4bf0c9d2c9cb417b14371bbae5e8a9f824340e861f3478ccf56e",
+    "output/评委导览.html": "a264161ca2713fb187473a752808a69197d1703f8b497163b2c9102e29a029dc",
+    "assets/ui/counterevidence_detail.png": "da85b52937de30150c6f3fb91ded1e94a568fe6c865fe1b6bbd486c38256cb8a",
+    "assets/ui/demo_completed.png": "c5ae30acde3128ef58f7664fb32cdac507b0fc88d7fbdbc1905819fe2e3f8202",
+    "assets/ui/demo_inherited.png": "942a2a8ca00c9d2d9f488484c03ba7d4b5f231add5308b0e219d0cab6747d6fb",
+    "assets/ui/demo_report.png": "2bf091ea4b6ea2d01594b0ea7b23797adb7d887338e1019163ce1c408d7c5892",
+    "assets/ui/demo_task.png": "068cd6a2dd90c661574f366e1c9f32db46073a071825ab9b725cf1fc587dca40",
+    "assets/ui/demo_unchanged.png": "14f1c40030bd2524fd0818af4f8d9339e59451591e0914590455f4961beb8d18",
+    "assets/ui/panel_review.png": "3b9afbce8b56bd304a36052dc5a086a921fcf65ff0b98ffbef38fcffa002b679",
+    "assets/ui/workbench_reviewed.png": "56d1a9a41c796615bc54156d17f0fd249b57214e97102b5548ca793cc8f754ff",
+    "assets/ui/workbench_revised.png": "f018290ab2ce48282d62af7383ce98cf11c0db8f6e3bcc34ed08b537f507a0f9",
+    "assets/ui/workbench_start.png": "e61c7af069e44ab7b1219ed828575430fc08a1b24c3e269a0168f72673b32157"
+  }
+}

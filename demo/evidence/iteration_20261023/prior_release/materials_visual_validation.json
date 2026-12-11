@@ -1,0 +1,86 @@
+{
+  "checked_at_utc": "2026-10-20T07:18:17.335942+00:00",
+  "status": "passed",
+  "reviewer": "independent assistant subagent material_visual_qa",
+  "review_type": "material visual QA; not scientific peer review",
+  "initial_review": {
+    "slide_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "report_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "final_recheck": {
+    "slide_pages": [
+      4,
+      8,
+      9,
+      10,
+      11
+    ],
+    "report_pages": [
+      1,
+      3,
+      7,
+      8,
+      9
+    ],
+    "original_page_images_used": true
+  },
+  "findings_fixed": [
+    "Slide 08: enlarged native-text evidence excerpt; full UI remains contextual illustration.",
+    "Slide 11: shortened sentences to remove isolated final characters."
+  ],
+  "final_result": "No overflow, overlap, misalignment or new issues. Updated screenshots and 409/97/14 metrics consistent; 14 framework checks explicitly included in 409 backend tests; report video duration 117.8 seconds.",
+  "structural_check": "evidence/release/materials_validation.json",
+  "files": {
+    "output\\论衡LunHeng_不爱吃冻梨_DEMO答辩.pptx": "103220f7ae0f887f13e03dec9add824738b65307bca74fb01a2f7b212a47284b",
+    "output\\论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": "c05619492d952c40962e50b1152e458aad042fea2ace448ac729a5d058088df8",
+    "output\\技术报告.pdf": "0257e4b396484280b583f0241f24b5395c11e0e3128fee859edb82d8ba72de4e",
+    "output\\技术报告.md": "451820430bf989fc5241995720457ff3e5cacef4999b92225a642a6f3757d1c4",
+    "output\\答辩讲稿.md": "4402a80bf52188cd065b16de367b0998cf65da41b02da8ce7e827e5dc252dcd0"
+  },
+  "preview_policy": "Page PNGs are reproducible QA intermediates; final PDF/PPTX and their hashes are retained.",
+  "final_pdf_contact_review": {
+    "reviewer": "independent assistant subagent material_visual_qa",
+    "status": "passed",
+    "input": "7 contacts directly rendered from final PDFs; all 23 pages covered",
+    "manifest": "evidence/release/materials_final_render.json",
+    "manifest_sha256": "ea0df469574baa33e0efc2eb6d7b07938406cff5687884f53787710c01bbc273",
+    "pdf_sources": {
+      "output\\论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": {
+        "sha256": "c05619492d952c40962e50b1152e458aad042fea2ace448ac729a5d058088df8",
+        "pages": 13
+      },
+      "output\\技术报告.pdf": {
+        "sha256": "0257e4b396484280b583f0241f24b5395c11e0e3128fee859edb82d8ba72de4e",
+        "pages": 10
+      }
+    },
+    "hash_checks": "2 PDFs, 23 page PNGs and 7 contact PNGs matched",
+    "confirmed": "final screenshots; enlarged slide08 quote; corrected slide11; 409/97/14 including subset note; 117.8 seconds; no placeholders, overflow or overlap"
+  },
+  "preview_cache_correction": "Earlier montage files were stale draft contacts. Final PDF/PPTX files and their artifact hashes were unchanged. All page PNGs and contacts were regenerated directly from the final PDFs and reviewed again."
+}

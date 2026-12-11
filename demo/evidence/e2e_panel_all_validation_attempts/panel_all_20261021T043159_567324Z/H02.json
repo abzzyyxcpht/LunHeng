@@ -1,0 +1,324 @@
+{
+  "case_id": "H02",
+  "cohort_label": "defect",
+  "cohort_class": "actionable",
+  "cohort_source": "v2",
+  "input_hash": "dee88650dcfde8264905e283cf6ce9e4602856b7202a45230bc8b4bb9ab10d71",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": null,
+    "label_derivation": "none",
+    "derivation_rule": "no mechanical defect class derivable from the phenomenon text",
+    "rationale": "The frozen phenomenon is not one of the three mechanically repairable classes.",
+    "dataset_integrity": null
+  },
+  "r0": {
+    "version": 1,
+    "findings": [],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "当前规则未发现未闭合问题"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [],
+    "open_ids": [],
+    "wallclock_ms": 0.32,
+    "integrity_valid": true,
+    "result_hash": "2951ab5202e0ce24286b5fda7c7bd0ed5209660975f105d4b71bdf7f1434ee1e"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "2951ab5202e0ce24286b5fda7c7bd0ed5209660975f105d4b71bdf7f1434ee1e",
+    "canonical_sha256_second": "2951ab5202e0ce24286b5fda7c7bd0ed5209660975f105d4b71bdf7f1434ee1e",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [],
+    "open_ids": [],
+    "status_of_r0_open_tickets": {},
+    "wallclock_ms": 0.554,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.554,
+      "full_wallclock_ms": 0.595,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      }
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": null,
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.2dcb8ca51b43e2041c2e",
+        "status": "disputed",
+        "paragraph_id": "H02-P2",
+        "anchored_paragraph_ids": [
+          "H02-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "二分类标签的语义与来源未定义",
+        "quote": "数据整理结束后共纳入二十个独立木片样本",
+        "quote_sha256": "259ab31666d349781681288e91fd4cfe9fedb2d12a94d8cc48b7c0692386386d",
+        "quote_length": 19
+      },
+      {
+        "id": "panel.dfe233e0f64995034276",
+        "status": "disputed",
+        "paragraph_id": "H02-P1",
+        "anchored_paragraph_ids": [
+          "H02-P1"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "训练记录不足以复现模型学习过程",
+        "quote": "训练集有七条记录，测试集有十一条记录",
+        "quote_sha256": "40371e9c5db492e48d337b91d757fafc08fa1329e9da0cdea04c84c441e7d513",
+        "quote_length": 18
+      },
+      {
+        "id": "panel.02d9858806402863074e",
+        "status": "disputed",
+        "paragraph_id": "H02-P1",
+        "anchored_paragraph_ids": [
+          "H02-P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "缺少开发阶段与最终测试阶段的隔离协议",
+        "quote": "原始编号被一次性分为训练清单与测试清单",
+        "quote_sha256": "5e2932c62cec82ff592b0119c50a93a44c19f3df01723d2c9a5e80286b590f56",
+        "quote_length": 19
+      },
+      {
+        "id": "panel.fcb817c07be330c0ab82",
+        "status": "disputed",
+        "paragraph_id": "H02-P3",
+        "anchored_paragraph_ids": [
+          "H02-P3"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "reporting",
+          "statistics"
+        ],
+        "title": "没有基线或对照结果可用于判断实验设计的增益来源",
+        "quote": "本文仅展示该合成清单的局部结果",
+        "quote_sha256": "3c48a2fb9e5e1754cbde7371c06e5ac48371609609418f54ecbbb2b6fd2dac76",
+        "quote_length": 15
+      },
+      {
+        "id": "panel.ab07b95acca8d0e894d9",
+        "status": "disputed",
+        "paragraph_id": "H02-P2",
+        "anchored_paragraph_ids": [
+          "H02-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "reporting",
+          "statistics"
+        ],
+        "title": "样本总数“二十个”与上传清单的18个唯一记录冲突",
+        "quote": "数据整理结束后共纳入二十个独立木片样本，本文所有样本均包含在上述训练集或测试集中。",
+        "quote_sha256": "9273380dfc66295fd9291e0a50fb8ad863ad0551152c078c6fa03ff50b3853c5",
+        "quote_length": 41
+      },
+      {
+        "id": "panel.1fb45bddd2a630cde092",
+        "status": "disputed",
+        "paragraph_id": "H02-P3",
+        "anchored_paragraph_ids": [
+          "H02-P3"
+        ],
+        "severity": "low",
+        "supporting_roles": [
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "title": "仅报告小样本准确率点估计，缺少不确定性说明",
+        "quote": "测试预测中七条正确、四条错误，准确率按七除以十一计算并写入报告字段。",
+        "quote_sha256": "7fa922a81bd428249c1b384fa89b7deb7b23c80dbeb7cf4568f3562abd6323b8",
+        "quote_length": 34
+      },
+      {
+        "id": "panel.0499bfa3b2378f10549d",
+        "status": "disputed",
+        "paragraph_id": "H02-P1",
+        "anchored_paragraph_ids": [
+          "H02-P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "训练集与测试集的划分规则未交代",
+        "quote": "原始编号被一次性分为训练清单与测试清单。",
+        "quote_sha256": "639ffe131dc52ad94b2a3d2c8e302e48dfeee255951c399639176cfee06b94fb",
+        "quote_length": 20
+      },
+      {
+        "id": "panel.4d8971b9f87497904e9f",
+        "status": "disputed",
+        "paragraph_id": "H02-P3",
+        "anchored_paragraph_ids": [
+          "H02-P3"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "测试预测缺少可复现的执行协议",
+        "quote": "测试预测中七条正确、四条错误",
+        "quote_sha256": "2fc5823d54cd27e243e3a9540471ec5a628dccae25e6b1793ce3fa1112dcb894",
+        "quote_length": 14
+      }
+    ],
+    "finding_status_counts": {
+      "disputed": 8
+    },
+    "disagreements": 8,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 22975,
+      "output_tokens": 10372,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2531
+    },
+    "total_elapsed_ms": 133780,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "930c1e4d7a95a8ddae61ca4417827ec50933bab4410028ba9781ecc211422e69",
+    "prompt_hash": "b7d5df991ccea426763d56113166b901e6fba8cf3920c0c5ffaf83a3a5cf5094",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 143216.94
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [
+      "H02-P2"
+    ],
+    "detection_outcome": "missed",
+    "panel_finding_count": 8,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 8,
+    "panel_corroborated_count": 0,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

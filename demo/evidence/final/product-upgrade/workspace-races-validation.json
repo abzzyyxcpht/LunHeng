@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "late_review_response_cannot_overwrite_restored_workspace",
+    "missing_or_restarted_job_cannot_block_new_submission",
+    "assistant_response_from_old_workspace_is_discarded",
+    "late_insights_response_cannot_reappear_after_reset",
+    "evidence_paragraph_node_supports_keyboard_activation",
+    "late_startup_reset_cannot_overwrite_explicit_draft_restore"
+  ],
+  "browser_errors": [],
+  "provider_calls": 0
+}

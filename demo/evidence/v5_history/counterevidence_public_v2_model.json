@@ -1,0 +1,414 @@
+{
+  "started_at_utc": "2026-10-19T12:06:03.895040+00:00",
+  "kind": "public-paper-range-extension",
+  "paper": "SciFact EMNLP 2020",
+  "historical_semantic_source": "V4 actual model output on pages1-10/17",
+  "source_audit_sha256": "d207ce2a2ef7792b55ee82b51a568aae8365da6b4bbdc9e3e1d412bff925239e",
+  "pack_hash": "7fa03cd6cf2dadad9bac943867f839b1dbf4b0f73276eb03d958530b10474d8c",
+  "coverage": {
+    "indexed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "search_pages": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "selected_pages": [
+      12,
+      13
+    ],
+    "unselected_pages": [
+      11,
+      14,
+      15,
+      16,
+      17
+    ],
+    "indexed_paragraphs": 17,
+    "indexed_windows": 73,
+    "searched_windows": 21,
+    "selected_snippets": 4,
+    "unique_selected_snippets": 4,
+    "selected_pages_are_partially_read": true
+  },
+  "status": "completed",
+  "expected_expert_verdict": null,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "97b0279427b4b7fb2bdcb8a5bb69f048cb17e9cdd55695c10e15de0656f1f766",
+      "semantic_hash": "9e5ee2ab48e3047af5c58bb4dfd0060965bfe6a7ae3c47f61a28adac85bb66f5",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "9773abd3edff65e85e20e0e1c9715bccc82ef8911cdac59939d884adb5f0e5b7",
+      "full_source_hash": "c2779f444d3ca4e36ed7b887f5ec87ab78856ffab81937d277b79210e71a080b",
+      "source_document_hash": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 10,
+        "total_pages": 17,
+        "reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "omitted_pages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "source_document_hash": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "search_pages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "selected_pages": [
+          12,
+          13
+        ],
+        "unselected_pages": [
+          11,
+          14,
+          15,
+          16,
+          17
+        ],
+        "indexed_paragraphs": 17,
+        "indexed_windows": 73,
+        "searched_windows": 21,
+        "selected_snippets": 4,
+        "unique_selected_snippets": 4,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.01e7188ddc75d1bb4cf6",
+          "title": "将F1分数表述为分类准确率，指标定义不一致",
+          "reason": "Row 3的AbstractLabel+Rationale是micro-F1的端到端评估分数，而前文将该指标定义为precision与recall的micro-F1；F1分数不能直接等同于分类准确率。该句把F1结果解释为classification accuracy，缺少对应准确率指标或推导。",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG7-P1",
+              "quote": "the AbstractLabel+Rationale score in Row 3 implies an end-to-end classification accuracy of roughly 70%, given gold abstracts.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG7-P1",
+                "paragraph_id": "PG7-P1",
+                "content_hash": "1d25027fa62dba24459983610d0277c1a6dc9b8e4efc7da501e6e36970078368",
+                "quote_hash": "2426d4c3e58df32cf448817dd194c3df88e873723fd36a0748b2a6530b2c04d7"
+              }
+            },
+            {
+              "paragraph_id": "PG5-P1",
+              "quote": "Overall performance is measured by the micro-F1 of the precision and recall over the correctly-labeled and correctly-rationalized evidence abstracts.",
+              "role": "context",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG5-P1",
+                "paragraph_id": "PG5-P1",
+                "content_hash": "c2539fa7d06213c07aeb8ecb557a929ec4002cb5b82d68eb49a9c1cb6e8eb7ff",
+                "quote_hash": "17bb09f27becf87323e05c18c306ee527b3e029af39934ade1435c93a6c8ad1a"
+              }
+            },
+            {
+              "paragraph_id": "PG7-P1",
+              "quote": "VERI SCI 3 76.1 63.8 69.42.6 66.5 55.7 60.63.1 87.3 65.3 74.72.8 84.9 63.5 72.72.9",
+              "role": "context",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG7-P1",
+                "paragraph_id": "PG7-P1",
+                "content_hash": "1d25027fa62dba24459983610d0277c1a6dc9b8e4efc7da501e6e36970078368",
+                "quote_hash": "7d553cf76e8c2212175688017a6d05fbf52ef3cfa1ef0986a466786fa71c8df4"
+              }
+            }
+          ],
+          "query": "将F1分数表述为分类准确率，指标定义不一致\nRow 3的AbstractLabel+Rationale是micro-F1的端到端评估分数，而前文将该指标定义为precision与recall的micro-F1；F1分数不能直接等同于分类准确率。该句把F1结果解释为classification accuracy，缺少对应准确率指标或推导。\nthe AbstractLabel+Rationale score in Row 3 implies an end-to-end classification accuracy of roughly 70%, given gold abstracts.\nthe AbstractLabel+Rationale score in Row 3 implies an end-to-end classification accuracy of roughly 70%, given gold abstracts.\nOverall performance is measured by the micro-F1 of the precision and recall over the correctly-labeled and correctly-rationalized evidence abstracts.\nVERI SCI 3 76.1 63.8 69.42.6 66.5 55.7 60.63.1 87.3 65.3 74.72.8 84.9 63.5 72.72.9",
+          "query_tokens": [
+            "42",
+            "55",
+            "60",
+            "63",
+            "65",
+            "66",
+            "69",
+            "70",
+            "72",
+            "74",
+            "76",
+            "84",
+            "87",
+            "abstractlabel",
+            "abstracts",
+            "accuracy",
+            "classification",
+            "correctly",
+            "end",
+            "evidence",
+            "f1",
+            "given",
+            "gold",
+            "implies",
+            "labeled",
+            "measured",
+            "micro",
+            "over",
+            "overall",
+            "performance",
+            "precision",
+            "rationale",
+            "rationalized",
+            "recall",
+            "roughly",
+            "row",
+            "sci",
+            "score",
+            "veri",
+            "一致",
+            "不一",
+            "不能",
+            "为分",
+            "义不",
+            "义为",
+            "于分",
+            "估分",
+            "准确",
+            "分数",
+            "分类",
+            "到端",
+            "前文",
+            "句把",
+            "同于",
+            "定义",
+            "对应",
+            "将该",
+            "少对",
+            "应准",
+            "或推",
+            "指标",
+            "接等",
+            "推导",
+            "数不",
+            "数表",
+            "文将",
+            "果解",
+            "标定",
+            "标或",
+            "率指",
+            "的端",
+            "直接",
+            "确率",
+            "端到",
+            "端评",
+            "等同",
+            "类准",
+            "结果",
+            "缺少",
+            "而前",
+            "能直",
+            "表述",
+            "解释",
+            "评估",
+            "该句",
+            "该指",
+            "述为",
+            "释为"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG13-P1",
+              "page": 13,
+              "start": 0,
+              "end": 1000,
+              "text": "7546\nSentence-level\nSelection-Only Selection+Label Retrieval Model Row P R F1 P R F1\nOracle\nabstract\nOracle rationale 1 100.00.0 80.53.3 89.22.1 89.62.7 72.23.7 79.93.0\nZero-shot 2 42.62.2 45.23.2 43.82.0 36.22.5 38.43.0 37.22.3\nVERI SCI 3 76.22.9 63.93.6 69.42.6 66.53.4 55.73.7 60.63.1\nOpen\nOracle rationale 4 100.00.0 56.64.0 72.23.3 87.63.5 49.53.9 63.23.7\nZero-shot 5 28.72.3 37.63.4 32.52.3 23.82.3 31.13.1 26.92.3\nVERI SCI 6 45.03.0 47.43.8 46.13.0 38.53.0 40.63.6 39.53.0\n(a) Sentence-level results.\nAbstract-level\nLabel-Only Label+Rationale Retrieval Model Row P R F1 P R F1\nOracle\nabstract\nOracle rationale 1 90.12.2 77.52.8 83.32.4 90.12.2 77.52.8 83.32.4\nZero-shot 2 86.92.9 53.63.4 66.33.1 67.93.9 41.93.2 51.83.4\nVERI SCI 3 87.32.6 65.33.2 74.72.8 84.92.8 63.53.2 72.62.9\nOpen\nOracle rationale 4 88.92.7 54.13.5 67.23.2 88.92.7 54.13.5 67.23.2\nZero-shot 5 56.03.9 42.33.4 48.23.3 42.34.0 32.03.2 36.43.3\nVERI SCI 6 47.53.3 47.33.5 47.43.1 46.63.3 46.43.5 46.43.1\n(b) Abstract-level resu",
+              "content_hash": "a772b2e2af2eb6d987b9a4774d6ea1e6fbe85d44a0dcce1215f7fdc1d8d15e1b",
+              "snippet_id": "snippet.f4f910ccf74e6647384d7545",
+              "score": 44.297860398
+            },
+            {
+              "paragraph_id": "PG13-P1",
+              "page": 13,
+              "start": 1800,
+              "end": 2359,
+              "text": "rieval Model Row P R F1 P R F1\nOracle\nabstract\nOracle rationale 1 91.42.2 76.13.0 83.02.5 91.42.2 76.13.0 83.02.5\nZero-shot 2 88.92.8 58.33.7 70.43.2 69.23.9 45.43.5 54.83.5\nVERI SCI 3 91.02.3 67.43.3 77.42.7 85.22.9 63.23.5 72.53.1\nOpen\nOracle rationale 4 91.02.6 53.13.8 67.03.4 91.02.6 53.13.8 67.03.4\nZero-shot 5 52.73.7 41.63.7 46.53.4 43.63.7 34.43.5 38.43.3\nVERI SCI 6 55.43.7 47.53.6 51.03.3 52.63.7 45.13.6 48.53.3\n(b) Abstract-level results Table 7: Dev set results as in Table 4, reporting mean and standard deviation over 10,000 bootstrap samples.",
+              "content_hash": "a772b2e2af2eb6d987b9a4774d6ea1e6fbe85d44a0dcce1215f7fdc1d8d15e1b",
+              "snippet_id": "snippet.6bb4176c29a494e1f01ba0a0",
+              "score": 35.076622028
+            },
+            {
+              "paragraph_id": "PG13-P1",
+              "page": 13,
+              "start": 900,
+              "end": 1900,
+              "text": "0 32.03.2 36.43.3\nVERI SCI 6 47.53.3 47.33.5 47.43.1 46.63.3 46.43.5 46.43.1\n(b) Abstract-level results Table 6: Test set results as in Table 4, reporting mean and standard deviation over 10,000 bootstrap samples. Standard deviations are reported as subscripts. Some means reported here are slightly different from Table 4 due to sampling variability.\nSentence-level\nSelection-Only Selection+Label Retrieval Model Row P R F1 P R F1\nOracle\nabstract\nOracle rationale 1 100.00.0 81.93.2 90.01.9 91.42.5 74.93.6 82.32.9\nZero-shot 2 40.72.1 48.13.4 44.02.1 36.12.5 42.63.4 39.02.5\nVERI SCI 3 79.42.7 59.03.6 67.72.8 71.43.5 53.03.6 60.83.3\nOpen\nOracle rationale 4 100.00.0 58.44.3 73.73.4 90.23.3 52.74.3 66.43.9\nZero-shot 5 28.62.0 38.53.6 32.82.3 24.82.2 33.43.4 28.42.4\nVERI SCI 6 52.53.5 43.83.7 47.73.2 46.93.7 39.23.6 42.63.2\n(a) Sentence-level results.\nAbstract-level\nLabel-Only Label+Rationale Retrieval Model Row P R F1 P R F1\nOracle\nabstract\nOracle rationale 1 91.42.2 76.13.0 83.02.5 91.42.2 76",
+              "content_hash": "a772b2e2af2eb6d987b9a4774d6ea1e6fbe85d44a0dcce1215f7fdc1d8d15e1b",
+              "snippet_id": "snippet.7294d40644641b572e071246",
+              "score": 33.661948896
+            },
+            {
+              "paragraph_id": "PG12-P1",
+              "page": 12,
+              "start": 0,
+              "end": 1000,
+              "text": "7545\nA Model implementation details All models are implemented using the Huggingface Transformers package (Wolf et al., 2019). A.1 Parameters for the final V ERI SCI system For the ABSTRACT RETRIEVAL module, VERI SCI retrieves the topk = 3 documents ranked by TF- IDF similarity using unigram + bigram features. These parameters are tuned on the SCIFACT devel-\nopment set.\nWhen making predictions using the RATIO- NALE SELECTION module described in §5, we find that the usual decision rule of predicting ˆzi = 1 when ˜zi≥ 0.5 works well for models trained on SCIFACT. However, for models trained on FEVER and UKP Snopes, we achieve better performance by tuning the classification threshold t, such that ˆzi = 1 when ˜zi ≥ t, on the SCIFACT dev set. The best threshold was t = 0.025 when training on FEVER , and t = 0.75 when training on UKP\nSnopes.\nA.2 Training the R ATIONALE SELECTION\nmodule\nWe experiment with various learning rates when training SCIBERT, BioMedRoBERTa, RoBERTa-base, and RoBERTa-",
+              "content_hash": "b58bea8e757b92d26b6a83c6bdd9383c77c660cda105405a0ac66ee5f31268dd",
+              "snippet_id": "snippet.c9fb4c553b064f22fb471a0c",
+              "score": 7.661356803
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [
+        {
+          "candidate_id": "semantic.49a88507489d93155f3b",
+          "reason": "basis_not_material_gap"
+        }
+      ],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "7fa03cd6cf2dadad9bac943867f839b1dbf4b0f73276eb03d958530b10474d8c"
+    },
+    "pack_hash": "7fa03cd6cf2dadad9bac943867f839b1dbf4b0f73276eb03d958530b10474d8c",
+    "input_hash": "97b0279427b4b7fb2bdcb8a5bb69f048cb17e9cdd55695c10e15de0656f1f766",
+    "semantic_hash": "9e5ee2ab48e3047af5c58bb4dfd0060965bfe6a7ae3c47f61a28adac85bb66f5",
+    "full_source_hash": "c2779f444d3ca4e36ed7b887f5ec87ab78856ffab81937d277b79210e71a080b",
+    "decisions": [
+      {
+        "candidate_id": "semantic.01e7188ddc75d1bb4cf6",
+        "assessment": {
+          "answer_status": "partial",
+          "study_match": "same",
+          "consistency": "consistent",
+          "source_kind": "study_report"
+        },
+        "reason": "范围外片段明确把该表的指标列为P、R和F1，并给出Row 3的Abstract-level Label+Rationale F1为72.6；这能确认该数值属于F1，而非直接报告classification accuracy。但片段没有给出将F1换算为约70%分类准确率的定义、推导或对应准确率，因此只部分回应原缺失意见。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.f4f910ccf74e6647384d7545",
+            "quote": "Abstract-level\nLabel-Only Label+Rationale Retrieval Model Row P R F1 P R F1\nOracle\nabstract\nOracle rationale 1 90.12.2 77.52.8 83.32.4 90.12.2 77.52.8 83.32.4\nZero-shot 2 86.92.9 53.63.4 66.33.1 67.93.9 41.93.2 51.83.4\nVERI SCI 3 87.32.6 65.33.2 74.72.8 84.92.8 63.53.2 72.62.9",
+            "paragraph_id": "PG13-P1",
+            "page": 13,
+            "start": 508,
+            "end": 785,
+            "content_hash": "a772b2e2af2eb6d987b9a4774d6ea1e6fbe85d44a0dcce1215f7fdc1d8d15e1b"
+          },
+          {
+            "snippet_id": "snippet.6bb4176c29a494e1f01ba0a0",
+            "quote": "Table 7: Dev set results as in Table 4, reporting mean and standard deviation over 10,000 bootstrap samples.",
+            "paragraph_id": "PG13-P1",
+            "page": 13,
+            "start": 2251,
+            "end": 2359,
+            "content_hash": "a772b2e2af2eb6d987b9a4774d6ea1e6fbe85d44a0dcce1215f7fdc1d8d15e1b"
+          }
+        ],
+        "verdict": "insufficient"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 3976,
+      "output_tokens": 622,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 188
+    },
+    "elapsed_ms": 10817,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253ab28d5a8eb2e05c98d4eb922202",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.01e7188ddc75d1bb4cf6\",\"assessment\":{\"answer_status\":\"partial\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段明确把该表的指标列为P、R和F1，并给出Row 3的Abstract-level Label+Rationale F1为72.6；这能确认该数值属于F1，而非直接报告classification accuracy。但片段没有给出将F1换算为约70%分类准确率的定义、推导或对应准确率，因此只部分回应原缺失意见。\",\"evidence\":[{\"snippet_id\":\"snippet.f4f910ccf74e6647384d7545\",\"quote\":\"Abstract-level\\nLabel-Only Label+Rationale Retrieval Model Row P R F1 P R F1\\nOracle\\nabstract\\nOracle rationale 1 90.12.2 77.52.8 83.32.4 90.12.2 77.52.8 83.32.4\\nZero-shot 2 86.92.9 53.63.4 66.33.1 67.93.9 41.93.2 51.83.4\\nVERI SCI 3 87.32.6 65.33.2 74.72.8 84.92.8 63.53.2 72.62.9\"},{\"snippet_id\":\"snippet.6bb4176c29a494e1f01ba0a0\",\"quote\":\"Table 7: Dev set results as in Table 4, reporting mean and standard deviation over 10,000 bootstrap samples.\"}]}]}",
+    "model_output_sha256": "bb180ab25c50cbe1961f508729167adbf8ab05dc53ccce7c068671364a478499",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "86fed3057b14429c9787e3d3d525afde80a5e8c8f46706dfbbd4f80b2f3b490d",
+    "input_characters": 9957,
+    "result_hash": "0c7828ef13a060f2f7206de43b79a1573ad7e7b7506e6d246411ec7d3238e56b",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "35e4adc55924c75f2d710cc4b1a94590bfc61fb2432dfcf82581f228792856c5"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "4abd14a49b7f6894b2329b34cde540d0ae5b9f23d27d33a2598568c623f36821",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "completed_at_utc": "2026-10-19T12:06:19.267532+00:00"
+}

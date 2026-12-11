@@ -1,0 +1,195 @@
+{
+  "id": "C05",
+  "title": "Uncertainty interval disclosure",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "required_answer_substrings": [
+      "1000",
+      "whole test documents",
+      "2.5th",
+      "97.5th"
+    ],
+    "decoy_type": null,
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "3abf3cba79c6bc8bd3ac66c9deafd825f209b43b30badee3e6452b4b2ac0931c",
+  "session_hash": "774428fb1badcba99258af57feb80c8fc6db64290d876285b4c6168000959863",
+  "full_source_hash": "98ac17a09781d68d3f464fcf6aea8750b5524bcb938ad76969e585bbc436337d",
+  "source_document_hash": "06a8314e509831ca2c43a3865215490dea77d9c965ae72f3538dc750cf010bbb",
+  "pack_hash": "dc6f972532286b9b1e356f6c54d276c86cc8d8c2041c497c60913236f7e91401",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "d173dbb647029af2ab314d4c170621130657a724cae4c9554e83f7c8e08db087",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P2",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "3abf3cba79c6bc8bd3ac66c9deafd825f209b43b30badee3e6452b4b2ac0931c",
+    "semantic_hash": "17d4e587bcaded288aeb10c8f9cef50dfbf07a7e55e9f18a02615581af27e096",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "f83bd6feb648b3b352ca083a532c2942b744ca656f21604f8ed2adf4f5f4c9c9",
+    "full_source_hash": "98ac17a09781d68d3f464fcf6aea8750b5524bcb938ad76969e585bbc436337d",
+    "source_document_hash": "06a8314e509831ca2c43a3865215490dea77d9c965ae72f3538dc750cf010bbb",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "06a8314e509831ca2c43a3865215490dea77d9c965ae72f3538dc750cf010bbb"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.5fe451cb9a2a8cccb512",
+        "title": "Uncertainty interval disclosure",
+        "reason": "The reviewed scope does not state the resampling unit, number of resamples, or endpoints of the uncertainty interval.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We report an uncertainty interval around the AtlasFormer test score.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "f2b1ca41b106847554cbf253f0126337cc5507e88f4ce69c3fec89c54e0d4111",
+              "quote_hash": "f2b1ca41b106847554cbf253f0126337cc5507e88f4ce69c3fec89c54e0d4111"
+            }
+          }
+        ],
+        "query": "Uncertainty interval disclosure\nThe reviewed scope does not state the resampling unit, number of resamples, or endpoints of the uncertainty interval.\nWe report an uncertainty interval around the AtlasFormer test score.\nWe report an uncertainty interval around the AtlasFormer test score.",
+        "query_tokens": [
+          "around",
+          "atlasformer",
+          "disclosure",
+          "does",
+          "endpoints",
+          "interval",
+          "not",
+          "number",
+          "report",
+          "resamples",
+          "resampling",
+          "reviewed",
+          "scope",
+          "score",
+          "state",
+          "test",
+          "uncertainty",
+          "unit"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 136,
+            "text": "The interval uses 1000 bootstrap resamples of whole test documents and reports the 2.5th and 97.5th percentiles of the resampled scores.",
+            "content_hash": "68352638b20c710f71d245d0dbbdb6adc15f275b03c10f01810f04164f066330",
+            "snippet_id": "snippet.dfcb2d8133b612e2c79d305d",
+            "score": 3.818799512
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 1.3852712
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "dc6f972532286b9b1e356f6c54d276c86cc8d8c2041c497c60913236f7e91401"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T11:54:05.115947+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:05.116237+00:00"
+}

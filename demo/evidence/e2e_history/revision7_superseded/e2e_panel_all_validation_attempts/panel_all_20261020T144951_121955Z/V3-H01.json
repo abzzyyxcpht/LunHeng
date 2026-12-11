@@ -1,0 +1,322 @@
+{
+  "case_id": "V3-H01",
+  "cohort_label": "explicit_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "v3",
+  "input_hash": "05aa5ac9b42d8b2d838b79825c3f965f18e6bfbffc40bd0af387b9833483ab23",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "statistics.accuracy",
+    "label_derivation": "phenomenon_rule",
+    "derivation_rule": "phenomenon keyword rule statistics.accuracy",
+    "rationale": "The frozen phenomenon text names the defect class.",
+    "dataset_integrity": null
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "experiment.reported_accuracy",
+          "experiment.test_rows"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "confirmed",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "wallclock_ms": 0.397,
+    "integrity_valid": true,
+    "result_hash": "3fef9e0205e26082d403f4d0dad3b858fc48140ba9fc8a4449813bb7a34e485c"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "3fef9e0205e26082d403f4d0dad3b858fc48140ba9fc8a4449813bb7a34e485c",
+    "canonical_sha256_second": "3fef9e0205e26082d403f4d0dad3b858fc48140ba9fc8a4449813bb7a34e485c",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "experiment.reported_accuracy",
+          "experiment.test_rows"
+        ]
+      }
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "status_of_r0_open_tickets": {
+      "statistics.accuracy": "confirmed"
+    },
+    "wallclock_ms": 0.739,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.739,
+      "full_wallclock_ms": 0.601,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "statistics.accuracy: reported_accuracy := correct/total (no declared precision)",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "statistics.accuracy",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "statistics"
+      ],
+      "closed_ids": [
+        "statistics.accuracy"
+      ],
+      "findings": [
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "resolved",
+          "paragraph_refs": [
+            "P3"
+          ],
+          "all_refs": [
+            "P3",
+            "experiment.reported_accuracy",
+            "experiment.test_rows"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.592
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.316
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 0.592,
+      "full_wallclock_ms": 0.316,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "statistics.accuracy"
+      ]
+    }
+  },
+  "panel": {
+    "status": "partial",
+    "findings": [
+      {
+        "id": "panel.4226b7726ee85f19e079",
+        "status": "corroborated",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "稿件正确样本数与上传测试记录不一致",
+        "quote": "Direct comparison of the twelve listed label pairs yields ten correct predictions, so the ledger accuracy is 83.33333333 percent. The reported_accuracy field gives that same result.",
+        "quote_sha256": "66b2d35b420bcbc0481621654788d8bec42f3ee54b710c7b4ca0484bec356b8d",
+        "quote_length": 181
+      },
+      {
+        "id": "panel.d71cdb747afe9f5b8f19",
+        "status": "corroborated",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "有限评估表中的正确数与报告准确率不一致",
+        "quote": "Direct comparison of the twelve listed label pairs yields ten correct predictions, so the ledger accuracy is 83.33333333 percent.",
+        "quote_sha256": "b01b1fc46defec50d22c6d9e370609e4a649c4ca665b20904abe7ee1e1357288",
+        "quote_length": 129
+      }
+    ],
+    "finding_status_counts": {
+      "corroborated": 2
+    },
+    "disagreements": 0,
+    "rejected": 0,
+    "role_failures": [
+      {
+        "role": "domain_scope",
+        "round": "cross_examination",
+        "code": "invalid_schema",
+        "original_code": "invalid_schema",
+        "repair_code": "repair_invalid",
+        "repair_attempted": true,
+        "repair_succeeded": false,
+        "repair_prompt_hash": "c5dc1ccdc1c8dda988768e92d1009c2e4f58d00666d05e98212cc03d53c04531",
+        "rejected_output_text": "{\"responses\":[{\"ref\":\"R1\",\"verdict\":\"agree\",\"reason\":\"认同其指出的证据冲突，但仅限于主张是否获得当前有限表格支持，不据此判断实验协议本身。P3原文为“Direct comparison of the twelve listed label pairs yields ten correct predictions, so the ledger accuracy is 83.33333333 percent. The reported_accuracy field gives that same result.”；确定性事实accuracy与accuracy.reported_comparison显示该段报告值不兼容，因此正文对有限评估表的陈述目前缺少一致材料支撑。\"},{\"ref\":\"R2\",\"verdict\":\"agree\",\"reason\":\"认同该意见对报告与上传记录不相容这一点的判断，但不延伸到统计显著性或科学结论真伪。P3称“the ledger accuracy is 83.33333333 percent”，而事实accuracy及accuracy.reported_comparison标明当前记录对应的准确率与该陈述不相容，故应先统一报告范围与证据。\"},{\"ref\":\"R3\",\"verdict\":\"extend\",\"reason\":\"我认同其发现P3存在有限表格支持不足，但该意见应限定为当前上传材料内部的冲突，不能据此断言数据真实、实验不存在或结果在领域意义上错误。P3的相关陈述是“Direct comparison of the twelve listed label pairs yields ten correct predictions, so the ledger accuracy is 83.33333333 percent.”；事实accuracy与accuracy.reported_comparison仅支持“当前报告无法与所列记录相容”，不支持更广泛的真伪结论。\"},{\"ref\":\"R4\",\"verdict\":\"extend\",\"reason\":\"其关于P3所称结果与当前记录不一致的方向可以成立，但“读者无法复现”主要涉及复现性和报告实现，超出本角色对主张范围与证据覆盖的审查范围。P3声称“The reported_accuracy field gives that same result.”，而事实accuracy.reported_comparison显示该字段与当前计算结果不相容；因此只能要求澄清当前有限表与报告字段的对应关系，不能据此推断更广泛的实验结论。\"}],\"self_defense\":[{\"ref\":\"R3\",\"reason\":\"我仍坚持该意见，但收窄其含义：依据P3“the ledger accuracy is 83.33333333 percent”及当前记录，相关确定性事实accuracy和accuracy.reported_compatibility表明该有限表陈述与上传材料不相容，因此其主张范围在现有证据下没有得到一致支持。此判断仅针对当前材料能否支持该段陈述，不判断数据真实性、结果科学真伪或实验协议细节。\"}],\"limitations\":[\"本轮仅依据上传记录与确定性事实审查，未验证外部数据、原始实验记录或未提供的全文材料。\",\"对准确率等数值的冲突只判断其是否影响主张与证据的匹配，不承担精确复算、统计检验或科学结论最终裁定。\"]}",
+        "rejected_output_sha256": "89a6613a1299852e57a1a5803c55a344bc1a00bdd8dd153fffe93b12b53a0931"
+      }
+    ],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 10
+    },
+    "usage": {
+      "input_tokens": 16687,
+      "output_tokens": 6265,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 8821
+    },
+    "total_elapsed_ms": 91703,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "af2d097f2382768f974b5e1a8b56537d519060c8f7b8e746af510d723cd7bea2",
+    "prompt_hash": "b1920b50d6587b548709f1480a49bf4469b9c7d35d0ab10128d32131d2bc6992",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels",
+      "single-repair-after-schema-failure",
+      "repair-prompt-hash-bound"
+    ],
+    "error": null,
+    "wallclock_ms": 104384.824
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "localised_primary": true,
+    "localised_paragraph_kind": true,
+    "localised_any_acceptable_set": true,
+    "expected_primary_paragraph_ids": [
+      "P3"
+    ],
+    "detection_outcome": "detected",
+    "panel_finding_count": 2,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 0,
+    "panel_corroborated_count": 2,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 2,
+    "panel_rule_same_paragraph": true,
+    "panel_status": "partial",
+    "panel_error": null
+  }
+}

@@ -1,0 +1,1432 @@
+{
+  "format": "lunheng.audit.v5",
+  "project": "论衡 LunHeng",
+  "team": "不爱吃冻梨",
+  "scope": "规则审计；CLI 只运行确定性规则；哈希仅证明记录内部一致，不是第三方存证",
+  "reviews": [
+    {
+      "schema_version": "1.1",
+      "version": 1,
+      "input_hash": "7ca0e35994e856260ff1afa744d534044dfe7037809b0350c264e66da8c0ede5",
+      "input_snapshot": {
+        "manuscript": {
+          "title": "XNet: Lightweight Attention for Small-Image Classification",
+          "claim_scope": "unspecified",
+          "paragraphs": [
+            {
+              "id": "PG1-H1",
+              "text": "Abstract",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 15,
+                "line_end": 15,
+                "paragraph": 1
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "PG1-P1",
+              "text": "We present XNet, a lightweight attention block for small-image classification. On CIFAR-10, XNet reaches 92.4% test accuracy, improving over a ResNet-50 baseline while using fewer parameters.",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 15,
+                "line_end": 18,
+                "paragraph": 1
+              }
+            },
+            {
+              "id": "PG1-H2",
+              "text": "Introduction",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 22,
+                "line_end": 22,
+                "paragraph": 2
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "PG1-P2",
+              "text": "Small-image benchmarks remain a common testbed for attention designs [he2016deep, dosovitskiy2021image]. This paper asks whether a single attention block suffices.",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 22,
+                "line_end": 25,
+                "paragraph": 2
+              }
+            },
+            {
+              "id": "PG1-H3",
+              "text": "Experimental Setup",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 27,
+                "line_end": 27,
+                "paragraph": 3
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "PG1-P3",
+              "text": "We use the standard CIFAR-10 data. The test set contains 10,000 images. We split the remaining images into training and validation sets as listed in Table 1.",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 27,
+                "line_end": 31,
+                "paragraph": 3
+              }
+            },
+            {
+              "id": "PG1-T1",
+              "kind": "table",
+              "text": "表 1　Dataset statistics (number of images).\nDataset | Train | Val | Test | Total\nCIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000",
+              "page": 1,
+              "table": {
+                "number": "1",
+                "caption": "Dataset statistics (number of images).",
+                "label": "tab:data",
+                "header_rows": 1,
+                "label_columns": 1,
+                "cells": [
+                  [
+                    [
+                      43,
+                      50
+                    ],
+                    [
+                      53,
+                      58
+                    ],
+                    [
+                      61,
+                      64
+                    ],
+                    [
+                      67,
+                      71
+                    ],
+                    [
+                      74,
+                      79
+                    ]
+                  ],
+                  [
+                    [
+                      80,
+                      88
+                    ],
+                    [
+                      91,
+                      97
+                    ],
+                    [
+                      100,
+                      105
+                    ],
+                    [
+                      108,
+                      113
+                    ],
+                    [
+                      116,
+                      122
+                    ]
+                  ]
+                ]
+              },
+              "locator": {
+                "kind": "tex-table",
+                "page": 1,
+                "line_start": 33,
+                "line_end": 44,
+                "table": 1
+              }
+            },
+            {
+              "id": "PG1-H4",
+              "text": "Results",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 46,
+                "line_end": 46,
+                "paragraph": 4
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "PG1-P4",
+              "text": "Table 2 reports accuracy on CIFAR-10. ResNet-50 reaches 89.0% test accuracy in our runs, consistent with prior reports.",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 46,
+                "line_end": 48,
+                "paragraph": 4
+              }
+            },
+            {
+              "id": "PG1-T2",
+              "kind": "table",
+              "text": "表 2　Accuracy (%) on CIFAR-10. Best results in bold.\nMethod | Accuracy\n | Val | Test\nResNet-50 | 90.1 | 89.0\nMobileNetV2 | 88.7 | 87.9\nXNet (ours) | 92.3 | 91.4",
+              "page": 1,
+              "table": {
+                "number": "2",
+                "caption": "Accuracy (%) on CIFAR-10. Best results in bold.",
+                "label": "tab:main",
+                "header_rows": 2,
+                "label_columns": 1,
+                "cells": [
+                  [
+                    [
+                      52,
+                      58
+                    ],
+                    [
+                      61,
+                      69
+                    ],
+                    [
+                      61,
+                      69
+                    ]
+                  ],
+                  [
+                    [
+                      52,
+                      58
+                    ],
+                    [
+                      73,
+                      76
+                    ],
+                    [
+                      79,
+                      83
+                    ]
+                  ],
+                  [
+                    [
+                      84,
+                      93
+                    ],
+                    [
+                      96,
+                      100
+                    ],
+                    [
+                      103,
+                      107
+                    ]
+                  ],
+                  [
+                    [
+                      108,
+                      119
+                    ],
+                    [
+                      122,
+                      126
+                    ],
+                    [
+                      129,
+                      133
+                    ]
+                  ],
+                  [
+                    [
+                      134,
+                      145
+                    ],
+                    [
+                      148,
+                      152
+                    ],
+                    [
+                      155,
+                      159
+                    ]
+                  ]
+                ]
+              },
+              "locator": {
+                "kind": "tex-table",
+                "page": 1,
+                "line_start": 50,
+                "line_end": 65,
+                "table": 2
+              }
+            },
+            {
+              "id": "PG1-P5",
+              "text": "The improvement of XNet over ResNet-50 is statistically significant (paired t-test, p = 0.08; significance level p < 0.05).",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 67,
+                "line_end": 68,
+                "paragraph": 5
+              }
+            },
+            {
+              "id": "PG1-P6",
+              "text": "［公式］",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 70,
+                "line_end": 72,
+                "paragraph": 6
+              }
+            },
+            {
+              "id": "PG1-H5",
+              "text": "Conclusion",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 74,
+                "line_end": 74,
+                "paragraph": 5
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "PG1-P7",
+              "text": "XNet is a simple drop-in block. Code will be released.",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 74,
+                "line_end": 75,
+                "paragraph": 7
+              }
+            },
+            {
+              "id": "PG1-H6",
+              "text": "References",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 77,
+                "line_end": 77,
+                "paragraph": 6
+              },
+              "kind": "heading",
+              "level": 1
+            },
+            {
+              "id": "PG1-B1",
+              "text": "K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. CVPR, 2016. doi:10.1109/CVPR.2016.90",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 78,
+                "line_end": 78,
+                "paragraph": 1
+              },
+              "kind": "reference"
+            },
+            {
+              "id": "PG1-B2",
+              "text": "A. Dosovitskiy et al. An image is worth 16x16 words. ICLR, 2021.",
+              "page": 1,
+              "locator": {
+                "kind": "tex-lines",
+                "page": 1,
+                "line_start": 79,
+                "line_end": 79,
+                "paragraph": 2
+              },
+              "kind": "reference"
+            }
+          ]
+        },
+        "experiment": {},
+        "references": [
+          {
+            "id": "R1",
+            "doi": "10.1109/cvpr.2016.90",
+            "paragraph_id": "PG1-B1"
+          }
+        ]
+      },
+      "mode": "offline-rules",
+      "roles": [
+        {
+          "id": "data",
+          "name": "数据完整性审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "data.leakage",
+              "role": "data",
+              "status": "unverified",
+              "severity": "high",
+              "title": "拆分证据不足，尚不能验证独立性",
+              "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.train_ids",
+                  "label": "训练集清单"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "重叠样本 id",
+                  "value": []
+                },
+                {
+                  "label": "训练条数",
+                  "value": 0
+                },
+                {
+                  "label": "测试条数",
+                  "value": 0
+                }
+              ],
+              "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+            }
+          ],
+          "checks": {
+            "data.leakage": "unverified"
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "统计复核员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "unverified",
+              "severity": "high",
+              "title": "缺少逐行预测或报告值，无法复算",
+              "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.reported_accuracy",
+                  "label": "表 1 报告准确率"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "报告准确率",
+                  "value": null
+                },
+                {
+                  "label": "复算准确率",
+                  "value": null
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+            }
+          ],
+          "checks": {
+            "statistics.accuracy": "unverified"
+          }
+        },
+        {
+          "id": "scope",
+          "name": "主张边界审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "scope.generalization",
+              "role": "scope",
+              "status": "unverified",
+              "severity": "medium",
+              "title": "外推边界需要人工与外部证据核验",
+              "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.sites",
+                  "label": "样本来源站点"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "主张范围",
+                  "value": "unspecified"
+                },
+                {
+                  "label": "来源站点",
+                  "value": []
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+            }
+          ],
+          "checks": {
+            "scope.generalization": "unverified"
+          }
+        },
+        {
+          "id": "references",
+          "name": "引文证据审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "references.R1",
+              "role": "references",
+              "status": "unverified",
+              "severity": "medium",
+              "title": "引文支持关系尚待全文核验",
+              "detail": "当前仅有引文元数据，未访问全文，不能判定其支持或反驳稿件主张。",
+              "anchors": [
+                {
+                  "kind": "paragraph",
+                  "ref": "PG1-B1",
+                  "label": "稿件 §PG1-B1"
+                },
+                {
+                  "kind": "reference",
+                  "ref": "R1",
+                  "label": "R1"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "标题",
+                  "value": ""
+                },
+                {
+                  "label": "DOI（作者提供，未解析）",
+                  "value": "10.1109/cvpr.2016.90"
+                },
+                {
+                  "label": "证据层级",
+                  "value": "metadata-only"
+                },
+                {
+                  "label": "主张/摘录内容哈希",
+                  "value": "831c87a2d96d08280ce2ebcd99e6c2ddb3b9a0e2b1dd6d753f649a0986011599"
+                }
+              ],
+              "action": "提交可合法访问的原文、页码和对应主张；未命中不等于伪造，全文不可得不等于不支持。"
+            }
+          ],
+          "checks": {
+            "references.R1": "unverified"
+          }
+        },
+        {
+          "id": "ledger",
+          "name": "数值一致性审查员",
+          "method": "deterministic-claim-ledger",
+          "findings": [
+            {
+              "id": "ledger.significance.PG1-P5",
+              "role": "ledger",
+              "status": "confirmed",
+              "severity": "high",
+              "title": "显著性结论与给定的 p 值、阈值不相容",
+              "detail": "阈值写作 p < 0.05，§PG1-P5 第 1 句给出 p = 0.08，同句称结果显著。按所给阈值，这个 p 值应当判为不显著；程序只核对这三个数与结论的方向，不重新计算 p 值，也不评价阈值的选择。",
+              "anchors": [
+                {
+                  "kind": "span",
+                  "ref": "PG1-P5",
+                  "paragraph_id": "PG1-P5",
+                  "label": "稿件 §PG1-P5 第 1 句 · “0.08”",
+                  "start": 88,
+                  "end": 92,
+                  "quote": "0.08",
+                  "context_start": 0,
+                  "context_end": 93,
+                  "context_quote": "The improvement of XNet over ResNet-50 is statistically significant (paired t-test, p = 0.08;"
+                },
+                {
+                  "kind": "span",
+                  "ref": "PG1-P5",
+                  "paragraph_id": "PG1-P5",
+                  "label": "稿件 §PG1-P5 第 2 句 · “0.05”",
+                  "start": 117,
+                  "end": 121,
+                  "quote": "0.05",
+                  "context_start": 93,
+                  "context_end": 123,
+                  "context_quote": " significance level p < 0.05)."
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "p 值 位置",
+                  "value": "§PG1-P5 第 1 句"
+                },
+                {
+                  "label": "p 值 原文",
+                  "value": "… ResNet-50 is statistically significant (paired t-test, p = 0.08;"
+                },
+                {
+                  "label": "p 值 数值",
+                  "value": "0.08"
+                },
+                {
+                  "label": "阈值 位置",
+                  "value": "§PG1-P5 第 2 句"
+                },
+                {
+                  "label": "阈值 原文",
+                  "value": " significance level p < 0.05)."
+                },
+                {
+                  "label": "阈值 数值",
+                  "value": "0.05"
+                }
+              ],
+              "action": "核对 p 值、阈值与结论三者，改正写错的一处；若阈值有多个，请在结论旁写明所用阈值。"
+            },
+            {
+              "id": "ledger.table_conflict.sample.test.cifar-10",
+              "role": "ledger",
+              "status": "confirmed",
+              "severity": "high",
+              "title": "正文与表格报告的同一数值对不上",
+              "detail": "“CIFAR-10”测试集的样本量在表 1「CIFAR-10」行「Test」列写作 9000，在§PG1-P3 第 2 句写作 10000；按两处各自的打印精度，取值区间不相交。程序只比较指向同一方法或数据集、同一指标、同一划分的数值，不判断哪一处正确。",
+              "anchors": [
+                {
+                  "kind": "span",
+                  "ref": "PG1-T1",
+                  "paragraph_id": "PG1-T1",
+                  "label": "表 1 · CIFAR-10 · Test · “9,000”",
+                  "start": 108,
+                  "end": 113,
+                  "quote": "9,000",
+                  "context_start": 80,
+                  "context_end": 122,
+                  "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+                },
+                {
+                  "kind": "span",
+                  "ref": "PG1-P3",
+                  "paragraph_id": "PG1-P3",
+                  "label": "稿件 §PG1-P3 第 2 句 · “10,000”",
+                  "start": 57,
+                  "end": 63,
+                  "quote": "10,000",
+                  "context_start": 34,
+                  "context_end": 71,
+                  "context_quote": " The test set contains 10,000 images."
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "表格 位置",
+                  "value": "表 1「CIFAR-10」行「Test」列"
+                },
+                {
+                  "label": "表格 原文",
+                  "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Test）"
+                },
+                {
+                  "label": "表格 数值",
+                  "value": "9000"
+                },
+                {
+                  "label": "正文 位置",
+                  "value": "§PG1-P3 第 2 句"
+                },
+                {
+                  "label": "正文 原文",
+                  "value": " The test set contains 10,000 images."
+                },
+                {
+                  "label": "正文 数值",
+                  "value": "10000"
+                }
+              ],
+              "action": "核对表格与正文（或两张表）的数值和实验记录，统一报告值；若两处指不同设置、数据集或子集，请在表题或正文写明。"
+            },
+            {
+              "id": "ledger.table_conflict.accuracy.test.xnet",
+              "role": "ledger",
+              "status": "confirmed",
+              "severity": "high",
+              "title": "正文与表格报告的同一数值对不上",
+              "detail": "“XNet (ours)”测试集的准确率在表 2「XNet (ours)」行「Accuracy Test」列写作 91.4%，在§PG1-P1 第 2 句写作 92.4%；按两处各自的打印精度，取值区间不相交。程序只比较指向同一方法或数据集、同一指标、同一划分的数值，不判断哪一处正确。",
+              "anchors": [
+                {
+                  "kind": "span",
+                  "ref": "PG1-T2",
+                  "paragraph_id": "PG1-T2",
+                  "label": "表 2 · XNet (ours) · Accuracy Test · “91.4”",
+                  "start": 155,
+                  "end": 159,
+                  "quote": "91.4",
+                  "context_start": 134,
+                  "context_end": 159,
+                  "context_quote": "XNet (ours) | 92.3 | 91.4"
+                },
+                {
+                  "kind": "span",
+                  "ref": "PG1-P1",
+                  "paragraph_id": "PG1-P1",
+                  "label": "稿件 §PG1-P1 第 2 句 · “92.4”",
+                  "start": 105,
+                  "end": 109,
+                  "quote": "92.4",
+                  "context_start": 78,
+                  "context_end": 191,
+                  "context_quote": " On CIFAR-10, XNet reaches 92.4% test accuracy, improving over a ResNet-50 baseline while using fewer parameters."
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "表格 位置",
+                  "value": "表 2「XNet (ours)」行「Accuracy Test」列"
+                },
+                {
+                  "label": "表格 原文",
+                  "value": "XNet (ours) | 92.3 | 91.4（列头：Accuracy Test；单位取自表题）"
+                },
+                {
+                  "label": "表格 数值",
+                  "value": "91.4%"
+                },
+                {
+                  "label": "正文 位置",
+                  "value": "§PG1-P1 第 2 句"
+                },
+                {
+                  "label": "正文 原文",
+                  "value": " On CIFAR-10, XNet reaches 92.4% test accuracy, improving over a ResNet-50 baseline while u…"
+                },
+                {
+                  "label": "正文 数值",
+                  "value": "92.4%"
+                }
+              ],
+              "action": "核对表格与正文（或两张表）的数值和实验记录，统一报告值；若两处指不同设置、数据集或子集，请在表题或正文写明。"
+            },
+            {
+              "id": "ledger.table_partition.t1.cifar-10",
+              "role": "ledger",
+              "status": "confirmed",
+              "severity": "high",
+              "title": "表内各划分样本量之和与合计不一致",
+              "detail": "表 1「CIFAR-10」中训练集 45000、验证集 5000、测试集 9000，合计 59000；同表的合计写作 60000。这些划分与合计印在同一行（列），按表格结构应构成全部样本。",
+              "anchors": [
+                {
+                  "kind": "span",
+                  "ref": "PG1-T1",
+                  "paragraph_id": "PG1-T1",
+                  "label": "表 1 · CIFAR-10 · Total · “60,000”",
+                  "start": 116,
+                  "end": 122,
+                  "quote": "60,000",
+                  "context_start": 80,
+                  "context_end": 122,
+                  "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+                },
+                {
+                  "kind": "span",
+                  "ref": "PG1-T1",
+                  "paragraph_id": "PG1-T1",
+                  "label": "表 1 · CIFAR-10 · Train · “45,000”",
+                  "start": 91,
+                  "end": 97,
+                  "quote": "45,000",
+                  "context_start": 80,
+                  "context_end": 122,
+                  "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+                },
+                {
+                  "kind": "span",
+                  "ref": "PG1-T1",
+                  "paragraph_id": "PG1-T1",
+                  "label": "表 1 · CIFAR-10 · Val · “5,000”",
+                  "start": 100,
+                  "end": 105,
+                  "quote": "5,000",
+                  "context_start": 80,
+                  "context_end": 122,
+                  "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+                },
+                {
+                  "kind": "span",
+                  "ref": "PG1-T1",
+                  "paragraph_id": "PG1-T1",
+                  "label": "表 1 · CIFAR-10 · Test · “9,000”",
+                  "start": 108,
+                  "end": 113,
+                  "quote": "9,000",
+                  "context_start": 80,
+                  "context_end": 122,
+                  "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "合计 位置",
+                  "value": "表 1「CIFAR-10」行「Total」列"
+                },
+                {
+                  "label": "合计 原文",
+                  "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Total）"
+                },
+                {
+                  "label": "合计 数值",
+                  "value": "60000"
+                },
+                {
+                  "label": "训练集 位置",
+                  "value": "表 1「CIFAR-10」行「Train」列"
+                },
+                {
+                  "label": "训练集 原文",
+                  "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Train）"
+                },
+                {
+                  "label": "训练集 数值",
+                  "value": "45000"
+                },
+                {
+                  "label": "验证集 位置",
+                  "value": "表 1「CIFAR-10」行「Val」列"
+                },
+                {
+                  "label": "验证集 原文",
+                  "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Val）"
+                },
+                {
+                  "label": "验证集 数值",
+                  "value": "5000"
+                },
+                {
+                  "label": "测试集 位置",
+                  "value": "表 1「CIFAR-10」行「Test」列"
+                },
+                {
+                  "label": "测试集 原文",
+                  "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Test）"
+                },
+                {
+                  "label": "测试集 数值",
+                  "value": "9000"
+                }
+              ],
+              "action": "核对表中各划分与合计；若还有未列出的划分，请在表中补列或在表注说明。"
+            }
+          ],
+          "checks": {
+            "ledger.significance.PG1-P5": "confirmed",
+            "ledger.table_conflict.sample.test.cifar-10": "confirmed",
+            "ledger.table_conflict.accuracy.test.resnet-50": "clear",
+            "ledger.table_conflict.accuracy.test.xnet": "confirmed",
+            "ledger.table_partition.t1.cifar-10": "confirmed"
+          },
+          "ledger_hash": "089e5cd59eb6dcd3e49371baa61450c6eca9f8f6c45cdf94b5b8da31c3a22b90",
+          "ledger_stats": {
+            "typed": 15,
+            "qualified": 0,
+            "unresolved": 0,
+            "modifier": 0,
+            "excluded": 10,
+            "excluded_by_reason": {
+              "embedded": 6,
+              "bracketed": 2,
+              "reference": 2
+            }
+          },
+          "pairs_not_compared": {
+            "named_dataset_differs": 1,
+            "consistent": 1
+          },
+          "limitations": [
+            "规则只比较账本能够读出角色、指标与数据划分的数字；读不出或带限定词的数字不比较，因此“没有发现”不表示全文数值一致。",
+            "确认的冲突只说明两处数值按各自打印精度不能相容，不判断哪一处正确，也不验证任何数值的真实性。",
+            "数据划分名没有紧邻数字时，冲突只记为待核实；两处的划分都靠推断时根本不比较。样本量只在两处都紧邻划分名时比较。",
+            "显著性规则只核对正文给出的 p 值、阈值与“显著”措辞三者的方向是否相容，不重新计算 p 值，不评价阈值或检验的选择。",
+            "样本量之和规则需要正文给出总数；没有“划分为”一类措辞时只记为待核实，因为可能存在未列出的划分。",
+            "作者已填写报告准确率、且正文数值与之相同时，由统计复核员开单，本规则不重复开单。",
+            "表格单元格只与指同一方法（或数据集）、同一指标、同一划分的数值比较：正文须在数字左侧点名该行的方法名，或用“我们/本文/our”指代标注为 ours 的行；对比对象（over/than/vs 之后的名字）不算。两处的数据集名不同、或同一方法在多个数据集的表中都有数值而正文未点名数据集时不比较。",
+            "表格单元格的单位取自单元格、列头或表题中的百分号；准确率、F1 等上限为 1 的指标若印作 1 到 100 之间的数，按百分数读取，并在证据中注明单位来源。"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "id": "data.leakage",
+          "role": "data",
+          "status": "unverified",
+          "severity": "high",
+          "title": "拆分证据不足，尚不能验证独立性",
+          "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.train_ids",
+              "label": "训练集清单"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "重叠样本 id",
+              "value": []
+            },
+            {
+              "label": "训练条数",
+              "value": 0
+            },
+            {
+              "label": "测试条数",
+              "value": 0
+            }
+          ],
+          "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+        },
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "unverified",
+          "severity": "high",
+          "title": "缺少逐行预测或报告值，无法复算",
+          "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.reported_accuracy",
+              "label": "表 1 报告准确率"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "报告准确率",
+              "value": null
+            },
+            {
+              "label": "复算准确率",
+              "value": null
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+        },
+        {
+          "id": "scope.generalization",
+          "role": "scope",
+          "status": "unverified",
+          "severity": "medium",
+          "title": "外推边界需要人工与外部证据核验",
+          "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.sites",
+              "label": "样本来源站点"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "主张范围",
+              "value": "unspecified"
+            },
+            {
+              "label": "来源站点",
+              "value": []
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+        },
+        {
+          "id": "references.R1",
+          "role": "references",
+          "status": "unverified",
+          "severity": "medium",
+          "title": "引文支持关系尚待全文核验",
+          "detail": "当前仅有引文元数据，未访问全文，不能判定其支持或反驳稿件主张。",
+          "anchors": [
+            {
+              "kind": "paragraph",
+              "ref": "PG1-B1",
+              "label": "稿件 §PG1-B1"
+            },
+            {
+              "kind": "reference",
+              "ref": "R1",
+              "label": "R1"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "标题",
+              "value": ""
+            },
+            {
+              "label": "DOI（作者提供，未解析）",
+              "value": "10.1109/cvpr.2016.90"
+            },
+            {
+              "label": "证据层级",
+              "value": "metadata-only"
+            },
+            {
+              "label": "主张/摘录内容哈希",
+              "value": "831c87a2d96d08280ce2ebcd99e6c2ddb3b9a0e2b1dd6d753f649a0986011599"
+            }
+          ],
+          "action": "提交可合法访问的原文、页码和对应主张；未命中不等于伪造，全文不可得不等于不支持。"
+        },
+        {
+          "id": "ledger.significance.PG1-P5",
+          "role": "ledger",
+          "status": "confirmed",
+          "severity": "high",
+          "title": "显著性结论与给定的 p 值、阈值不相容",
+          "detail": "阈值写作 p < 0.05，§PG1-P5 第 1 句给出 p = 0.08，同句称结果显著。按所给阈值，这个 p 值应当判为不显著；程序只核对这三个数与结论的方向，不重新计算 p 值，也不评价阈值的选择。",
+          "anchors": [
+            {
+              "kind": "span",
+              "ref": "PG1-P5",
+              "paragraph_id": "PG1-P5",
+              "label": "稿件 §PG1-P5 第 1 句 · “0.08”",
+              "start": 88,
+              "end": 92,
+              "quote": "0.08",
+              "context_start": 0,
+              "context_end": 93,
+              "context_quote": "The improvement of XNet over ResNet-50 is statistically significant (paired t-test, p = 0.08;"
+            },
+            {
+              "kind": "span",
+              "ref": "PG1-P5",
+              "paragraph_id": "PG1-P5",
+              "label": "稿件 §PG1-P5 第 2 句 · “0.05”",
+              "start": 117,
+              "end": 121,
+              "quote": "0.05",
+              "context_start": 93,
+              "context_end": 123,
+              "context_quote": " significance level p < 0.05)."
+            }
+          ],
+          "evidence": [
+            {
+              "label": "p 值 位置",
+              "value": "§PG1-P5 第 1 句"
+            },
+            {
+              "label": "p 值 原文",
+              "value": "… ResNet-50 is statistically significant (paired t-test, p = 0.08;"
+            },
+            {
+              "label": "p 值 数值",
+              "value": "0.08"
+            },
+            {
+              "label": "阈值 位置",
+              "value": "§PG1-P5 第 2 句"
+            },
+            {
+              "label": "阈值 原文",
+              "value": " significance level p < 0.05)."
+            },
+            {
+              "label": "阈值 数值",
+              "value": "0.05"
+            }
+          ],
+          "action": "核对 p 值、阈值与结论三者，改正写错的一处；若阈值有多个，请在结论旁写明所用阈值。"
+        },
+        {
+          "id": "ledger.table_conflict.sample.test.cifar-10",
+          "role": "ledger",
+          "status": "confirmed",
+          "severity": "high",
+          "title": "正文与表格报告的同一数值对不上",
+          "detail": "“CIFAR-10”测试集的样本量在表 1「CIFAR-10」行「Test」列写作 9000，在§PG1-P3 第 2 句写作 10000；按两处各自的打印精度，取值区间不相交。程序只比较指向同一方法或数据集、同一指标、同一划分的数值，不判断哪一处正确。",
+          "anchors": [
+            {
+              "kind": "span",
+              "ref": "PG1-T1",
+              "paragraph_id": "PG1-T1",
+              "label": "表 1 · CIFAR-10 · Test · “9,000”",
+              "start": 108,
+              "end": 113,
+              "quote": "9,000",
+              "context_start": 80,
+              "context_end": 122,
+              "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+            },
+            {
+              "kind": "span",
+              "ref": "PG1-P3",
+              "paragraph_id": "PG1-P3",
+              "label": "稿件 §PG1-P3 第 2 句 · “10,000”",
+              "start": 57,
+              "end": 63,
+              "quote": "10,000",
+              "context_start": 34,
+              "context_end": 71,
+              "context_quote": " The test set contains 10,000 images."
+            }
+          ],
+          "evidence": [
+            {
+              "label": "表格 位置",
+              "value": "表 1「CIFAR-10」行「Test」列"
+            },
+            {
+              "label": "表格 原文",
+              "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Test）"
+            },
+            {
+              "label": "表格 数值",
+              "value": "9000"
+            },
+            {
+              "label": "正文 位置",
+              "value": "§PG1-P3 第 2 句"
+            },
+            {
+              "label": "正文 原文",
+              "value": " The test set contains 10,000 images."
+            },
+            {
+              "label": "正文 数值",
+              "value": "10000"
+            }
+          ],
+          "action": "核对表格与正文（或两张表）的数值和实验记录，统一报告值；若两处指不同设置、数据集或子集，请在表题或正文写明。"
+        },
+        {
+          "id": "ledger.table_conflict.accuracy.test.xnet",
+          "role": "ledger",
+          "status": "confirmed",
+          "severity": "high",
+          "title": "正文与表格报告的同一数值对不上",
+          "detail": "“XNet (ours)”测试集的准确率在表 2「XNet (ours)」行「Accuracy Test」列写作 91.4%，在§PG1-P1 第 2 句写作 92.4%；按两处各自的打印精度，取值区间不相交。程序只比较指向同一方法或数据集、同一指标、同一划分的数值，不判断哪一处正确。",
+          "anchors": [
+            {
+              "kind": "span",
+              "ref": "PG1-T2",
+              "paragraph_id": "PG1-T2",
+              "label": "表 2 · XNet (ours) · Accuracy Test · “91.4”",
+              "start": 155,
+              "end": 159,
+              "quote": "91.4",
+              "context_start": 134,
+              "context_end": 159,
+              "context_quote": "XNet (ours) | 92.3 | 91.4"
+            },
+            {
+              "kind": "span",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "label": "稿件 §PG1-P1 第 2 句 · “92.4”",
+              "start": 105,
+              "end": 109,
+              "quote": "92.4",
+              "context_start": 78,
+              "context_end": 191,
+              "context_quote": " On CIFAR-10, XNet reaches 92.4% test accuracy, improving over a ResNet-50 baseline while using fewer parameters."
+            }
+          ],
+          "evidence": [
+            {
+              "label": "表格 位置",
+              "value": "表 2「XNet (ours)」行「Accuracy Test」列"
+            },
+            {
+              "label": "表格 原文",
+              "value": "XNet (ours) | 92.3 | 91.4（列头：Accuracy Test；单位取自表题）"
+            },
+            {
+              "label": "表格 数值",
+              "value": "91.4%"
+            },
+            {
+              "label": "正文 位置",
+              "value": "§PG1-P1 第 2 句"
+            },
+            {
+              "label": "正文 原文",
+              "value": " On CIFAR-10, XNet reaches 92.4% test accuracy, improving over a ResNet-50 baseline while u…"
+            },
+            {
+              "label": "正文 数值",
+              "value": "92.4%"
+            }
+          ],
+          "action": "核对表格与正文（或两张表）的数值和实验记录，统一报告值；若两处指不同设置、数据集或子集，请在表题或正文写明。"
+        },
+        {
+          "id": "ledger.table_partition.t1.cifar-10",
+          "role": "ledger",
+          "status": "confirmed",
+          "severity": "high",
+          "title": "表内各划分样本量之和与合计不一致",
+          "detail": "表 1「CIFAR-10」中训练集 45000、验证集 5000、测试集 9000，合计 59000；同表的合计写作 60000。这些划分与合计印在同一行（列），按表格结构应构成全部样本。",
+          "anchors": [
+            {
+              "kind": "span",
+              "ref": "PG1-T1",
+              "paragraph_id": "PG1-T1",
+              "label": "表 1 · CIFAR-10 · Total · “60,000”",
+              "start": 116,
+              "end": 122,
+              "quote": "60,000",
+              "context_start": 80,
+              "context_end": 122,
+              "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+            },
+            {
+              "kind": "span",
+              "ref": "PG1-T1",
+              "paragraph_id": "PG1-T1",
+              "label": "表 1 · CIFAR-10 · Train · “45,000”",
+              "start": 91,
+              "end": 97,
+              "quote": "45,000",
+              "context_start": 80,
+              "context_end": 122,
+              "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+            },
+            {
+              "kind": "span",
+              "ref": "PG1-T1",
+              "paragraph_id": "PG1-T1",
+              "label": "表 1 · CIFAR-10 · Val · “5,000”",
+              "start": 100,
+              "end": 105,
+              "quote": "5,000",
+              "context_start": 80,
+              "context_end": 122,
+              "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+            },
+            {
+              "kind": "span",
+              "ref": "PG1-T1",
+              "paragraph_id": "PG1-T1",
+              "label": "表 1 · CIFAR-10 · Test · “9,000”",
+              "start": 108,
+              "end": 113,
+              "quote": "9,000",
+              "context_start": 80,
+              "context_end": 122,
+              "context_quote": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "合计 位置",
+              "value": "表 1「CIFAR-10」行「Total」列"
+            },
+            {
+              "label": "合计 原文",
+              "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Total）"
+            },
+            {
+              "label": "合计 数值",
+              "value": "60000"
+            },
+            {
+              "label": "训练集 位置",
+              "value": "表 1「CIFAR-10」行「Train」列"
+            },
+            {
+              "label": "训练集 原文",
+              "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Train）"
+            },
+            {
+              "label": "训练集 数值",
+              "value": "45000"
+            },
+            {
+              "label": "验证集 位置",
+              "value": "表 1「CIFAR-10」行「Val」列"
+            },
+            {
+              "label": "验证集 原文",
+              "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Val）"
+            },
+            {
+              "label": "验证集 数值",
+              "value": "5000"
+            },
+            {
+              "label": "测试集 位置",
+              "value": "表 1「CIFAR-10」行「Test」列"
+            },
+            {
+              "label": "测试集 原文",
+              "value": "CIFAR-10 | 45,000 | 5,000 | 9,000 | 60,000（列头：Test）"
+            },
+            {
+              "label": "测试集 数值",
+              "value": "9000"
+            }
+          ],
+          "action": "核对表中各划分与合计；若还有未列出的划分，请在表中补列或在表注说明。"
+        }
+      ],
+      "summary": {
+        "confirmed": 4,
+        "unverified": 4,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "metrics": {
+        "computed_accuracy": null,
+        "reported_accuracy": null,
+        "test_n": 0,
+        "overlap_ids": []
+      },
+      "limitations": [
+        "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+        "数值一致性规则只比较能读出角色、指标与数据划分的数字；未发现不代表全文数值一致。",
+        "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+        "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "action": "initial-review",
+          "version": 1,
+          "mode": "offline-rules",
+          "timestamp": "2026-12-09T15:25:21.076486+00:00",
+          "input_hash": "7ca0e35994e856260ff1afa744d534044dfe7037809b0350c264e66da8c0ede5",
+          "result_hash": "faacb1e8a8b5364a84c26350e3f0d5a8801489bf1b2c07c977438129d7886a7e",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "1f5e91666b0d61deffec53f1ebb118558ef0453e79a1c8c7d9ad79c36e3b335b"
+        }
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "result_hash": "faacb1e8a8b5364a84c26350e3f0d5a8801489bf1b2c07c977438129d7886a7e",
+        "chain_head": "1f5e91666b0d61deffec53f1ebb118558ef0453e79a1c8c7d9ad79c36e3b335b",
+        "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+      }
+    }
+  ],
+  "reference_checks": [],
+  "semantic": null,
+  "triage": [],
+  "provenance": {
+    "filename": "latex_showcase.tex",
+    "sha256": "736320ca46df5876bc83c13bc64f9d3a83ae4e9c82e3ee352c6816f002d1a8a0",
+    "size_bytes": 2620,
+    "media_type": "application/x-tex",
+    "extraction_method": "latex-source-text",
+    "page_count": 1,
+    "page_semantics": "logical-single-page",
+    "text_char_count": 2620,
+    "paragraph_count": 17,
+    "table_count": 2,
+    "derived_text_char_count": 1340,
+    "latex_reading": {
+      "macros_substituted": 10,
+      "dropped": {
+        "equation": 1,
+        "label": 1
+      },
+      "unknown_commands": {},
+      "includes_not_followed": 0,
+      "bibliography_file_not_read": false
+    },
+    "derivation_scope": "LaTeX source read as text; never compiled or executed; source line ranges kept per block",
+    "repository": {
+      "kind": "git",
+      "commit": "b4f06f7f9db281a73256e8135010b31a59b6aafa",
+      "branch": "codex/demo-first-submission",
+      "paths": [
+        "demo/prototype/data/latex_showcase.tex"
+      ],
+      "uncommitted_changes": false
+    }
+  }
+}

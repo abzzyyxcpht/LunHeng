@@ -1,0 +1,173 @@
+{
+  "schema": "lunheng.final-soak.v1",
+  "started_at_utc": "2026-12-08T14:58:15.507454+00:00",
+  "completed_at_utc": "2026-12-08T14:59:46.016152+00:00",
+  "requested_seconds": 90,
+  "elapsed_seconds": 90.50725029996829,
+  "cycles": 29,
+  "judges": [
+    "评委 A",
+    "评委 B"
+  ],
+  "ui_smoke_profiles": [
+    "评委 A",
+    "评委 B"
+  ],
+  "execution_model": "final EXE alive with its desktop window hidden from accidental clicks; one real native UI smoke per judge; continuous packaged-runtime CLI/backend cycles",
+  "errors": [],
+  "launcher_alive_at_end": true,
+  "launcher_window_hidden": true,
+  "launcher_exit_code_at_end": null,
+  "launcher_exited_after_seconds": null,
+  "launcher_log": "evidence\\final\\soak_smoke_flagship.launcher.log",
+  "memory_samples": [
+    {
+      "cycle": 1,
+      "elapsed_seconds": 18.715977099956945,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 2,
+      "elapsed_seconds": 21.235601699969266,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 3,
+      "elapsed_seconds": 23.732020600000396,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 4,
+      "elapsed_seconds": 26.170659199997317,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 5,
+      "elapsed_seconds": 28.662278099975083,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 6,
+      "elapsed_seconds": 31.135151399997994,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 7,
+      "elapsed_seconds": 33.65222069999436,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 8,
+      "elapsed_seconds": 36.16485030000331,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 9,
+      "elapsed_seconds": 38.63531039998634,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 10,
+      "elapsed_seconds": 41.0993966999813,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 11,
+      "elapsed_seconds": 44.562581299978774,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 12,
+      "elapsed_seconds": 47.043164899980184,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 13,
+      "elapsed_seconds": 49.55828339996515,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 14,
+      "elapsed_seconds": 52.07205399998929,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 15,
+      "elapsed_seconds": 54.5351546999882,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 16,
+      "elapsed_seconds": 57.11293179995846,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 17,
+      "elapsed_seconds": 59.64799539995147,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 18,
+      "elapsed_seconds": 62.14271349995397,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 19,
+      "elapsed_seconds": 64.65697579999687,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 20,
+      "elapsed_seconds": 67.18095650000032,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 21,
+      "elapsed_seconds": 70.59691629995359,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 22,
+      "elapsed_seconds": 73.07208680000622,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 23,
+      "elapsed_seconds": 75.55632979999064,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 24,
+      "elapsed_seconds": 78.00869819999207,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 25,
+      "elapsed_seconds": 80.50904569996055,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 26,
+      "elapsed_seconds": 83.00653959996998,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 27,
+      "elapsed_seconds": 85.5214025999885,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 28,
+      "elapsed_seconds": 87.98606629995629,
+      "launcher_working_set_bytes": null
+    },
+    {
+      "cycle": 29,
+      "elapsed_seconds": 90.4910552999936,
+      "launcher_working_set_bytes": null
+    }
+  ],
+  "provider_calls": 0,
+  "passed": true,
+  "meets_competition_30_minutes": false
+}

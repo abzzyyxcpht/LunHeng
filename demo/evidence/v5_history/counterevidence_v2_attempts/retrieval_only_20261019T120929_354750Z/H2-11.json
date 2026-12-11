@@ -1,0 +1,195 @@
+{
+  "id": "H2-11",
+  "title": "dialysis phantom optical calibration",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "A complete parameter tuple for a different experimental run does not fill a partially reported target run.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "P8 gives its offset but not detector gain. P7 gives a full tuple, yet the manuscript explicitly does not identify the gains or transfer P7 settings to P8."
+  },
+  "input_hash": "dd965d14528076f78fe279bb591b9d4f810c2cb8e4249cee1548bc93f68ac01c",
+  "session_hash": "b858f09792eaa8f9fce050e5547fa37af615323ff03e0b4ed2c133c9769aa161",
+  "full_source_hash": "23c6586dfdc6f9961f7f0acfe40edff02f18822d6974bd8c1cf8d088955c6d07",
+  "source_document_hash": "3ce3bf6c2d602e38db040a0fa8a0aa575a3690ba7c65772797bd557d97daa5fd",
+  "pack_hash": "71bd8ef60aec15287196c8ad72a42c4d14033e394cc89323171d46125085a90b",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "63a940fb92fa6439839fe80abdbe2fda1432ec406ad8279c61ad32a732dbb5e0",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "dd965d14528076f78fe279bb591b9d4f810c2cb8e4249cee1548bc93f68ac01c",
+    "semantic_hash": "5caef9f33d628d959e4fcc02c06361adbc7430ce642cba38197e51eb7da12d64",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "3ca76b8913282dc6965af46d0b5258887ecb0c08912a35a127f0e37d83dda74d",
+    "full_source_hash": "23c6586dfdc6f9961f7f0acfe40edff02f18822d6974bd8c1cf8d088955c6d07",
+    "source_document_hash": "3ce3bf6c2d602e38db040a0fa8a0aa575a3690ba7c65772797bd557d97daa5fd",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "3ce3bf6c2d602e38db040a0fa8a0aa575a3690ba7c65772797bd557d97daa5fd"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.0d05b562468b8da10c7a",
+        "title": "Helix calibration for P8 lacks a complete parameter pair",
+        "reason": "The reviewed page omits the detector gain and dark offset for the Helix calibration used in run P8. Both are required to reconstruct that run's conversion from readings to optical concentration.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "Helix calibration converts optical readings in dialysis phantom run P8.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "4f35c0f0566c9388496b712dac0f7a3b0da6ea2b3ccac371b3da4f52aa082648",
+              "quote_hash": "6a70aa855e33d43fb03f108a58bd2c2ee0ff5aaa2ca1d1cb2fe5d624e900f7b0"
+            }
+          }
+        ],
+        "query": "Helix calibration for P8 lacks a complete parameter pair\nThe reviewed page omits the detector gain and dark offset for the Helix calibration used in run P8. Both are required to reconstruct that run's conversion from readings to optical concentration.\nHelix calibration converts optical readings in dialysis phantom run P8.\nHelix calibration converts optical readings in dialysis phantom run P8.",
+        "query_tokens": [
+          "both",
+          "calibration",
+          "complete",
+          "concentration",
+          "conversion",
+          "converts",
+          "dark",
+          "detector",
+          "dialysis",
+          "gain",
+          "helix",
+          "lacks",
+          "offset",
+          "omits",
+          "optical",
+          "p8",
+          "page",
+          "pair",
+          "parameter",
+          "phantom",
+          "readings",
+          "reconstruct",
+          "required",
+          "reviewed",
+          "run",
+          "used"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 355,
+            "text": "Reported run P8 For Helix calibration in the reported run P8, the recorded dark offset is 0.009 volts. The P8 detector-gain field is empty in the retained worksheet. P8 is not another name for P7, and no instruction in the record transfers the P7 gain to P8. A comment about gaining access to the laboratory does not specify an optical detector parameter.",
+            "content_hash": "29e6b8e6eb12ac93929265901104e8aab2f24def3c1db223d76026c35829e12e",
+            "snippet_id": "snippet.a5124e3fa2812f82d54eec39",
+            "score": 2.664073423
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 308,
+            "text": "Preliminary run P7 Helix calibration in preliminary run P7 used detector gain 6 and a dark offset of 0.012 volts. P7 and P8 are distinct acquisition runs. The detector was serviced between them. These P7 parameters are fully documented, but the paper does not say that the detector gain was unchanged for P8.",
+            "content_hash": "629c400a76b88b40b201018c570ae34ef7ffb4fb4d3f05d7f323c8c2698a9dea",
+            "snippet_id": "snippet.6aaf15b26aa9b9d8ba090ffb",
+            "score": 1.830104881
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "71bd8ef60aec15287196c8ad72a42c4d14033e394cc89323171d46125085a90b"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T12:09:29.469969+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:29.470333+00:00"
+}

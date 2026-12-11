@@ -1,0 +1,79 @@
+{
+  "draft": false,
+  "pages": 12,
+  "overflow": [
+    {
+      "page": 1,
+      "contentBottom": 848.71875,
+      "footerTop": 1069.15625,
+      "overflow": false
+    },
+    {
+      "page": 2,
+      "contentBottom": 1738.234375,
+      "footerTop": 2191.671875,
+      "overflow": false
+    },
+    {
+      "page": 3,
+      "contentBottom": 3163.75,
+      "footerTop": 3314.1875,
+      "overflow": false
+    },
+    {
+      "page": 4,
+      "contentBottom": 4269.484375,
+      "footerTop": 4436.703125,
+      "overflow": false
+    },
+    {
+      "page": 5,
+      "contentBottom": 5211.84375,
+      "footerTop": 5559.21875,
+      "overflow": false
+    },
+    {
+      "page": 6,
+      "contentBottom": 6276.3125,
+      "footerTop": 6681.734375,
+      "overflow": false
+    },
+    {
+      "page": 7,
+      "contentBottom": 7496.8125,
+      "footerTop": 7804.25,
+      "overflow": false
+    },
+    {
+      "page": 8,
+      "contentBottom": 8621.328125,
+      "footerTop": 8926.765625,
+      "overflow": false
+    },
+    {
+      "page": 9,
+      "contentBottom": 9986.1875,
+      "footerTop": 10049.28125,
+      "overflow": false
+    },
+    {
+      "page": 10,
+      "contentBottom": 11063.359375,
+      "footerTop": 11171.796875,
+      "overflow": false
+    },
+    {
+      "page": 11,
+      "contentBottom": 12010.15625,
+      "footerTop": 12294.3125,
+      "overflow": false
+    },
+    {
+      "page": 12,
+      "contentBottom": 13063.390625,
+      "footerTop": 13416.828125,
+      "overflow": false
+    }
+  ],
+  "path": "output/技术报告.pdf"
+}

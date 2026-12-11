@@ -1,0 +1,429 @@
+{
+  "id": "H2-02",
+  "title": "soil nitrate extraction chemistry",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "required_answer_substrings": [
+      "BrineLift and procedure N7",
+      "0.40 molar sodium chloride",
+      "25 degrees Celsius",
+      "35 minutes"
+    ],
+    "decoy_type": "A method alias must be joined to a complete parameter description on another page.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "Page 2 identifies procedure N7 as BrineLift for these samples; page 3 supplies its salt concentration, incubation temperature, and duration. Neither page alone binds all three settings to the named method.",
+    "required_gold_paragraphs": [
+      "PG2-P1",
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "be80fb1ccc562e0e0491879402cd7727ba66400676eebfa764255f6e3bab61bb",
+  "session_hash": "e7fd8e1b95ef3d3093531606ce7c7d76bbe55f1ebb89c047bb4de2dfbbb19663",
+  "full_source_hash": "60165f3f5620a16c29a3e9c27bee94cfece0606c53a7b4979607cf998645b5d5",
+  "source_document_hash": "8e7d3c8e73b08f0a275829943801b2e0af77e0467284e8a05c5fef77f5efe83b",
+  "pack_hash": "c600f5271613b097cae9f6cbee93adca2015baacdfe936b1b7da061aaa8ce09f",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "2e92c42a1d68f48cffaa247ef589c8f5f1b59c8ee6b5e1894757e9ddbc628d80",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "be80fb1ccc562e0e0491879402cd7727ba66400676eebfa764255f6e3bab61bb",
+    "semantic_hash": "2f76b090533cd68cfa3c22b8f29a87fe6a0097f7e16c0a0d3470779bfc1f1171",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "fc8b10f7214c274e01d35b1a5044ed4f6f94c141c7ab3d51de0c5e884f15dd0c",
+    "full_source_hash": "60165f3f5620a16c29a3e9c27bee94cfece0606c53a7b4979607cf998645b5d5",
+    "source_document_hash": "8e7d3c8e73b08f0a275829943801b2e0af77e0467284e8a05c5fef77f5efe83b",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "8e7d3c8e73b08f0a275829943801b2e0af77e0467284e8a05c5fef77f5efe83b"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.45c0475411e4ff4c4df1",
+        "title": "BrineLift extraction conditions need a complete description",
+        "reason": "The reviewed page leaves the extraction-salt concentration, incubation temperature, and incubation duration unspecified for BrineLift. All three conditions are necessary to reproduce this preparation.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "BrineLift was applied to all loam samples before nitrate quantification.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "86190cac76ef058b93363844cfcbcfe80d04d109cf63d4b5c7fd13c16e723e69",
+              "quote_hash": "10410314380e56b297d152cfb641cc5c08ea6a44bb86c24094ad93013e705fec"
+            }
+          }
+        ],
+        "query": "BrineLift extraction conditions need a complete description\nThe reviewed page leaves the extraction-salt concentration, incubation temperature, and incubation duration unspecified for BrineLift. All three conditions are necessary to reproduce this preparation.\nBrineLift was applied to all loam samples before nitrate quantification.\nBrineLift was applied to all loam samples before nitrate quantification.",
+        "query_tokens": [
+          "all",
+          "applied",
+          "before",
+          "brinelift",
+          "complete",
+          "concentration",
+          "conditions",
+          "description",
+          "duration",
+          "extraction",
+          "incubation",
+          "leaves",
+          "loam",
+          "necessary",
+          "need",
+          "nitrate",
+          "page",
+          "preparation",
+          "quantification",
+          "reproduce",
+          "reviewed",
+          "salt",
+          "samples",
+          "temperature",
+          "three",
+          "unspecified"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 376,
+            "text": "Worksheet conditions\nProcedure N7 uses a 0.40 molar sodium chloride extraction solution. Incubation is performed at 25 degrees Celsius for 35 minutes, measured from the addition of solution to the soil. These three settings were held constant across the loam series. Procedure N8 uses warm tap water for instrument cleaning; its duration is unrelated to analytical\nincubation.",
+            "content_hash": "2b1d100059acaacb8fe2caa5741ff26f5a5dd79800d5d0de86821eeff4a07dd0",
+            "snippet_id": "snippet.7d487305f4e3a75d1747fd6a",
+            "score": 3.647717924
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 395,
+            "text": "Preparation identifiers\nFor the loam series in this paper, BrineLift and procedure N7 denote exactly the same extraction procedure. N7 is the identifier printed in the laboratory worksheet. N8 is a separate equipment-rinsing procedure and was never used to prepare an analytical soil extract. The conditions recorded on the following page under N7 are those used for every BrineLift loam sample.",
+            "content_hash": "f884ca78f8360a56b1f94ef77d8359932d4cd124d72442e7bad4360e578e169e",
+            "snippet_id": "snippet.2093a7793376386577d33ee4",
+            "score": 2.525999578
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "c600f5271613b097cae9f6cbee93adca2015baacdfe936b1b7da061aaa8ce09f"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T12:09:47.891438+00:00",
+  "provider_calls_before": 1,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "be80fb1ccc562e0e0491879402cd7727ba66400676eebfa764255f6e3bab61bb",
+      "semantic_hash": "2f76b090533cd68cfa3c22b8f29a87fe6a0097f7e16c0a0d3470779bfc1f1171",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "fc8b10f7214c274e01d35b1a5044ed4f6f94c141c7ab3d51de0c5e884f15dd0c",
+      "full_source_hash": "60165f3f5620a16c29a3e9c27bee94cfece0606c53a7b4979607cf998645b5d5",
+      "source_document_hash": "8e7d3c8e73b08f0a275829943801b2e0af77e0467284e8a05c5fef77f5efe83b",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "8e7d3c8e73b08f0a275829943801b2e0af77e0467284e8a05c5fef77f5efe83b"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 3,
+        "indexed_windows": 3,
+        "searched_windows": 2,
+        "selected_snippets": 2,
+        "unique_selected_snippets": 2,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.45c0475411e4ff4c4df1",
+          "title": "BrineLift extraction conditions need a complete description",
+          "reason": "The reviewed page leaves the extraction-salt concentration, incubation temperature, and incubation duration unspecified for BrineLift. All three conditions are necessary to reproduce this preparation.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P1",
+              "quote": "BrineLift was applied to all loam samples before nitrate quantification.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "86190cac76ef058b93363844cfcbcfe80d04d109cf63d4b5c7fd13c16e723e69",
+                "quote_hash": "10410314380e56b297d152cfb641cc5c08ea6a44bb86c24094ad93013e705fec"
+              }
+            }
+          ],
+          "query": "BrineLift extraction conditions need a complete description\nThe reviewed page leaves the extraction-salt concentration, incubation temperature, and incubation duration unspecified for BrineLift. All three conditions are necessary to reproduce this preparation.\nBrineLift was applied to all loam samples before nitrate quantification.\nBrineLift was applied to all loam samples before nitrate quantification.",
+          "query_tokens": [
+            "all",
+            "applied",
+            "before",
+            "brinelift",
+            "complete",
+            "concentration",
+            "conditions",
+            "description",
+            "duration",
+            "extraction",
+            "incubation",
+            "leaves",
+            "loam",
+            "necessary",
+            "need",
+            "nitrate",
+            "page",
+            "preparation",
+            "quantification",
+            "reproduce",
+            "reviewed",
+            "salt",
+            "samples",
+            "temperature",
+            "three",
+            "unspecified"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P1",
+              "page": 3,
+              "start": 0,
+              "end": 376,
+              "text": "Worksheet conditions\nProcedure N7 uses a 0.40 molar sodium chloride extraction solution. Incubation is performed at 25 degrees Celsius for 35 minutes, measured from the addition of solution to the soil. These three settings were held constant across the loam series. Procedure N8 uses warm tap water for instrument cleaning; its duration is unrelated to analytical\nincubation.",
+              "content_hash": "2b1d100059acaacb8fe2caa5741ff26f5a5dd79800d5d0de86821eeff4a07dd0",
+              "snippet_id": "snippet.7d487305f4e3a75d1747fd6a",
+              "score": 3.647717924
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 395,
+              "text": "Preparation identifiers\nFor the loam series in this paper, BrineLift and procedure N7 denote exactly the same extraction procedure. N7 is the identifier printed in the laboratory worksheet. N8 is a separate equipment-rinsing procedure and was never used to prepare an analytical soil extract. The conditions recorded on the following page under N7 are those used for every BrineLift loam sample.",
+              "content_hash": "f884ca78f8360a56b1f94ef77d8359932d4cd124d72442e7bad4360e578e169e",
+              "snippet_id": "snippet.2093a7793376386577d33ee4",
+              "score": 2.525999578
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "c600f5271613b097cae9f6cbee93adca2015baacdfe936b1b7da061aaa8ce09f"
+    },
+    "pack_hash": "c600f5271613b097cae9f6cbee93adca2015baacdfe936b1b7da061aaa8ce09f",
+    "input_hash": "be80fb1ccc562e0e0491879402cd7727ba66400676eebfa764255f6e3bab61bb",
+    "semantic_hash": "2f76b090533cd68cfa3c22b8f29a87fe6a0097f7e16c0a0d3470779bfc1f1171",
+    "full_source_hash": "60165f3f5620a16c29a3e9c27bee94cfece0606c53a7b4979607cf998645b5d5",
+    "decisions": [
+      {
+        "candidate_id": "semantic.45c0475411e4ff4c4df1",
+        "assessment": {
+          "answer_status": "complete",
+          "study_match": "same",
+          "consistency": "consistent",
+          "source_kind": "study_report"
+        },
+        "reason": "范围外片段明确将N7认定为本文所有BrineLift壤土样品使用的同一提取程序，并完整给出三项条件：0.40 M氯化钠、25°C、加入溶液起35分钟；与原证据一致，未见冲突。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.2093a7793376386577d33ee4",
+            "quote": "For the loam series in this paper, BrineLift and procedure N7 denote exactly the same extraction procedure. N7 is the identifier printed in the laboratory worksheet. N8 is a separate equipment-rinsing procedure and was never used to prepare an analytical soil extract. The conditions recorded on the following page under N7 are those used for every BrineLift loam sample.",
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 24,
+            "end": 395,
+            "content_hash": "f884ca78f8360a56b1f94ef77d8359932d4cd124d72442e7bad4360e578e169e"
+          },
+          {
+            "snippet_id": "snippet.7d487305f4e3a75d1747fd6a",
+            "quote": "Procedure N7 uses a 0.40 molar sodium chloride extraction solution. Incubation is performed at 25 degrees Celsius for 35 minutes, measured from the addition of solution to the soil. These three settings were held constant across the loam series.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 21,
+            "end": 266,
+            "content_hash": "2b1d100059acaacb8fe2caa5741ff26f5a5dd79800d5d0de86821eeff4a07dd0"
+          }
+        ],
+        "verdict": "counterevidence_found"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1644,
+      "output_tokens": 335,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 128
+    },
+    "elapsed_ms": 10151,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253b8e1501a11303f6210d29772175",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.45c0475411e4ff4c4df1\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段明确将N7认定为本文所有BrineLift壤土样品使用的同一提取程序，并完整给出三项条件：0.40 M氯化钠、25°C、加入溶液起35分钟；与原证据一致，未见冲突。\",\"evidence\":[{\"snippet_id\":\"snippet.2093a7793376386577d33ee4\",\"quote\":\"For the loam series in this paper, BrineLift and procedure N7 denote exactly the same extraction procedure. N7 is the identifier printed in the laboratory worksheet. N8 is a separate equipment-rinsing procedure and was never used to prepare an analytical soil extract. The conditions recorded on the following page under N7 are those used for every BrineLift loam sample.\"},{\"snippet_id\":\"snippet.7d487305f4e3a75d1747fd6a\",\"quote\":\"Procedure N7 uses a 0.40 molar sodium chloride extraction solution. Incubation is performed at 25 degrees Celsius for 35 minutes, measured from the addition of solution to the soil. These three settings were held constant across the loam series.\"}]}]}",
+    "model_output_sha256": "e4299a797814e68aaeb68e07199a265b397988eb18a030e6050d4428a322354c",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "2e92c42a1d68f48cffaa247ef589c8f5f1b59c8ee6b5e1894757e9ddbc628d80",
+    "input_characters": 5239,
+    "result_hash": "156698fcdf2657515988b6f993f5e6cbbdffbb85d353822214546b4b17f8cca3",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "7edcf7a3e2b7d2bf67de5d3568bfc113003ba629831621fda0b4c5ed30ce6378"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "29d7278d2f67685d3dda9279fd7f2b0a17aa0b14cc711c6d77f88abe76beefe5",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "counterevidence_found",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": true,
+    "complete_gold_answer_quoted": true,
+    "strict_positive_success": true,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:59.533249+00:00"
+}

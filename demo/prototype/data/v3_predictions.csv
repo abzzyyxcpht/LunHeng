@@ -1,0 +1,16 @@
+id,split,y_true,y_pred
+H03-TR-01,train,,
+H03-TR-02,train,,
+H03-TR-03,train,,
+H03-TR-04,train,,
+H03-TR-05,train,,
+H03-TR-06,train,,
+H03-TE-01,test,0,0
+H03-TE-02,test,1,1
+H03-TE-03,test,0,0
+H03-TE-04,test,1,1
+H03-TE-05,test,0,0
+H03-TE-06,test,1,1
+H03-TE-07,test,0,0
+H03-TE-08,test,1,0
+H03-TE-09,test,0,1

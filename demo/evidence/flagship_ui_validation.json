@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-12-10T11:59:46.064775+00:00",
+  "checks_passed": 11,
+  "checks": [
+    "command_bar_shows_material_identity",
+    "quality_strip_and_command_pill_use_real_review_insights",
+    "quality_cockpit_counts_and_definitions_are_visible",
+    "evidence_map_renders_one_node_per_real_finding",
+    "graph_node_returns_to_the_exact_manuscript_block",
+    "archive_card_is_built_from_the_saved_session",
+    "wheel_scrolls_page_and_chains_from_inner_panes_without_trapping",
+    "report_dialog_scrolls_inside_its_frame_and_closes",
+    "flagship_typography_and_command_bar_geometry_pass",
+    "new_views_fit_desktop_and_narrow_viewports",
+    "no_browser_errors_or_provider_calls"
+  ],
+  "browser_errors": [],
+  "provider_calls": 0
+}

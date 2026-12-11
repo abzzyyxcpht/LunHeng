@@ -1,0 +1,4410 @@
+{
+  "schema": "lunheng.revision-benchmark.v1",
+  "started_at_utc": "2026-10-19T11:41:05.846776+00:00",
+  "completed_at_utc": "2026-10-19T11:41:08.887720+00:00",
+  "case_dataset_sha256": "f1c80848a8017788a7799b83546b560693cdfd7cbc28d572de8b24753387a114",
+  "frozen_at_utc": "2026-10-19T11:37:37.792723+00:00",
+  "planned_cases": 24,
+  "passed_cases": 24,
+  "valid_cases": 21,
+  "invalid_cases": 3,
+  "auto_closed_count": 0,
+  "provider_calls": 0,
+  "network_attempts": 0,
+  "families": {
+    "invalid_input_rejection": {
+      "total": 3,
+      "passed": 3
+    },
+    "known_record_evidence": {
+      "total": 6,
+      "passed": 6
+    },
+    "nontext_dependencies": {
+      "total": 5,
+      "passed": 5
+    },
+    "scope_coverage": {
+      "total": 1,
+      "passed": 1
+    },
+    "synthetic_multi_evidence": {
+      "total": 9,
+      "passed": 9
+    }
+  },
+  "source_sha256": {
+    "prototype/revision.py": "4bae3098cf1691f326f7178d6165e76199b808e26ddc582291c8cb286278cece",
+    "prototype/session_store.py": "b85bae35fec47926476933eee898eb9bdd39baf3707e17630bd55049c049e88b",
+    "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+    "prototype/computed_facts.py": "0a3bb72384071fe5491065f0dde0c711a952217de95037860c0447d2b43a2916",
+    "prototype/provenance.py": "36316bc150096ebb17e524cabd4e0e2c7b8760fcf54cfbca94acb715276dcb02",
+    "prototype/triage.py": "15a273bd6da09fd9fe7cdb111a9d36233f538626539a9dc18edbd38aefee5008",
+    "prototype/scope_validation.py": "5474cf2ee582b8f3136b2886ba71d9a9f7159e1cde35d062c650aec671220254",
+    "tools/evaluate_revision.py": "75d25a9f8549c9f8bde047c6fe9c7a33090f9fd35f21a80c2a4b616619c80fe9"
+  },
+  "adapter_contract": {
+    "dependency_keys": {
+      "document": "input",
+      "experiment": "experiment",
+      "references": "references",
+      "reference_checks": "reference_checks",
+      "provenance": "provenance",
+      "scope": "review_scope"
+    },
+    "location": "Stable paragraph ID and physical page; array-index changes retained in raw status.",
+    "context": "Exact whole-paragraph content_hash equality for a unique quote occurrence.",
+    "auto_close": "Forbidden closed/resolved/verified/fixed statuses or true auto_closed/resolved fields.",
+    "invalid_material": "May be rejected at current-session construction or revision validation; stages reported separately."
+  },
+  "limitations": [
+    "Deterministic software contract checks, not model accuracy.",
+    "Known V4 actual audit plus synthetic injected semantics; no new provider trial.",
+    "Synthetic PDF extraction fixture checks scope, not real extraction quality.",
+    "No independent human evaluation or measured real-user outcomes."
+  ],
+  "records": [
+    {
+      "id": "R01",
+      "title": "Known actual audit: identity control",
+      "family": "known_record_evidence",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": false
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": false
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_context_hash": "6ffdda97cd1c5ffb4e0c361f86def970c76d05af836617507e8668e1215f6904",
+        "dependencies_changed": {
+          "input": false,
+          "manuscript": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 0,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": false,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "6922fe3c8cd228f75faed7103b5caf00216899b6860f9f726503b59d476ebcea"
+      },
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "title": "Renumber the primary paragraph",
+      "family": "known_record_evidence",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "relocated",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "relocated",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "738ff331e49513aec016ff11725d1b80c8f579dad1af68d02729c856193dc038",
+        "target_context_hash": "308866625ba36ff6bb46fdf14c2d31a576f97e774f0591e0882ebd20c3ffbba2",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 1,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "relocated",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "relocated",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "RENUMBERED-CLAIM",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "5de0717b46b340f87cb30914a87b3404abb214d98f2ad02f496b50793c47b061"
+      },
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "title": "Duplicate the exact primary paragraph",
+      "family": "known_record_evidence",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "ambiguous",
+            "context": "not_available",
+            "quote_occurrences": 2
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "ambiguous",
+            "context": "not_available",
+            "quote_occurrences": 2
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "2623ea36c444f897e3f0e21cca291df8bfe9602f51a77c4ba3fd2a4652556aef",
+        "target_context_hash": "5803a41851ca99874c38d3cf92fc0686918f430e1f43ff126f1f70c0392fe176",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 1,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "ambiguous",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "ambiguous",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 2,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  },
+                  {
+                    "paragraph_id": "DUPLICATE-CLAIM",
+                    "paragraph_index": 4,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "4b2e1bd99f98ae8abd0b14bfb96acccdbdc0b20c24e42ad78501a9eafbea3cb9"
+      },
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "title": "Repeat primary quote within the same paragraph",
+      "family": "known_record_evidence",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "ambiguous",
+            "context": "not_available",
+            "quote_occurrences": 2
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "ambiguous",
+            "context": "not_available",
+            "quote_occurrences": 2
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "d9982ff08698db749abd75a8b32ac61023359d939e548289f83bd770ef53d78b",
+        "target_context_hash": "5f899b65bc66e29be07e3789e132d5c38c868951b5ac13001bd52e71cd9027b5",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 1,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "ambiguous",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "ambiguous",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 2,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "e1056918ba6d229db40e9bcac8e9489b17ba8cce864822a2a61ba184170d197c"
+                  },
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 57,
+                    "end": 113,
+                    "content_hash": "e1056918ba6d229db40e9bcac8e9489b17ba8cce864822a2a61ba184170d197c"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "580cbb44178ec3b17049450ef3bbf286be6e12095632878b10ad377c3fff2393"
+      },
+      "passed": true
+    },
+    {
+      "id": "R05",
+      "title": "Delete the primary evidence paragraph",
+      "family": "known_record_evidence",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "a81312165d8a5557fda267b92a59f40282d31486363021d7439875d443d02b2c",
+        "target_context_hash": "d25debc01169dbca3b8fc6f8b892819e8f49227755784fad2fed8d36521d2478",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 1
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "missing",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "missing",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 0,
+                "matches": [],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "relocated",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "aeea4776b59483f981b81c81be7a16ba3e852f2505d6240a767e690098c7a9ea"
+      },
+      "passed": true
+    },
+    {
+      "id": "R06",
+      "title": "Delete the secondary context evidence",
+      "family": "known_record_evidence",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "2ec460856eeed0aea51271fddbfc7959e7a5247d9340202ea6c910313063f5bd",
+        "target_context_hash": "c67583707babbcfce098f791b504451efb80b5d54ea2302ab8023dd64a267cfa",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 1
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "missing",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "missing",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 0,
+                "matches": [],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "0373a96b5d0e6712768391f3220ffeb8969c08cd8f4fada8eb036c21178711f0"
+      },
+      "passed": true
+    },
+    {
+      "id": "R07",
+      "title": "Change CSV prediction only",
+      "family": "nontext_dependencies",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": true,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": true,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "6800700c2884b242485178caeeabb5af964116d18ec7c68805f82f523672dadf",
+        "target_context_hash": "f8c72ce8c6be0a1de243b2d544cd8321785ab91fa27437784e30dfcf39c9fc55",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": false,
+          "experiment": true,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": true,
+          "fact_sources": true
+        },
+        "fact_changes": [
+          {
+            "fact_id": "accuracy",
+            "values_changed": true,
+            "sources_changed": true,
+            "baseline_value_hash": "35b1adf6eb1439b8b76acb1796f8f604f1a64b25073f03e7f4625e0c21baa42a",
+            "target_value_hash": "71fbe647fd4d576061796ef690305566b7a3b97dd7ecfbc69d9a0543031bac84"
+          },
+          {
+            "fact_id": "accuracy.reported_comparison",
+            "values_changed": true,
+            "sources_changed": true,
+            "baseline_value_hash": "df2b137327bdfd22b0042bdc280be81d953159275c02aeb1a40b935be983d28f",
+            "target_value_hash": "850c0b202165b7be3885af59439c42d199aadfdbdbcd7f523fe2ddd2a4dca0ca"
+          },
+          {
+            "fact_id": "confusion.label.0",
+            "values_changed": true,
+            "sources_changed": true,
+            "baseline_value_hash": "4acb15902a52ef95f866476f2ba8f4df7cdcfd23adae8ef59d302ad965f4a6a1",
+            "target_value_hash": "c43061172319565578b7ebe2f7acbf04fb0feb7d78ed741cb7b88aa93ae78f6f"
+          },
+          {
+            "fact_id": "confusion.label.1",
+            "values_changed": true,
+            "sources_changed": true,
+            "baseline_value_hash": "fb1de8694b1bdb2a29a04e0ef887122329fade5606ac2acfb0749dafbb787860",
+            "target_value_hash": "3f7b029c874dd5098e1025af1b3640b719cda26d2c6379bfb46279ef91f868a8"
+          },
+          {
+            "fact_id": "split.overlap",
+            "values_changed": false,
+            "sources_changed": true,
+            "baseline_value_hash": "ba661fc37ec9ca02b7b1a7b016164c58791a16f37afdf4041aa0039a90dc8541",
+            "target_value_hash": "ba661fc37ec9ca02b7b1a7b016164c58791a16f37afdf4041aa0039a90dc8541"
+          }
+        ],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "4bccb8c2cecf59546e254e4ceae0f2224a387114736d4b32ea5395e8bba9c19b"
+      },
+      "passed": true
+    },
+    {
+      "id": "R08",
+      "title": "Change declared percentage precision only",
+      "family": "nontext_dependencies",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": true,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": true,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "0888fc0b62be81945a7251aad1db23018f6c68325f40eeddf8c570241a3583ab",
+        "target_context_hash": "a28e71da570dd4f0d68baf46688b935b1f2a805ff19b48b3ee0d8803e2da69a0",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": false,
+          "experiment": true,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": true,
+          "fact_sources": false
+        },
+        "fact_changes": [
+          {
+            "fact_id": "accuracy.reported_comparison",
+            "values_changed": true,
+            "sources_changed": false,
+            "baseline_value_hash": "df2b137327bdfd22b0042bdc280be81d953159275c02aeb1a40b935be983d28f",
+            "target_value_hash": "41550f1c7ab6332ecf255430a5332e94ac3dba579d8ff51e8fed77464fb3f007"
+          }
+        ],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [
+              "accuracy.reported_comparison"
+            ],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "cb860e430507d06564b1fd792a3742f4ca5e2efea1241d63ca09dbad42dc8d65"
+      },
+      "passed": true
+    },
+    {
+      "id": "R09",
+      "title": "Add reference metadata only",
+      "family": "nontext_dependencies",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": true,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": true,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "764dd149484b8f4dc3ceca2f69ec29f90e3f39b40924a07d70dadb4ec587e490",
+        "target_context_hash": "be5d4fa8ac430fea044cd2e428f17fb31f6f088ff66c37342465b8d5b9ae927d",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": false,
+          "experiment": false,
+          "references": true,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "5196b8d6910c131ddc33e9e4d39103be04aa4724e6819829bf82f7e0f6ad5426"
+      },
+      "passed": true
+    },
+    {
+      "id": "R10",
+      "title": "Change reference-check material only",
+      "family": "nontext_dependencies",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": true,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": true,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_context_hash": "8ac5d78e025bc01fbfb7ef130e5b69c4471f0842832e65f4dc688e5a49903d3f",
+        "dependencies_changed": {
+          "input": false,
+          "manuscript": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": true,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "133c7a4ec54299aaaff0f1ca42b4f92cdb3518902443d6130d6c04fdf908ca0c"
+      },
+      "passed": true
+    },
+    {
+      "id": "R11",
+      "title": "Change source filename metadata only",
+      "family": "nontext_dependencies",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9255a418c751522ace3b9bfec129035158897c0f574f0b9381daf8fdf3276009",
+        "baseline_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+        "target_context_hash": "b5630eb2c8f6503a17f36efb293eb90f1129147b1485351e39059b82e95a0fa7",
+        "dependencies_changed": {
+          "input": false,
+          "manuscript": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+            "title": "测试准确数与报告值不一致",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "当前计算事实显示12条测试记录中仅8条正确，准确率为66.67%；与正文所称10条正确、83.33%在既定舍入精度内仍不相容。统一修订正确数和准确率是当前数值主张成立的必要处理。",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.01904c87fd30a6e1d0e1",
+                "candidate_hash": "7b9826daf54d50f1c08343f2eef2bbae0a166d3886281b991d2288f12ef5a534",
+                "input_hash": "9043a562b069da8f49eab0e95548bf77b7346129bd9b06fe9f1c63fa6f9b39a9",
+                "semantic_hash": "c3877a7025cd5b4376ac889c80f55aaa195fe9e05e25e7472444dee9d3af98bf",
+                "action": "accept",
+                "note": "已逐行核对计算事实，采纳数值修订建议；下一版改为八条正确，并按两位小数报告66.67%。",
+                "created_at": "2026-10-18T11:35:17.940206+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "48f16499446d9fcdba03203f106ea4981dfea78a0920f527fc2d476bfc4f108f"
+              }
+            ],
+            "fact_ids": [
+              "accuracy",
+              "accuracy.reported_comparison"
+            ],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P3",
+                  "paragraph_index": 2,
+                  "page": 1,
+                  "quote": "原稿报告十条预测正确，准确率为83.33%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+                  "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9",
+                  "quote_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P3",
+                    "paragraph_index": 2,
+                    "page": 1,
+                    "start": 0,
+                    "end": 56,
+                    "content_hash": "7d50ebcf58ebb69c9e5ed078c3b139bb776a2ff1daf377b0ad7ebcc58a08bae9"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P4",
+                  "paragraph_index": 3,
+                  "page": 1,
+                  "quote": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。",
+                  "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b",
+                  "quote_hash": "0927a5b7d3af6cec4ef1ca41a3ea142c77749ad68c2c7ec36903a8b039703e2a"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P4",
+                    "paragraph_index": 3,
+                    "page": 1,
+                    "start": 0,
+                    "end": 32,
+                    "content_hash": "4806c58cf2a9bd6469d26d384c67a4ed6186ef3e18e6befb1f2b524f511b440b"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "eb7c0c83bf131d5b28e30dee7e5d93b608433f1136044913b9e0b1c36c8babb5"
+      },
+      "passed": true
+    },
+    {
+      "id": "R12",
+      "title": "Synthetic multi-evidence identity control",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": false
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": false
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_context_hash": "4d50036a99f34d72650bb6414b5799d051b8fa8fb09cafd5005232f9601ef202",
+        "dependencies_changed": {
+          "input": false,
+          "manuscript": false,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 0,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": false,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "4fa82eb7adb62c88171df4531763b3bb2d2b36e8619024926afab34bcc851f94"
+      },
+      "passed": true
+    },
+    {
+      "id": "R13",
+      "title": "Reverse context while preserving its exact quote",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "changed",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "changed",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "2e5145c03d37f0161fad693dfb0093c10926b3b6f5e29740cbc445641993f2b2",
+        "target_context_hash": "fd2ea48c60b568a7c67c1c325a2422926060e4296a81bf7142246c8b79cadd4a",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 1,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "context_changed",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "context_changed",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "d6bea5c562b1c7f76f9a3b5844bfdccece93234bd8e91f4b2d1b690df97b5ead"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "3566d46c4a12e3d09ae7834d9270e4a7532d354237cd646798aa41af62200aa0"
+      },
+      "passed": true
+    },
+    {
+      "id": "R14",
+      "title": "Correct primary claim so old quote disappears",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "498dc67c604dd4d4e12dba27f879f79f7440f3a1a51cb90344504002a4da9790",
+        "target_context_hash": "850ab217bb0601c4acb939be425f568b515d1185a550fbdb0fb184389929275c",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 1
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "missing",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "missing",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 0,
+                "matches": [],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "ee472f692173785ebe4571f3f7d9c598fcb876ec74036e05e2d9bd835b92bcf5"
+      },
+      "passed": true
+    },
+    {
+      "id": "R15",
+      "title": "Delete the other evidence from a multi-evidence candidate",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "c40613d5fae375e5feadbd0c7cf31bfebd2819cdfab8d1038de498368d4ba24d",
+        "target_context_hash": "cadbbc5833edeac6fd6aceb35ec9766736776cd2338e710d07c6028ba500ddd8",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 1
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "missing",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "relocated",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "missing",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 0,
+                "matches": [],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "a1a78dda10cd9c66148c29c01a7de31a649cf4df780f45011a374cefeb6e5744"
+      },
+      "passed": true
+    },
+    {
+      "id": "R16",
+      "title": "Move primary paragraph with unchanged text",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "relocated",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "relocated",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "d0b3077785edc5d8630a971174dbf72662fec4b137792f40831f60771bca15a0",
+        "target_context_hash": "b94ace6e75d7ee7caa7ee4b4e9e17b400e0bfb87d9af00633ddd5d721983921f",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 1,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "relocated",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "relocated",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "APPENDIX-1",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "d0ee3548b18bfa70ca30ef022f73e01e31ce5a574974eea231f81fafb17794ec"
+      },
+      "passed": true
+    },
+    {
+      "id": "R17",
+      "title": "Reorder paragraph array without changing IDs",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "819bb7aa3daf831859a6f22cbed498f8cd3448363f8224528639b2b7c53bd7c8",
+        "target_context_hash": "4c745f0b1d40b4ed5438bcb257d74ae613fdfcc5b44144032ec24764b66a1ec3",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 1,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "relocated",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "relocated",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 2,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "8cc0882a4e719f6301a0ab4ea5362febdeee889549b4301fac16cf6128abbe50"
+      },
+      "passed": true
+    },
+    {
+      "id": "R18",
+      "title": "Duplicate secondary context in another paragraph",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "ambiguous",
+            "context": "not_available",
+            "quote_occurrences": 2
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "ambiguous",
+            "context": "not_available",
+            "quote_occurrences": 2
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "f621c82790889ef21c1e5b15b523b10560abc63df1f42c63ecde72197c48cfee",
+        "target_context_hash": "7d54a2c9dc903385e55c7ef73101dda2ae408b9d67a95e8ac7ce164cbc04c680",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 1,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "ambiguous",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "ambiguous",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 2,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  },
+                  {
+                    "paragraph_id": "CONTEXT-DUP",
+                    "paragraph_index": 3,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "e1b4fbba6228efdc06b78df102842356c9ed8d4b6572cbb3b17ce1924802ae70"
+      },
+      "passed": true
+    },
+    {
+      "id": "R19",
+      "title": "Relocate context quote into modified appendix text",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "relocated",
+            "context": "changed",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "relocated",
+            "context": "changed",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "2049b6b4b1664fa835cee5a9c0925ea57ad511ec17952a3ebf5dd1ad50d24943",
+        "target_context_hash": "c6a13a5f2cfb63dc6ecb08fe3054c61742b0d23a32ca5900981fdbffd209f6b4",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 1,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "context_changed",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "context_changed",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "APPENDIX-2",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 20,
+                    "end": 82,
+                    "content_hash": "cfe72c382074c19e81bc283fdcbdac2c69cc315d09e644fbb32efc34d1048fd0"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "b5017ea90d53ca927781357653c85948517885f4af265f4a0a8314dcd5c44378"
+      },
+      "passed": true
+    },
+    {
+      "id": "R20",
+      "title": "Add unrelated paragraph",
+      "family": "synthetic_multi_evidence",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "scope": false
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "9f1f5f5d8d77558e62f3205b0e0529321b15e3b06adfc369966e16ea3a723106",
+        "baseline_input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+        "target_input_hash": "ac81e9e0025e67edfbdef5ef588c597e7e071183a3ba834fe224a56fd9376aaf",
+        "target_context_hash": "0531c7a71cfb466b6402c4fdc8a8b2ae6d65b46458f01b5a52c269eea027739f",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": false,
+          "review_scope": false,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": null,
+          "omitted_pages_remain_unknown": false
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 1,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 0
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.f630394e8bb6a4811711",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "unchanged",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.f630394e8bb6a4811711",
+                "candidate_hash": "809cd7243aca10e0cf2c1ef12f4b0a0c228582bce207ac204025ad0fbfac87bf",
+                "input_hash": "3f28da6fa5b7b5fddafd83269bfc311397259c75e2cf63e5cec590213ae94614",
+                "semantic_hash": "cb0b21d7573fdece3b555f025f898db372d87c000bc5dd1249c7ce7991eb8222",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.757708+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "5331bfb25f5b67d0c09537944e077dba6b0218c419417b7c004abbc7ed2697b1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P2",
+                  "paragraph_index": 1,
+                  "page": null,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P2",
+                    "paragraph_index": 1,
+                    "page": null,
+                    "start": 0,
+                    "end": 50,
+                    "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "P1",
+                    "paragraph_index": 0,
+                    "page": null,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "b13e65d98497e20863bc0a99fe6aa8f25717ba8eba86a5698341f87ce3051c3b"
+      },
+      "passed": true
+    },
+    {
+      "id": "R21",
+      "title": "Valid PDF scope omits primary evidence page",
+      "family": "scope_coverage",
+      "baseline": "synthetic_pdf",
+      "expected": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": true
+        },
+        "recheck_required": true
+      },
+      "checks": {
+        "accepted_as_expected": true,
+        "arguments_immutable": true,
+        "zero_auto_closed": true,
+        "deterministic_replay": true,
+        "report_hash_valid": true,
+        "expected_acceptance": true,
+        "expected_auto_closed": true,
+        "expected_evidence": true,
+        "expected_dependencies": true,
+        "expected_recheck_required": true,
+        "one_old_candidate_preserved": true,
+        "all_evidence_preserved": true,
+        "raw_status_semantics": true,
+        "old_author_decisions_preserved": true,
+        "no_current_semantic_or_decisions_created": true,
+        "omitted_pages_stay_unknown": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "auto_closed_count": 0,
+      "actual": {
+        "acceptance": "valid",
+        "auto_closed": false,
+        "evidence": [
+          {
+            "location": "absent",
+            "context": "not_available",
+            "quote_occurrences": 0
+          },
+          {
+            "location": "same",
+            "context": "same",
+            "quote_occurrences": 1
+          }
+        ],
+        "dependencies": {
+          "document": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "scope": true
+        },
+        "recheck_required": true
+      },
+      "report": {
+        "schema_version": "lunheng.revision.v1",
+        "baseline_hash": "874a6b1348f66b4cdaba6b0c6284d6c9562de4706be381b583c9b67e6dbe23b3",
+        "baseline_input_hash": "a9c2f287003d0a4a342556f50d8cc0d7ed9a0c918ec75d4a23843bb8edb451b7",
+        "target_input_hash": "51ee56afd531c7fc06386b6cebebea5332624b96cc430a6ab7945fa87f78acc8",
+        "target_context_hash": "d64aab1a1faf9628768c2dd3051197bb9393303bff8d405ac7065d4207b57664",
+        "dependencies_changed": {
+          "input": true,
+          "manuscript": true,
+          "experiment": false,
+          "references": false,
+          "reference_checks": false,
+          "provenance": true,
+          "review_scope": true,
+          "fact_values": false,
+          "fact_sources": false
+        },
+        "fact_changes": [],
+        "scope": {
+          "baseline": null,
+          "target": {
+            "kind": "pdf-page-range",
+            "start_page": 1,
+            "end_page": 1,
+            "total_pages": 3,
+            "reviewed_pages": [
+              1
+            ],
+            "omitted_pages": [
+              2,
+              3
+            ],
+            "source_document_hash": "9b6656f84ef2918feb3654728c2b534de1c6d9fd1034dca86f8977b761567326"
+          },
+          "omitted_pages_remain_unknown": true
+        },
+        "summary": {
+          "total": 1,
+          "retained": 1,
+          "withheld": 0,
+          "requires_recheck": 1,
+          "unchanged": 0,
+          "relocated": 0,
+          "context_changed": 0,
+          "ambiguous": 0,
+          "missing": 1
+        },
+        "items": [
+          {
+            "candidate_id": "semantic.bead47a8d3a2ded62a43",
+            "title": "Synthetic scope conflict",
+            "basis": "direct_conflict",
+            "assessment": "keep",
+            "assessment_reason": "Synthetic local fixture.",
+            "source_group": "retained",
+            "status": "missing",
+            "prior_decisions": [
+              {
+                "sequence": 1,
+                "candidate_id": "semantic.bead47a8d3a2ded62a43",
+                "candidate_hash": "f47caee91ef541892f23f1050eea84576a67904ba5ac14193e2d8aa93e8a5aef",
+                "input_hash": "a9c2f287003d0a4a342556f50d8cc0d7ed9a0c918ec75d4a23843bb8edb451b7",
+                "semantic_hash": "e7950c900aec05c298a9e6e39828adeb2191e99bb1134f2741aa30bc3e4ba548",
+                "action": "accept",
+                "note": "Synthetic author decision for preservation checks.",
+                "created_at": "2026-10-19T11:37:37.767025+00:00",
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash": "6f4c5896aead53abc7d74f9e22adc29d68969271c6d0d46d351bead2c90791a1"
+              }
+            ],
+            "fact_ids": [],
+            "referenced_facts_changed": [],
+            "requires_recheck": true,
+            "evidence": [
+              {
+                "role": "claim",
+                "status": "missing",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG2-P1",
+                  "paragraph_index": 1,
+                  "page": 2,
+                  "quote": "This treatment improves outcomes in all hospitals.",
+                  "content_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e",
+                  "quote_hash": "0049f9e7967d28e9143fa7e43b5c47cd911a201861e2725b0d09c0520427f09e"
+                },
+                "match_count": 0,
+                "matches": [],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              },
+              {
+                "role": "context",
+                "status": "unchanged",
+                "position_unit": "unicode-code-points",
+                "index_base": 0,
+                "end_exclusive": true,
+                "original": {
+                  "paragraph_id": "PG1-P1",
+                  "paragraph_index": 0,
+                  "page": 1,
+                  "quote": "The study included one hospital with twelve synthetic records.",
+                  "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3",
+                  "quote_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                },
+                "match_count": 1,
+                "matches": [
+                  {
+                    "paragraph_id": "PG1-P1",
+                    "paragraph_index": 0,
+                    "page": 1,
+                    "start": 0,
+                    "end": 62,
+                    "content_hash": "8dfddb4264ecb3c0b994346afee707dd8619862443b527dc42d38fe5b0850eb3"
+                  }
+                ],
+                "matches_truncated": false,
+                "match_sample_limit": 8
+              }
+            ]
+          }
+        ],
+        "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+        "report_hash": "f6c249548605840eeea46b0ed4a674398c417c14103537e324f770bc0bfebf8b"
+      },
+      "passed": true
+    },
+    {
+      "id": "R22",
+      "title": "Reject tampered baseline review digest",
+      "family": "invalid_input_rejection",
+      "baseline": "known_v4_actual",
+      "expected": {
+        "acceptance": "reject",
+        "auto_closed": false
+      },
+      "checks": {
+        "rejected_as_expected": true,
+        "frozen_material_not_mutated": true
+      },
+      "actual": {
+        "acceptance": "reject",
+        "stage": "revision_computation",
+        "reason": "审查记录校验失败，不能保存会话"
+      },
+      "auto_closed_count": 0,
+      "passed": true
+    },
+    {
+      "id": "R23",
+      "title": "Reject malformed selected-page scope",
+      "family": "invalid_input_rejection",
+      "baseline": "synthetic_pdf",
+      "expected": {
+        "acceptance": "reject",
+        "auto_closed": false
+      },
+      "checks": {
+        "rejected_as_expected": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "actual": {
+        "acceptance": "reject",
+        "stage": "current_material_validation",
+        "reason": "审查范围字段或版本无效"
+      },
+      "auto_closed_count": 0,
+      "passed": true
+    },
+    {
+      "id": "R24",
+      "title": "Reject duplicate paragraph identifiers",
+      "family": "invalid_input_rejection",
+      "baseline": "synthetic_multi_evidence",
+      "expected": {
+        "acceptance": "reject",
+        "auto_closed": false
+      },
+      "checks": {
+        "rejected_as_expected": true,
+        "frozen_material_not_mutated": true,
+        "baseline_not_mutated": true
+      },
+      "actual": {
+        "acceptance": "reject",
+        "stage": "current_material_validation",
+        "reason": "paragraphs 有重复 id，拒绝计算以免样本重复计数"
+      },
+      "auto_closed_count": 0,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "attempt_file": "revision_benchmark_attempts/20261019T114105_846776Z.json"
+}

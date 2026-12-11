@@ -1,0 +1,21 @@
+{
+  "schema": "lunheng.asset-verification.v1",
+  "verified_at_utc": "2026-12-06T11:04:08.419327+00:00",
+  "consumer": "fresh temporary directory; no desktop UI or model credential",
+  "provider_calls": 0,
+  "cli": {
+    "defect_exit_code": 1,
+    "closed": 1,
+    "verified": true
+  },
+  "fastmcp": {
+    "matches_direct": true,
+    "survives_invalid_input": true
+  },
+  "native_mcp": {
+    "matches_direct": true,
+    "survives_invalid_input": true
+  },
+  "real_project": "QASPER 2105.03011v1 with labeled synthetic AuditProbe",
+  "boundary": "工程与传输一致性证据；不是自然缺陷检出率、科学质量或真实作者收益证据。"
+}

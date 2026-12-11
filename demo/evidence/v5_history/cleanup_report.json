@@ -1,0 +1,13 @@
+{
+  "bytes": 26246755,
+  "applied": true,
+  "targets": [
+    {
+      "bytes": 26246755,
+      "path": "build"
+    }
+  ],
+  "root": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v5",
+  "preserved": "Submitted V1-V4, all actual model attempts/failures, frozen datasets, final artifacts, source and rebuild tools.",
+  "checked_at_utc": "2026-10-19T12:35:43.1909384Z"
+}

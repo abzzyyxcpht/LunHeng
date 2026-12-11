@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-12-09T08:29:49.286750+00:00",
+  "checks_passed": 11,
+  "checks": [
+    "ctrl_k_opens_palette_with_pages",
+    "palette_escape_returns_focus_to_trigger",
+    "palette_filters_and_enters_a_ticket",
+    "copy_button_keeps_manuscript_text_intact",
+    "doi_or_path_copies_from_its_chip",
+    "dialog_close_returns_focus_to_opener",
+    "numbers_are_tabular_and_reading_measure_is_capped",
+    "tables_offer_horizontal_scrolling",
+    "layout_survives_125_150_and_mobile_widths",
+    "allowed_font_weights_only",
+    "no_browser_errors_or_provider_calls"
+  ],
+  "browser_errors": [],
+  "provider_calls": 0
+}

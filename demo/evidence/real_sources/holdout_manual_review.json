@@ -1,0 +1,17 @@
+{
+  "schema": "lunheng.real-sources-manual-review.v1",
+  "reviewed_evidence": "holdout_final.json",
+  "scope": "工程人员对原文和规则锚点的复核，不是独立专家科学裁定；不修改冻结测量。",
+  "findings": [
+    {
+      "paper_id": "2403-00241",
+      "finding_id": "ledger.count_conflict.sample.test",
+      "source_path": "lrec-coling2024-example.tex",
+      "source_line": 368,
+      "review_status": "likely_rule_false_positive",
+      "scientific_defect_confirmed": false,
+      "rationale": "原句分别写明 10% 和 3% 的 large test 与 small test。3,733 对 1,062 是不同规模的两个测试集，并非同一划分的两个样本量。当前规则把 large/small 都归入 test，未保留规模修饰，因此该工单不应被表述为原论文错误。",
+      "action": "保留冻结结果并公开此限制；不因已读冻结结果现场调参。后续修复需使用新的独立语料验证。"
+    }
+  ]
+}

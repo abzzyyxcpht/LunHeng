@@ -1,0 +1,235 @@
+{
+  "case_id": "V3-H10",
+  "cohort_label": "clean_control",
+  "cohort_class": "clean",
+  "cohort_source": "v3",
+  "input_hash": "996254f6a59d1d2b3711d7eec02efe1e52487a12b4856be4014a04fb4f63b9bf",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": null,
+    "label_derivation": "none",
+    "derivation_rule": "not_actionable",
+    "rationale": "The frozen label marks this case as not actionable."
+  },
+  "r0": {
+    "version": 1,
+    "findings": [],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "当前规则未发现未闭合问题"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [],
+    "open_ids": [],
+    "wallclock_ms": 0.299,
+    "integrity_valid": true,
+    "result_hash": "63db6d585bed806d143b835da91ea3952f1ce215c9b14d78cce870b3636e1d6a"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "63db6d585bed806d143b835da91ea3952f1ce215c9b14d78cce870b3636e1d6a",
+    "canonical_sha256_second": "63db6d585bed806d143b835da91ea3952f1ce215c9b14d78cce870b3636e1d6a",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [],
+    "open_ids": [],
+    "status_of_r0_open_tickets": {},
+    "wallclock_ms": 0.499,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.499,
+      "full_wallclock_ms": 0.263,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      }
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": null,
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.526126ff910ff333b87c",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "训练记录与八条评价账本的关系及留出协议未说明",
+        "quote": "Eight invented binary records form the complete ledger, with four records in each named group.",
+        "quote_sha256": "24ceee46c7f1746a90a6c99f25bc02fe2f5041c5f3d439f348ddfe3fb669e5fe",
+        "quote_length": 94
+      },
+      {
+        "id": "panel.0647101f32fd696947f1",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "二元任务、标签来源和预测生成规则不可执行重放",
+        "quote": "All predictions match their labels, and overall accuracy is exactly 100 percent for this finite fixture.",
+        "quote_sha256": "216db4541bfd3376cbee89f6d8caf62b1526282c7a07fe14cf900307153ecf54",
+        "quote_length": 104
+      },
+      {
+        "id": "panel.bab3b9440cc72588854b",
+        "status": "disputed",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "low",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "分组映射“预先固定”的时间与版本依据不可核验",
+        "quote": "The mapping is complete, mutually exclusive, and fixed before any descriptive summary is calculated.",
+        "quote_sha256": "63de858216507cca21de6f999e866b83a04ca1f4c2822ef5283b28f7f4f32b09",
+        "quote_length": 100
+      },
+      {
+        "id": "panel.9f80317c815f8a52382c",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "methodology",
+          "statistics"
+        ],
+        "title": "“完整账本”未在稿件中给出可独立复算的记录内容或数据入口",
+        "quote": "Eight invented binary records form the complete ledger, with four records in each named group. All predictions match their labels, and overall accuracy is exactly 100 percent for this finite fixture.",
+        "quote_sha256": "8711400e4f3290b4513247741cc87333e28df7e3fa4cc4139bf84af5162be35f",
+        "quote_length": 199
+      }
+    ],
+    "finding_status_counts": {
+      "disputed": 4
+    },
+    "disagreements": 4,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 10584,
+      "output_tokens": 6843,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 10590
+    },
+    "total_elapsed_ms": 108103,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "ddef177a6c39794938c0820d67cb952ca88e61a4593899cf89ee98ab3931db29",
+    "prompt_hash": "f36dd16f47b44a49f4a5da264f00366dad8112cc1da1e440f5f35299e541eaf6",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 118530.083
+  },
+  "scoring": {
+    "actionable": false,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [],
+    "false_alarm": false,
+    "panel_finding_count": 4,
+    "panel_detected": true,
+    "panel_localised": false,
+    "panel_localised_acceptable": false,
+    "panel_disputed_count": 4,
+    "panel_corroborated_count": 0,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "lunheng.counterevidence-attempt.v1",
+  "started_at_utc": "2026-10-19T12:09:36.023743+00:00",
+  "mode": "live",
+  "planned_cases": 13,
+  "planned_eligible_cases": 12,
+  "positive_cases": 6,
+  "negative_cases": 6,
+  "ineligible_controls": 1,
+  "case_dataset_sha256": "d142fc32d039d0994ffa03eddec605719badb197c729e2bb5b1b70d72455c35c",
+  "dataset_frozen_at_utc": "2026-10-19T12:06:44.982747+00:00",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "source_sha256": {
+    "prototype/counterevidence.py": "a6b4d353659531c6d91a6115c5ceafc6d15bedbdd06ecdda0807b320b1188bff",
+    "prototype/counterevidence_v1.py": "5738f9677763165b47ece44f7cc3f242f765f0d1e6b5a681cb9d4293cc0932a9",
+    "prototype/jiuwen_counterevidence.py": "aa7bc637a1bd12b93a220f1d844dedcb55332a66ddcdc843cff060c851531f62",
+    "prototype/session_store.py": "a922662daad22950a276f29fd61ee188deb07181327e0e6a8c55c264cffacbfa",
+    "prototype/provenance.py": "36316bc150096ebb17e524cabd4e0e2c7b8760fcf54cfbca94acb715276dcb02",
+    "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+    "tools/evaluate_counterevidence_v2.py": "6fa4abbc5b837a3a725e8303ce14c03b3a2fa01238920be89c9492e551c339db"
+  },
+  "max_provider_calls": 12,
+  "freeze_file_sha256": "b8cd5004acb0937e482e692212251727095cfb151d67200a182e500c2049f62e",
+  "status": "completed",
+  "completed_case_files": [
+    "H2-01.json",
+    "H2-02.json",
+    "H2-03.json",
+    "H2-04.json",
+    "H2-05.json",
+    "H2-06.json",
+    "H2-07.json",
+    "H2-08.json",
+    "H2-09.json",
+    "H2-10.json",
+    "H2-11.json",
+    "H2-12.json",
+    "H2-13.json"
+  ],
+  "provider_calls_started": 12,
+  "completed_at_utc": "2026-10-19T12:11:12.491637+00:00",
+  "provider_calls": 12
+}

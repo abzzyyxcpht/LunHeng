@@ -1,0 +1,141 @@
+{
+  "checked_at_utc": "2026-10-19T12:31:53.3710129Z",
+  "targets": [
+    {
+      "bytes": 22726,
+      "path": "logs"
+    },
+    {
+      "bytes": 12288,
+      "path": ".local"
+    },
+    {
+      "bytes": 54445324,
+      "path": "build"
+    },
+    {
+      "bytes": 884709,
+      "path": "evidence\\historical_v4"
+    },
+    {
+      "bytes": 2664811,
+      "path": "submission_source\\deck_preview"
+    },
+    {
+      "bytes": 1624512,
+      "path": "submission_source\\document_preview"
+    },
+    {
+      "bytes": 1259366,
+      "path": "submission_source\\deck_contact.png"
+    },
+    {
+      "bytes": 644186,
+      "path": "submission_source\\document_contact.png"
+    },
+    {
+      "bytes": 26175,
+      "path": "submission_source\\project_plan.html"
+    },
+    {
+      "bytes": 106916,
+      "path": "submission_source\\插图\\02_固定基线.png"
+    },
+    {
+      "bytes": 123965,
+      "path": "submission_source\\插图\\04_恢复核验.png"
+    },
+    {
+      "bytes": 106916,
+      "path": "output\\02_项目文档\\插图\\02_固定基线.png"
+    },
+    {
+      "bytes": 123965,
+      "path": "output\\02_项目文档\\插图\\04_恢复核验.png"
+    },
+    {
+      "bytes": 6502486,
+      "path": "output\\03_DEMO\\论衡V5_跨版本证据追踪演示.mp4"
+    },
+    {
+      "bytes": 10652,
+      "path": "tools\\record_v5_demo.py"
+    },
+    {
+      "bytes": 320569,
+      "path": "prototype\\__pycache__"
+    },
+    {
+      "bytes": 417298,
+      "path": "prototype\\tests\\__pycache__"
+    },
+    {
+      "bytes": 149395,
+      "path": "tools\\__pycache__"
+    },
+    {
+      "bytes": 67302,
+      "path": "evidence\\all_tests.log"
+    },
+    {
+      "bytes": 1946,
+      "path": "evidence\\counter_ui_run.log"
+    },
+    {
+      "bytes": 2434,
+      "path": "evidence\\counter_v2_run.log"
+    },
+    {
+      "bytes": 2346,
+      "path": "evidence\\final_demo_run.log"
+    },
+    {
+      "bytes": 2278,
+      "path": "evidence\\final_demo_smoke.log"
+    },
+    {
+      "bytes": 3038,
+      "path": "evidence\\public_counter_run.log"
+    },
+    {
+      "bytes": 3080,
+      "path": "evidence\\public_counter_v2_run.log"
+    },
+    {
+      "bytes": 3204,
+      "path": "evidence\\revision_ui_run.log"
+    },
+    {
+      "bytes": 11426,
+      "path": "evidence\\ui_run.log"
+    },
+    {
+      "bytes": 107741,
+      "path": "assets\\ui\\baseline.png"
+    },
+    {
+      "bytes": 125941,
+      "path": "assets\\ui\\context.png"
+    },
+    {
+      "bytes": 7858,
+      "path": "assets\\ui\\counter_coverage.png"
+    },
+    {
+      "bytes": 66022,
+      "path": "assets\\ui\\public_counter.png"
+    },
+    {
+      "bytes": 126076,
+      "path": "assets\\ui\\relocated.png"
+    },
+    {
+      "bytes": 118882,
+      "path": "assets\\ui\\restore.png"
+    }
+  ],
+  "preserved": "Submitted V1-V4, all actual model attempts/failures, frozen datasets, final artifacts, source and rebuild tools.",
+  "applied": true,
+  "bytes": 70095833,
+  "root": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v5"
+}

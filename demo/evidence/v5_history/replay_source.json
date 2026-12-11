@@ -1,0 +1,6 @@
+{
+  "source": "v4/output/03_DEMO/V4_真实运行审计包.json",
+  "copied_to": "prototype/data/v4_replay_audit.json",
+  "sha256": "a31cb5f0e324073b32a3d7e76f2c776f7cc0cdd5b5274b679991ce6ff115a237",
+  "description": "V4 historical actual model output, preserved for V5 offline revision replay; not a new inference"
+}

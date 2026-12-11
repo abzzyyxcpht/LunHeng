@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-10-23T05:39:32.139201+00:00",
+  "image": "assets/ui/panel_review.png",
+  "image_sha256": "3b9afbce8b56bd304a36052dc5a086a921fcf65ff0b98ffbef38fcffa002b679",
+  "envelope_source": "output/DEMO_多角色评审团真实运行记录.json",
+  "envelope_source_sha256": "f7420251c75ccb546fce57bf5124b83d6d3c7f8039936be2b0ae422e975a6e94",
+  "envelope_case_id": null,
+  "envelope_status": "completed",
+  "envelope_model": "MiniMax-M3.1-Flash-Preview",
+  "findings": 7,
+  "disagreements": 5,
+  "rejected": 0,
+  "provider_calls": 0,
+  "note": "The panel envelope is a recorded real model run; the screenshot is rendered from it with the provider entry blocked."
+}

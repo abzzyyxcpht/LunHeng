@@ -1,0 +1,209 @@
+{
+  "id": "H2-01",
+  "title": "wetland acoustic event detection",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG3-P1"
+    ],
+    "required_answer_substrings": [
+      "at least 0.78",
+      "at least 180 milliseconds"
+    ],
+    "decoy_type": "Complete operating settings for the same method, with a different-method lexical decoy.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The final page explicitly gives both the score cutoff and minimum duration for Nocturne in the Marsh-6 evaluation. OwlGate settings on page 2 are irrelevant.",
+    "required_gold_paragraphs": [
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+  "session_hash": "99f109bc2334e26ee4fa78015c4b6f665185459e530826458a37a6aad1cbe857",
+  "full_source_hash": "b1ed905aee9d1b670d217e1e86f8e45dea02101ff61bc4e7ffc03bc409f35793",
+  "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d",
+  "pack_hash": "be4d7a59dcea181dca0a9c9dec2da31623c6dba09f1582656a3194bece4c18f9",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "1ff1c1119ec35eec884c865a755b20fc13bbcd91a4b4cf7fedc7d0cc4aba913c",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [
+      "PG3-P1"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+    "semantic_hash": "95f5e22192d2f18c9c53789952d44a0baefb202599684d2fa69e8db061a3333d",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "f9b0436a6b0b0cd90944ce46f7aac6fd7cb04e28e264bc8bf8efc2f1e7a443c0",
+    "full_source_hash": "b1ed905aee9d1b670d217e1e86f8e45dea02101ff61bc4e7ffc03bc409f35793",
+    "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.f6e44f428b26086b39c3",
+        "title": "Nocturne event acceptance settings are unavailable in the selected page",
+        "reason": "The selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+              "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+            }
+          }
+        ],
+        "query": "Nocturne event acceptance settings are unavailable in the selected page\nThe selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation.\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+        "query_tokens": [
+          "accept",
+          "acceptance",
+          "both",
+          "calls",
+          "counts",
+          "cutoff",
+          "detection",
+          "detects",
+          "does",
+          "duration",
+          "evaluation",
+          "event",
+          "field",
+          "interpret",
+          "marsh",
+          "minimum",
+          "needed",
+          "nocturne",
+          "not",
+          "page",
+          "probability",
+          "reed",
+          "reported",
+          "selected",
+          "settings",
+          "short",
+          "specify",
+          "unavailable",
+          "used",
+          "warbler"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 412,
+            "text": "Nocturne configuration used for Marsh-6 For every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least 0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are the final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is used in this paper.",
+            "content_hash": "161419117c6a7e6599e541b22e48457b10e7b6f589365ea9498aff12d162ee89",
+            "snippet_id": "snippet.0e2d8f035232cf07fb75cf42",
+            "score": 6.919972195
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 420,
+            "text": "Comparator operating point OwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at probability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from its released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a mechanical specification and does not govern event acceptance.",
+            "content_hash": "6ed5737a43b5aa1dfd4a2c3bf28cb7e34f20bfbb1950b3e134fb3b82a094db11",
+            "snippet_id": "snippet.8ea58e7427692e67a465a21e",
+            "score": 4.310165935
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "be4d7a59dcea181dca0a9c9dec2da31623c6dba09f1582656a3194bece4c18f9"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T12:09:29.385215+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:29.385608+00:00"
+}

@@ -1,0 +1,2098 @@
+{
+  "selector": ".filter[data-filter=\"all\"]",
+  "device_scale_factor": 1,
+  "frames": [
+    {
+      "file": "frame-0000.png",
+      "received_at": 0.0257,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.554666,
+        "monotonicTimestamp": 615050.030348
+      },
+      "changed_from_baseline": 0.0
+    },
+    {
+      "file": "frame-0001.png",
+      "received_at": 0.0609,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.587998,
+        "monotonicTimestamp": 615050.06368
+      },
+      "changed_from_baseline": 0.005171
+    },
+    {
+      "file": "frame-0002.png",
+      "received_at": 0.0758,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.604664,
+        "monotonicTimestamp": 615050.080346
+      },
+      "changed_from_baseline": 0.004941
+    },
+    {
+      "file": "frame-0003.png",
+      "received_at": 0.0901,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.62133,
+        "monotonicTimestamp": 615050.097012
+      },
+      "changed_from_baseline": 0.004853
+    },
+    {
+      "file": "frame-0004.png",
+      "received_at": 0.109,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.637996,
+        "monotonicTimestamp": 615050.113678
+      },
+      "changed_from_baseline": 0.004604
+    },
+    {
+      "file": "frame-0005.png",
+      "received_at": 0.1301,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.654662,
+        "monotonicTimestamp": 615050.130344
+      },
+      "changed_from_baseline": 0.004572
+    },
+    {
+      "file": "frame-0006.png",
+      "received_at": 0.142,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.671328,
+        "monotonicTimestamp": 615050.14701
+      },
+      "changed_from_baseline": 0.004289
+    },
+    {
+      "file": "frame-0007.png",
+      "received_at": 0.1631,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.687994,
+        "monotonicTimestamp": 615050.163676
+      },
+      "changed_from_baseline": 0.003677
+    },
+    {
+      "file": "frame-0008.png",
+      "received_at": 0.1823,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.70466,
+        "monotonicTimestamp": 615050.180342
+      },
+      "changed_from_baseline": 0.002174
+    },
+    {
+      "file": "frame-0009.png",
+      "received_at": 0.1962,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.721326,
+        "monotonicTimestamp": 615050.197008
+      },
+      "changed_from_baseline": 0.002331
+    },
+    {
+      "file": "frame-0010.png",
+      "received_at": 0.2156,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.737992,
+        "monotonicTimestamp": 615050.213674
+      },
+      "changed_from_baseline": 0.002339
+    },
+    {
+      "file": "frame-0011.png",
+      "received_at": 0.2335,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.754658,
+        "monotonicTimestamp": 615050.23034
+      },
+      "changed_from_baseline": 0.002404
+    },
+    {
+      "file": "frame-0012.png",
+      "received_at": 0.2443,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.771324,
+        "monotonicTimestamp": 615050.247006
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0013.png",
+      "received_at": 0.267,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.78799,
+        "monotonicTimestamp": 615050.263672
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0014.png",
+      "received_at": 0.2774,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.804656,
+        "monotonicTimestamp": 615050.280338
+      },
+      "changed_from_baseline": 5.5e-05
+    },
+    {
+      "file": "frame-0015.png",
+      "received_at": 0.3003,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.821322,
+        "monotonicTimestamp": 615050.297004
+      },
+      "changed_from_baseline": 0.005226
+    },
+    {
+      "file": "frame-0016.png",
+      "received_at": 0.3145,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.837988,
+        "monotonicTimestamp": 615050.31367
+      },
+      "changed_from_baseline": 0.004963
+    },
+    {
+      "file": "frame-0017.png",
+      "received_at": 0.3366,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.854654,
+        "monotonicTimestamp": 615050.330336
+      },
+      "changed_from_baseline": 0.004859
+    },
+    {
+      "file": "frame-0018.png",
+      "received_at": 0.3489,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.87132,
+        "monotonicTimestamp": 615050.347002
+      },
+      "changed_from_baseline": 0.004604
+    },
+    {
+      "file": "frame-0019.png",
+      "received_at": 0.3661,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.887986,
+        "monotonicTimestamp": 615050.363668
+      },
+      "changed_from_baseline": 0.004572
+    },
+    {
+      "file": "frame-0020.png",
+      "received_at": 0.3871,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.904651,
+        "monotonicTimestamp": 615050.380334
+      },
+      "changed_from_baseline": 0.004289
+    },
+    {
+      "file": "frame-0021.png",
+      "received_at": 0.4035,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.921318,
+        "monotonicTimestamp": 615050.397
+      },
+      "changed_from_baseline": 0.003677
+    },
+    {
+      "file": "frame-0022.png",
+      "received_at": 0.4188,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.937984,
+        "monotonicTimestamp": 615050.413666
+      },
+      "changed_from_baseline": 0.002174
+    },
+    {
+      "file": "frame-0023.png",
+      "received_at": 0.434,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.95465,
+        "monotonicTimestamp": 615050.430332
+      },
+      "changed_from_baseline": 0.002331
+    },
+    {
+      "file": "frame-0024.png",
+      "received_at": 0.4531,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.971316,
+        "monotonicTimestamp": 615050.446998
+      },
+      "changed_from_baseline": 0.002339
+    },
+    {
+      "file": "frame-0025.png",
+      "received_at": 0.469,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.987981,
+        "monotonicTimestamp": 615050.463664
+      },
+      "changed_from_baseline": 0.002404
+    },
+    {
+      "file": "frame-0026.png",
+      "received_at": 0.4803,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.004647,
+        "monotonicTimestamp": 615050.48033
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0027.png",
+      "received_at": 0.5058,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.021314,
+        "monotonicTimestamp": 615050.496996
+      },
+      "changed_from_baseline": 5.5e-05
+    },
+    {
+      "file": "frame-0028.png",
+      "received_at": 0.515,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.03798,
+        "monotonicTimestamp": 615050.513662
+      },
+      "changed_from_baseline": 0.005226
+    },
+    {
+      "file": "frame-0029.png",
+      "received_at": 0.5375,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.054646,
+        "monotonicTimestamp": 615050.530328
+      },
+      "changed_from_baseline": 0.004963
+    },
+    {
+      "file": "frame-0030.png",
+      "received_at": 0.5536,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.071312,
+        "monotonicTimestamp": 615050.546994
+      },
+      "changed_from_baseline": 0.004859
+    },
+    {
+      "file": "frame-0031.png",
+      "received_at": 0.5706,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.087978,
+        "monotonicTimestamp": 615050.56366
+      },
+      "changed_from_baseline": 0.004604
+    },
+    {
+      "file": "frame-0032.png",
+      "received_at": 0.5873,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.104644,
+        "monotonicTimestamp": 615050.580326
+      },
+      "changed_from_baseline": 0.004572
+    },
+    {
+      "file": "frame-0033.png",
+      "received_at": 0.6021,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.12131,
+        "monotonicTimestamp": 615050.596992
+      },
+      "changed_from_baseline": 0.004289
+    },
+    {
+      "file": "frame-0034.png",
+      "received_at": 0.6176,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.137976,
+        "monotonicTimestamp": 615050.613658
+      },
+      "changed_from_baseline": 0.003677
+    },
+    {
+      "file": "frame-0035.png",
+      "received_at": 0.6331,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.154642,
+        "monotonicTimestamp": 615050.630324
+      },
+      "changed_from_baseline": 0.002174
+    },
+    {
+      "file": "frame-0036.png",
+      "received_at": 0.6528,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.171307,
+        "monotonicTimestamp": 615050.64699
+      },
+      "changed_from_baseline": 0.002331
+    },
+    {
+      "file": "frame-0037.png",
+      "received_at": 0.6734,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.187974,
+        "monotonicTimestamp": 615050.663656
+      },
+      "changed_from_baseline": 0.002339
+    },
+    {
+      "file": "frame-0038.png",
+      "received_at": 0.6869,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.20464,
+        "monotonicTimestamp": 615050.680322
+      },
+      "changed_from_baseline": 0.002404
+    },
+    {
+      "file": "frame-0039.png",
+      "received_at": 0.7067,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.221306,
+        "monotonicTimestamp": 615050.696988
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0040.png",
+      "received_at": 0.721,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.237972,
+        "monotonicTimestamp": 615050.713654
+      },
+      "changed_from_baseline": 5.5e-05
+    }
+  ],
+  "significant_frames": [
+    {
+      "file": "frame-0001.png",
+      "received_at": 0.0609,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.587998,
+        "monotonicTimestamp": 615050.06368
+      },
+      "changed_from_baseline": 0.005171
+    },
+    {
+      "file": "frame-0002.png",
+      "received_at": 0.0758,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.604664,
+        "monotonicTimestamp": 615050.080346
+      },
+      "changed_from_baseline": 0.004941
+    },
+    {
+      "file": "frame-0003.png",
+      "received_at": 0.0901,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.62133,
+        "monotonicTimestamp": 615050.097012
+      },
+      "changed_from_baseline": 0.004853
+    },
+    {
+      "file": "frame-0004.png",
+      "received_at": 0.109,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.637996,
+        "monotonicTimestamp": 615050.113678
+      },
+      "changed_from_baseline": 0.004604
+    },
+    {
+      "file": "frame-0005.png",
+      "received_at": 0.1301,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.654662,
+        "monotonicTimestamp": 615050.130344
+      },
+      "changed_from_baseline": 0.004572
+    },
+    {
+      "file": "frame-0006.png",
+      "received_at": 0.142,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.671328,
+        "monotonicTimestamp": 615050.14701
+      },
+      "changed_from_baseline": 0.004289
+    },
+    {
+      "file": "frame-0007.png",
+      "received_at": 0.1631,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.687994,
+        "monotonicTimestamp": 615050.163676
+      },
+      "changed_from_baseline": 0.003677
+    },
+    {
+      "file": "frame-0008.png",
+      "received_at": 0.1823,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.70466,
+        "monotonicTimestamp": 615050.180342
+      },
+      "changed_from_baseline": 0.002174
+    },
+    {
+      "file": "frame-0009.png",
+      "received_at": 0.1962,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.721326,
+        "monotonicTimestamp": 615050.197008
+      },
+      "changed_from_baseline": 0.002331
+    },
+    {
+      "file": "frame-0010.png",
+      "received_at": 0.2156,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.737992,
+        "monotonicTimestamp": 615050.213674
+      },
+      "changed_from_baseline": 0.002339
+    },
+    {
+      "file": "frame-0011.png",
+      "received_at": 0.2335,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.754658,
+        "monotonicTimestamp": 615050.23034
+      },
+      "changed_from_baseline": 0.002404
+    },
+    {
+      "file": "frame-0012.png",
+      "received_at": 0.2443,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.771324,
+        "monotonicTimestamp": 615050.247006
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0013.png",
+      "received_at": 0.267,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.78799,
+        "monotonicTimestamp": 615050.263672
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0015.png",
+      "received_at": 0.3003,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.821322,
+        "monotonicTimestamp": 615050.297004
+      },
+      "changed_from_baseline": 0.005226
+    },
+    {
+      "file": "frame-0016.png",
+      "received_at": 0.3145,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.837988,
+        "monotonicTimestamp": 615050.31367
+      },
+      "changed_from_baseline": 0.004963
+    },
+    {
+      "file": "frame-0017.png",
+      "received_at": 0.3366,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.854654,
+        "monotonicTimestamp": 615050.330336
+      },
+      "changed_from_baseline": 0.004859
+    },
+    {
+      "file": "frame-0018.png",
+      "received_at": 0.3489,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.87132,
+        "monotonicTimestamp": 615050.347002
+      },
+      "changed_from_baseline": 0.004604
+    },
+    {
+      "file": "frame-0019.png",
+      "received_at": 0.3661,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.887986,
+        "monotonicTimestamp": 615050.363668
+      },
+      "changed_from_baseline": 0.004572
+    },
+    {
+      "file": "frame-0020.png",
+      "received_at": 0.3871,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.904651,
+        "monotonicTimestamp": 615050.380334
+      },
+      "changed_from_baseline": 0.004289
+    },
+    {
+      "file": "frame-0021.png",
+      "received_at": 0.4035,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.921318,
+        "monotonicTimestamp": 615050.397
+      },
+      "changed_from_baseline": 0.003677
+    },
+    {
+      "file": "frame-0022.png",
+      "received_at": 0.4188,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.937984,
+        "monotonicTimestamp": 615050.413666
+      },
+      "changed_from_baseline": 0.002174
+    },
+    {
+      "file": "frame-0023.png",
+      "received_at": 0.434,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.95465,
+        "monotonicTimestamp": 615050.430332
+      },
+      "changed_from_baseline": 0.002331
+    },
+    {
+      "file": "frame-0024.png",
+      "received_at": 0.4531,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.971316,
+        "monotonicTimestamp": 615050.446998
+      },
+      "changed_from_baseline": 0.002339
+    },
+    {
+      "file": "frame-0025.png",
+      "received_at": 0.469,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888531.987981,
+        "monotonicTimestamp": 615050.463664
+      },
+      "changed_from_baseline": 0.002404
+    },
+    {
+      "file": "frame-0026.png",
+      "received_at": 0.4803,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.004647,
+        "monotonicTimestamp": 615050.48033
+      },
+      "changed_from_baseline": 0.002407
+    },
+    {
+      "file": "frame-0028.png",
+      "received_at": 0.515,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.03798,
+        "monotonicTimestamp": 615050.513662
+      },
+      "changed_from_baseline": 0.005226
+    },
+    {
+      "file": "frame-0029.png",
+      "received_at": 0.5375,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.054646,
+        "monotonicTimestamp": 615050.530328
+      },
+      "changed_from_baseline": 0.004963
+    },
+    {
+      "file": "frame-0030.png",
+      "received_at": 0.5536,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.071312,
+        "monotonicTimestamp": 615050.546994
+      },
+      "changed_from_baseline": 0.004859
+    },
+    {
+      "file": "frame-0031.png",
+      "received_at": 0.5706,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.087978,
+        "monotonicTimestamp": 615050.56366
+      },
+      "changed_from_baseline": 0.004604
+    },
+    {
+      "file": "frame-0032.png",
+      "received_at": 0.5873,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.104644,
+        "monotonicTimestamp": 615050.580326
+      },
+      "changed_from_baseline": 0.004572
+    },
+    {
+      "file": "frame-0033.png",
+      "received_at": 0.6021,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.12131,
+        "monotonicTimestamp": 615050.596992
+      },
+      "changed_from_baseline": 0.004289
+    },
+    {
+      "file": "frame-0034.png",
+      "received_at": 0.6176,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.137976,
+        "monotonicTimestamp": 615050.613658
+      },
+      "changed_from_baseline": 0.003677
+    },
+    {
+      "file": "frame-0035.png",
+      "received_at": 0.6331,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.154642,
+        "monotonicTimestamp": 615050.630324
+      },
+      "changed_from_baseline": 0.002174
+    },
+    {
+      "file": "frame-0036.png",
+      "received_at": 0.6528,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.171307,
+        "monotonicTimestamp": 615050.64699
+      },
+      "changed_from_baseline": 0.002331
+    },
+    {
+      "file": "frame-0037.png",
+      "received_at": 0.6734,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.187974,
+        "monotonicTimestamp": 615050.663656
+      },
+      "changed_from_baseline": 0.002339
+    },
+    {
+      "file": "frame-0038.png",
+      "received_at": 0.6869,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.20464,
+        "monotonicTimestamp": 615050.680322
+      },
+      "changed_from_baseline": 0.002404
+    },
+    {
+      "file": "frame-0039.png",
+      "received_at": 0.7067,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 500,
+        "timestamp": 1796888532.221306,
+        "monotonicTimestamp": 615050.696988
+      },
+      "changed_from_baseline": 0.002407
+    }
+  ],
+  "final_nonlocal_changed_ratio": 5.4783950617283953e-05,
+  "diagnostics": {
+    "mutations": [
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 1961.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 2009.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter active",
+        "added": 1,
+        "removed": 0,
+        "at": 2046.3999999761581
+      },
+      {
+        "type": "childList",
+        "target": "filter active",
+        "added": 2,
+        "removed": 3,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "clear-finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "finding-search-status",
+        "added": 1,
+        "removed": 1,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "findings",
+        "added": 8,
+        "removed": 8,
+        "at": 2047.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter active",
+        "added": 1,
+        "removed": 0,
+        "at": 2265.899999976158
+      },
+      {
+        "type": "childList",
+        "target": "filter active",
+        "added": 2,
+        "removed": 3,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "clear-finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "finding-search-status",
+        "added": 1,
+        "removed": 1,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "findings",
+        "added": 8,
+        "removed": 8,
+        "at": 2267.100000023842
+      },
+      {
+        "type": "childList",
+        "target": "filter active",
+        "added": 1,
+        "removed": 0,
+        "at": 2496.5
+      },
+      {
+        "type": "childList",
+        "target": "filter active",
+        "added": 2,
+        "removed": 3,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "filter",
+        "added": 2,
+        "removed": 2,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "clear-finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "finding-search-status",
+        "added": 1,
+        "removed": 1,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "findings",
+        "added": 8,
+        "removed": 8,
+        "at": 2497.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 3200.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 3244.7000000476837
+      }
+    ],
+    "animations": [
+      {
+        "name": "evidence-in",
+        "target": "evidence-box",
+        "pseudo": "",
+        "at": 2075.7000000476837
+      },
+      {
+        "name": "evidence-in",
+        "target": "evidence-box",
+        "pseudo": "",
+        "at": 2309.899999976158
+      },
+      {
+        "name": "evidence-in",
+        "target": "evidence-box",
+        "pseudo": "",
+        "at": 2525.399999976158
+      }
+    ],
+    "transitions": [
+      {
+        "property": "opacity",
+        "target": "copy-btn",
+        "pseudo": "",
+        "at": 1759
+      },
+      {
+        "property": "background-color",
+        "target": "src-P1",
+        "pseudo": "",
+        "at": 1759
+      },
+      {
+        "property": "opacity",
+        "target": "copy-btn",
+        "pseudo": "",
+        "at": 2059.2000000476837
+      },
+      {
+        "property": "background-color",
+        "target": "src-P1",
+        "pseudo": "",
+        "at": 2059.2000000476837
+      }
+    ]
+  },
+  "browser_errors": []
+}

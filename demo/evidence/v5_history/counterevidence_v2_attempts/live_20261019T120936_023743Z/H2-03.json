@@ -1,0 +1,440 @@
+{
+  "id": "H2-03",
+  "title": "water-meter anomaly notification latency",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "required_answer_substrings": [
+      "meter finishes acquiring a reading",
+      "alert is committed to the dashboard store",
+      "processing batch size of one meter reading"
+    ],
+    "decoy_type": "Two complementary pages jointly answer endpoints and batching for the same experiment.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The D4 timing interval is defined on page 2 and the D4 processing batch size is specified on page 3. Both refer to the same FlowWatch deployment.",
+    "required_gold_paragraphs": [
+      "PG2-P1",
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "abbd20b34317fb1f9d1336e2757bf18c72a48c78fe5a02cadf9e477ee79bab78",
+  "session_hash": "11e83d086f364ebcd7503f7f2d1e3422a1f84a645caf262c567bd3d6a69e7f42",
+  "full_source_hash": "1c8fc3fd3c1745fa92fb8e9da871e14c5776c29a9a3e0879dd4df04244b5c6b8",
+  "source_document_hash": "d758772b128896021fa7e28537e49f36e956af16fea4b0f0c1954899dca4adda",
+  "pack_hash": "a1b4748a331c24ded46b6ff57c915ae1af761b2179e25d22b0489ae02fb1b6a2",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "03c79527335a0260fc0ef711e83096e7022c7449ab8d6d96f94b5bc9f630eaef",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "abbd20b34317fb1f9d1336e2757bf18c72a48c78fe5a02cadf9e477ee79bab78",
+    "semantic_hash": "3988784599bcad86f3c008c5897052b07d934f1844cba09182e35ccffa10773d",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "f912a7c62bef4620e9a3bcb092b235d241419d5152c7b93b27eaaddb51bfb062",
+    "full_source_hash": "1c8fc3fd3c1745fa92fb8e9da871e14c5776c29a9a3e0879dd4df04244b5c6b8",
+    "source_document_hash": "d758772b128896021fa7e28537e49f36e956af16fea4b0f0c1954899dca4adda",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "d758772b128896021fa7e28537e49f36e956af16fea4b0f0c1954899dca4adda"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.94b187422af29aa185b8",
+        "title": "FlowWatch delay measurement lacks endpoints and batching context",
+        "reason": "On the selected page, it is unclear which start and end events define the D4 delay, or how many readings are processed in a batch. These choices are required to interpret the latency claim.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "The FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "7107fe3e52d87ec161b802f933cdf8b36cd38f178022c3fd688485d5882504db",
+              "quote_hash": "b21a509528dc0bd77dedc2c1e0a8847590d8ba2276c49ce27e383b455776918f"
+            }
+          }
+        ],
+        "query": "FlowWatch delay measurement lacks endpoints and batching context\nOn the selected page, it is unclear which start and end events define the D4 delay, or how many readings are processed in a batch. These choices are required to interpret the latency claim.\nThe FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.\nThe FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.",
+        "query_tokens": [
+          "anomaly",
+          "batch",
+          "batching",
+          "choices",
+          "claim",
+          "context",
+          "d4",
+          "define",
+          "delay",
+          "deployment",
+          "end",
+          "endpoints",
+          "events",
+          "flowwatch",
+          "how",
+          "interpret",
+          "lacks",
+          "latency",
+          "many",
+          "measurement",
+          "meter",
+          "notification",
+          "page",
+          "processed",
+          "readings",
+          "reports",
+          "required",
+          "selected",
+          "start",
+          "unclear",
+          "water",
+          "which"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 394,
+            "text": "D4 processing schedule Every reported FlowWatch D4 delay was measured with a processing batch size of one meter reading. Two worker processes were active, but a worker never combined readings into a batch. The training archive contains batches of 64 records; that storage convention is not used for deployment timing. This schedule applies to the same D4 interval defined on the preceding page.",
+            "content_hash": "18efc71ecc4d8ff8995184757637bbe1841fd1ed05737aa33f32ed85009e7a9a",
+            "snippet_id": "snippet.9f081e642750157c5d8a171a",
+            "score": 4.259328458
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 374,
+            "text": "D4 timing interval In the FlowWatch D4 experiment, delay begins when the meter finishes acquiring a reading and ends when the corresponding alert is committed to the dashboard store. Network transit, the input queue, model execution, and the dashboard write are inside this interval. The separately logged kernel execution time is not the notification delay reported for D4.",
+            "content_hash": "35030d62a9a77640acd802e77dc92553c32f2155af39278efb1fbfdcb263b682",
+            "snippet_id": "snippet.452f6b0ec5fa13c0cb92c158",
+            "score": 1.154098116
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "a1b4748a331c24ded46b6ff57c915ae1af761b2179e25d22b0489ae02fb1b6a2"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T12:09:59.537929+00:00",
+  "provider_calls_before": 2,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "abbd20b34317fb1f9d1336e2757bf18c72a48c78fe5a02cadf9e477ee79bab78",
+      "semantic_hash": "3988784599bcad86f3c008c5897052b07d934f1844cba09182e35ccffa10773d",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "f912a7c62bef4620e9a3bcb092b235d241419d5152c7b93b27eaaddb51bfb062",
+      "full_source_hash": "1c8fc3fd3c1745fa92fb8e9da871e14c5776c29a9a3e0879dd4df04244b5c6b8",
+      "source_document_hash": "d758772b128896021fa7e28537e49f36e956af16fea4b0f0c1954899dca4adda",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "d758772b128896021fa7e28537e49f36e956af16fea4b0f0c1954899dca4adda"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 3,
+        "indexed_windows": 3,
+        "searched_windows": 2,
+        "selected_snippets": 2,
+        "unique_selected_snippets": 2,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.94b187422af29aa185b8",
+          "title": "FlowWatch delay measurement lacks endpoints and batching context",
+          "reason": "On the selected page, it is unclear which start and end events define the D4 delay, or how many readings are processed in a batch. These choices are required to interpret the latency claim.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P1",
+              "quote": "The FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "7107fe3e52d87ec161b802f933cdf8b36cd38f178022c3fd688485d5882504db",
+                "quote_hash": "b21a509528dc0bd77dedc2c1e0a8847590d8ba2276c49ce27e383b455776918f"
+              }
+            }
+          ],
+          "query": "FlowWatch delay measurement lacks endpoints and batching context\nOn the selected page, it is unclear which start and end events define the D4 delay, or how many readings are processed in a batch. These choices are required to interpret the latency claim.\nThe FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.\nThe FlowWatch D4 deployment reports the delay of a water-meter anomaly notification.",
+          "query_tokens": [
+            "anomaly",
+            "batch",
+            "batching",
+            "choices",
+            "claim",
+            "context",
+            "d4",
+            "define",
+            "delay",
+            "deployment",
+            "end",
+            "endpoints",
+            "events",
+            "flowwatch",
+            "how",
+            "interpret",
+            "lacks",
+            "latency",
+            "many",
+            "measurement",
+            "meter",
+            "notification",
+            "page",
+            "processed",
+            "readings",
+            "reports",
+            "required",
+            "selected",
+            "start",
+            "unclear",
+            "water",
+            "which"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P1",
+              "page": 3,
+              "start": 0,
+              "end": 394,
+              "text": "D4 processing schedule Every reported FlowWatch D4 delay was measured with a processing batch size of one meter reading. Two worker processes were active, but a worker never combined readings into a batch. The training archive contains batches of 64 records; that storage convention is not used for deployment timing. This schedule applies to the same D4 interval defined on the preceding page.",
+              "content_hash": "18efc71ecc4d8ff8995184757637bbe1841fd1ed05737aa33f32ed85009e7a9a",
+              "snippet_id": "snippet.9f081e642750157c5d8a171a",
+              "score": 4.259328458
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 374,
+              "text": "D4 timing interval In the FlowWatch D4 experiment, delay begins when the meter finishes acquiring a reading and ends when the corresponding alert is committed to the dashboard store. Network transit, the input queue, model execution, and the dashboard write are inside this interval. The separately logged kernel execution time is not the notification delay reported for D4.",
+              "content_hash": "35030d62a9a77640acd802e77dc92553c32f2155af39278efb1fbfdcb263b682",
+              "snippet_id": "snippet.452f6b0ec5fa13c0cb92c158",
+              "score": 1.154098116
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "a1b4748a331c24ded46b6ff57c915ae1af761b2179e25d22b0489ae02fb1b6a2"
+    },
+    "pack_hash": "a1b4748a331c24ded46b6ff57c915ae1af761b2179e25d22b0489ae02fb1b6a2",
+    "input_hash": "abbd20b34317fb1f9d1336e2757bf18c72a48c78fe5a02cadf9e477ee79bab78",
+    "semantic_hash": "3988784599bcad86f3c008c5897052b07d934f1844cba09182e35ccffa10773d",
+    "full_source_hash": "1c8fc3fd3c1745fa92fb8e9da871e14c5776c29a9a3e0879dd4df04244b5c6b8",
+    "decisions": [
+      {
+        "candidate_id": "semantic.94b187422af29aa185b8",
+        "assessment": {
+          "answer_status": "complete",
+          "study_match": "same",
+          "consistency": "consistent",
+          "source_kind": "study_report"
+        },
+        "reason": "范围外片段明确说明了同一FlowWatch D4实验的延迟起止事件、计时区间内包含的环节及批处理大小，并说明训练批次不用于部署计时。这些信息完整回答了原缺失意见所要求的端点和批处理上下文，且未见与原证据冲突。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.452f6b0ec5fa13c0cb92c158",
+            "quote": "D4 timing interval In the FlowWatch D4 experiment, delay begins when the meter finishes acquiring a reading and ends when the corresponding alert is committed to the dashboard store. Network transit, the input queue, model execution, and the dashboard write are inside this interval. The separately logged kernel execution time is not the notification delay reported for D4.",
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 374,
+            "content_hash": "35030d62a9a77640acd802e77dc92553c32f2155af39278efb1fbfdcb263b682"
+          },
+          {
+            "snippet_id": "snippet.9f081e642750157c5d8a171a",
+            "quote": "D4 processing schedule Every reported FlowWatch D4 delay was measured with a processing batch size of one meter reading. Two worker processes were active, but a worker never combined readings into a batch. The training archive contains batches of 64 records; that storage convention is not used for deployment timing. This schedule applies to the same D4 interval defined on the preceding page.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 394,
+            "content_hash": "18efc71ecc4d8ff8995184757637bbe1841fd1ed05737aa33f32ed85009e7a9a"
+          }
+        ],
+        "verdict": "counterevidence_found"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1777,
+      "output_tokens": 335,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "elapsed_ms": 3384,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253b9a5d14e629009a59cebb264f10",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.94b187422af29aa185b8\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段明确说明了同一FlowWatch D4实验的延迟起止事件、计时区间内包含的环节及批处理大小，并说明训练批次不用于部署计时。这些信息完整回答了原缺失意见所要求的端点和批处理上下文，且未见与原证据冲突。\",\"evidence\":[{\"snippet_id\":\"snippet.452f6b0ec5fa13c0cb92c158\",\"quote\":\"D4 timing interval In the FlowWatch D4 experiment, delay begins when the meter finishes acquiring a reading and ends when the corresponding alert is committed to the dashboard store. Network transit, the input queue, model execution, and the dashboard write are inside this interval. The separately logged kernel execution time is not the notification delay reported for D4.\"},{\"snippet_id\":\"snippet.9f081e642750157c5d8a171a\",\"quote\":\"D4 processing schedule Every reported FlowWatch D4 delay was measured with a processing batch size of one meter reading. Two worker processes were active, but a worker never combined readings into a batch. The training archive contains batches of 64 records; that storage convention is not used for deployment timing. This schedule applies to the same D4 interval defined on the preceding page.\"}]}]}",
+    "model_output_sha256": "8a2aac8fea09d58e9e2b5b5fa774094336d5045a58a1b835347abc5133e4309a",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "03c79527335a0260fc0ef711e83096e7022c7449ab8d6d96f94b5bc9f630eaef",
+    "input_characters": 5277,
+    "result_hash": "90aa3b086b89ca63d071ada666a42ba171dd9e20d602c6f18ca77872fcc674ab",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "6ec572e3d691c73c28c335e68a92f0fe34ec399f4620137e6134841a4d341077"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "7111a817ca5b028d6423f06f943749d0415c0c9802f4479a77ed532a9ae49877",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "counterevidence_found",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": true,
+    "complete_gold_answer_quoted": true,
+    "strict_positive_success": true,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:10:04.172706+00:00"
+}

@@ -1,0 +1,9 @@
+id,split,y_true,y_pred
+TRAIN-001,train,,
+TRAIN-002,train,,
+TRAIN-003,train,,
+TRAIN-004,train,,
+TEST-001,test,1,1
+TEST-002,test,0,0
+TEST-003,test,1,0
+TEST-004,test,1,1

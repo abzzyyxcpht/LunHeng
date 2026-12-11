@@ -1,0 +1,444 @@
+{
+  "id": "C02",
+  "title": "Document-level partition disclosure",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "required_answer_substrings": [
+      "entire source documents",
+      "before paragraph extraction",
+      "same partition"
+    ],
+    "decoy_type": null,
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "0c05362f7742df0c964acbc4eb0f11c905b0ebd1bac86aaaadf078ace70cfe1a",
+  "session_hash": "4fbfccc1ac94f756323860ed377d73fae848a26e9e405cd45f08fb9746119315",
+  "full_source_hash": "85b3302f424ac1e97eb8aa463e94774de0b716c8db2f1b829dc0424e098ea04f",
+  "source_document_hash": "8ca39bb5faa571cb46c2750a2e0c67212ba7f3b2521a7148306ce9056d60c65a",
+  "pack_hash": "565f9c867c86c6b673d87d6d9024c0bfffe15ed905d49c5ce92755124e7a28dc",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "b9db969d0908d6727d797211126171bb3270ac561705f44e4b12386e1fcf0536",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG2-P2",
+      "PG2-P3",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 4,
+      "unique_selected_snippets": 4,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "0c05362f7742df0c964acbc4eb0f11c905b0ebd1bac86aaaadf078ace70cfe1a",
+    "semantic_hash": "3d082dc6f26e923608a906af4714287e3bec31b9d73bc9ad3f2a6efc3aab20d6",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "67525b1eb13fd3303146ad3dd089c81d0051cacc1da6a76f62bded50a8b16a2a",
+    "full_source_hash": "85b3302f424ac1e97eb8aa463e94774de0b716c8db2f1b829dc0424e098ea04f",
+    "source_document_hash": "8ca39bb5faa571cb46c2750a2e0c67212ba7f3b2521a7148306ce9056d60c65a",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "8ca39bb5faa571cb46c2750a2e0c67212ba7f3b2521a7148306ce9056d60c65a"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 4,
+      "unique_selected_snippets": 4,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.f70aee63504ba29ba727",
+        "title": "Document-level partition disclosure",
+        "reason": "The reviewed scope does not explain whether paragraphs from the same source document can appear in different partitions.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We partition paragraphs into training, validation, and test sets before fitting AtlasFormer.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "cb94783b103e79b0235b0165480027e5403ccbb536322c86e010c33706bf2298",
+              "quote_hash": "cb94783b103e79b0235b0165480027e5403ccbb536322c86e010c33706bf2298"
+            }
+          }
+        ],
+        "query": "Document-level partition disclosure\nThe reviewed scope does not explain whether paragraphs from the same source document can appear in different partitions.\nWe partition paragraphs into training, validation, and test sets before fitting AtlasFormer.\nWe partition paragraphs into training, validation, and test sets before fitting AtlasFormer.",
+        "query_tokens": [
+          "appear",
+          "atlasformer",
+          "before",
+          "can",
+          "different",
+          "disclosure",
+          "document",
+          "does",
+          "explain",
+          "fitting",
+          "level",
+          "not",
+          "paragraphs",
+          "partition",
+          "partitions",
+          "reviewed",
+          "same",
+          "scope",
+          "sets",
+          "source",
+          "test",
+          "training",
+          "validation",
+          "whether"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 141,
+            "text": "We assign entire source documents to one partition before paragraph extraction; all paragraphs from a document remain in that same partition.",
+            "content_hash": "00e328aa2013923b867715bcea9adc5c22d7dad369c2d1420264eeebc3d2e790",
+            "snippet_id": "snippet.519a809c90bd1c2f84888b00",
+            "score": 7.911378408
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 1.40592976
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 95,
+            "text": "Dataset descriptions identify document categories and annotation vocabulary for this\nbenchmark.",
+            "content_hash": "4adc39ad59daa0b3284ab7d62b02b2f3d6996ca602cb88c641634d7e8ec388ce",
+            "snippet_id": "snippet.e1943afd39a42c583a24dc85",
+            "score": 0.841465316
+          },
+          {
+            "paragraph_id": "PG2-P3",
+            "page": 2,
+            "start": 0,
+            "end": 111,
+            "text": "The error analysis groups outputs by document length and syntactic form; these categories are descriptive only.",
+            "content_hash": "d4ae585ad4cc3648090251e7b115a384e651d5c192edd893b893099d6100586c",
+            "snippet_id": "snippet.75197a2ea3549e34d5ab5a53",
+            "score": 0.730094907
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "565f9c867c86c6b673d87d6d9024c0bfffe15ed905d49c5ce92755124e7a28dc"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T11:54:23.398697+00:00",
+  "provider_calls_before": 1,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v1",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "0c05362f7742df0c964acbc4eb0f11c905b0ebd1bac86aaaadf078ace70cfe1a",
+      "semantic_hash": "3d082dc6f26e923608a906af4714287e3bec31b9d73bc9ad3f2a6efc3aab20d6",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "67525b1eb13fd3303146ad3dd089c81d0051cacc1da6a76f62bded50a8b16a2a",
+      "full_source_hash": "85b3302f424ac1e97eb8aa463e94774de0b716c8db2f1b829dc0424e098ea04f",
+      "source_document_hash": "8ca39bb5faa571cb46c2750a2e0c67212ba7f3b2521a7148306ce9056d60c65a",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "8ca39bb5faa571cb46c2750a2e0c67212ba7f3b2521a7148306ce9056d60c65a"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 11,
+        "indexed_windows": 11,
+        "searched_windows": 8,
+        "selected_snippets": 4,
+        "unique_selected_snippets": 4,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.f70aee63504ba29ba727",
+          "title": "Document-level partition disclosure",
+          "reason": "The reviewed scope does not explain whether paragraphs from the same source document can appear in different partitions.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P2",
+              "quote": "We partition paragraphs into training, validation, and test sets before fitting AtlasFormer.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P2",
+                "paragraph_id": "PG1-P2",
+                "content_hash": "cb94783b103e79b0235b0165480027e5403ccbb536322c86e010c33706bf2298",
+                "quote_hash": "cb94783b103e79b0235b0165480027e5403ccbb536322c86e010c33706bf2298"
+              }
+            }
+          ],
+          "query": "Document-level partition disclosure\nThe reviewed scope does not explain whether paragraphs from the same source document can appear in different partitions.\nWe partition paragraphs into training, validation, and test sets before fitting AtlasFormer.\nWe partition paragraphs into training, validation, and test sets before fitting AtlasFormer.",
+          "query_tokens": [
+            "appear",
+            "atlasformer",
+            "before",
+            "can",
+            "different",
+            "disclosure",
+            "document",
+            "does",
+            "explain",
+            "fitting",
+            "level",
+            "not",
+            "paragraphs",
+            "partition",
+            "partitions",
+            "reviewed",
+            "same",
+            "scope",
+            "sets",
+            "source",
+            "test",
+            "training",
+            "validation",
+            "whether"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P2",
+              "page": 3,
+              "start": 0,
+              "end": 141,
+              "text": "We assign entire source documents to one partition before paragraph extraction; all paragraphs from a document remain in that same partition.",
+              "content_hash": "00e328aa2013923b867715bcea9adc5c22d7dad369c2d1420264eeebc3d2e790",
+              "snippet_id": "snippet.519a809c90bd1c2f84888b00",
+              "score": 7.911378408
+            },
+            {
+              "paragraph_id": "PG2-P2",
+              "page": 2,
+              "start": 0,
+              "end": 119,
+              "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+              "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+              "snippet_id": "snippet.44714c10a361d610f7141fd1",
+              "score": 1.40592976
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 95,
+              "text": "Dataset descriptions identify document categories and annotation vocabulary for this\nbenchmark.",
+              "content_hash": "4adc39ad59daa0b3284ab7d62b02b2f3d6996ca602cb88c641634d7e8ec388ce",
+              "snippet_id": "snippet.e1943afd39a42c583a24dc85",
+              "score": 0.841465316
+            },
+            {
+              "paragraph_id": "PG2-P3",
+              "page": 2,
+              "start": 0,
+              "end": 111,
+              "text": "The error analysis groups outputs by document length and syntactic form; these categories are descriptive only.",
+              "content_hash": "d4ae585ad4cc3648090251e7b115a384e651d5c192edd893b893099d6100586c",
+              "snippet_id": "snippet.75197a2ea3549e34d5ab5a53",
+              "score": 0.730094907
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "565f9c867c86c6b673d87d6d9024c0bfffe15ed905d49c5ce92755124e7a28dc"
+    },
+    "pack_hash": "565f9c867c86c6b673d87d6d9024c0bfffe15ed905d49c5ce92755124e7a28dc",
+    "input_hash": "0c05362f7742df0c964acbc4eb0f11c905b0ebd1bac86aaaadf078ace70cfe1a",
+    "semantic_hash": "3d082dc6f26e923608a906af4714287e3bec31b9d73bc9ad3f2a6efc3aab20d6",
+    "full_source_hash": "85b3302f424ac1e97eb8aa463e94774de0b716c8db2f1b829dc0424e098ea04f",
+    "decisions": [
+      {
+        "candidate_id": "semantic.f70aee63504ba29ba727",
+        "verdict": "counterevidence_found",
+        "reason": "范围外片段明确说明按完整源文档划分，并保证同一文档的所有段落保留在同一分区，直接回答了原缺失问题。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.519a809c90bd1c2f84888b00",
+            "quote": "We assign entire source documents to one partition before paragraph extraction; all paragraphs from a document remain in that same partition.",
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 141,
+            "content_hash": "00e328aa2013923b867715bcea9adc5c22d7dad369c2d1420264eeebc3d2e790"
+          }
+        ]
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1308,
+      "output_tokens": 108,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 256
+    },
+    "elapsed_ms": 2178,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "072537f2bfdd540629182740a90205f2",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.f70aee63504ba29ba727\",\"verdict\":\"counterevidence_found\",\"reason\":\"范围外片段明确说明按完整源文档划分，并保证同一文档的所有段落保留在同一分区，直接回答了原缺失问题。\",\"evidence\":[{\"snippet_id\":\"snippet.519a809c90bd1c2f84888b00\",\"quote\":\"We assign entire source documents to one partition before paragraph extraction; all paragraphs from a document remain in that same partition.\"}]}]}",
+    "model_output_sha256": "87d29b9935a9076eace6edfed066696bed9e4d3bfba681417e3666909a962747",
+    "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+    "model_input_hash": "b9db969d0908d6727d797211126171bb3270ac561705f44e4b12386e1fcf0536",
+    "input_characters": 4357,
+    "result_hash": "995634e0c2a5c0ebca0501dc2f1a5fcd56df8adf65b1125a26224a02d5317cd4",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "199c643dbaa064542a0c956a65909824429d8e77e68363337e185f8d1b4d295f"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "b39cc8abf9bb51d0e46e05f464db70d2d835d6848f8ec1d7f682643bf9f9c18f",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "counterevidence_found",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": true,
+    "complete_gold_answer_quoted": true,
+    "strict_positive_success": true,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:26.834161+00:00"
+}

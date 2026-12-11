@@ -1,0 +1,5 @@
+Synthetic demonstration only.
+
+This manuscript reports accuracy as 95 percent.
+
+DOI: 10.1109/CVPR.2016.90

@@ -1,0 +1,15 @@
+{
+  "checked_on": "2026-10-24",
+  "source_pages": [
+    "https://developer.huaweicloud.com/competition/information/1300000328/circumstance",
+    "https://developer.huaweicloud.com/competition/information/1300000328/html1"
+  ],
+  "faq_ids": [
+    "940194b87e7649ae86e8c543f0d70595",
+    "d04d5b9cb10e4d64aa2f1f71b038a808"
+  ],
+  "faq_sha256": "6a7915775dd47fce8d70dcd40818cb4ee4d3c124a1c4aa66a720a096c99ab2e7",
+  "same_bytes_in_both_tabs": true,
+  "archive": "evidence/release/official_faq_2026-10-24.pdf",
+  "submission_format_document_found": false
+}

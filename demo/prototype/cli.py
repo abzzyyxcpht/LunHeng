@@ -1,0 +1,358 @@
+"""Command line for the deterministic checks: a terminal, a script, a hook or CI.
+
+    python -m prototype.cli check paper.md --csv predictions.csv --reported-accuracy 95.3
+    python -m prototype.cli recheck paper.md --previous last-audit.json
+    python -m prototype.cli verify audit.json
+    python -m prototype.cli report audit.json --html author.html
+    python -m prototype.cli check paper.tex --audit audit.json   # LaTeX: tables checked against prose
+    python -m prototype.cli check paper.zip --audit audit.json   # Safe multi-file LaTeX project
+
+The same kernel the workbench runs, without a browser: no model, no network. ``check`` exits 1
+when a ticket is confirmed, so a hook or a CI job can act on it, and 2 when the input is unusable.
+An audit written with ``--audit`` opens in the workbench through "导入审计 JSON".
+
+A manuscript that lives in a Git repository is bound to the commit it was read at. The binding
+says what Git reported when the check ran; it is not a signature and it does not prove that the
+committed text is the text that was reviewed when the file has uncommitted changes.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from .audit_io import import_audit
+from .engine import rebuttal, review, verify_review
+from .ingest import ingest_document, parse_experiment_csv
+from .provenance import word_location
+from .report_export import build_author_report
+
+FORMAT = 'lunheng.audit.v5'
+PROJECT = '论衡 LunHeng'
+TEAM = '不爱吃冻梨'
+SCOPE = '规则审计；CLI 只运行确定性规则；哈希仅证明记录内部一致，不是第三方存证'
+EXIT_CLEAN, EXIT_CONFIRMED, EXIT_USAGE = 0, 1, 2
+STATUS = {'confirmed': '已确认', 'unverified': '待核实', 'resolved': '已解决'}
+ORDER = ('confirmed', 'unverified', 'resolved')
+GIT_TIMEOUT = 15
+
+
+def git_binding(paths):
+    """What Git says about the files that were read, or None outside a repository.
+
+    Git is started with fixed arguments and no shell. Only the directory of the files and the
+    files themselves are ever passed to it, and a Git that is missing, slow or unwritable leaves
+    the record unbound instead of failing the check.
+    """
+    git = shutil.which('git')
+    if not git:
+        return None
+    folders = sorted({path.resolve().parent for path in paths if path is not None}, key=str)
+    if not folders:
+        return None
+
+    def ask(folder, *arguments):
+        done = subprocess.run([git, '--no-optional-locks', '-C', str(folder), *arguments],
+                              capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=GIT_TIMEOUT)
+        return done.stdout.strip() if done.returncode == 0 else None
+
+    try:
+        roots = [ask(folder, 'rev-parse', '--show-toplevel') for folder in folders]
+        root = next((item for item in roots if item), None)
+        if root is None:
+            return None
+        head = ask(Path(root), 'rev-parse', 'HEAD')
+        if not head:
+            return None
+        changed = []
+        for path in paths:
+            if path is None:
+                continue
+            status = ask(path.resolve().parent, 'status', '--porcelain', '--', str(path.resolve()))
+            changed.append(bool(status))
+        relative = []
+        for path in paths:
+            if path is None:
+                continue
+            try:
+                relative.append(path.resolve().relative_to(Path(root)).as_posix())
+            except ValueError:
+                relative.append(None)
+        binding = {'kind': 'git', 'commit': head, 'branch': ask(Path(root), 'rev-parse', '--abbrev-ref', 'HEAD'),
+                   'remote': ask(Path(root), 'remote', 'get-url', 'origin'), 'paths': relative,
+                   'uncommitted_changes': any(changed)}
+        return {key: value for key, value in binding.items() if value is not None}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def _percent(text):
+    """A percentage as typed, kept with the number of decimals the author wrote."""
+    try:
+        value = Decimal(text.strip())
+    except InvalidOperation:
+        raise ValueError('--reported-accuracy 必须是 0 到 100 之间的数字，例如 95.3') from None
+    if not value.is_finite() or not 0 <= value <= 100:
+        raise ValueError('--reported-accuracy 必须是 0 到 100 之间的数字，例如 95.3')
+    decimals = max(0, -value.as_tuple().exponent)
+    return {'reported_accuracy': float(value / 100), 'reported_accuracy_decimals': decimals}
+
+
+def load_document(source, options):
+    """Return (document, provenance, warnings) for a manuscript file, a structured JSON, or stdin."""
+    name = options.stdin_name if source == '-' else source
+    content = sys.stdin.buffer.read() if source == '-' else Path(source).read_bytes()
+    if name.lower().endswith('.json'):
+        try:
+            document = json.loads(content.decode('utf-8-sig'))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f'{name} 不是可读取的 UTF-8 JSON：{exc}') from None
+        if not isinstance(document, dict) or not isinstance(document.get('manuscript'), dict):
+            raise ValueError(f'{name} 必须是结构化稿件：一个含 manuscript 与 experiment 的 JSON 对象')
+        provenance = {'filename': name, 'sha256': hashlib.sha256(content).hexdigest(),
+                      'media_type': 'application/json', 'extraction_method': 'structured-json'}
+    else:
+        taken = ingest_document(Path(name).name, content)
+        document, provenance = taken['document'], taken['provenance']
+        options.warnings.extend(taken['warnings'])
+    experiment = document.setdefault('experiment', {})
+    if options.csv:
+        parsed = parse_experiment_csv(Path(options.csv).read_text(encoding='utf-8-sig'))
+        experiment.update(parsed['experiment'])
+        options.warnings.extend(parsed['warnings'])
+    if options.reported_accuracy is not None:
+        experiment.update(_percent(options.reported_accuracy))
+    if options.claim_scope:
+        document['manuscript']['claim_scope'] = options.claim_scope
+    if options.sites:
+        experiment['sites'] = [item.strip() for item in options.sites.split(',') if item.strip()]
+    return document, provenance
+
+
+def _write(path, text, force, label):
+    """Write an output file, never over an existing one unless told to."""
+    try:
+        with path.open('w' if force else 'x', encoding='utf-8', newline='\n') as output:
+            output.write(text)
+    except FileExistsError:
+        raise ValueError(f'{label} 已存在，未覆盖：{path}。加 --force 才会替换。') from None
+
+
+def _audit(reviews, provenance, extractions):
+    package = {'format': FORMAT, 'project': PROJECT, 'team': TEAM, 'scope': SCOPE, 'reviews': reviews,
+               'reference_checks': [], 'semantic': None, 'triage': [], 'provenance': provenance}
+    if extractions:
+        package['claim_extractions'] = extractions
+    return package
+
+
+def _read_extractions(path):
+    value = json.loads(path.read_text(encoding='utf-8-sig'))
+    if isinstance(value, dict) and 'reviews' in value:
+        return import_audit(value).get('claim_extractions', [])
+    if isinstance(value, dict):
+        return [value]
+    if not isinstance(value, list):
+        raise ValueError('--claim-extractions 需要单段摘录对象、摘录数组或含摘录的审计包')
+    return value
+
+
+def _show(value):
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+
+
+def format_review(result, provenance=None):
+    paragraphs = {p['id']: p for p in result['input_snapshot']['manuscript'].get('paragraphs', [])}
+
+    def anchor_label(anchor):
+        label = anchor.get('label') or anchor.get('ref') or ''
+        paragraph = paragraphs.get(anchor.get('paragraph_id') or anchor.get('ref'), {})
+        location = word_location(paragraph, anchor.get('start'), anchor.get('end'))
+        if anchor.get('source_path'):
+            start, end = anchor.get('source_line_start'), anchor.get('source_line_end')
+            lines = str(start) if start == end else f'{start}–{end}'
+            location = f"{anchor['source_path']}:{lines}"
+        return f'{location}（{label}）' if location and label else location or label
+
+    lines = [f"材料：{result['input_snapshot'].get('manuscript', {}).get('title') or '未命名稿件'}",
+             f"结果：已确认 {result['summary']['confirmed']} · 待核实 {result['summary']['unverified']}"
+             f" · 已解决 {result['summary']['resolved']} → {result['summary']['decision']}"]
+    if provenance and provenance.get('repository'):
+        bound = provenance['repository']
+        state = ' · 文件有未提交的修改' if bound.get('uncommitted_changes') else ' · 文件与提交一致'
+        where = bound.get('remote') or '本地仓库'
+        lines.append(f"Git：{where} · 提交 {bound['commit'][:12]} · 分支 {bound.get('branch', '未知')}{state}")
+    lines.append('')
+    if not result['findings']:
+        lines.append('规则未生成工单。这只表示当前规则没有发现问题，不代表研究结论已经验证。')
+    for status in ORDER:
+        for item in result['findings']:
+            if item['status'] != status:
+                continue
+            lines.append(f"[{STATUS[status]}] {item['id']} · {item['severity']}")
+            lines.append(f"  {item['title']}")
+            if item['status'] == 'resolved':
+                lines.append(f"  {item.get('resolution') or ''}")
+            else:
+                lines.append(f"  {item['detail']}")
+            evidence = '；'.join(f"{entry.get('label', '')} {_show(entry.get('value'))}" for entry in item.get('evidence', []))
+            if evidence:
+                lines.append(f"  证据：{evidence}")
+            anchors = ' · '.join(dict.fromkeys(anchor_label(entry) for entry in item.get('anchors', [])))
+            if anchors:
+                lines.append(f"  位置：{anchors}")
+            lines.append(f"  下一步：{item['action']}")
+            lines.append('')
+    head = result['integrity']['chain_head']
+    lines.append(f"记录链：SHA-256 · {len(result['events'])} 个事件 · 链头 {head[:16]}…")
+    lines.append('边界：规则只覆盖能读出的材料；哈希只证明记录内部一致，不是第三方存证；模型调用 0 次。')
+    return '\n'.join(lines)
+
+
+def format_recheck(result):
+    reply = result['rebuttal']
+    roles = {item['id']: item['name'] for item in result['roles']}
+    lines = ['材料已变化。' if reply['changed'] else '材料未变化：只记录了作者说明，没有任何问题因此关闭。',
+             '重新检查：' + ('、'.join(roles[role] for role in reply['changed_roles']) or '无，沿用未变化的检查结果')]
+    closed = reply['closed_ids']
+    lines.append(f"本轮关闭 {len(closed)} 项" + ('：' + '、'.join(closed) if closed else ''))
+    remaining = [item for item in result['findings'] if item['status'] in ('confirmed', 'unverified')]
+    lines.append(f"仍需处理 {len(remaining)} 项" + ('：' + '、'.join(f"{item['id']}（{STATUS[item['status']]}）" for item in remaining) if remaining else ''))
+    lines.append(f"结果：已确认 {result['summary']['confirmed']} · 待核实 {result['summary']['unverified']}"
+                 f" · 已解决 {result['summary']['resolved']} → {result['summary']['decision']}")
+    if remaining:
+        lines.append('')
+        lines.extend(format_review(result).splitlines()[2:])
+    return '\n'.join(lines)
+
+
+def format_verify(history):
+    broken = sum(not verify_review(item) for item in history)
+    if broken:
+        return (f"记录链校验不通过：{broken} 个版本的哈希与内容不一致。"
+                '这份记录在生成后被改动过，或不是由本工具生成。')
+    links = sum(len(item['events']) for item in history)
+    return f"记录链校验通过：{len(history)} 个版本，{links} 个事件，逐环重算一致。这只说明记录内部一致，不是第三方存证。"
+
+
+def _inputs(parser):
+    parser.add_argument('source', help='稿件：Word（.docx）、LaTeX（.tex/.zip）、Markdown、TXT、文字型 PDF 或结构化 JSON；- 表示从标准输入读取')
+    parser.add_argument('--csv', help='逐行预测 CSV，表头为 id,split,y_true,y_pred')
+    parser.add_argument('--reported-accuracy', help='稿件报告的准确率，按原稿的写法给出，例如 95.3')
+    parser.add_argument('--claim-scope', choices=('local', 'global', 'unspecified'), help='结论适用范围')
+    parser.add_argument('--sites', help='样本来源站点，多个用逗号分隔')
+    parser.add_argument('--no-git', action='store_true', help='不读取 Git 信息，即使稿件在仓库里')
+    parser.add_argument('--stdin-name', default='stdin.md', help='从标准输入读取时，用于判断格式和来源记录的文件名')
+    parser.add_argument('--json', type=Path, help='把本次核查记录写成 JSON')
+    parser.add_argument('--audit', type=Path, help='写成审计包，可在工作台“复审记录”中导入')
+    parser.add_argument('--claim-extractions', type=Path, help='从 JSON 载入已有的模型数值摘录，离线核对原文并写入审计包和作者报告')
+    parser.add_argument('--html', type=Path, help='写成作者报告（HTML，可打印）')
+    parser.add_argument('--markdown', type=Path, help='写成作者报告（Markdown）')
+    parser.add_argument('--force', action='store_true', help='允许覆盖已存在的输出文件')
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(prog='python -m prototype.cli', description=__doc__.split('\n\n')[0],
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest='command', required=True)
+    checked = commands.add_parser('check', help='对稿件做一次本机规则核查')
+    _inputs(checked)
+    again = commands.add_parser('recheck', help='按上次记录，对改过的稿件做定向复核')
+    again.add_argument('--previous', type=Path, required=True, help='上一次用 --audit 保存的审计包')
+    again.add_argument('--response', default='', help='作者对上一轮问题的说明，只记录，不关闭问题')
+    _inputs(again)
+    checked = commands.add_parser('verify', help='校验审计包的哈希链')
+    checked.add_argument('audit', type=Path)
+    report = commands.add_parser('report', help='从已有审计包还原作者报告，默认在终端输出 Markdown')
+    report.add_argument('audit', type=Path, help='工作台下载或命令行保存的审计 JSON')
+    target = report.add_mutually_exclusive_group()
+    target.add_argument('--html', type=Path, help='保存可离线阅读和打印的 HTML 报告')
+    target.add_argument('--markdown', type=Path, help='保存 Markdown 报告')
+    report.add_argument('--force', action='store_true', help='允许覆盖已有报告')
+    return parser
+
+
+def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(errors='replace')
+    options = build_parser().parse_args(argv)
+    options.warnings = []
+    try:
+        if options.command == 'report':
+            audit = json.loads(options.audit.read_text(encoding='utf-8-sig'))
+            report = build_author_report(import_audit(audit))
+            output = options.html or options.markdown
+            if output is None:
+                if not sys.stdout.isatty() and hasattr(sys.stdout, 'reconfigure'):
+                    sys.stdout.reconfigure(encoding='utf-8', newline='\n')
+                sys.stdout.write(report['markdown'])
+            else:
+                if output.exists() and output.samefile(options.audit):
+                    raise ValueError('报告输出路径与输入审计包相同，请另选文件名。')
+                _write(output, report['html' if options.html else 'markdown'], options.force, '作者报告')
+                print(f'已写出 作者报告：{output}')
+            return EXIT_CLEAN
+        if options.command == 'verify':
+            audit = json.loads(options.audit.read_text(encoding='utf-8-sig'))
+            if not isinstance(audit, dict) or not isinstance(audit.get('reviews'), list) or not audit['reviews']:
+                raise ValueError('审计包必须包含 1 至 50 个历史审查版本（reviews）')
+            if not all(verify_review(item) for item in audit['reviews']):
+                print(format_verify(audit['reviews']))
+                return EXIT_CONFIRMED
+            session = import_audit(audit)
+            print(format_verify(audit['reviews']))
+            if session.get('claim_extractions'):
+                print(f"模型数值摘录：已对照本版原文校验 {len(session['claim_extractions'])} 段。")
+            return EXIT_CLEAN
+        document, provenance = load_document(options.source, options)
+        paths = [None if options.source == '-' else Path(options.source),
+                 Path(options.csv) if options.csv else None]
+        if not options.no_git:
+            provenance['repository'] = git_binding(paths)
+        extractions = []
+        if options.command == 'check':
+            result, reviews = review(document), None
+            text = format_review(result, provenance)
+        else:
+            previous = import_audit(json.loads(options.previous.read_text(encoding='utf-8-sig')))
+            result = rebuttal(previous['review'], document, options.response)
+            reviews = previous['history']
+            text = format_recheck(result)
+            prior_extractions = previous.get('claim_extractions', [])
+            if result['input_hash'] == previous['review']['input_hash']:
+                extractions = prior_extractions
+            elif prior_extractions:
+                options.warnings.append('材料已变化，上一版的模型数值摘录仅保留在原审计包中。')
+        if options.claim_extractions:
+            extractions = _read_extractions(options.claim_extractions)
+        reviews = (reviews or []) + [result]
+        package = _audit(reviews, provenance, extractions)
+        session = import_audit(package)
+        for warning in options.warnings:
+            print(f'提示：{warning}')
+        print(text)
+        if extractions:
+            print(f"模型数值摘录：已对照本版原文校验 {len(extractions)} 段。")
+        outputs = [(options.json, json.dumps(result, ensure_ascii=False, indent=2), '核查记录'),
+                   (options.audit, json.dumps(package, ensure_ascii=False, indent=2), '审计包')]
+        if options.html or options.markdown:
+            report = build_author_report(session)
+            outputs += [(options.html, report['html'], '作者报告'), (options.markdown, report['markdown'], '作者报告')]
+        for path, content, label in outputs:
+            if path:
+                _write(path, content, options.force, label)
+                print(f'已写出 {label}：{path}')
+        return EXIT_CONFIRMED if result['summary']['confirmed'] else EXIT_CLEAN
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f'错误：{exc}', file=sys.stderr)
+        return EXIT_USAGE
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,39 @@
+LunHeng — Evidence-driven pre-submission review prototype
+Copyright 2026 不爱吃冻梨队
+
+This submission was developed with AI assistance. The team must review and
+take responsibility for the submitted source and representations.
+
+The original project code in this folder is offered under Apache License 2.0.
+The official openJiuwen competition template, logos, cited papers and external
+documentation remain the property of their respective rights holders and are
+not relicensed by this notice.
+
+V4 adds deterministic computed facts before the model stages, declared
+percentage precision, explicit PDF page selection and validated audit import.
+It retains source-bound multi-paragraph evidence, model necessity review,
+author decision events and reversible PDF text normalization.
+Raw public-paper extraction and model results are separated from synthetic
+evaluations. Public ACL papers are redistributed with attribution under
+CC BY 4.0; see data/public_papers/ATTRIBUTION.md and the associated manifests.
+
+The prototype depends on openJiuwen agent-core 0.1.19.post2 for SDK mode,
+the official Anthropic SDK 1.15.0 for the user-selected compatible MiniMax
+endpoint, and pypdf 6.21.1 for text PDF extraction.
+It uses the framework's Workflow API and custom components; the framework
+distribution is not bundled here. Dependency licenses continue to apply.
+
+Design references include the user-designated SciZhi repository's provenance
+and checkpoint ideas, MARG, AI Scientist, Magentic-One, GPT Researcher,
+OpenHands and openJiuwen ScienceDiscovery. No full implementation of those
+systems is included. In particular, AI Scientist's custom source license is
+not treated as Apache-2.0. Research and source boundaries are documented in
+the submission's source register.
+
+Experimental ledgers and evaluation cases bundled under data/ are synthetic.
+The separately attributed public_papers/ directory contains genuine published
+PDFs and derived text. Ingestion does not verify scientific claims, and the
+model review of these papers has no independent expert correctness labels.
+
+No claim of exclusive invention, scientific validity, acceptance probability,
+third-party endorsement or verified commercial traction is made.

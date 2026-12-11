@@ -1,0 +1,9 @@
+{
+  "checks": 6,
+  "same_route_scroll_stable": true,
+  "same_filter_nodes_stable": true,
+  "no_replayed_evidence_animation": true,
+  "real_filter_updates": true,
+  "real_navigation_updates": true,
+  "provider_calls": 0
+}

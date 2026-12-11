@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-11-06T14:02:12.374824+00:00",
+  "status": "passed",
+  "reviewer": "Main assistant plus separate deck and report visual-review agents (independent per deliverable)",
+  "scope": "2026-11-06 round: both deliverables rebuilt after a full first-round review. Deck: all 16 rendered pages judged twice (initial round found 3 high / many medium issues; rebuilt round passed 16/16 with 3 low nits, which were then fixed and verified page-by-page: slide 8 tag moved out of the chip area, slide 7 spacing rebalanced, slide 16 metrics given n/N denominators). Report: all 12 rendered pages judged after figure crops, captions, metric notes and date unification; passed 12/12; remaining nits are cosmetic page-fill notes.",
+  "files": {
+    "output/论衡LunHeng_不爱吃冻梨_DEMO答辩.pptx": "02c652b0830d4bf0c9d2c9cb417b14371bbae5e8a9f824340e861f3478ccf56e",
+    "output/论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": "8890d1286abc8521748ee5d2efc02f435c4282fab1f1fd186c47163b20f3dd23",
+    "output/技术报告.pdf": "19ad7bb203f5d80b479a37bc7ee0b6fff237ea6cde525b223baae4a4d9054dcc",
+    "output/技术报告.md": "6d829c251461deb793fbaf264755d6455b6c6a848080b554a910c9e38d654fe5",
+    "output/答辩讲稿.md": "86cb1c60660b20d53045870a74f396cc1fe877683384f34c09b820e9c5f7933f"
+  },
+  "previews": {
+    "evidence/release/previews/judge_guide_desktop.png": "355bb78aff066bc507d950839da0537b6753126faa4db12a1513b59a23abe2ea",
+    "evidence/release/previews/judge_guide_mobile.png": "7d51d236fc751f8cac2099b7589f67983a1047383db31fb39339dcdd937cae43",
+    "evidence/release/previews/report_overview.png": "5a3867695099cda1373f2e38f44d83a9763dbb8a6e123210c0fb18fd9e492350",
+    "evidence/release/previews/slides_overview.png": "256833d9648f2e9b64f997e3f85942369bf650ae7d9c990c7613724232f22c12",
+    "evidence/release/previews/video_overview.png": "548047c2a8e55049f3a49d386b88378e378c2bc962b01ba963d654531958909b"
+  },
+  "backend_tests": 578,
+  "browser_checks": 169,
+  "resolved_findings": [
+    "Deck slides 4/8/9 screenshots cropped to relevant UI regions with numbered callouts matching their captions",
+    "Deck slide 7 rebuilt as 稿件声称 95% ≠ 程序复算 75%（6/8）comparison with 合成案例 tag and units",
+    "Deck slides 5/6 redrawn as layered architecture and parallel-roles-plus-pause flow diagrams",
+    "Deck tables unified: middle-aligned cells, one header style, results with units and n/N denominators",
+    "Deck slide 12 distinguishes 四个确定性检查角色 from 四位模型评审员 and states both metric definitions",
+    "Deck closing page replaced with three pillars carrying n/N metrics plus 谢谢提问 and submission entry",
+    "Report figures cropped with captions; panel caption names the four reviewer roles and run tally 7=2一致+5分歧",
+    "Report states the stricter union-detection definition next to the localisation rate",
+    "Report and deck dates unified to 2026-11-06; guide footer updated accordingly"
+  ],
+  "guide_sha256": "0c05a7ff2ca0f9a2e66d6120149db3f9caa32d4dcbd34ac124df9faeb124beef",
+  "video_sha256": "796ca30720b3ed73f82d088cde4e2b23265e63f2bfa25ccf1e28b8c76ac0d2ad"
+}

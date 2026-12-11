@@ -1,0 +1,67 @@
+{
+  "checked_at_utc": "2026-10-23T05:30:04.383762+00:00",
+  "passed": true,
+  "archive": "【openJiuwen创新大赛创意作品】不爱吃冻梨队.zip",
+  "sha256": "cc861e6d4209baabc107f05c511a465067c4228a55ddb566a3fd0cd51781e883",
+  "bytes": 18700060,
+  "files": 1439,
+  "zip_manifest_crc_verified": true,
+  "credential_pattern_scan_passed": true,
+  "extracted_backend_tests": 555,
+  "extracted_browser_checks": [
+    {
+      "script": "verify_v4_ui.py",
+      "checks": 47,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_v5_ui.py",
+      "checks": 18,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_counterevidence_ui.py",
+      "checks": 18,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_demo_ui.py",
+      "checks": 33,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_panel_ui.py",
+      "checks": 17,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_workbench_ui.py",
+      "checks": 15,
+      "provider_calls": 0
+    }
+  ],
+  "extracted_ui_total": 148,
+  "new_provider_calls": 0,
+  "submitted_v5_files_unchanged": 572,
+  "video_full_decode_passed": true,
+  "video_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "duration": "132.896375"
+    }
+  },
+  "environment_boundary": "A newly extracted source copy tested using separately installed pinned application and WorkSwarm runtimes. Dependency binaries are not bundled; this is not an offline first-install claim."
+}

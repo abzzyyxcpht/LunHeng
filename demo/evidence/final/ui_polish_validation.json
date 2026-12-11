@@ -1,0 +1,84 @@
+{
+  "schema": "lunheng.ui-polish.v1",
+  "checked_on": "2026-12-08",
+  "design_read": "科研作者工作台，暖中性纸张与单一朱砂证据语义，信息优先，装饰退后。",
+  "changes": {
+    "left_edge_stripes_removed": 20,
+    "chinese_font_weights": ["400", "500", "600"],
+    "negative_letter_spacing_removed": true,
+    "primary_action_moved_below_import": true,
+    "vertical_margin_rail_removed": true,
+    "grain_opacity_reduced": true
+  },
+  "interactions": {
+    "ink_ripple_on_pointer_press": true,
+    "keyboard_activation_gets_centred_ripple": true,
+    "button_hover_lift_and_press_rebound": true,
+    "keycaps_sink_on_keydown_and_release_on_keyup": true,
+    "alt_1_to_7_switches_workspaces": true,
+    "aria_keyshortcuts_exposed": true,
+    "reduced_motion_disables_ripple_and_transitions": true
+  },
+  "art_direction": {
+    "headline_vermilion_tick": true,
+    "empty_state_heng_watermark": true,
+    "balance_measurement_ring": true,
+    "nav_keycap_labels_on_hover_focus": true,
+    "shortcuts_help_section": true
+  },
+  "palette": {
+    "foundation": {"paper": "#f3eee5", "sheet": "#fcfaf6", "ink": "#201c17", "ink_secondary": "#50483f"},
+    "brand": {"plum_ink": "#5b3a62", "plum_deep": "#452b4b"},
+    "evidence": {"cinnabar": "#a33a22", "wash": "#f8e8e1"},
+    "states": {"amber": "#7d560a", "sage_green": "#1e6547"},
+    "trend_basis": [
+      "2026 warm neutrals, clay and sage (nicolesteffen.com/2026/01/06/2026-color-trends-pantones-controversial-cloud-dancer/)",
+      "Sahara-inspired ochres, clays and layered beige website palettes (blog.duda.co/our-best-color-combinations-for-a-website-stunning-website-color-schemes-that-will-work-in-2025)",
+      "Editorial plum, ivory, mustard and espresso combinations (superherodesign.co/5-editorial-unique-color-palettes-for-on-trend-branding-in-2025/)",
+      "Mocha Mousse warm neutral with deep burgundy accents (rbcollaborative.com/words/pantone-color-of-the-year-2025)"
+    ],
+    "semantic_alpha_tokens": ["--ink-rgb", "--purple-rgb", "--mark-rgb", "--green-rgb", "--quote-rule-rgb"],
+    "visible_text_below_4_5_initial": 0,
+    "visible_text_below_4_5_after_review": 0
+  },
+  "browser_geometry": {
+    "viewport": [1440, 900],
+    "horizontal_overflow": false,
+    "primary_action_top_before": 1187,
+    "primary_action_top_after": 672,
+    "source_pane_top": 788,
+    "computed_font_weights": ["400", "500", "600"]
+  },
+  "mobile_geometry": {
+    "viewport": [390, 844],
+    "horizontal_overflow": false
+  },
+  "readability": {
+    "visible_text_below_4_5_to_1_initial": 0,
+    "visible_text_below_4_5_to_1_after_review": 0
+  },
+  "regressions": {
+    "static_design_checks": 6,
+    "browser_groups": {"v4": 47, "revision": 18, "counterevidence": 18, "demo": 42, "panel": 19, "workbench": 58},
+    "browser_total": 202,
+    "provider_calls": 0,
+    "browser_errors": 0,
+    "tools_total": 78
+  },
+  "release_artifacts": {
+    "portable_zip_bytes": 63728209,
+    "portable_zip_sha256": "1ea4812e004d67550ebd97a9ecba780711eed705a3c911b1b167c31767049240",
+    "installer_bytes": 31589580,
+    "installer_sha256": "e035a2fd9d6ba137a9b8b6a7d5905470779656daf04f490298ff1cf902d2fb5b",
+    "packaged_css_matches_workspace": true
+  },
+  "root_launchers": {
+    "web": "启动论衡网页版.bat",
+    "desktop": "启动论衡桌面版.bat",
+    "web_health_verified": true,
+    "web_health_endpoint": "http://127.0.0.1:8899/api/health",
+    "web_health_response": {"ok": true, "version": "demo-1.0", "mode": "offline-rules", "llm_called": false}
+  },
+  "visual_evidence": ["evidence/final/ui-before-after.jpg", "evidence/final/ui-desktop.png", "evidence/final/ui-mobile.png"],
+  "verification_note": "视觉模型服务不可用，因此未声称独立主观美学评审。截图、DOM 几何、计算样式、裁切、横向溢出与完整浏览器流程均已实测。"
+}

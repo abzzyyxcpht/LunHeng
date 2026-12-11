@@ -1,0 +1,63 @@
+{
+  "checked_at_utc": "2026-11-07T09:37:41.293248+00:00",
+  "passed": true,
+  "runs": {
+    "cleanup_tool_tests": {
+      "command": [
+        "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_cleanup_release.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 4,
+      "log": "test_apply_removes_only_generated_work_and_preserves_proof_and_runtime (test_cleanup_release.CleanupTests.test_apply_removes_only_generated_work_and_preserves_proof_and_runtime) ... ok\ntest_nested_junction_rejects_whole_plan_before_any_deletion (test_cleanup_release.CleanupTests.test_nested_junction_rejects_whole_plan_before_any_deletion) ... ok\ntest_preview_is_read_only_and_does_not_select_deliverables (test_cleanup_release.CleanupTests.test_preview_is_read_only_and_does_not_select_deliverables) ... ok\ntest_repeated_apply_is_idempotent (test_cleanup_release.CleanupTests.test_repeated_apply_is_idempotent) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 5.547s\n\nOK\n"
+    },
+    "release_tool_tests": {
+      "command": [
+        "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_release_package.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 37,
+      "log": "test_altered_inherited_manifest_is_rejected (test_release_package.ReleasePackageTests.test_altered_inherited_manifest_is_rejected) ... ok\ntest_artifact_lookup_rejects_path_escape (test_release_package.ReleasePackageTests.test_artifact_lookup_rejects_path_escape) ... ok\ntest_backend_count_must_match_material_facts (test_release_package.ReleasePackageTests.test_backend_count_must_match_material_facts) ... ok\ntest_checksum_replace_failure_rolls_back_archive (test_release_package.ReleasePackageTests.test_checksum_replace_failure_rolls_back_archive) ... ok\ntest_current_materials_and_visual_review_are_accepted (test_release_package.ReleasePackageTests.test_current_materials_and_visual_review_are_accepted) ... ok\ntest_current_runtime_reports_bind_the_complete_source_and_counts (test_release_package.ReleasePackageTests.test_current_runtime_reports_bind_the_complete_source_and_counts) ... ok\ntest_delivered_history_is_explicitly_not_reverified (test_release_package.ReleasePackageTests.test_delivered_history_is_explicitly_not_reverified) ... ok\ntest_delivered_video_resolves_without_duplicate_output (test_release_package.ReleasePackageTests.test_delivered_video_resolves_without_duplicate_output) ... ok\ntest_delivery_marker_does_not_mask_present_development_tampering (test_release_package.ReleasePackageTests.test_delivery_marker_does_not_mask_present_development_tampering) ... ok\ntest_development_baseline_requires_every_original_file (test_release_package.ReleasePackageTests.test_development_baseline_requires_every_original_file) ... ok\ntest_distributed_documents_and_images_keep_their_hash_binding (test_release_package.ReleasePackageTests.test_distributed_documents_and_images_keep_their_hash_binding) ... ok\ntest_document_changed_after_validation_is_rejected (test_release_package.ReleasePackageTests.test_document_changed_after_validation_is_rejected) ... ok\ntest_extracted_tool_runner_rejects_failing_quickstart (test_release_package.ReleasePackageTests.test_extracted_tool_runner_rejects_failing_quickstart) ... ok\ntest_extracted_tool_runner_rejects_missing_quickstart (test_release_package.ReleasePackageTests.test_extracted_tool_runner_rejects_missing_quickstart) ... ok\ntest_extracted_tool_runner_reports_all_three_suites (test_release_package.ReleasePackageTests.test_extracted_tool_runner_reports_all_three_suites) ... ok\ntest_facts_changed_since_material_validation_are_rejected (test_release_package.ReleasePackageTests.test_facts_changed_since_material_validation_are_rejected) ... ok\ntest_failed_backend_report_cannot_be_packaged (test_release_package.ReleasePackageTests.test_failed_backend_report_cannot_be_packaged) ... ok\ntest_manifest_failure_keeps_last_good_archive_and_checksum (test_release_package.ReleasePackageTests.test_manifest_failure_keeps_last_good_archive_and_checksum) ... ok\ntest_material_canonicalization_never_resolves_external_entities (test_release_package.ReleasePackageTests.test_material_canonicalization_never_resolves_external_entities)\nTemplate comparison must refuse entity resolution on every lxml build. ... ok\ntest_missing_backend_source_hash_cannot_be_packaged (test_release_package.ReleasePackageTests.test_missing_backend_source_hash_cannot_be_packaged) ... ok\ntest_missing_development_baseline_cannot_silently_pass (test_release_package.ReleasePackageTests.test_missing_development_baseline_cannot_silently_pass) ... ok\ntest_new_archive_refreshes_checksum_and_verifies_members (test_release_package.ReleasePackageTests.test_new_archive_refreshes_checksum_and_verifies_members) ... ok\ntest_new_untested_source_cannot_be_packaged (test_release_package.ReleasePackageTests.test_new_untested_source_cannot_be_packaged) ... ok\ntest_newly_rebuilt_local_output_takes_precedence (test_release_package.ReleasePackageTests.test_newly_rebuilt_local_output_takes_precedence) ... ok\ntest_package_includes_the_quickstart_regression_suite (test_release_package.ReleasePackageTests.test_package_includes_the_quickstart_regression_suite) ... ok\ntest_package_root_whitelist_covers_the_documented_quickstart_entry (test_release_package.ReleasePackageTests.test_package_root_whitelist_covers_the_documented_quickstart_entry)\nThe delivered README and submission notes promise a Python-only entry; it must ship. ... ok\ntest_partial_baseline_tree_cannot_claim_inherited_history (test_release_package.ReleasePackageTests.test_partial_baseline_tree_cannot_claim_inherited_history) ... ok\ntest_replaced_report_image_is_rejected (test_release_package.ReleasePackageTests.test_replaced_report_image_is_rejected) ... ok\ntest_size_limit_failure_keeps_last_good_archive_and_checksum (test_release_package.ReleasePackageTests.test_size_limit_failure_keeps_last_good_archive_and_checksum) ... ok\ntest_stale_visual_review_is_rejected (test_release_package.ReleasePackageTests.test_stale_visual_review_is_rejected) ... ok\ntest_tool_record_binds_current_demo_relative_sources (test_release_package.ReleasePackageTests.test_tool_record_binds_current_demo_relative_sources) ... ok\ntest_tool_record_rejects_changed_quickstart (test_release_package.ReleasePackageTests.test_tool_record_rejects_changed_quickstart) ... ok\ntest_tool_record_rejects_missing_quickstart_test_hash (test_release_package.ReleasePackageTests.test_tool_record_rejects_missing_quickstart_test_hash) ... ok\ntest_tool_record_rejects_repository_relative_hash_paths (test_release_package.ReleasePackageTests.test_tool_record_rejects_repository_relative_hash_paths) ... ok\ntest_ui_errors_calls_incomplete_checks_and_hashes_are_rejected (test_release_package.ReleasePackageTests.test_ui_errors_calls_incomplete_checks_and_hashes_are_rejected) ... ok\ntest_ui_report_groups_and_total_cannot_be_omitted_or_changed (test_release_package.ReleasePackageTests.test_ui_report_groups_and_total_cannot_be_omitted_or_changed) ... ok\ntest_windows_material_keys_match_portable_visual_keys (test_release_package.ReleasePackageTests.test_windows_material_keys_match_portable_visual_keys) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 1.515s\n\nOK\n"
+    },
+    "quickstart_tool_tests": {
+      "command": [
+        "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_quickstart.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 3,
+      "log": "test_dependency_free_author_loop_and_report (test_quickstart.QuickstartTests.test_dependency_free_author_loop_and_report) ... ok\ntest_invalid_port_fails_with_actionable_error (test_quickstart.QuickstartTests.test_invalid_port_fails_with_actionable_error) ... ok\ntest_occupied_requested_port_selects_free_loopback_port (test_quickstart.QuickstartTests.test_occupied_requested_port_selects_free_loopback_port) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.588s\n\nOK\n"
+    }
+  }
+}

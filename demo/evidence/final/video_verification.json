@@ -1,0 +1,11 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "seconds": 106.08,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "bytes": 5500323,
+  "full_decode": true,
+  "sha256": "3bc5451d54b9e3968da4abcd39f88024376460e08d4636dc95db8d626a2bb5aa",
+  "actual_playback": true
+}

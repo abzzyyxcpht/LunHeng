@@ -1,0 +1,264 @@
+{
+  "source_report": "evidence/e2e_panel_all_validation.json",
+  "source_sha256": "f338a5cd1f935af307a6f3b89413abfb15f1db2108a09b2b8cfb436baaf7c996",
+  "matches_frozen_source": true,
+  "count_basis": "Case summaries retain total and generate-only round counts. The matching frozen source counts only generate/repair stages; repair count is derived, not a preserved direct repair_calls field.",
+  "blind": 144,
+  "cross_examination": 143,
+  "repair_derived": 9,
+  "total": 296,
+  "cases": [
+    {
+      "case_id": "H01",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "H02",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "H03",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "H04",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "H05",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9,
+      "derived_repair": 1
+    },
+    {
+      "case_id": "H06",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "H07",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "H08",
+      "blind": 4,
+      "cross_examination": 3,
+      "total": 7,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H01",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 11,
+      "derived_repair": 3
+    },
+    {
+      "case_id": "V3-H02",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H03",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H04",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H05",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9,
+      "derived_repair": 1
+    },
+    {
+      "case_id": "V3-H06",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9,
+      "derived_repair": 1
+    },
+    {
+      "case_id": "V3-H07",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H08",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H09",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9,
+      "derived_repair": 1
+    },
+    {
+      "case_id": "V3-H10",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H11",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "V3-H12",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-001",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-002",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9,
+      "derived_repair": 1
+    },
+    {
+      "case_id": "v4h-003",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-004",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-005",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-006",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-007",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-008",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-009",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-010",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-011",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-012",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-013",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-014",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    },
+    {
+      "case_id": "v4h-015",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9,
+      "derived_repair": 1
+    },
+    {
+      "case_id": "v4h-016",
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8,
+      "derived_repair": 0
+    }
+  ]
+}

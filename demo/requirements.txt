@@ -1,0 +1,10 @@
+openjiuwen==0.1.19.post2
+anthropic==1.15.0
+pypdf==6.21.1
+
+# MCP tool service: exposes the deterministic checks and fact computation as
+# Model Context Protocol tools (prototype/mcp_service.py, tools/serve_mcp.py).
+# The core application does not import these; they are required only to run or
+# verify the tool service.
+fastmcp==3.4.9
+mcp==1.30.0

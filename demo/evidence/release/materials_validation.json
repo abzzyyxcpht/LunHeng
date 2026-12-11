@@ -1,0 +1,23 @@
+{
+  "checked_at_utc": "2026-11-06T13:38:00.991879+00:00",
+  "status": "passed",
+  "scope": "structural/text/evidence checks; independent visual review recorded separately",
+  "pages": {
+    "论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": 16,
+    "技术报告.pdf": 12
+  },
+  "official_template_components_preserved": 13,
+  "material_facts_sha256": "4e59e2c52694f52c49d6e3f7d7b47cff20c29c408eeb887120615a4b7a18fe7a",
+  "files": {
+    "output\\论衡LunHeng_不爱吃冻梨_DEMO答辩.pptx": "02c652b0830d4bf0c9d2c9cb417b14371bbae5e8a9f824340e861f3478ccf56e",
+    "output\\论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": "8890d1286abc8521748ee5d2efc02f435c4282fab1f1fd186c47163b20f3dd23",
+    "output\\技术报告.pdf": "19ad7bb203f5d80b479a37bc7ee0b6fff237ea6cde525b223baae4a4d9054dcc",
+    "output\\技术报告.md": "6d829c251461deb793fbaf264755d6455b6c6a848080b554a910c9e38d654fe5",
+    "output\\答辩讲稿.md": "86cb1c60660b20d53045870a74f396cc1fe877683384f34c09b820e9c5f7933f"
+  },
+  "images": {
+    "demo_report.png": "18d2ba46afbefc2b897a0d76eb7e380dd743d4e10629bdf780d914273ce1896c",
+    "demo_task.png": "1dd2f7d57e634883588b9e7e4227c72d9dd17c39ee240722de4b09a62d362b05",
+    "panel_review.png": "6001c17b03691267aa13db10282d7e74984827eed94989fc032f691f010aedc6"
+  }
+}

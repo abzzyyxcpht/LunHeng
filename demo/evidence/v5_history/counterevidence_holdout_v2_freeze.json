@@ -1,0 +1,39 @@
+{
+  "dataset_path": "prototype/data/counterevidence_holdout_v2.json",
+  "dataset_sha256": "143b1957c87505a76cbaec429644a6707f938fde4aad44ca5962dac13a68cf0c",
+  "source_specification_sha256": "5fc1a9ba73e1cf9bfbc3931d959e561ae86f3fb7bf00cf4c516039b4c1bb2866",
+  "design_sha256": "b856bbc15275b1aa39954d00a13da3131b626ebb83a5e28acb9572255a46e9f4",
+  "generator_path": "tools/create_counterevidence_holdout_v2.py",
+  "generator_sha256": "1e5602c6aa499453432314f5212c3fa7776b291173b5ce7586001bd24d52cb07",
+  "demo_case_id": "H2-01",
+  "case_count": 13,
+  "eligible_count": 12,
+  "positive_count": 6,
+  "negative_count": 6,
+  "ineligible_count": 1,
+  "pdf_count": 13,
+  "pdf_page_count": 39,
+  "validation": "All PDFs extracted exactly, all 13 scoped sessions validated, source bindings and gold omitted-page IDs checked.",
+  "provider_api_calls": 0,
+  "counterevidence_verifier_calls": 0,
+  "offline_injection_stages": [
+    "review_semantics: authored candidate",
+    "apply_quality: authored keep decision"
+  ],
+  "core_files_changed": [],
+  "pdf_sha256": {
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-01.pdf": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-02.pdf": "8e7d3c8e73b08f0a275829943801b2e0af77e0467284e8a05c5fef77f5efe83b",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-03.pdf": "d758772b128896021fa7e28537e49f36e956af16fea4b0f0c1954899dca4adda",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-04.pdf": "725060f880d17d16eb07926de2835777a65d561bf58ba428fc64e602efa433a1",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-05.pdf": "abb3d8f98972d0b527263afda8b9866521b34c70eb45671a395b1e4bddf579ec",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-06.pdf": "ae9582dfb6c975483cbc7a485f74f6ef7938a4586472c2c4beb730ff411a3260",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-07.pdf": "72253d6dade833af117c4b854160b7cc729d74f988cd500b834b4fd5d75cc16e",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-08.pdf": "a66d586b1e9ec4ad6dbe98009e0ca1156d8784810d7d9fe4ff72fd3bc5acaf30",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-09.pdf": "8b92711e6f121a823acb4f21caabaf68175c89389da1a72f88a9bba9e13ef833",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-10.pdf": "4524cca3c9c6d66e4302ef9eb3775ad64e67d562ee0fab3a5b5e1081a436822f",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-11.pdf": "3ce3bf6c2d602e38db040a0fa8a0aa575a3690ba7c65772797bd557d97daa5fd",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-12.pdf": "b6ddb3232643f8916fdfad46d5ace8e5abba17d1ab18caec28525a7a03147e5a",
+    "prototype/data/counterevidence_holdout_v2_pdfs/H2-13.pdf": "80cbba6c722ae976da1d6ec438a8097f5cd6e13196115b2a7d5c3dc98c076281"
+  }
+}

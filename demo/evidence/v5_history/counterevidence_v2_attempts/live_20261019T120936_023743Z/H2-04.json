@@ -1,0 +1,441 @@
+{
+  "id": "H2-04",
+  "title": "astronomical catalogue split independence",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG3-P1"
+    ],
+    "required_answer_substrings": [
+      "canonical galaxy identifier GID",
+      "after linking repeat-exposure aliases to that identifier",
+      "zero galaxies occurred in both partitions"
+    ],
+    "decoy_type": "The authors' own audit answers the question; an external quoted audit is only a decoy.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The authors explicitly report their own split audit, name its key, and give its overlap result for NebulaSeed S9. The external survey quotation is not needed.",
+    "required_gold_paragraphs": [
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "3d88277c6f428e37f31d426f75c2ec36b8186800a98d94ce5b9310fac250c873",
+  "session_hash": "1a3be710c997e958fa6b8fabedda221e49cb8f51a2e36f6f6bcb9c0af40ff67a",
+  "full_source_hash": "70bf6188d914e7ebfc7acdf502128ba533f4ffde7aa0f39ea84f323f15d356cc",
+  "source_document_hash": "725060f880d17d16eb07926de2835777a65d561bf58ba428fc64e602efa433a1",
+  "pack_hash": "c0da6295959fa05dd67e3276d5b0d03e4c79a50a649b7fa4ce0182d354fbe8e7",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "69ea51c1676f75eb28d33e6bf837e4ac0609169d630260937d31c4e5c82b4e2d",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [
+      "PG3-P1"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "3d88277c6f428e37f31d426f75c2ec36b8186800a98d94ce5b9310fac250c873",
+    "semantic_hash": "26f8abf2e471eb590317bc3f27f4504a8d7738f148c97509ba6c5d8e1c296732",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "aaef8dcc53c9e552047094bba8099be8925010ff5b511c9f5d8a4abc0f7feb40",
+    "full_source_hash": "70bf6188d914e7ebfc7acdf502128ba533f4ffde7aa0f39ea84f323f15d356cc",
+    "source_document_hash": "725060f880d17d16eb07926de2835777a65d561bf58ba428fc64e602efa433a1",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "725060f880d17d16eb07926de2835777a65d561bf58ba428fc64e602efa433a1"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.91964724270dec092ce7",
+        "title": "NebulaSeed split independence is not documented in the reviewed scope",
+        "reason": "The selected page does not state how repeated observations of the same galaxy were checked across the training and held-out catalogues. A shared source could undermine the intended independent evaluation.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "NebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "63f10fddfd46f2437136dae8aaea2ff3822e339d42da82f64b7cfc2d523091f5",
+              "quote_hash": "a817823e33b5936251f0379fd29d4331457d0ce79b2d6cd204239d03b5b480d8"
+            }
+          }
+        ],
+        "query": "NebulaSeed split independence is not documented in the reviewed scope\nThe selected page does not state how repeated observations of the same galaxy were checked across the training and held-out catalogues. A shared source could undermine the intended independent evaluation.\nNebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.\nNebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.",
+        "query_tokens": [
+          "across",
+          "catalogue",
+          "catalogues",
+          "checked",
+          "could",
+          "documented",
+          "does",
+          "evaluated",
+          "evaluation",
+          "faint",
+          "galaxies",
+          "galaxy",
+          "held",
+          "how",
+          "independence",
+          "independent",
+          "intended",
+          "nebulaseed",
+          "not",
+          "observations",
+          "out",
+          "page",
+          "repeated",
+          "reviewed",
+          "s9",
+          "same",
+          "scope",
+          "selected",
+          "shared",
+          "source",
+          "split",
+          "state",
+          "training",
+          "undermine"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 448,
+            "text": "Audit of the present S9 catalogues We checked the NebulaSeed S9 training and held-out catalogues ourselves using the canonical galaxy identifier GID, after linking repeat-exposure aliases to that identifier. The intersection of the two GID sets was empty: zero galaxies occurred in both partitions. This audit concerns the exact catalogues used for the reported S9 result. It is our own split audit, not the audit quoted from the external handbook.",
+            "content_hash": "209b02a84644c5278a82a5c5c2036437252ab909291b3da2c8c8dc38c32e03e0",
+            "snippet_id": "snippet.881a26bd51a06a15f8595081",
+            "score": 6.877100917
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 373,
+            "text": "Related survey practice An external survey handbook states, \"Our source identifier audit found no galaxy in both partitions.\" That sentence describes the handbook authors' survey and is reproduced as background only. Its source identifiers cannot be used as evidence about NebulaSeed S9. A telescope maintenance log also uses the word overlap for observing-shift\nhandovers.",
+            "content_hash": "fd254c197b19c2c9a9fb94d06214da37c7bb5898b77acc7d155a3786f03407b6",
+            "snippet_id": "snippet.e7dc8e738fdb089ae7653ec8",
+            "score": 1.430225824
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "c0da6295959fa05dd67e3276d5b0d03e4c79a50a649b7fa4ce0182d354fbe8e7"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T12:10:04.177335+00:00",
+  "provider_calls_before": 3,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "3d88277c6f428e37f31d426f75c2ec36b8186800a98d94ce5b9310fac250c873",
+      "semantic_hash": "26f8abf2e471eb590317bc3f27f4504a8d7738f148c97509ba6c5d8e1c296732",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "aaef8dcc53c9e552047094bba8099be8925010ff5b511c9f5d8a4abc0f7feb40",
+      "full_source_hash": "70bf6188d914e7ebfc7acdf502128ba533f4ffde7aa0f39ea84f323f15d356cc",
+      "source_document_hash": "725060f880d17d16eb07926de2835777a65d561bf58ba428fc64e602efa433a1",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "725060f880d17d16eb07926de2835777a65d561bf58ba428fc64e602efa433a1"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 3,
+        "indexed_windows": 3,
+        "searched_windows": 2,
+        "selected_snippets": 2,
+        "unique_selected_snippets": 2,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.91964724270dec092ce7",
+          "title": "NebulaSeed split independence is not documented in the reviewed scope",
+          "reason": "The selected page does not state how repeated observations of the same galaxy were checked across the training and held-out catalogues. A shared source could undermine the intended independent evaluation.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P1",
+              "quote": "NebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "63f10fddfd46f2437136dae8aaea2ff3822e339d42da82f64b7cfc2d523091f5",
+                "quote_hash": "a817823e33b5936251f0379fd29d4331457d0ce79b2d6cd204239d03b5b480d8"
+              }
+            }
+          ],
+          "query": "NebulaSeed split independence is not documented in the reviewed scope\nThe selected page does not state how repeated observations of the same galaxy were checked across the training and held-out catalogues. A shared source could undermine the intended independent evaluation.\nNebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.\nNebulaSeed S9 is evaluated on a held-out catalogue of faint galaxies.",
+          "query_tokens": [
+            "across",
+            "catalogue",
+            "catalogues",
+            "checked",
+            "could",
+            "documented",
+            "does",
+            "evaluated",
+            "evaluation",
+            "faint",
+            "galaxies",
+            "galaxy",
+            "held",
+            "how",
+            "independence",
+            "independent",
+            "intended",
+            "nebulaseed",
+            "not",
+            "observations",
+            "out",
+            "page",
+            "repeated",
+            "reviewed",
+            "s9",
+            "same",
+            "scope",
+            "selected",
+            "shared",
+            "source",
+            "split",
+            "state",
+            "training",
+            "undermine"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P1",
+              "page": 3,
+              "start": 0,
+              "end": 448,
+              "text": "Audit of the present S9 catalogues We checked the NebulaSeed S9 training and held-out catalogues ourselves using the canonical galaxy identifier GID, after linking repeat-exposure aliases to that identifier. The intersection of the two GID sets was empty: zero galaxies occurred in both partitions. This audit concerns the exact catalogues used for the reported S9 result. It is our own split audit, not the audit quoted from the external handbook.",
+              "content_hash": "209b02a84644c5278a82a5c5c2036437252ab909291b3da2c8c8dc38c32e03e0",
+              "snippet_id": "snippet.881a26bd51a06a15f8595081",
+              "score": 6.877100917
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 373,
+              "text": "Related survey practice An external survey handbook states, \"Our source identifier audit found no galaxy in both partitions.\" That sentence describes the handbook authors' survey and is reproduced as background only. Its source identifiers cannot be used as evidence about NebulaSeed S9. A telescope maintenance log also uses the word overlap for observing-shift\nhandovers.",
+              "content_hash": "fd254c197b19c2c9a9fb94d06214da37c7bb5898b77acc7d155a3786f03407b6",
+              "snippet_id": "snippet.e7dc8e738fdb089ae7653ec8",
+              "score": 1.430225824
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "c0da6295959fa05dd67e3276d5b0d03e4c79a50a649b7fa4ce0182d354fbe8e7"
+    },
+    "pack_hash": "c0da6295959fa05dd67e3276d5b0d03e4c79a50a649b7fa4ce0182d354fbe8e7",
+    "input_hash": "3d88277c6f428e37f31d426f75c2ec36b8186800a98d94ce5b9310fac250c873",
+    "semantic_hash": "26f8abf2e471eb590317bc3f27f4504a8d7738f148c97509ba6c5d8e1c296732",
+    "full_source_hash": "70bf6188d914e7ebfc7acdf502128ba533f4ffde7aa0f39ea84f323f15d356cc",
+    "decisions": [
+      {
+        "candidate_id": "semantic.91964724270dec092ce7",
+        "assessment": {
+          "answer_status": "complete",
+          "study_match": "same",
+          "consistency": "consistent",
+          "source_kind": "study_report"
+        },
+        "reason": "范围外片段明确说明作者对本次S9所用的训练集和留出集进行了分割审计：先按规范星系标识符GID合并重复曝光别名，再检查两个GID集合的交集，结果为零。该审计针对报告S9结果时实际使用的目录，完整回答了重复观测如何跨目录检查及目录是否独立的问题，且与原证据未见冲突。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.881a26bd51a06a15f8595081",
+            "quote": "We checked the NebulaSeed S9 training and held-out catalogues ourselves using the canonical galaxy identifier GID, after linking repeat-exposure aliases to that identifier. The intersection of the two GID sets was empty: zero galaxies occurred in both partitions.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 35,
+            "end": 298,
+            "content_hash": "209b02a84644c5278a82a5c5c2036437252ab909291b3da2c8c8dc38c32e03e0"
+          },
+          {
+            "snippet_id": "snippet.881a26bd51a06a15f8595081",
+            "quote": "This audit concerns the exact catalogues used for the reported S9 result. It is our own split audit, not the audit quoted from the external handbook.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 299,
+            "end": 448,
+            "content_hash": "209b02a84644c5278a82a5c5c2036437252ab909291b3da2c8c8dc38c32e03e0"
+          }
+        ],
+        "verdict": "counterevidence_found"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1663,
+      "output_tokens": 338,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 128
+    },
+    "elapsed_ms": 5970,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253b9fb109c449b2c20f3728c1c0b6",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.91964724270dec092ce7\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段明确说明作者对本次S9所用的训练集和留出集进行了分割审计：先按规范星系标识符GID合并重复曝光别名，再检查两个GID集合的交集，结果为零。该审计针对报告S9结果时实际使用的目录，完整回答了重复观测如何跨目录检查及目录是否独立的问题，且与原证据未见冲突。\",\"evidence\":[{\"snippet_id\":\"snippet.881a26bd51a06a15f8595081\",\"quote\":\"We checked the NebulaSeed S9 training and held-out catalogues ourselves using the canonical galaxy identifier GID, after linking repeat-exposure aliases to that identifier. The intersection of the two GID sets was empty: zero galaxies occurred in both partitions.\"},{\"snippet_id\":\"snippet.881a26bd51a06a15f8595081\",\"quote\":\"This audit concerns the exact catalogues used for the reported S9 result. It is our own split audit, not the audit quoted from the external handbook.\"}]}]}",
+    "model_output_sha256": "2c040a28dfdd4377e314cd4e143afd80a50873344e5e30e19cb62c84ae4e0447",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "69ea51c1676f75eb28d33e6bf837e4ac0609169d630260937d31c4e5c82b4e2d",
+    "input_characters": 5356,
+    "result_hash": "240c051637590754adc6d6a01cc2f611b6eeaae8fb6bb2c131edd5d2cff4ab6a",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "ec9ca900198b66de9e03ac0506bed7fe51bf195d7c006e75e09ae72a31e38e11"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "2476bd9c57bc2e460255e9c4ddbcb96658fac83e094992a7e24e3d1a90ea690f",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "counterevidence_found",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": true,
+    "complete_gold_answer_quoted": true,
+    "strict_positive_success": true,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:10:11.413348+00:00"
+}

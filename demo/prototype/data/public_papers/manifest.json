@@ -1,0 +1,101 @@
+{
+  "scope": "Real public PDF ingestion demonstration, not expert-labelled scientific review evaluation.",
+  "checked_on_client_date": "2026-10-18",
+  "papers": [
+    {
+      "id": "qas_per_2021",
+      "acl_id": "2021.naacl-main.365",
+      "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+      "authors": [
+        "Pradeep Dasigi",
+        "Kyle Lo",
+        "Iz Beltagy",
+        "Arman Cohan",
+        "Noah A. Smith",
+        "Matt Gardner"
+      ],
+      "year": 2021,
+      "doi": "10.18653/v1/2021.naacl-main.365",
+      "pdf_url": "https://aclanthology.org/2021.naacl-main.365.pdf",
+      "publication_url": "https://aclanthology.org/2021.naacl-main.365/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_basis": "https://aclanthology.org/faq/copyright/",
+      "downloaded_at_utc": "2026-10-18T04:00:22.915862+00:00",
+      "filename": "2021.naacl-main.365.pdf",
+      "bytes": 524772,
+      "sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+      "modifications": "Original publisher PDF unmodified. Text extraction is a derived representation.",
+      "ingestion_passed": true,
+      "provenance": {
+        "filename": "2021.naacl-main.365.pdf",
+        "sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+        "size_bytes": 524772,
+        "media_type": "application/pdf",
+        "extraction_method": "pypdf-text-only",
+        "page_count": 12,
+        "page_semantics": "physical",
+        "text_char_count": 50374,
+        "paragraph_count": 12
+      },
+      "warnings": [
+        "自动段落边界和 DOI 提取需人工复核；标题取首行，未自动判断主张范围或原稿报告值。",
+        "未导入实验数据；请上传 CSV 并由作者填写 reported_accuracy、claim_scope 和来源站点。",
+        "仅提取 PDF 文字层，未做 OCR；分栏阅读顺序、公式、图表与版面坐标未验证。"
+      ],
+      "serialized_review_chars": 53246,
+      "within_model_input_limit": true
+    },
+    {
+      "id": "scifact_2020",
+      "acl_id": "2020.emnlp-main.609",
+      "title": "Fact or Fiction: Verifying Scientific Claims",
+      "authors": [
+        "David Wadden",
+        "Shanchuan Lin",
+        "Kyle Lo",
+        "Lucy Lu Wang",
+        "Madeleine van Zuylen",
+        "Arman Cohan",
+        "Hannaneh Hajishirzi"
+      ],
+      "year": 2020,
+      "doi": "10.18653/v1/2020.emnlp-main.609",
+      "pdf_url": "https://aclanthology.org/2020.emnlp-main.609.pdf",
+      "publication_url": "https://aclanthology.org/2020.emnlp-main.609/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_basis": "https://aclanthology.org/faq/copyright/",
+      "downloaded_at_utc": "2026-10-18T04:00:26.650355+00:00",
+      "filename": "2020.emnlp-main.609.pdf",
+      "bytes": 4114861,
+      "sha256": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7",
+      "modifications": "Original publisher PDF unmodified. Text extraction is a derived representation.",
+      "ingestion_passed": true,
+      "provenance": {
+        "filename": "2020.emnlp-main.609.pdf",
+        "sha256": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7",
+        "size_bytes": 4114861,
+        "media_type": "application/pdf",
+        "extraction_method": "pypdf-text-only",
+        "page_count": 17,
+        "page_semantics": "physical",
+        "text_char_count": 60092,
+        "paragraph_count": 17
+      },
+      "warnings": [
+        "自动段落边界和 DOI 提取需人工复核；标题取首行，未自动判断主张范围或原稿报告值。",
+        "未导入实验数据；请上传 CSV 并由作者填写 reported_accuracy、claim_scope 和来源站点。",
+        "仅提取 PDF 文字层，未做 OCR；分栏阅读顺序、公式、图表与版面坐标未验证。"
+      ],
+      "serialized_review_chars": 63854,
+      "within_model_input_limit": false
+    }
+  ],
+  "provider_calls": 0,
+  "limitations": [
+    "Two-column reading order and table semantics require manual checking.",
+    "Published papers are not assumed error-free. No invented scientific defects or human trial results.",
+    "These papers may be in model pretraining; this is not an unseen-paper benchmark."
+  ]
+}

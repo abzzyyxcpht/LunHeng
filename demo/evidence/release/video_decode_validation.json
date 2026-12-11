@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-10-25T12:46:26.803339+00:00",
+  "video_sha256": "796ca30720b3ed73f82d088cde4e2b23265e63f2bfa25ccf1e28b8c76ac0d2ad",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "duration": "129.480000"
+    }
+  },
+  "full_decode_passed": true,
+  "decode_stderr": "",
+  "seconds": 129.48,
+  "h264_aac_streams": true,
+  "passed": true
+}

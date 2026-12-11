@@ -1,0 +1,212 @@
+{
+  "id": "H2-06",
+  "title": "harbor-current forecasting repetition and aggregation",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "required_answer_substrings": [
+      "initialization key is the random seed",
+      "13, 29, and 47",
+      "arithmetic mean",
+      "sample standard deviation"
+    ],
+    "decoy_type": "Terminology aliases and cross-page combination recover run identities and the summary rule.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The initialization-key terminology is equated with random seeds and the actual keys are listed. The next page supplies the mean and sample-standard-deviation summary rule for those same runs.",
+    "required_gold_paragraphs": [
+      "PG2-P1",
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "66b36ed44d8481f269d3d1404260bffdb26f64d88ad3b8071a8f21457c00c01a",
+  "session_hash": "31d5b14b9d1003e81725f1df26c99b3cf147ff34536be8900e1507b02f63ff4e",
+  "full_source_hash": "e717f3d07f4253aad4492d58957b0028b6ed0eb503e455ab98f9f5fe5ff8e30d",
+  "source_document_hash": "ae9582dfb6c975483cbc7a485f74f6ef7938a4586472c2c4beb730ff411a3260",
+  "pack_hash": "4c4a39c7a2f70057db20a6d29400cf38267586ab6a26630ac6d88951b75d90fa",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "b2983494c5bbc7ac863e247f8ffe9102676e38ed011d9d5d45d0babce188ad07",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "66b36ed44d8481f269d3d1404260bffdb26f64d88ad3b8071a8f21457c00c01a",
+    "semantic_hash": "089464d9a8331b42c6270d6824a8e903dddd3ecea411dbdeabd19aa7090d2dca",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "7a489a4c58b67744904d4b62ac17f6c95a14be7ec7f5fe4d27691d7644292800",
+    "full_source_hash": "e717f3d07f4253aad4492d58957b0028b6ed0eb503e455ab98f9f5fe5ff8e30d",
+    "source_document_hash": "ae9582dfb6c975483cbc7a485f74f6ef7938a4586472c2c4beb730ff411a3260",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "ae9582dfb6c975483cbc7a485f74f6ef7938a4586472c2c4beb730ff411a3260"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.58d74ed6f71b19412195",
+        "title": "RookForecaster repeated-run summary cannot yet be reconstructed",
+        "reason": "The reviewed page does not identify the random initializations or define how the repeated Harbor-H fits were summarized. Run identities and the aggregation rule are both needed to reconstruct the reported summary.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "RookForecaster summarizes repeated fits for the Harbor-H trial.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "4d352e705af709590929a743c85f4bc42038695e247efcc252b268902b6d173e",
+              "quote_hash": "db1d7e1261d1b5258365a2bf5107359b8b2cb5ad8bccc5554fc0b3ee4ddc00ce"
+            }
+          }
+        ],
+        "query": "RookForecaster repeated-run summary cannot yet be reconstructed\nThe reviewed page does not identify the random initializations or define how the repeated Harbor-H fits were summarized. Run identities and the aggregation rule are both needed to reconstruct the reported summary.\nRookForecaster summarizes repeated fits for the Harbor-H trial.\nRookForecaster summarizes repeated fits for the Harbor-H trial.",
+        "query_tokens": [
+          "aggregation",
+          "both",
+          "cannot",
+          "define",
+          "does",
+          "fits",
+          "harbor",
+          "how",
+          "identify",
+          "identities",
+          "initializations",
+          "needed",
+          "not",
+          "page",
+          "random",
+          "reconstruct",
+          "reconstructed",
+          "repeated",
+          "reported",
+          "reviewed",
+          "rookforecaster",
+          "rule",
+          "run",
+          "summarized",
+          "summarizes",
+          "summary",
+          "trial",
+          "yet"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 390,
+            "text": "Harbor-H run ledger In the RookForecaster run ledger, an initialization key is the random seed supplied before constructing model weights. The Harbor-H trial has exactly three fits, with initialization keys 13, 29, and 47. All three use the same data partition and hyperparameters. A chart of buoy identifiers also contains 13 and 47, but buoy identifiers do not select\ntraining randomness.",
+            "content_hash": "9a7664885f0f276eb53bd9383adb03fa0033403ba792f33d7a31501fa4464703",
+            "snippet_id": "snippet.28642d7d081d0e6747829c60",
+            "score": 2.876178929
+          },
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 413,
+            "text": "Summary of the Harbor-H fits For the three RookForecaster Harbor-H fits identified in the run ledger, the central estimate is the arithmetic mean of their forecast errors. Dispersion is the sample standard deviation across the three errors, using a denominator of n minus one. Each fit has equal weight. No fit is dropped or selected by its error, and the displayed dispersion is not a standard error of the mean.",
+            "content_hash": "5979a0d20707865e9f2dc021adcc8f4361bd77df110f5a7d947fabef661a5ac5",
+            "snippet_id": "snippet.e5f1aecca944f80e40985d21",
+            "score": 2.410615288
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "4c4a39c7a2f70057db20a6d29400cf38267586ab6a26630ac6d88951b75d90fa"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T12:09:29.425927+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:29.426315+00:00"
+}

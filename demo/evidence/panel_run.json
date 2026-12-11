@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-10-20T14:55:12.780656+00:00",
+  "material": "prototype/data/sample.json",
+  "material_sha256": "6d55664cacf14fa7d324b360683d3e315b1909721098080bbc8edb332c2878ba",
+  "envelope": "output/DEMO_多角色评审团真实运行记录.json",
+  "envelope_sha256": "f7420251c75ccb546fce57bf5124b83d6d3c7f8039936be2b0ae422e975a6e94",
+  "status": "completed",
+  "model": "MiniMax-M3.1-Flash-Preview",
+  "model_calls": {
+    "blind": 4,
+    "cross_examination": 4,
+    "total": 8
+  },
+  "usage": {
+    "input_tokens": 25389,
+    "output_tokens": 14296,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4437
+  },
+  "total_elapsed_ms": 194532,
+  "findings": 7,
+  "disagreements": 5,
+  "rejected": 0,
+  "replay_verified": true,
+  "provider_calls": 16
+}

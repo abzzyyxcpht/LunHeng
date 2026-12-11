@@ -1,0 +1,113 @@
+# Copyright (c) 2026 LunHeng. Apache-2.0.
+"""Isolated IPC adapter for the real WorkSwarm SwarmFlow engine.
+
+The web application retains its own pinned Core. The worker interpreter must
+contain workswarm 0.2.7 and its openjiuwen 0.1.19 dependency. No SDK modules are
+imported into this process; deterministic checks are never labelled LLM agents.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SWARMFLOW_SOURCE = Path(__file__).parent / 'swarmflow' / 'lunheng_review_flow.py'
+RUN_ID = re.compile(r'^lh_[a-f0-9]{32}$')
+
+
+def _python(executable=None) -> Path:
+    if executable:
+        return Path(executable).expanduser().resolve()
+    configured = os.environ.get('LUNHENG_WORKSWARM_PYTHON')
+    if configured:
+        return Path(configured).expanduser().resolve()
+    for base in (ROOT / '.workswarm-venv', ROOT.parent / '_wsenv'):
+        candidate = base / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+        if candidate.is_file():
+            return candidate.resolve()
+    return ROOT / '.workswarm-venv' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+
+
+def _request(payload: dict, storage_root: Path, python_executable=None) -> Any:
+    interpreter = _python(python_executable)
+    if not interpreter.is_file():
+        raise RuntimeError('WorkSwarm 独立运行环境未安装；请配置 LUNHENG_WORKSWARM_PYTHON。')
+    env = dict(os.environ)
+    env['PYTHONIOENCODING'] = 'utf-8'
+    env['PYTHONDONTWRITEBYTECODE'] = '1'
+    # This rule-only orchestration never needs a model credential.
+    for key in list(env):
+        if key.upper().endswith(('API_KEY', 'API_TOKEN', 'ACCESS_TOKEN')):
+            env.pop(key, None)
+    try:
+        proc = subprocess.run(
+            [str(interpreter), '-B', '-X', 'utf8', '-m', 'prototype.swarm_worker', '--storage-root', str(storage_root)],
+            input=json.dumps(payload, ensure_ascii=False, allow_nan=False), text=True,
+            encoding='utf-8', capture_output=True, timeout=90, cwd=ROOT, env=env,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError('WorkSwarm 执行超时；可查看已保存的运行记录。') from exc
+    try:
+        packet = json.loads(proc.stdout)
+    except (ValueError, TypeError) as exc:
+        # Never surface SDK stderr (it may include document content).
+        raise RuntimeError('WorkSwarm 子进程返回了无效结果；请检查独立运行环境。') from exc
+    if not packet.get('ok'):
+        error = packet.get('error', {})
+        if error.get('type') == 'ValueError':
+            raise ValueError(error.get('message', 'WorkSwarm 请求无效。'))
+        raise RuntimeError(error.get('message', 'WorkSwarm 执行失败。'))
+    return packet['result']
+
+
+@lru_cache(maxsize=4)
+def _probe(interpreter: str) -> dict:
+    try:
+        return _request({'operation': 'status'}, ROOT / '.local' / 'workswarm', interpreter)
+    except (RuntimeError, ValueError) as exc:
+        return {'available': False, 'reason': str(exc), 'model_calls': 0}
+
+
+def runtime_status(python_executable=None, *, refresh=False) -> dict:
+    """Probe installed distributions plus a real engine import in the worker."""
+    if refresh:
+        _probe.cache_clear()
+    return dict(_probe(str(_python(python_executable))))
+
+
+class WorkSwarmRunner:
+    """Persisted local workflow runs; SDK execution is always in a subprocess.
+
+    storage_root / python_executable are administrator/test configuration, never
+    accepted from an HTTP request. The default location is demo/.local/workswarm.
+    """
+
+    def __init__(self, storage_root=None, python_executable=None, *, store_dir=None):
+        if storage_root is not None and store_dir is not None:
+            raise ValueError('只允许设置一个工作流存储根目录。')
+        self.storage_root = Path(storage_root or store_dir or ROOT / '.local' / 'workswarm').resolve()
+        self.python_executable = python_executable
+
+    def _call(self, operation, **kwargs):
+        if 'run_id' in kwargs and not RUN_ID.fullmatch(str(kwargs['run_id'])):
+            raise ValueError('工作流运行编号无效。')
+        return _request({'operation': operation, **kwargs}, self.storage_root, self.python_executable)
+
+    def start(self, document, provenance=None):
+        return self._call('start', document=document, provenance=provenance)
+
+    def resume(self, run_id, correlation_id, response, document=None, provenance=None):
+        return self._call('resume', run_id=run_id, correlation_id=correlation_id,
+                          response=response, document=document, provenance=provenance)
+
+    def get(self, run_id):
+        return self._call('get', run_id=run_id)
+
+    def list(self):
+        return self._call('list')

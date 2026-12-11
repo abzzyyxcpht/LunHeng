@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-10-19T12:15:23.532103+00:00",
+  "checks_passed": 18,
+  "checks": [
+    "scoped_archive_requires_matching_full_original",
+    "full_pdf_import_and_retrieval_make_no_model_request",
+    "actual_public_pdf_indexes17_and_searches_only7_omitted_pages",
+    "only_retained_material_gap_is_eligible",
+    "indexed_pages_not_misrepresented_as_model_read_coverage",
+    "one_extra_call_requires_separate_explicit_consent",
+    "consent_is_consumed_by_one_submitted_job",
+    "counterverdict_does_not_mutate_or_close_original_findings",
+    "exact_evidence_link_opens_original_selected_fragment",
+    "wrong_pdf_is_rejected_atomically",
+    "fixed_revision_baseline_preserves_counterevidence_history",
+    "audit_roundtrip_revalidates_fullsource_retrieval_and_model_projection",
+    "combined_baseline_and_counterevidence_session_saves",
+    "forged_counterquote_rejected_without_partial_restore",
+    "counterevidence_workbench_has_no_horizontal_overflow",
+    "pending_model_status_blocks_both_model_task_entrypoints",
+    "changed_model_status_completes_without_orphan_job_or_workspace_lock",
+    "fail_closed_provider_guards_unused"
+  ],
+  "provider_calls": 0,
+  "fixture_jobs": 1,
+  "browser_errors": [],
+  "blocked_attempts": [],
+  "forbidden_entries": [],
+  "source_sha256": {
+    "prototype/web/app.js": "fa8e401293d709e0b11af0ad39d99dc6ac470bcb2d12513527ad44e971ba7087",
+    "prototype/web/counterevidence.js": "46f69a7e0ade3121d35b181d501ff819e10daedd50a32421ef3d05dd4651606b",
+    "prototype/web/index.html": "c4935cf2436b0595e80d6e638934177203af7e9417627aace442ab9470a29078",
+    "prototype/web/revision.js": "3535ab7d561d9413bc869119443c0a678ccb624540e8a743ab33432c0649cea3",
+    "prototype/web/style.css": "197339e1ef4bcdf2175b1a63e06e7de83694098e869ed7d48ce54e4f7e5768b4"
+  }
+}

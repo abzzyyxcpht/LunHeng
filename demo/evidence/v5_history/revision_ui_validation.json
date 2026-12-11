@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-10-19T12:17:09.925337+00:00",
+  "checks_passed": 18,
+  "checks": [
+    "pin_preserves_actual_historical_model_and_author_decision",
+    "identity_comparison_keeps_binding_without_claiming_resolution",
+    "renumbered_complete_evidence_is_relocated",
+    "old_semantic_is_not_promoted_to_current_revision",
+    "author_decision_survives_source_edit_as_history",
+    "revision_evidence_link_locates_current_paragraph",
+    "unchanged_quote_with_changed_paragraph_requires_recheck",
+    "duplicate_quote_is_not_arbitrarily_mapped",
+    "deleted_claim_does_not_close_historical_issue",
+    "browser_export_preserves_baseline_and_report",
+    "audit_restore_recomputes_and_preserves_revision_report",
+    "sqlite_roundtrip_preserves_revision_evidence",
+    "tampered_report_rejected_without_partial_workspace_changes",
+    "revision_workbench_fits_desktop_and_mobile",
+    "explicit_clear_removes_only_current_baseline",
+    "same_content_new_filename_invalidates_report_and_preserves_baseline",
+    "provenance_only_recomparison_can_be_saved",
+    "all_browser_and_backend_provider_entrypoints_remained_unused"
+  ],
+  "browser_errors": [],
+  "provider_calls": 0,
+  "blocked_attempts": [],
+  "forbidden_entries": [],
+  "source_sha256": {
+    "prototype/web/app.js": "fa8e401293d709e0b11af0ad39d99dc6ac470bcb2d12513527ad44e971ba7087",
+    "prototype/web/counterevidence.js": "46f69a7e0ade3121d35b181d501ff819e10daedd50a32421ef3d05dd4651606b",
+    "prototype/web/index.html": "c4935cf2436b0595e80d6e638934177203af7e9417627aace442ab9470a29078",
+    "prototype/web/revision.js": "3535ab7d561d9413bc869119443c0a678ccb624540e8a743ab33432c0649cea3",
+    "prototype/web/style.css": "197339e1ef4bcdf2175b1a63e06e7de83694098e869ed7d48ce54e4f7e5768b4"
+  }
+}

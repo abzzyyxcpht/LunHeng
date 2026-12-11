@@ -1,0 +1,142 @@
+{
+  "case_id": "dev-008",
+  "cohort_label": "clean_control",
+  "cohort_class": "clean",
+  "input_hash": "32eb37ef5886087b34949ca59a554ba66ae90ae28106cd0a8d84cd648fdfb46e",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": null,
+    "label_derivation": "none",
+    "derivation_rule": "not_actionable",
+    "rationale": "The frozen label marks this case as not actionable."
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "references.R1",
+        "role": "references",
+        "status": "unverified",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "R1"
+        ]
+      },
+      {
+        "id": "references.R2",
+        "role": "references",
+        "status": "unverified",
+        "paragraph_refs": [
+          "P4"
+        ],
+        "all_refs": [
+          "P4",
+          "R2"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 2,
+      "resolved": 0,
+      "decision": "待补证"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear",
+      "references.R1": "unverified",
+      "references.R2": "unverified"
+    },
+    "confirmed_ids": [],
+    "open_ids": [
+      "references.R1",
+      "references.R2"
+    ],
+    "wallclock_ms": 0.404,
+    "integrity_valid": true,
+    "result_hash": "60e42d04f28e93ab69063913dde3df3358921e4dfdbfec54da454fc441b082b6"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "60e42d04f28e93ab69063913dde3df3358921e4dfdbfec54da454fc441b082b6",
+    "canonical_sha256_second": "60e42d04f28e93ab69063913dde3df3358921e4dfdbfec54da454fc441b082b6",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "references.R1",
+        "role": "references",
+        "status": "unverified",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "R1"
+        ]
+      },
+      {
+        "id": "references.R2",
+        "role": "references",
+        "status": "unverified",
+        "paragraph_refs": [
+          "P4"
+        ],
+        "all_refs": [
+          "P4",
+          "R2"
+        ]
+      }
+    ],
+    "open_ids": [
+      "references.R1",
+      "references.R2"
+    ],
+    "status_of_r0_open_tickets": {
+      "references.R1": "unverified",
+      "references.R2": "unverified"
+    },
+    "wallclock_ms": 0.567,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.567,
+      "full_wallclock_ms": 0.355,
+      "decision_agreement": true
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": null,
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "scoring": {
+    "actionable": false,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [],
+    "false_alarm": false
+  }
+}

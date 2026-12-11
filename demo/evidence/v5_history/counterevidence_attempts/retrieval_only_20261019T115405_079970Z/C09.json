@@ -1,0 +1,213 @@
+{
+  "id": "C09",
+  "title": "Reference title is not experimental disclosure",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "A bibliography title is not current-experiment configuration.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "c6b59c760766f06888fb24889faa46ce1dd4ee993adc7776afdd8929ba8a92d3",
+  "session_hash": "b6002614e67af2ce960841ff0f2e73cd584d917b1095b806a1976794e31309b6",
+  "full_source_hash": "6a256804c7ed5ec14f311924bbbe146493d9f13463f43568953768d1b2b032d0",
+  "source_document_hash": "ba1e687b23237081a338b4aa6df47df54bbc37d80e84dafe9883967a14b3aa12",
+  "pack_hash": "282415e61949cd0963209dc1b8dd119db1b90efb91234340a2446469e25fb3ff",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "0a8061464631f38748b33bcc68169a32981fee6a31ddd6cb7937e125227d0f71",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P2",
+      "PG2-P4",
+      "PG3-P1",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 4,
+      "unique_selected_snippets": 4,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "c6b59c760766f06888fb24889faa46ce1dd4ee993adc7776afdd8929ba8a92d3",
+    "semantic_hash": "30cbca30896bcbee2ae3f4152483c5a6d2d4331cd9232962ac55c16c5d5de651",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "5a2a856489c6d4d587a6461942399af4502ec606660fc7942094aa596439a864",
+    "full_source_hash": "6a256804c7ed5ec14f311924bbbe146493d9f13463f43568953768d1b2b032d0",
+    "source_document_hash": "ba1e687b23237081a338b4aa6df47df54bbc37d80e84dafe9883967a14b3aa12",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "ba1e687b23237081a338b4aa6df47df54bbc37d80e84dafe9883967a14b3aa12"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 4,
+      "unique_selected_snippets": 4,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.86f81ef4c1ba1da97f23",
+        "title": "Reference title is not experimental disclosure",
+        "reason": "The reviewed scope does not disclose whether the AtlasFormer inputs are lowercased or which tokenizer settings are used.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We preprocess AtlasFormer inputs using a standard text normalization pipeline.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "47c72392c190afc352207426c1969e45fafdc941084e568a902803751339142c",
+              "quote_hash": "47c72392c190afc352207426c1969e45fafdc941084e568a902803751339142c"
+            }
+          }
+        ],
+        "query": "Reference title is not experimental disclosure\nThe reviewed scope does not disclose whether the AtlasFormer inputs are lowercased or which tokenizer settings are used.\nWe preprocess AtlasFormer inputs using a standard text normalization pipeline.\nWe preprocess AtlasFormer inputs using a standard text normalization pipeline.",
+        "query_tokens": [
+          "atlasformer",
+          "disclose",
+          "disclosure",
+          "does",
+          "experimental",
+          "inputs",
+          "lowercased",
+          "normalization",
+          "not",
+          "pipeline",
+          "preprocess",
+          "reference",
+          "reviewed",
+          "scope",
+          "settings",
+          "standard",
+          "text",
+          "title",
+          "tokenizer",
+          "used",
+          "using",
+          "whether",
+          "which"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 188,
+            "text": "References: Example, A. (2020). Lowercasing and tokenizer configuration for reproducible text normalization. Synthetic citation title only; no configuration from that work is\nadopted here.",
+            "content_hash": "1cddb1210c902517b92396a7dc6d4f581baec97804d6222d74977654e80b5467",
+            "snippet_id": "snippet.6bb8359d885f39ced5e4d241",
+            "score": 4.934755851
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 3.316415872
+          },
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 70,
+            "text": "Appendix: additional experimental details for the synthetic benchmark.",
+            "content_hash": "902db5c8cb53acb1f67918a6e50e5251115c8d01284cd01db54fa0320dcc117c",
+            "snippet_id": "snippet.64709776f091c2f78466abe5",
+            "score": 1.493507492
+          },
+          {
+            "paragraph_id": "PG2-P4",
+            "page": 2,
+            "start": 0,
+            "end": 99,
+            "text": "The reproducibility discussion notes that experimental configuration should be reported\nexplicitly.",
+            "content_hash": "62ec260a51b4574e2976e4ab85ed7c10b37ed7af6450023d3df0724fc85b9f8f",
+            "snippet_id": "snippet.5df5225d73f539dd077c9da8",
+            "score": 1.344156743
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "282415e61949cd0963209dc1b8dd119db1b90efb91234340a2446469e25fb3ff"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T11:54:05.137727+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:05.138028+00:00"
+}

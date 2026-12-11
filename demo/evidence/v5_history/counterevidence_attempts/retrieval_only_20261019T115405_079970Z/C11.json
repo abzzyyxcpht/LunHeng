@@ -1,0 +1,129 @@
+{
+  "id": "C11",
+  "title": "Direct conflict is not missing information",
+  "expected": {
+    "verdict": "not_applicable",
+    "eligible": false,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Eligibility control, no model call.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "007d2b005a97451551be2e495acccedac49ba5caf400bb47ba6934f5e80a5f14",
+  "session_hash": "fd078f6199123e87d983ae37d26041fe50b4a3148c88a008c89327e8f406fbf5",
+  "full_source_hash": "b1bd0823f982cc56feaa976746403eebb551627ddd791de1f26b500971e3b667",
+  "source_document_hash": "966a1218517fecb0374d7b75281b4a61daa804a9589a40a8f7012a38f8be4b25",
+  "pack_hash": "29c9736d04463b573814559c71aa3771c88bb6174de4872974cd94f946bf81e0",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "33bb221b87fb5c62e4a6d89499f0e5f69fb27237dd30638aeebe938f3baea1eb",
+  "retrieval": {
+    "selected_paragraph_ids": [],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": false,
+    "has_positive_retrieval": false,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [],
+      "unselected_pages": [
+        2,
+        3
+      ],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 0,
+      "unique_selected_snippets": 0,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": [
+      {
+        "candidate_id": "semantic.00a5ae9b51d7a13a68c7",
+        "reason": "basis_not_material_gap"
+      }
+    ]
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "007d2b005a97451551be2e495acccedac49ba5caf400bb47ba6934f5e80a5f14",
+    "semantic_hash": "5d67a18a872633cbce2e2af643ef792a8fc955dafb5b3e615c53fa144baeb3d2",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "9b7a4142a023f2e63ffe6fc38a1fff5aecd15a74d08907e91898fee3854b574d",
+    "full_source_hash": "b1bd0823f982cc56feaa976746403eebb551627ddd791de1f26b500971e3b667",
+    "source_document_hash": "966a1218517fecb0374d7b75281b4a61daa804a9589a40a8f7012a38f8be4b25",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "966a1218517fecb0374d7b75281b4a61daa804a9589a40a8f7012a38f8be4b25"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [],
+      "unselected_pages": [
+        2,
+        3
+      ],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 0,
+      "unique_selected_snippets": 0,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [],
+    "skipped_candidates": [
+      {
+        "candidate_id": "semantic.00a5ae9b51d7a13a68c7",
+        "reason": "basis_not_material_gap"
+      }
+    ],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "29c9736d04463b573814559c71aa3771c88bb6174de4872974cd94f946bf81e0"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T11:54:05.148047+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:05.148335+00:00"
+}

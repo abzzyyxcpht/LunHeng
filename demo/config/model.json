@@ -1,0 +1,9 @@
+{
+  "provider": "MiniMax",
+  "protocol": "anthropic",
+  "base_url": "https://api.minimaxi.com/anthropic",
+  "model": "MiniMax-M3.1-Flash-Preview",
+  "max_tokens": 8192,
+  "effort": "medium",
+  "timeout_seconds": 120
+}

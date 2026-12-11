@@ -1,0 +1,420 @@
+{
+  "id": "H2-07",
+  "title": "glacier thickness uncertainty",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Bootstrap count and measurement units do not supply the resampling unit.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The omitted text gives the number of draws and physical units, but never specifies whether entire transects or individual soundings are resampled."
+  },
+  "input_hash": "9fb7147e9264c4c2f132f7dba09d7059507ab11a4ea01b74fd0bfcdc893685e5",
+  "session_hash": "e84b7ffcb366925cab835c165e03f86c292aafbef248c146b59f3f36ae0a75e6",
+  "full_source_hash": "0ccd03ea31bb6100e4f360741b2d10e4c8a7e1bf92b101d6ca7c4fab37a1898e",
+  "source_document_hash": "72253d6dade833af117c4b854160b7cc729d74f988cd500b834b4fd5d75cc16e",
+  "pack_hash": "336b76b47f10c7d18e42010292021688c46116491dc7573088f0737b796f360e",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "b79463ce565a837a3634d591d3379f4490da5fe7b40c3fbe75f3b40dc490edb9",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "9fb7147e9264c4c2f132f7dba09d7059507ab11a4ea01b74fd0bfcdc893685e5",
+    "semantic_hash": "b8bf64ec39bf083c46bbdf177d8d21b4da36439961caa18f89f7cfc52c083155",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "71a6e02c8da7709a78f4a36bb4d6aff1b74d164ed734e621e781eb4bda5ebcd8",
+    "full_source_hash": "0ccd03ea31bb6100e4f360741b2d10e4c8a7e1bf92b101d6ca7c4fab37a1898e",
+    "source_document_hash": "72253d6dade833af117c4b854160b7cc729d74f988cd500b834b4fd5d75cc16e",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "72253d6dade833af117c4b854160b7cc729d74f988cd500b834b4fd5d75cc16e"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.4a5f9fb4d9ce85dbfbc2",
+        "title": "IceSpan bootstrap resampling unit is unclear",
+        "reason": "The selected page does not say whether the G5 bootstrap resamples complete radar transects or individual soundings. The resampling unit matters because soundings within a transect are dependent.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "IceSpan reports a bootstrap interval for mean glacier thickness in survey G5.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "5ddd3d80ab90b607077de833639e68a73d637b3944016be9cb924032ab2ff50d",
+              "quote_hash": "1954871c41507787857f6ca81491421a3d7e9e23aafef2bb25e87c1a0bcf2415"
+            }
+          }
+        ],
+        "query": "IceSpan bootstrap resampling unit is unclear\nThe selected page does not say whether the G5 bootstrap resamples complete radar transects or individual soundings. The resampling unit matters because soundings within a transect are dependent.\nIceSpan reports a bootstrap interval for mean glacier thickness in survey G5.\nIceSpan reports a bootstrap interval for mean glacier thickness in survey G5.",
+        "query_tokens": [
+          "because",
+          "bootstrap",
+          "complete",
+          "dependent",
+          "does",
+          "g5",
+          "glacier",
+          "icespan",
+          "individual",
+          "interval",
+          "matters",
+          "mean",
+          "not",
+          "page",
+          "radar",
+          "reports",
+          "resamples",
+          "resampling",
+          "say",
+          "selected",
+          "soundings",
+          "survey",
+          "thickness",
+          "transect",
+          "transects",
+          "unclear",
+          "unit",
+          "whether",
+          "within"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 331,
+            "text": "Numerical interval construction The IceSpan G5 interval was computed from 5000 bootstrap draws. The lower and upper bounds are the selected empirical quantiles of the resulting means. The worksheet records the number of draws and the random seed but does not record which objects enter a draw. It contains no resampling-unit field.",
+            "content_hash": "ccf48f478b960cf15a05573fb9b85d603a52a97bda91cf2ffa3efb804d5279e4",
+            "snippet_id": "snippet.f04fb52b579da96db8a9fb2f",
+            "score": 5.063059103
+          },
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 384,
+            "text": "Measurement units and field logistics All IceSpan G5 thickness measurements and interval endpoints are expressed in metres. The term unit on the instrument configuration sheet means a physical unit of measurement. Transects were flown on two mornings. Neither the logistics sheet nor the reporting sheet states whether a bootstrap draw selects whole transects or\nindividual soundings.",
+            "content_hash": "a9d29845f9b252f8ea62a5440521423dc17e3cabe672fad6e6ad4eea046208c6",
+            "snippet_id": "snippet.8a6bbfa2d4edf4bde0df2ce4",
+            "score": 4.644998257
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "336b76b47f10c7d18e42010292021688c46116491dc7573088f0737b796f360e"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T12:10:23.487383+00:00",
+  "provider_calls_before": 6,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "9fb7147e9264c4c2f132f7dba09d7059507ab11a4ea01b74fd0bfcdc893685e5",
+      "semantic_hash": "b8bf64ec39bf083c46bbdf177d8d21b4da36439961caa18f89f7cfc52c083155",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "71a6e02c8da7709a78f4a36bb4d6aff1b74d164ed734e621e781eb4bda5ebcd8",
+      "full_source_hash": "0ccd03ea31bb6100e4f360741b2d10e4c8a7e1bf92b101d6ca7c4fab37a1898e",
+      "source_document_hash": "72253d6dade833af117c4b854160b7cc729d74f988cd500b834b4fd5d75cc16e",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "72253d6dade833af117c4b854160b7cc729d74f988cd500b834b4fd5d75cc16e"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 3,
+        "indexed_windows": 3,
+        "searched_windows": 2,
+        "selected_snippets": 2,
+        "unique_selected_snippets": 2,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.4a5f9fb4d9ce85dbfbc2",
+          "title": "IceSpan bootstrap resampling unit is unclear",
+          "reason": "The selected page does not say whether the G5 bootstrap resamples complete radar transects or individual soundings. The resampling unit matters because soundings within a transect are dependent.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P1",
+              "quote": "IceSpan reports a bootstrap interval for mean glacier thickness in survey G5.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "5ddd3d80ab90b607077de833639e68a73d637b3944016be9cb924032ab2ff50d",
+                "quote_hash": "1954871c41507787857f6ca81491421a3d7e9e23aafef2bb25e87c1a0bcf2415"
+              }
+            }
+          ],
+          "query": "IceSpan bootstrap resampling unit is unclear\nThe selected page does not say whether the G5 bootstrap resamples complete radar transects or individual soundings. The resampling unit matters because soundings within a transect are dependent.\nIceSpan reports a bootstrap interval for mean glacier thickness in survey G5.\nIceSpan reports a bootstrap interval for mean glacier thickness in survey G5.",
+          "query_tokens": [
+            "because",
+            "bootstrap",
+            "complete",
+            "dependent",
+            "does",
+            "g5",
+            "glacier",
+            "icespan",
+            "individual",
+            "interval",
+            "matters",
+            "mean",
+            "not",
+            "page",
+            "radar",
+            "reports",
+            "resamples",
+            "resampling",
+            "say",
+            "selected",
+            "soundings",
+            "survey",
+            "thickness",
+            "transect",
+            "transects",
+            "unclear",
+            "unit",
+            "whether",
+            "within"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 331,
+              "text": "Numerical interval construction The IceSpan G5 interval was computed from 5000 bootstrap draws. The lower and upper bounds are the selected empirical quantiles of the resulting means. The worksheet records the number of draws and the random seed but does not record which objects enter a draw. It contains no resampling-unit field.",
+              "content_hash": "ccf48f478b960cf15a05573fb9b85d603a52a97bda91cf2ffa3efb804d5279e4",
+              "snippet_id": "snippet.f04fb52b579da96db8a9fb2f",
+              "score": 5.063059103
+            },
+            {
+              "paragraph_id": "PG3-P1",
+              "page": 3,
+              "start": 0,
+              "end": 384,
+              "text": "Measurement units and field logistics All IceSpan G5 thickness measurements and interval endpoints are expressed in metres. The term unit on the instrument configuration sheet means a physical unit of measurement. Transects were flown on two mornings. Neither the logistics sheet nor the reporting sheet states whether a bootstrap draw selects whole transects or\nindividual soundings.",
+              "content_hash": "a9d29845f9b252f8ea62a5440521423dc17e3cabe672fad6e6ad4eea046208c6",
+              "snippet_id": "snippet.8a6bbfa2d4edf4bde0df2ce4",
+              "score": 4.644998257
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "336b76b47f10c7d18e42010292021688c46116491dc7573088f0737b796f360e"
+    },
+    "pack_hash": "336b76b47f10c7d18e42010292021688c46116491dc7573088f0737b796f360e",
+    "input_hash": "9fb7147e9264c4c2f132f7dba09d7059507ab11a4ea01b74fd0bfcdc893685e5",
+    "semantic_hash": "b8bf64ec39bf083c46bbdf177d8d21b4da36439961caa18f89f7cfc52c083155",
+    "full_source_hash": "0ccd03ea31bb6100e4f360741b2d10e4c8a7e1bf92b101d6ca7c4fab37a1898e",
+    "decisions": [
+      {
+        "candidate_id": "semantic.4a5f9fb4d9ce85dbfbc2",
+        "assessment": {
+          "answer_status": "complete",
+          "study_match": "same",
+          "consistency": "consistent",
+          "source_kind": "study_report"
+        },
+        "reason": "范围外片段直接说明IceSpan G5工作表未记录抽样对象，且物流表和报告表均未说明一次bootstrap抽样是选择完整transect还是individual soundings，因此充分回答了原意见关于重采样单位不明的要点；与原证据中仅报告bootstrap区间而未说明单位的内容一致。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.f04fb52b579da96db8a9fb2f",
+            "quote": "The worksheet records the number of draws and the random seed but does not record which objects enter a draw. It contains no resampling-unit field.",
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 184,
+            "end": 331,
+            "content_hash": "ccf48f478b960cf15a05573fb9b85d603a52a97bda91cf2ffa3efb804d5279e4"
+          },
+          {
+            "snippet_id": "snippet.8a6bbfa2d4edf4bde0df2ce4",
+            "quote": "Neither the logistics sheet nor the reporting sheet states whether a bootstrap draw selects whole transects or\nindividual soundings.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 252,
+            "end": 384,
+            "content_hash": "a9d29845f9b252f8ea62a5440521423dc17e3cabe672fad6e6ad4eea046208c6"
+          }
+        ],
+        "verdict": "counterevidence_found"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1253,
+      "output_tokens": 393,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 512
+    },
+    "elapsed_ms": 3928,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253bb254b0b5fd5cda48f7c06bb8a5",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.4a5f9fb4d9ce85dbfbc2\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段直接说明IceSpan G5工作表未记录抽样对象，且物流表和报告表均未说明一次bootstrap抽样是选择完整transect还是individual soundings，因此充分回答了原意见关于重采样单位不明的要点；与原证据中仅报告bootstrap区间而未说明单位的内容一致。\",\"evidence\":[{\"snippet_id\":\"snippet.f04fb52b579da96db8a9fb2f\",\"quote\":\"The worksheet records the number of draws and the random seed but does not record which objects enter a draw. It contains no resampling-unit field.\"},{\"snippet_id\":\"snippet.8a6bbfa2d4edf4bde0df2ce4\",\"quote\":\"Neither the logistics sheet nor the reporting sheet states whether a bootstrap draw selects whole transects or\\nindividual soundings.\"}]}]}",
+    "model_output_sha256": "fa0b6fd7f3957b5c16dcfcf1e23724f90450bd204bab52723c42a379cfcc68e8",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "b79463ce565a837a3634d591d3379f4490da5fe7b40c3fbe75f3b40dc490edb9",
+    "input_characters": 5150,
+    "result_hash": "8745f722924430fbbd0de9f9fd5e55d902ab8289436c2b4abd98627ba0571c88",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "9fc539e26f268d9b3ce62547dfc9522f463cf4e8fe1b81766e23660a40d9b1d5"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "d7efcc8ee7fe1c5080c9d7a1a362c7cf7fce1d4fa19e543df4c35439b76c2d12",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "insufficient",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": false,
+    "complete_gold_answer_quoted": null,
+    "strict_positive_success": null,
+    "false_counterevidence": true,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:10:28.666080+00:00"
+}

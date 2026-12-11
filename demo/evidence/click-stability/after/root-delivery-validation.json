@@ -1,0 +1,9 @@
+{
+  "source_files": 4049,
+  "removed_stale": [
+    "LunHeng.exe"
+  ],
+  "mismatch": [],
+  "zip_sha256": "843f7a536a22012b31b3622c1d460db6af7d7b026ca604c0c6b76788798e5ab5",
+  "installer_sha256": "aaf3f1c0a25f280873b1cea590888fc29d1bb58379ab6fa51689038991fd3c62"
+}

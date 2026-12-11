@@ -1,0 +1,82 @@
+% Synthetic showcase manuscript for LunHeng. Every number below is invented;
+% no model was trained. The inconsistencies are planted on purpose.
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{multirow}
+\newcommand{\method}{XNet}
+\newcommand{\dataset}{CIFAR-10}
+
+\title{\method: Lightweight Attention for Small-Image Classification}
+\author{Anonymous Authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \method{}, a lightweight attention block for small-image
+classification. On \dataset{}, \method{} reaches 92.4\% test accuracy,
+improving over a ResNet-50 baseline while using fewer parameters.
+% An earlier draft said 93.1% here; comments are never read.
+\end{abstract}
+
+\section{Introduction}
+Small-image benchmarks remain a common testbed for attention
+designs~\cite{he2016deep,dosovitskiy2021image}. This paper asks whether
+a single attention block suffices.
+
+\section{Experimental Setup}
+\label{sec:setup}
+We use the standard \dataset{} data. The test set contains 10,000 images.
+We split the remaining images into training and validation sets as listed
+in Table~\ref{tab:data}.
+
+\begin{table}[t]
+  \centering
+  \caption{Dataset statistics (number of images).}
+  \label{tab:data}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Dataset & Train & Val & Test & Total \\
+    \midrule
+    \dataset{} & 45,000 & 5,000 & 9,000 & 60,000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}
+Table~\ref{tab:main} reports accuracy on \dataset{}. ResNet-50 reaches
+89.0\% test accuracy in our runs, consistent with prior reports.
+
+\begin{table}[t]
+  \centering
+  \caption{Accuracy (\%) on \dataset{}. Best results in bold.}
+  \label{tab:main}
+  \begin{tabular}{lcc}
+    \toprule
+    \multirow{2}{*}{Method} & \multicolumn{2}{c}{Accuracy} \\
+    \cmidrule(lr){2-3}
+     & Val & Test \\
+    \midrule
+    ResNet-50 & 90.1 & 89.0 \\
+    MobileNetV2 & 88.7 & 87.9 \\
+    \method{} (ours) & \textbf{92.3} & \textbf{91.4} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The improvement of \method{} over ResNet-50 is statistically significant
+(paired t-test, $p = 0.08$; significance level $p < 0.05$).
+
+\begin{equation}
+  \mathrm{Acc} = \frac{1}{N}\sum_{i=1}^{N} [\hat{y}_i = y_i] \times 100
+\end{equation}
+
+\section{Conclusion}
+\method{} is a simple drop-in block. Code will be released.
+
+\begin{thebibliography}{9}
+\bibitem{he2016deep} K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. CVPR, 2016. doi:10.1109/CVPR.2016.90
+\bibitem{dosovitskiy2021image} A. Dosovitskiy et al. An image is worth 16x16 words. ICLR, 2021.
+\end{thebibliography}
+
+\end{document}

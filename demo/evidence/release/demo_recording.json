@@ -1,0 +1,88 @@
+{
+  "checked_at_utc": "2026-10-25T04:47:13.669336+00:00",
+  "seconds": 129.46075179998297,
+  "video_sha256": "796ca30720b3ed73f82d088cde4e2b23265e63f2bfa25ccf1e28b8c76ac0d2ad",
+  "video": "output/论衡_DEMO_实际编排与作者复核.mp4",
+  "actual_browser_recording": true,
+  "actual_workswarm_runs": 2,
+  "new_provider_calls": 0,
+  "inherited_model_records": "V5 real model output replay, separately labelled",
+  "author_response_in_report": true,
+  "explanation_only_keeps_issues": true,
+  "corrected_rule_confirmed": 0,
+  "browser_errors": [],
+  "scenes": [
+    {
+      "id": "guide",
+      "title": "从材料到报告，沿步骤完成核查",
+      "text": "进入论衡，先用本地合成材料体验。顶部给出当前下一步，核查后可以搜索工单并回到证据。修订与报告由真实结果驱动，待核实事项始终保留。",
+      "start": 8.00006091594696e-07,
+      "duration": 15.097336500009988,
+      "voice_seconds": 13.594331065759636
+    },
+    {
+      "id": "inherited",
+      "title": "论衡：从证据核查到作者修订",
+      "text": "论衡帮助作者在投稿前核对材料。这里先看继承自初赛的真实模型历史记录：精确引文和四项反证条件都有来源。接下来展示本版新增的实际框架任务，不重复调用模型。",
+      "start": 15.097342299995944,
+      "duration": 16.976103499997407,
+      "voice_seconds": 15.461451247165533
+    },
+    {
+      "id": "start",
+      "title": "实际并行核查，等待作者补证",
+      "text": "以合成实验材料开始任务。WorkSwarm的真实SwarmFlow引擎，协调数据、统计、范围和引文四类确定性工具。它们不是四个模型评委。检查完成后，系统保存原生人工等待点，等作者补充回应和修订材料。",
+      "start": 32.07344860001467,
+      "duration": 20.662528299959376,
+      "voice_seconds": 19.148707482993196
+    },
+    {
+      "id": "resume",
+      "title": "刷新后恢复，解释不会自动关闭问题",
+      "text": "刷新页面后，从本机任务记录恢复。先只提交一段书面解释，不修改材料。框架在独立进程中恢复人工轮次，重新交付检查结果；原来的问题仍然保留，因为解释本身不构成补证。",
+      "start": 52.7359790999908,
+      "duration": 18.10977310000453,
+      "voice_seconds": 16.600680272108843
+    },
+    {
+      "id": "revision",
+      "title": "实际修订材料，再执行定向复核",
+      "text": "再以原材料启动一个任务。这次载入明确标注的合成修订稿：训练测试编号分离，报告数值与逐行复算一致，结论范围收窄。作者说明修改后，框架按材料变化复核，对通过同一规则的项目记录解决依据。",
+      "start": 70.84575650002807,
+      "duration": 20.105809599976055,
+      "voice_seconds": 18.59455782312925
+    },
+    {
+      "id": "report",
+      "title": "把结果交付给作者和导师",
+      "text": "将任务结果载入工作区，每张工单显示修改前后状态和本轮关闭依据。再导出作者报告，保留计算事实、作者回应和两版历史。报告可离线打开，仍待核实的引文不会被隐藏。",
+      "start": 90.95156880002469,
+      "duration": 17.67788599996129,
+      "voice_seconds": 16.170884353741496
+    },
+    {
+      "id": "ending",
+      "title": "每一次变化，都有可检查的记录",
+      "text": "本版交付可运行原型、真实框架事件和复现工具。模型费用只在作者另行同意的模型任务中产生；本次录制的规则任务没有模型调用。现阶段效果证据仍来自公开论文和合成场景，真实作者收益与专家评阅仍待验证。",
+      "start": 108.62945700000273,
+      "duration": 20.83128929999657,
+      "voice_seconds": 19.321814058956917
+    }
+  ],
+  "source_sha256": {
+    "prototype/jiuwen_swarm.py": "04cf6a21d1ddcd7164a76199ec35e8cddf525eaa711c8d407335dcd89f30bd52",
+    "prototype/swarm_worker.py": "5e58156c0d7f5e609336cbf7e8410e3641189746fbf808ea5a21ffcd694e87a2",
+    "prototype/swarmflow/lunheng_review_flow.py": "92078fb6e87d54a7d04cb9bad0aa4d0c2570a4b3be22e259821ffcd65b48323b",
+    "prototype/report_export.py": "63a13a812f52058b0f75245c0dd2e6c8f768ac77016b023d0707e1c6fea4c60f",
+    "tools/record_demo.py": "3246b1ce30873dcde01172fa24734a09f5cb85860b871f329168ac146539fc43",
+    "prototype/web/app.js": "caf97c632d12375b857ae0b834d2a5218e6677356b49ce41d4ac7ae9e600d732",
+    "prototype/web/counterevidence.js": "46f69a7e0ade3121d35b181d501ff819e10daedd50a32421ef3d05dd4651606b",
+    "prototype/web/findings.js": "36e00ab8735714a0046e0962d699a4edb43dd7de1ed1fd3e74b687164c27aab1",
+    "prototype/web/index.html": "988fa59d6a5ceffb0c1b5c86f4d0e85314cbb5541f35c5217ca613f55a28c6c2",
+    "prototype/web/revision.js": "3535ab7d561d9413bc869119443c0a678ccb624540e8a743ab33432c0649cea3",
+    "prototype/web/style.css": "3ae31d7f939f65d4fae2b62833519ed506acdf45e9685c74f93c136e7de0731e",
+    "prototype/web/workbench.css": "6740324ff85d5e891fff13cc42d40e3ff95802c5db8304944c2b599198b0a424",
+    "prototype/web/workbench.js": "ae371bdb06ac4d60d3b8bc7da5bda0c2496e45f8b3a62b42f1ce193d8013eca1",
+    "prototype/web/workflow.js": "c41cf5c16a7697d6d3b60bbd2a3a906e201f9430c3498f867a7f544d571404e1"
+  }
+}

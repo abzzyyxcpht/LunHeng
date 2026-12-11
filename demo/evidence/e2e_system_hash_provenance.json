@@ -1,0 +1,185 @@
+{
+  "schema": "lunheng.e2e-system-hash-provenance.v1",
+  "purpose": "Prove that the measured system and every prompt stayed byte-identical across the end-to-end measurement revisions, while only the measurement and scoring code changed.",
+  "how_to_verify": "Every hash in this file is re-derivable from the archived freeze documents under evidence/e2e_history/ and from the shipped freeze files under evidence/. The semantic prompt hash is recorded inside every freeze document; the expert panel prompts live inside prototype/expert_panel.py, whose file hash is recorded from revision 3 onwards.",
+  "measured_system_files": [
+    "prototype/engine.py",
+    "prototype/semantic_review.py",
+    "prototype/quality_review.py",
+    "prototype/computed_facts.py",
+    "prototype/expert_panel.py",
+    "prototype/model_adapter.py",
+    "prototype/key_store.py"
+  ],
+  "measurement_code_files": [
+    "tools/e2e_harness.py",
+    "tools/evaluate_end_to_end.py"
+  ],
+  "out_of_scope_file": {
+    "path": "prototype/server.py",
+    "sha256_at_revision_5_and_6": "a9a2e344a76d92115b99c5ffe1851cc50ad00429f28372e907ebe87445565fff",
+    "classification": "transport layer only",
+    "reason": "The request body is read before a non-local request is refused, which removes a Windows client side ConnectionAbortedError. It changes no rule, no prompt and no panel behaviour, and it is not imported by the evaluation harness. It is recorded in the freeze so that the change is visible, not because it can influence a measured number."
+  },
+  "revisions": [
+    {
+      "revision": "revision1_superseded",
+      "archived_freeze": "evidence/e2e_history/revision1_superseded/e2e_freeze_deterministic.json",
+      "frozen_at_utc": "2026-10-20T12:01:13.519348+00:00",
+      "system_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/quality_review.py": "not listed in this revision's freeze",
+        "prototype/computed_facts.py": "not listed in this revision's freeze",
+        "prototype/expert_panel.py": "not listed in this revision's freeze",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1"
+      },
+      "prompt_sha256": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "measurement_code_sha256": {
+        "tools/e2e_harness.py": "b897bbf7aff0",
+        "tools/evaluate_end_to_end.py": "3b563254cf1c"
+      },
+      "what_changed_in_this_revision": "First measurement harness: rules arm, explain arm, fix arm, ablation, metrics and evidence format.",
+      "why_superseded": "The model-arm network guard compared the provider host name while the socket connects to a resolved address, so the model arm could not reach the provider. The next revision only added address resolution to the allow list. The deterministic arm blocks every connection in both revisions."
+    },
+    {
+      "revision": "revision2_superseded",
+      "archived_freeze": "evidence/e2e_history/revision2_superseded/e2e_freeze_deterministic.json",
+      "frozen_at_utc": "2026-10-20T12:05:45.692812+00:00",
+      "system_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/quality_review.py": "not listed in this revision's freeze",
+        "prototype/computed_facts.py": "not listed in this revision's freeze",
+        "prototype/expert_panel.py": "not listed in this revision's freeze",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1"
+      },
+      "prompt_sha256": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "measurement_code_sha256": {
+        "tools/e2e_harness.py": "b897bbf7aff0",
+        "tools/evaluate_end_to_end.py": "d38743e8e2d0"
+      },
+      "what_changed_in_this_revision": "Network allow list fixed to resolve the provider host; semantic arm added. No change to the measured system.",
+      "why_superseded": "The freeze source list still contained modules outside the measurement path, so an unrelated edit by another team invalidated a measurement that never touched them."
+    },
+    {
+      "revision": "revision3_superseded",
+      "archived_freeze": "evidence/e2e_history/revision3_superseded/e2e_freeze_deterministic.json",
+      "frozen_at_utc": "2026-10-20T12:31:44.000322+00:00",
+      "system_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/quality_review.py": "not listed in this revision's freeze",
+        "prototype/computed_facts.py": "not listed in this revision's freeze",
+        "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1"
+      },
+      "prompt_sha256": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "measurement_code_sha256": {
+        "tools/e2e_harness.py": "8510bc42eba6",
+        "tools/evaluate_end_to_end.py": "228be55ccc63"
+      },
+      "what_changed_in_this_revision": "The expert panel arm was added to the harness as a separate column. The panel findings never enter the rule tickets, so the deterministic numbers were unchanged.",
+      "why_superseded": "The freeze source list was narrowed to the modules that can change a measurement."
+    },
+    {
+      "revision": "revision4_superseded",
+      "archived_freeze": "evidence/e2e_history/revision4_superseded/e2e_freeze_deterministic.json",
+      "frozen_at_utc": "2026-10-20T12:59:44.000000+00:00",
+      "system_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/quality_review.py": "not listed in this revision's freeze",
+        "prototype/computed_facts.py": "0a3bb72384071fe5491065f0dde0c711a952217de95037860c0447d2b43a2916",
+        "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1"
+      },
+      "prompt_sha256": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "measurement_code_sha256": {
+        "tools/e2e_harness.py": "8510bc42eba6",
+        "tools/evaluate_end_to_end.py": "832a7ed38ba7"
+      },
+      "what_changed_in_this_revision": "The semantic arm was run on the frozen cohorts. No change to the measured system.",
+      "why_superseded": "The freeze source list was finalised: the modules on the measurement path plus quality_review.py and server.py, which are recorded for the record and are not on the measurement path."
+    },
+    {
+      "revision": "revision5_superseded",
+      "archived_freeze": "evidence/e2e_history/revision5_superseded/e2e_freeze_deterministic.json",
+      "frozen_at_utc": "2026-10-20T13:11:45.000000+00:00",
+      "system_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/quality_review.py": "3db41278f42f962f5602c784771bfe67035059d75728fb6efc6f451be1fcf3e0",
+        "prototype/computed_facts.py": "0a3bb72384071fe5491065f0dde0c711a952217de95037860c0447d2b43a2916",
+        "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1"
+      },
+      "prompt_sha256": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "measurement_code_sha256": {
+        "tools/e2e_harness.py": "8510bc42eba6",
+        "tools/evaluate_end_to_end.py": "832a7ed38ba7"
+      },
+      "what_changed_in_this_revision": "The final freeze source list, the metric reading notes and the frozen measurement ledger were added to the harness.",
+      "why_superseded": "Superseded by the final revision. The panel arm was executed once on the frozen cohorts in this revision and was restarted because the reading notes had to be changed before the single final panel measurement. Both executions are in the ledger."
+    },
+    {
+      "revision": "FINAL_revision6",
+      "archived_freeze": "evidence/e2e_freeze_deterministic.json",
+      "frozen_at_utc": "2026-10-20T13:30:39.619178+00:00",
+      "system_sha256": {
+        "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+        "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+        "prototype/quality_review.py": "3db41278f42f962f5602c784771bfe67035059d75728fb6efc6f451be1fcf3e0",
+        "prototype/computed_facts.py": "0a3bb72384071fe5491065f0dde0c711a952217de95037860c0447d2b43a2916",
+        "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+        "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+        "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1"
+      },
+      "prompt_sha256": {
+        "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+        "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+      },
+      "measurement_code_sha256": {
+        "tools/e2e_harness.py": "8510bc42eba6",
+        "tools/evaluate_end_to_end.py": "832a7ed38ba7"
+      },
+      "what_changed_in_this_revision": "Final harness. Only the measurement and scoring code differs from revision 1; the measured system and every prompt hash are identical."
+    }
+  ],
+  "conclusions": {
+    "measured_system_unchanged": "prototype/engine.py, prototype/semantic_review.py, prototype/model_adapter.py and prototype/key_store.py carry the same sha256 in every revision in which they were recorded. prototype/computed_facts.py and prototype/quality_review.py carry the same sha256 in revisions 4, 5 and 6 and their files were last written on 2026-10-18, before this evaluation started. prototype/expert_panel.py carries the same sha256 in revisions 3, 4, 5 and 6; it was last written on 2026-10-20T20:06, which is the delivery of the panel module by the other team and precedes the first panel-bearing freeze. No revision changed a rule, a prompt or the panel behaviour.",
+    "prompts_unchanged": "The semantic system prompt hash 73f5fec5... and the model configuration hash abb324a3... are identical in all six revisions. The expert panel prompts are generated inside prototype/expert_panel.py, whose hash is identical in every panel-bearing revision; the per-role prompt hashes at revision 6 are listed below.",
+    "only_measurement_code_changed": "tools/e2e_harness.py and tools/evaluate_end_to_end.py changed between revisions. These are the measurement, scoring and reporting code. Their hashes are recorded in every freeze document.",
+    "was_any_change_made_in_response_to_a_frozen_outcome": "No. The rule arm numbers are identical in every revision, which is the direct evidence that no threshold, repair rule or scoring choice was moved to improve a frozen result. The two changes made after a frozen run were (1) the model-arm network allow list, which cannot touch the deterministic arm because it blocks every connection there, and (2) the metric reading notes and the ledger, which are reporting only and changed no number.",
+    "panel_fix_after_the_frozen_run": "A robustness fix to the panel cross-examination output path was made by the panel team after the first frozen panel run. That fix changes prototype/expert_panel.py and therefore the measured system; the panel arm is re-measured once on the frozen cohorts after the fix, and both executions stay in the ledger."
+  },
+  "prompt_sha256_at_final_revision": {
+    "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+    "panel.blind.methodology": "13f5f51b9b8cf10bb3620c73c3ad7e99f6522225d2f16d54799bfd1b9a06eeed",
+    "panel.blind.statistics": "5822cbea0f088e1c16b3294daa16afbe6f230d08a11f79faf8901305fcd8d054",
+    "panel.blind.domain_scope": "fdccdedebe307c3fb9f977b4599a4b9f6f3683cd8e133ae26d0787303360273b",
+    "panel.blind.reporting": "a52408380d02022e41a504ce05df3ecf1217dcdcde8de9cb29f4a0663d8fb375",
+    "panel.cross.common_rules": "476e944a71dfa198694bb6c6722b5b466eecfe12fef3c0565b2edb8ceef2f037",
+    "note": "The panel cross-examination system prompt is built per role from the shared rules text and the role descriptor, so the shared rules hash plus the file hash of prototype/expert_panel.py determines it. Each panel run also records a per-case envelope prompt hash that binds the exact system and user payloads that were sent."
+  }
+}

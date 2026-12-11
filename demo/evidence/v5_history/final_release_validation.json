@@ -1,0 +1,41 @@
+{
+  "checked_at_utc": "2026-10-19T12:33:35.088173+00:00",
+  "all_checks_passed": true,
+  "archive": "【openJiuwen创新大赛创意作品】不爱吃冻梨队.zip",
+  "sha256": "bdd57dfaaa6e87940d7763e7a33f66998b9aea4c2aeb6c13bfcaa6b247124421",
+  "bytes": 16613538,
+  "files": 292,
+  "manifest_and_crc_verified": true,
+  "credential_pattern_scan_passed": true,
+  "extracted_backend_tests": 375,
+  "extracted_browser_checks": [
+    {
+      "script": "verify_v4_ui.py",
+      "checks": 47,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_v5_ui.py",
+      "checks": 18,
+      "provider_calls": 0
+    },
+    {
+      "script": "verify_counterevidence_ui.py",
+      "checks": 18,
+      "provider_calls": 0
+    }
+  ],
+  "extracted_browser_total": 83,
+  "provider_calls_during_verification": 0,
+  "previous_submitted_files_unchanged": 1033,
+  "demo_seconds": 137.59836480000013,
+  "material_release_status": "ready",
+  "environment_boundary": "Extracted source tested with installed SDK and pinned dependencies. This is not a clean-machine package-install claim.",
+  "cleanup": {
+    "first_pass_bytes": 70095833,
+    "final_pass_bytes": 26246755,
+    "total_bytes": 96342588,
+    "no_build_logs_or_python_cache": true,
+    "preserved_submitted_versions": true
+  }
+}

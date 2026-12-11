@@ -1,0 +1,56 @@
+{
+  "body": {
+    "size": "14.5px",
+    "line": "23.925px",
+    "weight": "400",
+    "family": "\"Segoe UI Variable Text\"",
+    "numeric": "normal"
+  },
+  "source": {
+    "size": "15px",
+    "line": "29.25px",
+    "weight": "400",
+    "family": "\"Segoe UI Variable Text\"",
+    "numeric": "normal"
+  },
+  "finding": {
+    "size": "13.2px",
+    "line": "23.496px",
+    "weight": "400",
+    "family": "\"Segoe UI Variable Text\"",
+    "numeric": "normal"
+  },
+  "pill": {
+    "size": "11px",
+    "line": "17.6px",
+    "weight": "400",
+    "family": "\"Segoe UI Variable Text\"",
+    "numeric": "tabular-nums"
+  },
+  "tableHead": null,
+  "mono": {
+    "size": "13.34px",
+    "line": "24.012px",
+    "weight": "400",
+    "family": "\"Cascadia Mono\"",
+    "numeric": "normal"
+  },
+  "stats": {
+    "size": "36px",
+    "line": "45px",
+    "weight": "600",
+    "family": "\"Segoe UI Variable Text\"",
+    "numeric": "lining-nums tabular-nums"
+  },
+  "dialogMaxWidth": "none",
+  "buttonHeights": [
+    30,
+    42,
+    0,
+    36
+  ],
+  "copyButtons": 9,
+  "pageOverflow": false,
+  "overflowAt125": false,
+  "overflowAt150": false
+}

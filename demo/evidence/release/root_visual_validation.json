@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-11-07T09:42:24.131017+00:00",
+  "status": "passed",
+  "guide_sha256": "a264161ca2713fb187473a752808a69197d1703f8b497163b2c9102e29a029dc",
+  "scope": "Current guide verified from staged release at 1440 and 390 pixels, offline browser contexts; video click-to-play and every local guide link checked. Formal PDF/PPT visual reviews remain dated 2026-11-06.",
+  "provider_calls": 0,
+  "guide_links": {
+    "local_links_checked": 21,
+    "unique_local_targets": 18
+  },
+  "page_errors": [],
+  "previews": {
+    "evidence/release/previews/judge_guide_desktop.png": "8c629c611d61fc06d00231ebaf3d417a83592db2d22425d7e9b740a23b6601ea",
+    "evidence/release/previews/judge_guide_mobile.png": "c32dd83384a78cac9b03c2775eb4614c0311c932fea0af8c9c97a43214afecfd"
+  },
+  "desktop_video": {
+    "duration": 129.48,
+    "width": 1440,
+    "height": 1000,
+    "error": null,
+    "playback_verified": true
+  },
+  "desktop_no_horizontal_scroll": true,
+  "mobile_video": {
+    "duration": 129.48,
+    "width": 1440,
+    "height": 1000,
+    "error": null,
+    "playback_verified": true
+  },
+  "mobile_no_horizontal_scroll": true
+}

@@ -1,0 +1,29 @@
+{
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "duration": "117.809000"
+    }
+  },
+  "full_decode_passed": true,
+  "sample_seconds": [
+    8,
+    32,
+    55,
+    78,
+    100
+  ]
+}

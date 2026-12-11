@@ -1,0 +1,20 @@
+{
+  "schema": "lunheng.counterevidence-prompt-freeze.v1",
+  "frozen_at_utc": "2026-10-19T11:54:05.078664+00:00",
+  "case_dataset_sha256": "7a7140e3310873e63fc5f697382cfe1dcbc6baf8861ad4542c713206b9c3a497",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "source_sha256": {
+    "prototype/counterevidence.py": "5738f9677763165b47ece44f7cc3f242f765f0d1e6b5a681cb9d4293cc0932a9",
+    "prototype/jiuwen_counterevidence.py": "aa7bc637a1bd12b93a220f1d844dedcb55332a66ddcdc843cff060c851531f62",
+    "prototype/session_store.py": "a922662daad22950a276f29fd61ee188deb07181327e0e6a8c55c264cffacbfa",
+    "prototype/provenance.py": "36316bc150096ebb17e524cabd4e0e2c7b8760fcf54cfbca94acb715276dcb02",
+    "prototype/model_adapter.py": "4b479a2adaf47a58b59f4112b9174ccd44cfdb0bf1801d89215bcda2bd628172",
+    "tools/evaluate_counterevidence.py": "950d63bc054c8702d8039dcce0f29d67b124aaedb069661b6f8dd05eaf7161ba"
+  },
+  "retrieval": {
+    "top_k": 4,
+    "window_characters": 1000,
+    "overlap_characters": 100
+  },
+  "rule": "Do not tune on frozen cases or select successful live responses."
+}

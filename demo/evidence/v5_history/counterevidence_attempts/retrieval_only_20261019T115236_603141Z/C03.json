@@ -1,0 +1,204 @@
+{
+  "id": "C03",
+  "title": "Decoding settings disclosure",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "required_answer_substrings": [
+      "AtlasFormer",
+      "beam width 4",
+      "length penalty 0.8"
+    ],
+    "decoy_type": null,
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "095d4c4c10f141a234d077bb7bf721dfa0df1d91cd8396c6685d4f4c4840453b",
+  "session_hash": "ee45c3a6fd6a3b723d943250f83ac61a983591303a06465daed00e79029d60b8",
+  "full_source_hash": "ed8d2bc0a1af143f8777608818f44b209ac632d49c9ed2f724355472e6a0cb7b",
+  "source_document_hash": "ed03c33eb0c6908f896084d5ce00a9ce04434677bea8436cea8c6858d4e11635",
+  "pack_hash": "13719d518371fa65627a02d8d9ebbe2814eaf60d6c3cd6a670b3add0e48be849",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "1b965e501cfc4f38ff07c8b08c549cdfcbb3a100289db81699a742ce426a8888",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P2",
+      "PG2-P3",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [
+      "PG3-P2"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "095d4c4c10f141a234d077bb7bf721dfa0df1d91cd8396c6685d4f4c4840453b",
+    "semantic_hash": "d0fbab6c4135e8dc561ee84dd255bbde00028151ddf461fc0f53f231936a56c8",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "f35d073b67e9cfb82c656fd5ca3aa1d8e7be3e3032883bd0c8230c60975522db",
+    "full_source_hash": "ed8d2bc0a1af143f8777608818f44b209ac632d49c9ed2f724355472e6a0cb7b",
+    "source_document_hash": "ed03c33eb0c6908f896084d5ce00a9ce04434677bea8436cea8c6858d4e11635",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "ed03c33eb0c6908f896084d5ce00a9ce04434677bea8436cea8c6858d4e11635"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.4b4c23171d2275d347e0",
+        "title": "Decoding settings disclosure",
+        "reason": "The reviewed scope omits the beam width and length penalty used in final AtlasFormer decoding.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "AtlasFormer produces final summaries using beam search decoding.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "664ca98401a25e86a2ece30155af02276e0cc26c1d005e160c727db65b3ab8e3",
+              "quote_hash": "664ca98401a25e86a2ece30155af02276e0cc26c1d005e160c727db65b3ab8e3"
+            }
+          }
+        ],
+        "query": "Decoding settings disclosure\nThe reviewed scope omits the beam width and length penalty used in final AtlasFormer decoding.\nAtlasFormer produces final summaries using beam search decoding.\nAtlasFormer produces final summaries using beam search decoding.",
+        "query_tokens": [
+          "atlasformer",
+          "beam",
+          "decoding",
+          "disclosure",
+          "final",
+          "length",
+          "omits",
+          "penalty",
+          "produces",
+          "reviewed",
+          "scope",
+          "search",
+          "settings",
+          "summaries",
+          "used",
+          "using",
+          "width"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 118,
+            "text": "Final AtlasFormer summaries use beam width 4 and length penalty 0.8; these settings are fixed for every test document.",
+            "content_hash": "ad33229e7820e2a94e0e9dbcfd05f740224c65a35b044a01c4959d640198ccb1",
+            "snippet_id": "snippet.17a6389c94503780a01a89cd",
+            "score": 10.864562518
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 2.165228566
+          },
+          {
+            "paragraph_id": "PG2-P3",
+            "page": 2,
+            "start": 0,
+            "end": 111,
+            "text": "The error analysis groups outputs by document length and syntactic form; these categories are descriptive only.",
+            "content_hash": "d4ae585ad4cc3648090251e7b115a384e651d5c192edd893b893099d6100586c",
+            "snippet_id": "snippet.75197a2ea3549e34d5ab5a53",
+            "score": 1.440274616
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "13719d518371fa65627a02d8d9ebbe2814eaf60d6c3cd6a670b3add0e48be849"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T11:52:36.628548+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:52:36.628866+00:00"
+}

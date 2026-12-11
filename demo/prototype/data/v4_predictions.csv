@@ -1,0 +1,17 @@
+id,split,y_true,y_pred
+K01-T01,train,,
+K01-T02,train,,
+K01-T03,train,,
+K01-T04,train,,
+K01-E01,test,1,1
+K01-E02,test,0,0
+K01-E03,test,1,1
+K01-E04,test,0,0
+K01-E05,test,1,1
+K01-E06,test,0,0
+K01-E07,test,1,1
+K01-E08,test,0,0
+K01-E09,test,1,0
+K01-E10,test,0,1
+K01-E11,test,1,0
+K01-E12,test,0,1

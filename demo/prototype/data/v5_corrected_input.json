@@ -1,0 +1,132 @@
+{
+  "manuscript": {
+    "title": "合成案例：先复算，再提出修改意见",
+    "claim_scope": "local",
+    "paragraphs": [
+      {
+        "id": "REV-1",
+        "text": "# 合成案例：先复算，再提出修改意见",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 1,
+          "line_start": 1,
+          "line_end": 1
+        }
+      },
+      {
+        "id": "REV-2",
+        "text": "本例是自建教学用二分类账本，仅核对当前十二条测试记录。训练与测试编号互不重复，不涉及真实用户、实际模型训练或外部人群。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 2,
+          "line_start": 3,
+          "line_end": 3
+        }
+      },
+      {
+        "id": "REV-3",
+        "text": "原稿报告八条预测正确，准确率为66.67%。正文描述与上传预测表针对同一份唯一测试账本，标签完全一致才计为正确。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 3,
+          "line_start": 5,
+          "line_end": 5
+        }
+      },
+      {
+        "id": "REV-4",
+        "text": "这些数字只描述当前合成材料；本例没有显著性、因果或外部泛化主张。作者需要先核对计数，再决定如何修订。 本次修订补充说明：应同时复核统计口径与适用范围。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 4,
+          "line_start": 7,
+          "line_end": 7
+        }
+      }
+    ]
+  },
+  "experiment": {
+    "train_ids": [
+      "K01-T01",
+      "K01-T02",
+      "K01-T03",
+      "K01-T04"
+    ],
+    "test_rows": [
+      {
+        "id": "K01-E01",
+        "y_true": 1,
+        "y_pred": 1
+      },
+      {
+        "id": "K01-E02",
+        "y_true": 0,
+        "y_pred": 0
+      },
+      {
+        "id": "K01-E03",
+        "y_true": 1,
+        "y_pred": 1
+      },
+      {
+        "id": "K01-E04",
+        "y_true": 0,
+        "y_pred": 0
+      },
+      {
+        "id": "K01-E05",
+        "y_true": 1,
+        "y_pred": 1
+      },
+      {
+        "id": "K01-E06",
+        "y_true": 0,
+        "y_pred": 0
+      },
+      {
+        "id": "K01-E07",
+        "y_true": 1,
+        "y_pred": 1
+      },
+      {
+        "id": "K01-E08",
+        "y_true": 0,
+        "y_pred": 0
+      },
+      {
+        "id": "K01-E09",
+        "y_true": 1,
+        "y_pred": 0
+      },
+      {
+        "id": "K01-E10",
+        "y_true": 0,
+        "y_pred": 1
+      },
+      {
+        "id": "K01-E11",
+        "y_true": 1,
+        "y_pred": 0
+      },
+      {
+        "id": "K01-E12",
+        "y_true": 0,
+        "y_pred": 1
+      }
+    ],
+    "reported_accuracy": 0.6667,
+    "reported_accuracy_decimals": 2,
+    "sites": [
+      "synthetic-ledger-v4"
+    ]
+  },
+  "references": []
+}

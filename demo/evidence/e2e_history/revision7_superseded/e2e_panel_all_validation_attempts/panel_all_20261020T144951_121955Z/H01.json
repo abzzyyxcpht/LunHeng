@@ -1,0 +1,429 @@
+{
+  "case_id": "H01",
+  "cohort_label": "defect",
+  "cohort_class": "actionable",
+  "cohort_source": "v2",
+  "input_hash": "b6f6b3e65f45a8ebde9818388c6f876ca4fb1b9ad02782f437b149e9d4d1d1f9",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "statistics.accuracy",
+    "label_derivation": "phenomenon_rule",
+    "derivation_rule": "phenomenon keyword rule statistics.accuracy",
+    "rationale": "The frozen phenomenon text names the defect class.",
+    "dataset_integrity": null
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [],
+        "all_refs": [
+          "experiment.reported_accuracy",
+          "experiment.test_rows",
+          "manuscript"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "confirmed",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "wallclock_ms": 0.333,
+    "integrity_valid": true,
+    "result_hash": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef",
+    "canonical_sha256_second": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [],
+        "all_refs": [
+          "experiment.reported_accuracy",
+          "experiment.test_rows",
+          "manuscript"
+        ]
+      }
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "status_of_r0_open_tickets": {
+      "statistics.accuracy": "confirmed"
+    },
+    "wallclock_ms": 0.44,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.44,
+      "full_wallclock_ms": 0.273,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "statistics.accuracy: reported_accuracy := correct/total (no declared precision)",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "statistics.accuracy",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "statistics"
+      ],
+      "closed_ids": [
+        "statistics.accuracy"
+      ],
+      "findings": [
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "resolved",
+          "paragraph_refs": [],
+          "all_refs": [
+            "experiment.reported_accuracy",
+            "experiment.test_rows",
+            "manuscript"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 2.732
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.244
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 2.732,
+      "full_wallclock_ms": 0.244,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "statistics.accuracy"
+      ]
+    }
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.d9534f146a5e45307878",
+        "status": "corroborated",
+        "paragraph_id": "H01-P2",
+        "anchored_paragraph_ids": [
+          "H01-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "稿件报告准确率与测试记录不一致",
+        "quote": "正文据此报告准确率为百分之九十，结构化报告字段也填写相同数值。",
+        "quote_sha256": "ece1e12dc22de5097fb69898548b482383735f65aa389b5ebb7d37fce155e569",
+        "quote_length": 31
+      },
+      {
+        "id": "panel.ba6338d79b1c8c64e5f5",
+        "status": "disputed",
+        "paragraph_id": "H01-P2",
+        "anchored_paragraph_ids": [
+          "H01-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "固定模型的预测协议未定义，结果无法按记录复现",
+        "quote": "测试表逐行列出真实标签和固定模型的预测标签。",
+        "quote_sha256": "0ee904aece1e5b7a1cbb1e3089775f3ec3c984a7b92b798fd3786c6a92923acb",
+        "quote_length": 22
+      },
+      {
+        "id": "panel.1092368d2ca76e0b24ad",
+        "status": "disputed",
+        "paragraph_id": "H01-P3",
+        "anchored_paragraph_ids": [
+          "H01-P3"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "合成记录的真实标签缺少可执行的标签定义",
+        "quote": "这些材料完全是人为编写的演示数据，没有执行真实模型训练。",
+        "quote_sha256": "8cd5107db32fb4bf9492a6a8a309643f1cf9d7fb3d7331f7cbc4014e84c35a2c",
+        "quote_length": 28
+      },
+      {
+        "id": "panel.1a7c839b2a6d867d542d",
+        "status": "disputed",
+        "paragraph_id": "H01-P1",
+        "anchored_paragraph_ids": [
+          "H01-P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "“训练清单”与未执行训练的实验协议关系不清",
+        "quote": "所有记录均来自虚构的青石工位，训练清单包含六条，测试清单包含十条；清单完整且编号互斥，每个编号只代表一个独立图样，不存在额外批次。",
+        "quote_sha256": "4c20c262f766b1f07ec6fa145d44bd86e7977864c1fff769c2ff726e85086b6f",
+        "quote_length": 65
+      },
+      {
+        "id": "panel.dd4f0ebc3d67a40279dd",
+        "status": "corroborated",
+        "paragraph_id": "H01-P2",
+        "anchored_paragraph_ids": [
+          "H01-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "百分之九十的准确率主张与所列测试记录不相容",
+        "quote": "正文据此报告准确率为百分之九十",
+        "quote_sha256": "fc9f2d1983d429b9ab8104bb66f7f480a9140c2fb0b66128d7f965f912764e70",
+        "quote_length": 15
+      },
+      {
+        "id": "panel.01fcf3844c1d2b6b7b9a",
+        "status": "disputed",
+        "paragraph_id": "H01-P2",
+        "anchored_paragraph_ids": [
+          "H01-P2"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "“固定模型”缺少可识别的版本与预测规则",
+        "quote": "测试表逐行列出真实标签和固定模型的预测标签",
+        "quote_sha256": "73211b825692c352d5d9fde9a1b1f3d793b9198ff889c2ff6ddeb012986e8d4f",
+        "quote_length": 21
+      },
+      {
+        "id": "panel.76e862490512344a6304",
+        "status": "disputed",
+        "paragraph_id": "H01-P3",
+        "anchored_paragraph_ids": [
+          "H01-P3"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "合成数据的生成与标注依据未交代",
+        "quote": "这些材料完全是人为编写的演示数据",
+        "quote_sha256": "37e5374dba56d46e13d26a02901ee59e2eb19e86f6901bfdd047b9648bd69965",
+        "quote_length": 16
+      },
+      {
+        "id": "panel.ed967d350d46b8f844d6",
+        "status": "disputed",
+        "paragraph_id": "H01-P2",
+        "anchored_paragraph_ids": [
+          "H01-P2"
+        ],
+        "severity": "low",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "二分类标签的类别语义未定义",
+        "quote": "真实标签和固定模型的预测标签",
+        "quote_sha256": "5438860043afd2a7b41fb54d23f7a0f78cda6545bf244c526db2d9a059bfa684",
+        "quote_length": 14
+      }
+    ],
+    "finding_status_counts": {
+      "corroborated": 2,
+      "disputed": 6
+    },
+    "disagreements": 6,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 18898,
+      "output_tokens": 10243,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 6532
+    },
+    "total_elapsed_ms": 138234,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "c10ddb55c0def2f8922976f50ff9c16b3e31a3a6e745f10efffef01064118f55",
+    "prompt_hash": "df3b7a320b41ceff39a6ad311d7f946dce2ae14d58affa550626ac71fdd6acda",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 148316.583
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [
+      "H01-P2"
+    ],
+    "detection_outcome": "detected",
+    "panel_finding_count": 8,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 6,
+    "panel_corroborated_count": 2,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

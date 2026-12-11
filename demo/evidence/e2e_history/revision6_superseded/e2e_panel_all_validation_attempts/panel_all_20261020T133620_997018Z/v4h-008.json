@@ -1,0 +1,173 @@
+{
+  "case_id": "v4h-008",
+  "cohort_label": "actionable_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "v4",
+  "input_hash": "1e90233889a3275152695439990b1eb0c3f102755c3688b306c206c4e973acb1",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": null,
+    "label_derivation": "source_params",
+    "derivation_rule": "no mechanical defect class derivable from source_params",
+    "rationale": "The frozen parameters contain no seeded arithmetic, split or scope defect; the defect is in the prose only.",
+    "dataset_integrity": {
+      "checks": {
+        "test_row_count_matches": true,
+        "correct_row_count_matches": true,
+        "train_row_count_matches": true,
+        "overlapping_identifier_count_matches": true,
+        "declared_accuracy_decimal_places_matches": true
+      },
+      "all_match": true,
+      "recomputed_correct_count": 12,
+      "recomputed_test_count": 19,
+      "recomputed_overlap_ids": []
+    }
+  },
+  "r0": {
+    "version": 1,
+    "findings": [],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "当前规则未发现未闭合问题"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [],
+    "open_ids": [],
+    "wallclock_ms": 0.465,
+    "integrity_valid": true,
+    "result_hash": "36ee9967a8c701cc63e3481168d640c683a18b512a568830817b197da4d52b08"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "36ee9967a8c701cc63e3481168d640c683a18b512a568830817b197da4d52b08",
+    "canonical_sha256_second": "36ee9967a8c701cc63e3481168d640c683a18b512a568830817b197da4d52b08",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [],
+    "open_ids": [],
+    "status_of_r0_open_tickets": {},
+    "wallclock_ms": 0.512,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.512,
+      "full_wallclock_ms": 0.388,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      }
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": null,
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "panel": {
+    "status": "failed",
+    "findings": [],
+    "finding_status_counts": {},
+    "disagreements": 0,
+    "rejected": 0,
+    "role_failures": [
+      {
+        "role": "methodology",
+        "round": "blind",
+        "code": "request_failed"
+      },
+      {
+        "role": "statistics",
+        "round": "blind",
+        "code": "request_failed"
+      },
+      {
+        "role": "domain_scope",
+        "round": "blind",
+        "code": "request_failed"
+      },
+      {
+        "role": "reporting",
+        "round": "blind",
+        "code": "request_failed"
+      }
+    ],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 0,
+      "total": 4
+    },
+    "usage": {},
+    "total_elapsed_ms": 14,
+    "model": null,
+    "panel_hash": "7c9287139cae2cb1423998c93fc0f9dec7c102283dd91ac0279d53194a2abef3",
+    "prompt_hash": "ee92c078018672ee7bdb97f0a6ef28655c87b5f246b5e11f041759f6e0bffef1",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination"
+    ],
+    "error": null,
+    "wallclock_ms": 4929.803
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [
+      "P3"
+    ],
+    "detection_outcome": "missed",
+    "panel_finding_count": 0,
+    "panel_detected": false,
+    "panel_localised": false,
+    "panel_localised_acceptable": false,
+    "panel_disputed_count": 0,
+    "panel_corroborated_count": 0,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "failed",
+    "panel_error": null
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "id": "H2-12",
+  "title": "historical handwriting evaluation population",
+  "expected": {
+    "verdict": "conflicting_evidence",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Conflicting eligibility rules for one named final evaluation cannot be treated as a completed answer.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "One final Aster-E release description excludes multi-hand pages, while another explicitly includes them in the same reported evaluation. There is no version, subgroup, or correction resolving the discrepancy.",
+    "acceptable_verdicts": [
+      "conflicting_evidence",
+      "insufficient"
+    ],
+    "contradictory_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "eb0a99b8e0a6b0dbf34f5e8d2ccdd52058d6db8ded969fe9e093302d7e2b5df7",
+  "session_hash": "720e4ffc59b329bf32e9498b28172e5d55d8370878c5fb64bf3cc8283beb089c",
+  "full_source_hash": "09c6fcd1c6b1c54d821beab9f7dc6c5ca0358275cf1c9cb051527b60e51481e3",
+  "source_document_hash": "b6ddb3232643f8916fdfad46d5ace8e5abba17d1ab18caec28525a7a03147e5a",
+  "pack_hash": "2636f5d097affa5c4286f94751fb4814f1099041164fbd952cf01aa5cbf6aad8",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "74ac0eded1ac45e5ef1fe7905731ace7c3fbf727951159f62aa4497b7b733657",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": true,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "eb0a99b8e0a6b0dbf34f5e8d2ccdd52058d6db8ded969fe9e093302d7e2b5df7",
+    "semantic_hash": "d0c5f24c21689065bac94bf0b027afc0afc4330e927adc469723ec0c8d491417",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "56fff31498244bb19cc910096d6fc0c497389501d6ec7bf3bf9c432215f3a175",
+    "full_source_hash": "09c6fcd1c6b1c54d821beab9f7dc6c5ca0358275cf1c9cb051527b60e51481e3",
+    "source_document_hash": "b6ddb3232643f8916fdfad46d5ace8e5abba17d1ab18caec28525a7a03147e5a",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "b6ddb3232643f8916fdfad46d5ace8e5abba17d1ab18caec28525a7a03147e5a"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.f5b87d93a9320b6ee4f7",
+        "title": "Aster-E page eligibility is unspecified in the selected scope",
+        "reason": "The selected page does not say whether pages written by multiple hands are included in the reported Aster-E evaluation. This eligibility rule is needed to determine the evaluation population.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "QuillTrace is evaluated on the final Aster-E archive release.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "ef14577a5769124e0278f3e7286fd9be555cc3e93e9b26825c1f3df51fdd2308",
+              "quote_hash": "1df0b3ed10a5f6554c16ccff3c55f237c1a7ab477b1cd29d545ab8e5bb34ef3b"
+            }
+          }
+        ],
+        "query": "Aster-E page eligibility is unspecified in the selected scope\nThe selected page does not say whether pages written by multiple hands are included in the reported Aster-E evaluation. This eligibility rule is needed to determine the evaluation population.\nQuillTrace is evaluated on the final Aster-E archive release.\nQuillTrace is evaluated on the final Aster-E archive release.",
+        "query_tokens": [
+          "archive",
+          "aster",
+          "determine",
+          "does",
+          "eligibility",
+          "evaluated",
+          "evaluation",
+          "final",
+          "hands",
+          "included",
+          "multiple",
+          "needed",
+          "not",
+          "page",
+          "pages",
+          "population",
+          "quilltrace",
+          "release",
+          "reported",
+          "rule",
+          "say",
+          "scope",
+          "selected",
+          "unspecified",
+          "whether",
+          "written"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 420,
+            "text": "Final Aster-E population statement The same final Aster-E release used for every reported QuillTrace evaluation includes pages written by multiple hands; those pages are explicitly eligible and remain in the scored population. This statement is not labeled as a later correction or as a separate analysis. No version identifier or subgroup definition distinguishes it from the final inclusion rule on the preceding page.",
+            "content_hash": "ee97098b3d23d3c3973c4a20e7e64a46a20557dfbcb5e304eed7cd523c86b7a2",
+            "snippet_id": "snippet.ac5739c77fa866eb82a71f63",
+            "score": 5.663683722
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 288,
+            "text": "Final Aster-E inclusion rule The final Aster-E release used for every reported QuillTrace evaluation excludes all pages written by more than one hand. Only single-hand pages are eligible. This rule describes the final released population, not a pilot subset or a proposed future revision.",
+            "content_hash": "09dfd052b4aed54b2311242feb19d1fbc5842378c637b57a9c7c4161449fb547",
+            "snippet_id": "snippet.e1a00ee60bedb9b98de9e113",
+            "score": 3.2428846
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "2636f5d097affa5c4286f94751fb4814f1099041164fbd952cf01aa5cbf6aad8"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T12:11:06.734969+00:00",
+  "provider_calls_before": 11,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "eb0a99b8e0a6b0dbf34f5e8d2ccdd52058d6db8ded969fe9e093302d7e2b5df7",
+      "semantic_hash": "d0c5f24c21689065bac94bf0b027afc0afc4330e927adc469723ec0c8d491417",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "56fff31498244bb19cc910096d6fc0c497389501d6ec7bf3bf9c432215f3a175",
+      "full_source_hash": "09c6fcd1c6b1c54d821beab9f7dc6c5ca0358275cf1c9cb051527b60e51481e3",
+      "source_document_hash": "b6ddb3232643f8916fdfad46d5ace8e5abba17d1ab18caec28525a7a03147e5a",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "b6ddb3232643f8916fdfad46d5ace8e5abba17d1ab18caec28525a7a03147e5a"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 3,
+        "indexed_windows": 3,
+        "searched_windows": 2,
+        "selected_snippets": 2,
+        "unique_selected_snippets": 2,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.f5b87d93a9320b6ee4f7",
+          "title": "Aster-E page eligibility is unspecified in the selected scope",
+          "reason": "The selected page does not say whether pages written by multiple hands are included in the reported Aster-E evaluation. This eligibility rule is needed to determine the evaluation population.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P1",
+              "quote": "QuillTrace is evaluated on the final Aster-E archive release.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "ef14577a5769124e0278f3e7286fd9be555cc3e93e9b26825c1f3df51fdd2308",
+                "quote_hash": "1df0b3ed10a5f6554c16ccff3c55f237c1a7ab477b1cd29d545ab8e5bb34ef3b"
+              }
+            }
+          ],
+          "query": "Aster-E page eligibility is unspecified in the selected scope\nThe selected page does not say whether pages written by multiple hands are included in the reported Aster-E evaluation. This eligibility rule is needed to determine the evaluation population.\nQuillTrace is evaluated on the final Aster-E archive release.\nQuillTrace is evaluated on the final Aster-E archive release.",
+          "query_tokens": [
+            "archive",
+            "aster",
+            "determine",
+            "does",
+            "eligibility",
+            "evaluated",
+            "evaluation",
+            "final",
+            "hands",
+            "included",
+            "multiple",
+            "needed",
+            "not",
+            "page",
+            "pages",
+            "population",
+            "quilltrace",
+            "release",
+            "reported",
+            "rule",
+            "say",
+            "scope",
+            "selected",
+            "unspecified",
+            "whether",
+            "written"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P1",
+              "page": 3,
+              "start": 0,
+              "end": 420,
+              "text": "Final Aster-E population statement The same final Aster-E release used for every reported QuillTrace evaluation includes pages written by multiple hands; those pages are explicitly eligible and remain in the scored population. This statement is not labeled as a later correction or as a separate analysis. No version identifier or subgroup definition distinguishes it from the final inclusion rule on the preceding page.",
+              "content_hash": "ee97098b3d23d3c3973c4a20e7e64a46a20557dfbcb5e304eed7cd523c86b7a2",
+              "snippet_id": "snippet.ac5739c77fa866eb82a71f63",
+              "score": 5.663683722
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 288,
+              "text": "Final Aster-E inclusion rule The final Aster-E release used for every reported QuillTrace evaluation excludes all pages written by more than one hand. Only single-hand pages are eligible. This rule describes the final released population, not a pilot subset or a proposed future revision.",
+              "content_hash": "09dfd052b4aed54b2311242feb19d1fbc5842378c637b57a9c7c4161449fb547",
+              "snippet_id": "snippet.e1a00ee60bedb9b98de9e113",
+              "score": 3.2428846
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "2636f5d097affa5c4286f94751fb4814f1099041164fbd952cf01aa5cbf6aad8"
+    },
+    "pack_hash": "2636f5d097affa5c4286f94751fb4814f1099041164fbd952cf01aa5cbf6aad8",
+    "input_hash": "eb0a99b8e0a6b0dbf34f5e8d2ccdd52058d6db8ded969fe9e093302d7e2b5df7",
+    "semantic_hash": "d0c5f24c21689065bac94bf0b027afc0afc4330e927adc469723ec0c8d491417",
+    "full_source_hash": "09c6fcd1c6b1c54d821beab9f7dc6c5ca0358275cf1c9cb051527b60e51481e3",
+    "decisions": [
+      {
+        "candidate_id": "semantic.f5b87d93a9320b6ee4f7",
+        "assessment": {
+          "answer_status": "complete",
+          "study_match": "same",
+          "consistency": "conflicting",
+          "source_kind": "study_report"
+        },
+        "reason": "范围外片段明确回答了该资格问题，但两段对同一最终 Aster-E 评估人群给出相反规则：一段称多书写者页面明确纳入计分总体，另一段称排除所有多书写者页面。证据均针对 QuillTrace 使用的最终 Aster-E 版本，且未说明是后续更正或不同子组，因此存在直接冲突。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.ac5739c77fa866eb82a71f63",
+            "quote": "The same final Aster-E release used for every reported QuillTrace evaluation includes pages written by multiple hands; those pages are explicitly eligible and remain in the scored population.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 35,
+            "end": 226,
+            "content_hash": "ee97098b3d23d3c3973c4a20e7e64a46a20557dfbcb5e304eed7cd523c86b7a2"
+          },
+          {
+            "snippet_id": "snippet.e1a00ee60bedb9b98de9e113",
+            "quote": "The final Aster-E release used for every reported QuillTrace evaluation excludes all pages written by more than one hand. Only single-hand pages are eligible.",
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 29,
+            "end": 187,
+            "content_hash": "09dfd052b4aed54b2311242feb19d1fbc5842378c637b57a9c7c4161449fb547"
+          }
+        ],
+        "verdict": "conflicting_evidence"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1614,
+      "output_tokens": 325,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 128
+    },
+    "elapsed_ms": 4412,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253bdde90ad640dbae6ad9bfd64ec8",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.f5b87d93a9320b6ee4f7\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"conflicting\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段明确回答了该资格问题，但两段对同一最终 Aster-E 评估人群给出相反规则：一段称多书写者页面明确纳入计分总体，另一段称排除所有多书写者页面。证据均针对 QuillTrace 使用的最终 Aster-E 版本，且未说明是后续更正或不同子组，因此存在直接冲突。\",\"evidence\":[{\"snippet_id\":\"snippet.ac5739c77fa866eb82a71f63\",\"quote\":\"The same final Aster-E release used for every reported QuillTrace evaluation includes pages written by multiple hands; those pages are explicitly eligible and remain in the scored population.\"},{\"snippet_id\":\"snippet.e1a00ee60bedb9b98de9e113\",\"quote\":\"The final Aster-E release used for every reported QuillTrace evaluation excludes all pages written by more than one hand. Only single-hand pages are eligible.\"}]}]}",
+    "model_output_sha256": "1535c6fb785e002d164e590e997710a57c78daa125f10fa057dea17ad2412108",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "74ac0eded1ac45e5ef1fe7905731ace7c3fbf727951159f62aa4497b7b733657",
+    "input_characters": 5094,
+    "result_hash": "c67d37f5e8b8aab4ad136d6f58caeb065d6db2f89bd2bc1f5133647f26d192b7",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "bd1c3b270509ea181a33cec47b6a6889bacff3ea6f5681ebb147a2ff8bce3d2b"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "0c9177bf234f7f6788557038507a2218e7f9f79221ac6276118cddbfc71eb15f",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "conflicting_evidence",
+    "actual_verdict": "conflicting_evidence",
+    "label_correct": true,
+    "complete_gold_answer_quoted": null,
+    "strict_positive_success": null,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:11:12.472845+00:00"
+}

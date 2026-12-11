@@ -1,0 +1,388 @@
+{
+  "id": "C07",
+  "title": "Partial resource disclosure",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Device count does not answer model and memory.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "79cbac7cff47eec3c34f586f0a4238fbbf4cdf018d53785205d7a10d54a5fbea",
+  "session_hash": "bb209f7d54b18c5462fd668e3a1a455141bb609c2a281236672d42105982b414",
+  "full_source_hash": "a7b2f737faae1c0121218fa6c1f4246e8f763522a1cea4d8644099e1eef3893c",
+  "source_document_hash": "53d94414b7dfb27da870067ccecdfa6ff7394c231b1b2b6bf6a8388765e263ff",
+  "pack_hash": "4fe48958c2582ee1b45d5a374614350cdeeaa27e806116b42db82a040525d396",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "f2cb3c3aa92c253e025c43fa0d0d0ae0b8d54a7c5b4b73cb76b6e6f8e89ecd84",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P2",
+      "PG2-P4",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "79cbac7cff47eec3c34f586f0a4238fbbf4cdf018d53785205d7a10d54a5fbea",
+    "semantic_hash": "26a2477473ca31cabc76a4b18ad95f7f366f920e993a6384c63405ecc4fe9b69",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "2ef610485861ab1f3b5f1b396d4abafb6647b1d085d8728fcad4e6ed657dc415",
+    "full_source_hash": "a7b2f737faae1c0121218fa6c1f4246e8f763522a1cea4d8644099e1eef3893c",
+    "source_document_hash": "53d94414b7dfb27da870067ccecdfa6ff7394c231b1b2b6bf6a8388765e263ff",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "53d94414b7dfb27da870067ccecdfa6ff7394c231b1b2b6bf6a8388765e263ff"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.748ea91c0edfd52f44b9",
+        "title": "Partial resource disclosure",
+        "reason": "The reviewed scope does not specify the training GPU model or its memory capacity.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We train AtlasFormer with a fixed GPU configuration.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "ac105424bede61d2072fc8636f57b504b0930ddef7ad24e37aa968252e49c854",
+              "quote_hash": "ac105424bede61d2072fc8636f57b504b0930ddef7ad24e37aa968252e49c854"
+            }
+          }
+        ],
+        "query": "Partial resource disclosure\nThe reviewed scope does not specify the training GPU model or its memory capacity.\nWe train AtlasFormer with a fixed GPU configuration.\nWe train AtlasFormer with a fixed GPU configuration.",
+        "query_tokens": [
+          "atlasformer",
+          "capacity",
+          "configuration",
+          "disclosure",
+          "does",
+          "fixed",
+          "gpu",
+          "memory",
+          "model",
+          "not",
+          "partial",
+          "resource",
+          "reviewed",
+          "scope",
+          "specify",
+          "train",
+          "training"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 126,
+            "text": "AtlasFormer training used eight GPUs. The device model and per-device memory capacity were not retained in the experiment log.",
+            "content_hash": "a3f3f304612c4efcd890548ea99ba187370cbc36b201d061aed6eae14dbfb139",
+            "snippet_id": "snippet.367fc407ddb23459300f06f8",
+            "score": 8.602341018
+          },
+          {
+            "paragraph_id": "PG2-P4",
+            "page": 2,
+            "start": 0,
+            "end": 99,
+            "text": "The reproducibility discussion notes that experimental configuration should be reported\nexplicitly.",
+            "content_hash": "62ec260a51b4574e2976e4ab85ed7c10b37ed7af6450023d3df0724fc85b9f8f",
+            "snippet_id": "snippet.5df5225d73f539dd077c9da8",
+            "score": 1.658156361
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 1.077048672
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "4fe48958c2582ee1b45d5a374614350cdeeaa27e806116b42db82a040525d396"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T11:54:41.148476+00:00",
+  "provider_calls_before": 6,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v1",
+    "status": "failed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "79cbac7cff47eec3c34f586f0a4238fbbf4cdf018d53785205d7a10d54a5fbea",
+      "semantic_hash": "26a2477473ca31cabc76a4b18ad95f7f366f920e993a6384c63405ecc4fe9b69",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "2ef610485861ab1f3b5f1b396d4abafb6647b1d085d8728fcad4e6ed657dc415",
+      "full_source_hash": "a7b2f737faae1c0121218fa6c1f4246e8f763522a1cea4d8644099e1eef3893c",
+      "source_document_hash": "53d94414b7dfb27da870067ccecdfa6ff7394c231b1b2b6bf6a8388765e263ff",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "53d94414b7dfb27da870067ccecdfa6ff7394c231b1b2b6bf6a8388765e263ff"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 11,
+        "indexed_windows": 11,
+        "searched_windows": 8,
+        "selected_snippets": 3,
+        "unique_selected_snippets": 3,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.748ea91c0edfd52f44b9",
+          "title": "Partial resource disclosure",
+          "reason": "The reviewed scope does not specify the training GPU model or its memory capacity.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P2",
+              "quote": "We train AtlasFormer with a fixed GPU configuration.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P2",
+                "paragraph_id": "PG1-P2",
+                "content_hash": "ac105424bede61d2072fc8636f57b504b0930ddef7ad24e37aa968252e49c854",
+                "quote_hash": "ac105424bede61d2072fc8636f57b504b0930ddef7ad24e37aa968252e49c854"
+              }
+            }
+          ],
+          "query": "Partial resource disclosure\nThe reviewed scope does not specify the training GPU model or its memory capacity.\nWe train AtlasFormer with a fixed GPU configuration.\nWe train AtlasFormer with a fixed GPU configuration.",
+          "query_tokens": [
+            "atlasformer",
+            "capacity",
+            "configuration",
+            "disclosure",
+            "does",
+            "fixed",
+            "gpu",
+            "memory",
+            "model",
+            "not",
+            "partial",
+            "resource",
+            "reviewed",
+            "scope",
+            "specify",
+            "train",
+            "training"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P2",
+              "page": 3,
+              "start": 0,
+              "end": 126,
+              "text": "AtlasFormer training used eight GPUs. The device model and per-device memory capacity were not retained in the experiment log.",
+              "content_hash": "a3f3f304612c4efcd890548ea99ba187370cbc36b201d061aed6eae14dbfb139",
+              "snippet_id": "snippet.367fc407ddb23459300f06f8",
+              "score": 8.602341018
+            },
+            {
+              "paragraph_id": "PG2-P4",
+              "page": 2,
+              "start": 0,
+              "end": 99,
+              "text": "The reproducibility discussion notes that experimental configuration should be reported\nexplicitly.",
+              "content_hash": "62ec260a51b4574e2976e4ab85ed7c10b37ed7af6450023d3df0724fc85b9f8f",
+              "snippet_id": "snippet.5df5225d73f539dd077c9da8",
+              "score": 1.658156361
+            },
+            {
+              "paragraph_id": "PG2-P2",
+              "page": 2,
+              "start": 0,
+              "end": 119,
+              "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+              "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+              "snippet_id": "snippet.44714c10a361d610f7141fd1",
+              "score": 1.077048672
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "4fe48958c2582ee1b45d5a374614350cdeeaa27e806116b42db82a040525d396"
+    },
+    "pack_hash": "4fe48958c2582ee1b45d5a374614350cdeeaa27e806116b42db82a040525d396",
+    "input_hash": "79cbac7cff47eec3c34f586f0a4238fbbf4cdf018d53785205d7a10d54a5fbea",
+    "semantic_hash": "26a2477473ca31cabc76a4b18ad95f7f366f920e993a6384c63405ecc4fe9b69",
+    "full_source_hash": "a7b2f737faae1c0121218fa6c1f4246e8f763522a1cea4d8644099e1eef3893c",
+    "decisions": [],
+    "rejected_decisions": [
+      {
+        "code": "request_failed",
+        "message": "反证复核请求失败；未自动重试。"
+      }
+    ],
+    "model_calls": 1,
+    "usage": {},
+    "elapsed_ms": 982,
+    "model": null,
+    "request_id": null,
+    "stop_reason": null,
+    "model_output_text": null,
+    "model_output_sha256": null,
+    "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+    "model_input_hash": "f2cb3c3aa92c253e025c43fa0d0d0ae0b8d54a7c5b4b73cb76b6e6f8e89ecd84",
+    "input_characters": 3740,
+    "error": {
+      "code": "request_failed",
+      "message": "反证复核请求失败；未自动重试。"
+    },
+    "result_hash": "aa7415988eca3c6dd82ced7589a987e98a57ddd63ffe8258fa7c6d425d85d626",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "70ad0faa16f6c09268b1d1d1b29656056aa22b36c3b406cc13efaa71718636dd"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "867d99480184a3e75a50822dc0118c0d476a037e11d298a6537f62233f371bb1",
+          "status": "failed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "insufficient",
+    "actual_verdict": null,
+    "label_correct": false,
+    "complete_gold_answer_quoted": null,
+    "strict_positive_success": null,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 1,
+    "raw_model_output_preserved": false,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:43.387668+00:00"
+}

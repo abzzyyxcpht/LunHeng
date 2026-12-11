@@ -1,0 +1,66 @@
+{
+  "checked_at_utc": "2026-10-19T11:53:48.929123+00:00",
+  "paper": "SciFact EMNLP 2020",
+  "status": "completed",
+  "eligible_candidates": 1,
+  "skipped_candidates": 1,
+  "model_calls": 1,
+  "decisions": [
+    {
+      "candidate_id": "semantic.01e7188ddc75d1bb4cf6",
+      "verdict": "insufficient",
+      "exact_evidence_count": 0
+    }
+  ],
+  "coverage": {
+    "indexed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "search_pages": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "selected_pages": [
+      12,
+      13
+    ],
+    "unselected_pages": [
+      11,
+      14,
+      15,
+      16,
+      17
+    ],
+    "indexed_paragraphs": 17,
+    "indexed_windows": 73,
+    "searched_windows": 21,
+    "selected_snippets": 4,
+    "unique_selected_snippets": 4,
+    "selected_pages_are_partially_read": true
+  },
+  "source_audit_sha256": "d207ce2a2ef7792b55ee82b51a568aae8365da6b4bbdc9e3e1d412bff925239e",
+  "pack_hash": "7fa03cd6cf2dadad9bac943867f839b1dbf4b0f73276eb03d958530b10474d8c",
+  "expert_validation": false,
+  "scope": "Public-paper execution example, not expert-certified scientific defect or remedy."
+}

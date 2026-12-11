@@ -1,0 +1,1162 @@
+{
+  "schema_version": "lunheng.mcp.check.v1",
+  "transport": "stdio",
+  "server": "lunheng-audit",
+  "server_version": "1.1.0",
+  "tool_count": 6,
+  "tools": [
+    {
+      "name": "lunheng_check_data_integrity",
+      "description": "数据完整性核验（确定性规则）。按样本 id 求训练集与测试集交集，检查样本泄漏或拆分证据不足。输入为完整稿件 JSON；返回与 audit_role(\"data\", doc) 逐字段一致的结构化结果（id/name/method/findings/checks）。仅对上传记录负责，不联网、不调用模型。",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "description": "论衡稿件文档对象本身（不要嵌套在 document 键下）。必须包含 manuscript 与 experiment；references 可选。字段语义与 prototype/engine.py 的 validate_input 一致。",
+            "properties": {
+              "manuscript": {
+                "additionalProperties": true,
+                "description": "稿件结构化声明。",
+                "properties": {
+                  "title": {
+                    "description": "稿件标题。",
+                    "type": "string"
+                  },
+                  "claim_scope": {
+                    "description": "主张范围声明；缺省为 unspecified。",
+                    "enum": [
+                      "local",
+                      "global",
+                      "unspecified"
+                    ],
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "description": "稿件段落，id 必须唯一且非空。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "段落唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "段落原文。",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "paragraphs"
+                ],
+                "type": "object"
+              },
+              "experiment": {
+                "additionalProperties": true,
+                "description": "实验的逐行记录与拆分清单。",
+                "properties": {
+                  "train_ids": {
+                    "description": "训练集样本 id 清单，不得重复。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "test_rows": {
+                    "description": "测试集逐行预测记录，id 不得重复。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "样本唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "y_true": {
+                          "description": "真实标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        },
+                        "y_pred": {
+                          "description": "预测标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "y_true",
+                        "y_pred"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  },
+                  "reported_accuracy": {
+                    "description": "作者报告的准确率；缺省表示未报告。",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reported_accuracy_decimals": {
+                    "description": "作者声明的报告精度位数；给出时必须同时给出 reported_accuracy。",
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sites": {
+                    "description": "样本来源站点。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "test_rows"
+                ],
+                "type": "object"
+              },
+              "references": {
+                "description": "作者提供的参考文献条目。",
+                "items": {
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "description": "参考文献唯一编号。",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "title": {
+                      "description": "标题（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "doi": {
+                      "description": "DOI（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "excerpt": {
+                      "description": "作者提供的原文摘录。",
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "description": "该引文支撑的段落 id。",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 10000,
+                "type": "array"
+              }
+            },
+            "required": [
+              "manuscript",
+              "experiment"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lunheng_check_statistics",
+      "description": "统计复核（确定性规则）。用测试逐行预测复算准确率，并与作者报告的准确率及其声明精度比对。输入为完整稿件 JSON；返回与 audit_role(\"statistics\", doc) 逐字段一致的结构化结果。不验证数据真实性或统计显著性，不联网、不调用模型。",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "description": "论衡稿件文档对象本身（不要嵌套在 document 键下）。必须包含 manuscript 与 experiment；references 可选。字段语义与 prototype/engine.py 的 validate_input 一致。",
+            "properties": {
+              "manuscript": {
+                "additionalProperties": true,
+                "description": "稿件结构化声明。",
+                "properties": {
+                  "title": {
+                    "description": "稿件标题。",
+                    "type": "string"
+                  },
+                  "claim_scope": {
+                    "description": "主张范围声明；缺省为 unspecified。",
+                    "enum": [
+                      "local",
+                      "global",
+                      "unspecified"
+                    ],
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "description": "稿件段落，id 必须唯一且非空。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "段落唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "段落原文。",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "paragraphs"
+                ],
+                "type": "object"
+              },
+              "experiment": {
+                "additionalProperties": true,
+                "description": "实验的逐行记录与拆分清单。",
+                "properties": {
+                  "train_ids": {
+                    "description": "训练集样本 id 清单，不得重复。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "test_rows": {
+                    "description": "测试集逐行预测记录，id 不得重复。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "样本唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "y_true": {
+                          "description": "真实标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        },
+                        "y_pred": {
+                          "description": "预测标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "y_true",
+                        "y_pred"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  },
+                  "reported_accuracy": {
+                    "description": "作者报告的准确率；缺省表示未报告。",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reported_accuracy_decimals": {
+                    "description": "作者声明的报告精度位数；给出时必须同时给出 reported_accuracy。",
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sites": {
+                    "description": "样本来源站点。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "test_rows"
+                ],
+                "type": "object"
+              },
+              "references": {
+                "description": "作者提供的参考文献条目。",
+                "items": {
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "description": "参考文献唯一编号。",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "title": {
+                      "description": "标题（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "doi": {
+                      "description": "DOI（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "excerpt": {
+                      "description": "作者提供的原文摘录。",
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "description": "该引文支撑的段落 id。",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 10000,
+                "type": "array"
+              }
+            },
+            "required": [
+              "manuscript",
+              "experiment"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lunheng_check_claim_scope",
+      "description": "主张边界核验（确定性规则）。把结构化 claim_scope 声明与样本来源站点覆盖对照，识别普遍适用主张超出当前样本覆盖的情况。输入为完整稿件 JSON；返回与 audit_role(\"scope\", doc) 逐字段一致的结构化结果。不做自然语言蕴含判断。",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "description": "论衡稿件文档对象本身（不要嵌套在 document 键下）。必须包含 manuscript 与 experiment；references 可选。字段语义与 prototype/engine.py 的 validate_input 一致。",
+            "properties": {
+              "manuscript": {
+                "additionalProperties": true,
+                "description": "稿件结构化声明。",
+                "properties": {
+                  "title": {
+                    "description": "稿件标题。",
+                    "type": "string"
+                  },
+                  "claim_scope": {
+                    "description": "主张范围声明；缺省为 unspecified。",
+                    "enum": [
+                      "local",
+                      "global",
+                      "unspecified"
+                    ],
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "description": "稿件段落，id 必须唯一且非空。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "段落唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "段落原文。",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "paragraphs"
+                ],
+                "type": "object"
+              },
+              "experiment": {
+                "additionalProperties": true,
+                "description": "实验的逐行记录与拆分清单。",
+                "properties": {
+                  "train_ids": {
+                    "description": "训练集样本 id 清单，不得重复。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "test_rows": {
+                    "description": "测试集逐行预测记录，id 不得重复。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "样本唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "y_true": {
+                          "description": "真实标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        },
+                        "y_pred": {
+                          "description": "预测标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "y_true",
+                        "y_pred"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  },
+                  "reported_accuracy": {
+                    "description": "作者报告的准确率；缺省表示未报告。",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reported_accuracy_decimals": {
+                    "description": "作者声明的报告精度位数；给出时必须同时给出 reported_accuracy。",
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sites": {
+                    "description": "样本来源站点。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "test_rows"
+                ],
+                "type": "object"
+              },
+              "references": {
+                "description": "作者提供的参考文献条目。",
+                "items": {
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "description": "参考文献唯一编号。",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "title": {
+                      "description": "标题（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "doi": {
+                      "description": "DOI（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "excerpt": {
+                      "description": "作者提供的原文摘录。",
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "description": "该引文支撑的段落 id。",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 10000,
+                "type": "array"
+              }
+            },
+            "required": [
+              "manuscript",
+              "experiment"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lunheng_check_references",
+      "description": "引文证据核验（确定性规则）。逐条处理参考文献的元数据与作者摘录，绑定主张/摘录内容哈希。未访问原文时一律标记为 unverified，绝不宣称已核验来源真实性。输入为完整稿件 JSON；返回与 audit_role(\"references\", doc) 逐字段一致的结构化结果。",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "description": "论衡稿件文档对象本身（不要嵌套在 document 键下）。必须包含 manuscript 与 experiment；references 可选。字段语义与 prototype/engine.py 的 validate_input 一致。",
+            "properties": {
+              "manuscript": {
+                "additionalProperties": true,
+                "description": "稿件结构化声明。",
+                "properties": {
+                  "title": {
+                    "description": "稿件标题。",
+                    "type": "string"
+                  },
+                  "claim_scope": {
+                    "description": "主张范围声明；缺省为 unspecified。",
+                    "enum": [
+                      "local",
+                      "global",
+                      "unspecified"
+                    ],
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "description": "稿件段落，id 必须唯一且非空。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "段落唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "段落原文。",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "paragraphs"
+                ],
+                "type": "object"
+              },
+              "experiment": {
+                "additionalProperties": true,
+                "description": "实验的逐行记录与拆分清单。",
+                "properties": {
+                  "train_ids": {
+                    "description": "训练集样本 id 清单，不得重复。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "test_rows": {
+                    "description": "测试集逐行预测记录，id 不得重复。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "样本唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "y_true": {
+                          "description": "真实标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        },
+                        "y_pred": {
+                          "description": "预测标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "y_true",
+                        "y_pred"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  },
+                  "reported_accuracy": {
+                    "description": "作者报告的准确率；缺省表示未报告。",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reported_accuracy_decimals": {
+                    "description": "作者声明的报告精度位数；给出时必须同时给出 reported_accuracy。",
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sites": {
+                    "description": "样本来源站点。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "test_rows"
+                ],
+                "type": "object"
+              },
+              "references": {
+                "description": "作者提供的参考文献条目。",
+                "items": {
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "description": "参考文献唯一编号。",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "title": {
+                      "description": "标题（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "doi": {
+                      "description": "DOI（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "excerpt": {
+                      "description": "作者提供的原文摘录。",
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "description": "该引文支撑的段落 id。",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 10000,
+                "type": "array"
+              }
+            },
+            "required": [
+              "manuscript",
+              "experiment"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lunheng_check_numeric_consistency",
+      "description": "数值一致性核验（确定性规则）。从稿件正文读出带逐字位置证据的数值主张，比较同一指标、同一数据划分的两处数值、正文准确率与“正确数/样本数”、各划分之和与总数、显著性结论与 p 值和阈值；段落为表格（kind=\"table\"，可由 Word、LaTeX 或 Markdown 导入）时，按列头、行名与表题读出单元格，并与正文、其他表格交叉比较，检查表内各划分之和。输入为完整稿件 JSON；返回与 audit_role(\"ledger\", doc) 逐字段一致的结构化结果（另含 ledger_hash、ledger_stats、pairs_not_compared、limitations）。多文件 LaTeX 工程经安全 ZIP 导入后，锚点另含 source_path、source_sha256 和来源行范围。读不出角色、指标或数据划分的数字不比较；不判断哪一处正确，不联网、不调用模型。",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "description": "论衡稿件文档对象本身（不要嵌套在 document 键下）。必须包含 manuscript 与 experiment；references 可选。字段语义与 prototype/engine.py 的 validate_input 一致。",
+            "properties": {
+              "manuscript": {
+                "additionalProperties": true,
+                "description": "稿件结构化声明。",
+                "properties": {
+                  "title": {
+                    "description": "稿件标题。",
+                    "type": "string"
+                  },
+                  "claim_scope": {
+                    "description": "主张范围声明；缺省为 unspecified。",
+                    "enum": [
+                      "local",
+                      "global",
+                      "unspecified"
+                    ],
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "description": "稿件段落，id 必须唯一且非空。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "段落唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "段落原文。",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "paragraphs"
+                ],
+                "type": "object"
+              },
+              "experiment": {
+                "additionalProperties": true,
+                "description": "实验的逐行记录与拆分清单。",
+                "properties": {
+                  "train_ids": {
+                    "description": "训练集样本 id 清单，不得重复。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "test_rows": {
+                    "description": "测试集逐行预测记录，id 不得重复。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "样本唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "y_true": {
+                          "description": "真实标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        },
+                        "y_pred": {
+                          "description": "预测标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "y_true",
+                        "y_pred"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  },
+                  "reported_accuracy": {
+                    "description": "作者报告的准确率；缺省表示未报告。",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reported_accuracy_decimals": {
+                    "description": "作者声明的报告精度位数；给出时必须同时给出 reported_accuracy。",
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sites": {
+                    "description": "样本来源站点。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "test_rows"
+                ],
+                "type": "object"
+              },
+              "references": {
+                "description": "作者提供的参考文献条目。",
+                "items": {
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "description": "参考文献唯一编号。",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "title": {
+                      "description": "标题（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "doi": {
+                      "description": "DOI（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "excerpt": {
+                      "description": "作者提供的原文摘录。",
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "description": "该引文支撑的段落 id。",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 10000,
+                "type": "array"
+              }
+            },
+            "required": [
+              "manuscript",
+              "experiment"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lunheng_compute_facts",
+      "description": "计算事实包（确定性复算）。计算准确率、两个类别的混淆矩阵、训练/测试 id 交集，并与报告准确率比对；输出带 input_hash 与 facts_hash 的结构化事实包，与 prototype.computed_facts.compute_facts(doc) 逐字段一致。只由当前上传记录确定性计算，不验证数据真实性、全文覆盖或科学结论。",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "description": "论衡稿件文档对象本身（不要嵌套在 document 键下）。必须包含 manuscript 与 experiment；references 可选。字段语义与 prototype/engine.py 的 validate_input 一致。",
+            "properties": {
+              "manuscript": {
+                "additionalProperties": true,
+                "description": "稿件结构化声明。",
+                "properties": {
+                  "title": {
+                    "description": "稿件标题。",
+                    "type": "string"
+                  },
+                  "claim_scope": {
+                    "description": "主张范围声明；缺省为 unspecified。",
+                    "enum": [
+                      "local",
+                      "global",
+                      "unspecified"
+                    ],
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "description": "稿件段落，id 必须唯一且非空。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "段落唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "text": {
+                          "description": "段落原文。",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "paragraphs"
+                ],
+                "type": "object"
+              },
+              "experiment": {
+                "additionalProperties": true,
+                "description": "实验的逐行记录与拆分清单。",
+                "properties": {
+                  "train_ids": {
+                    "description": "训练集样本 id 清单，不得重复。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "test_rows": {
+                    "description": "测试集逐行预测记录，id 不得重复。",
+                    "items": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "样本唯一编号。",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "y_true": {
+                          "description": "真实标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        },
+                        "y_pred": {
+                          "description": "预测标签。",
+                          "enum": [
+                            0,
+                            1
+                          ],
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "y_true",
+                        "y_pred"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 10000,
+                    "type": "array"
+                  },
+                  "reported_accuracy": {
+                    "description": "作者报告的准确率；缺省表示未报告。",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "reported_accuracy_decimals": {
+                    "description": "作者声明的报告精度位数；给出时必须同时给出 reported_accuracy。",
+                    "maximum": 12,
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sites": {
+                    "description": "样本来源站点。",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "test_rows"
+                ],
+                "type": "object"
+              },
+              "references": {
+                "description": "作者提供的参考文献条目。",
+                "items": {
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "description": "参考文献唯一编号。",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "title": {
+                      "description": "标题（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "doi": {
+                      "description": "DOI（作者提供，未解析）。",
+                      "type": "string"
+                    },
+                    "excerpt": {
+                      "description": "作者提供的原文摘录。",
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "description": "该引文支撑的段落 id。",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 10000,
+                "type": "array"
+              }
+            },
+            "required": [
+              "manuscript",
+              "experiment"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ],
+  "credential_env_removed": []
+}

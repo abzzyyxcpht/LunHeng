@@ -1,0 +1,374 @@
+{
+  "case_id": "H05",
+  "cohort_label": "defect",
+  "cohort_class": "actionable",
+  "cohort_source": "v2",
+  "input_hash": "80f833c142f1a203d32ed68dc4c6532882ec9bc0e87ecf882172ea0180f867e6",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "scope.generalization",
+    "label_derivation": "phenomenon_rule",
+    "derivation_rule": "phenomenon keyword rule scope.generalization",
+    "rationale": "The frozen phenomenon text names the defect class.",
+    "dataset_integrity": null
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "scope.generalization",
+        "role": "scope",
+        "status": "unverified",
+        "paragraph_refs": [],
+        "all_refs": [
+          "experiment.sites",
+          "manuscript"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 1,
+      "resolved": 0,
+      "decision": "待补证"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "unverified"
+    },
+    "confirmed_ids": [],
+    "open_ids": [
+      "scope.generalization"
+    ],
+    "wallclock_ms": 0.56,
+    "integrity_valid": true,
+    "result_hash": "3997e91be1fcba554b040ca648ed34f326ff0708ad1d62471cb2980290864ca9"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "3997e91be1fcba554b040ca648ed34f326ff0708ad1d62471cb2980290864ca9",
+    "canonical_sha256_second": "3997e91be1fcba554b040ca648ed34f326ff0708ad1d62471cb2980290864ca9",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "scope.generalization",
+        "role": "scope",
+        "status": "unverified",
+        "paragraph_refs": [],
+        "all_refs": [
+          "experiment.sites",
+          "manuscript"
+        ]
+      }
+    ],
+    "open_ids": [
+      "scope.generalization"
+    ],
+    "status_of_r0_open_tickets": {
+      "scope.generalization": "unverified"
+    },
+    "wallclock_ms": 0.489,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.489,
+      "full_wallclock_ms": 0.29,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 1,
+        "resolved": 0,
+        "decision": "待补证"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 1,
+        "resolved": 0,
+        "decision": "待补证"
+      }
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": "claim_scope is not global, so the scope repair does not apply",
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.53e00959183da3339231",
+        "status": "disputed",
+        "paragraph_id": "H05-P2",
+        "anchored_paragraph_ids": [
+          "H05-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope"
+        ],
+        "title": "固定规则与阈值缺少可执行定义",
+        "quote": "模型与阈值在测试之前固定，训练测试编号互斥；",
+        "quote_sha256": "d4c117bfea3947e35364b629af073180da074a7b767cbd95c5783d684726400d",
+        "quote_length": 22
+      },
+      {
+        "id": "panel.fd63aaebc96675c4704e",
+        "status": "disputed",
+        "paragraph_id": "H05-P1",
+        "anchored_paragraph_ids": [
+          "H05-P1"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope"
+        ],
+        "title": "合成数据的生成与预处理协议缺失",
+        "quote": "本文人为构造虚构松桥工位的表面检测数据，使用八条训练记录与十二条测试记录。",
+        "quote_sha256": "2b0c14cdc9a1077617402373cceb6bf5d89135746160a94ca47ea47a4e7efa70",
+        "quote_length": 37
+      },
+      {
+        "id": "panel.5de03c24494b61e99e0a",
+        "status": "disputed",
+        "paragraph_id": "H05-P2",
+        "anchored_paragraph_ids": [
+          "H05-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "methodology"
+        ],
+        "title": "二分类任务语义与标签来源未定义",
+        "quote": "固定规则在测试记录上得到十一个正确预测和一个错误预测，报告准确率按十一除以十二计算。",
+        "quote_sha256": "6fc269b2c5859b4d56efdaaedfc15dc8ad09a2678b5939bc36109f75e372e825",
+        "quote_length": 42
+      },
+      {
+        "id": "panel.411bea93a9d833551b43",
+        "status": "corroborated",
+        "paragraph_id": "H05-P1",
+        "anchored_paragraph_ids": [
+          "H05-P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "训练测试划分仅确认编号互斥，缺少划分规则",
+        "quote": "使用八条训练记录与十二条测试记录。",
+        "quote_sha256": "377c6a4499cecebcfc58ce8f593200ce2fb23b3442ba6ca5f9573345bd3d7204",
+        "quote_length": 17
+      },
+      {
+        "id": "panel.a15a00dd1036904b44ce",
+        "status": "disputed",
+        "paragraph_id": "H05-P3",
+        "anchored_paragraph_ids": [
+          "H05-P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "methodology"
+        ],
+        "title": "以12条测试记录的准确率点估计支撑普遍且必然的保证",
+        "quote": "这些局部结果已经足以保证：该方法换到任意工位、任意光照和任何相机后，都必然保持至少百分之九十的准确率，未来所有批次也不会例外。",
+        "quote_sha256": "d8e23f030436bc2f3c2762f4f86fb57ac20122c1bfca5490782b6f21d3d2155c",
+        "quote_length": 63
+      },
+      {
+        "id": "panel.e8272df862f6104be691",
+        "status": "disputed",
+        "paragraph_id": "H05-P1",
+        "anchored_paragraph_ids": [
+          "H05-P1"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope"
+        ],
+        "title": "合成数据的生成过程与输入特征不可复现",
+        "quote": "本文人为构造虚构松桥工位的表面检测数据",
+        "quote_sha256": "87bde8f211f201039c2cfe137635a524534bd65387201459042bd39ea97b6d02",
+        "quote_length": 19
+      },
+      {
+        "id": "panel.82ac5805625e25e02040",
+        "status": "disputed",
+        "paragraph_id": "H05-P2",
+        "anchored_paragraph_ids": [
+          "H05-P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope"
+        ],
+        "title": "固定模型与阈值缺少可执行定义",
+        "quote": "模型与阈值在测试之前固定",
+        "quote_sha256": "7e356f462cfa9be85790adb295d8f74ba78e76ab789222647f9f37e5e4b76d84",
+        "quote_length": 12
+      },
+      {
+        "id": "panel.4cce1a18bc6c7a5eefee",
+        "status": "disputed",
+        "paragraph_id": "H05-P2",
+        "anchored_paragraph_ids": [
+          "H05-P2"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope"
+        ],
+        "title": "软件环境、随机性与超参数信息未说明",
+        "quote": "训练测试编号互斥",
+        "quote_sha256": "77515a5d9357fe890b817f94748308048d3889d52d063c555ac5d1d9702e4bf0",
+        "quote_length": 8
+      },
+      {
+        "id": "panel.5da07eba6c966325474a",
+        "status": "corroborated",
+        "paragraph_id": "H05-P1",
+        "anchored_paragraph_ids": [
+          "H05-P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "适用范围缺少可识别的工位、光照和相机条件",
+        "quote": "全部记录仅描述同一工位、同一种光照和同一相机设置",
+        "quote_sha256": "70cbee62b4252776c498ddaaa8660bfd5c6e42a730f3c5e0aad46d9e418ac748",
+        "quote_length": 24
+      }
+    ],
+    "finding_status_counts": {
+      "corroborated": 2,
+      "disputed": 7
+    },
+    "disagreements": 7,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 9
+    },
+    "usage": {
+      "input_tokens": 25133,
+      "output_tokens": 15328,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 6575
+    },
+    "total_elapsed_ms": 177670,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "93a1cd11113c02be73ddc95f03139ac253e22ec9768c070473cfd2f159d49d91",
+    "prompt_hash": "3a1428a9212f125106eeae3da8aa9831506d36960451bcc04d9c957e794f3bb9",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels",
+      "single-repair-after-schema-failure",
+      "repair-prompt-hash-bound"
+    ],
+    "error": null,
+    "wallclock_ms": 188256.716
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [
+      "H05-P3"
+    ],
+    "detection_outcome": "missed",
+    "panel_finding_count": 9,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 7,
+    "panel_corroborated_count": 2,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "case_id": "H01",
+  "cohort_label": "defect",
+  "cohort_class": "actionable",
+  "cohort_source": "v2",
+  "input_hash": "b6f6b3e65f45a8ebde9818388c6f876ca4fb1b9ad02782f437b149e9d4d1d1f9",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "statistics.accuracy",
+    "label_derivation": "phenomenon_rule",
+    "derivation_rule": "phenomenon keyword rule statistics.accuracy",
+    "rationale": "The frozen phenomenon text names the defect class.",
+    "dataset_integrity": null
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [],
+        "all_refs": [
+          "experiment.reported_accuracy",
+          "experiment.test_rows",
+          "manuscript"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "confirmed",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "wallclock_ms": 0.425,
+    "integrity_valid": true,
+    "result_hash": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef",
+    "canonical_sha256_second": "91c0e41f694d7140520a00fb11e7c4dac34eb890607e9a41045974b3f78d67ef",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [],
+        "all_refs": [
+          "experiment.reported_accuracy",
+          "experiment.test_rows",
+          "manuscript"
+        ]
+      }
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "status_of_r0_open_tickets": {
+      "statistics.accuracy": "confirmed"
+    },
+    "wallclock_ms": 0.463,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.463,
+      "full_wallclock_ms": 0.274,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "statistics.accuracy: reported_accuracy := correct/total (no declared precision)",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "statistics.accuracy",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "statistics"
+      ],
+      "closed_ids": [
+        "statistics.accuracy"
+      ],
+      "findings": [
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "resolved",
+          "paragraph_refs": [],
+          "all_refs": [
+            "experiment.reported_accuracy",
+            "experiment.test_rows",
+            "manuscript"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.474
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.248
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 0.474,
+      "full_wallclock_ms": 0.248,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "statistics.accuracy"
+      ]
+    }
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [
+      "H01-P2"
+    ],
+    "detection_outcome": "detected"
+  }
+}

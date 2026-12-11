@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-10T12:00:02.769611+00:00",
+  "checks_passed": 12,
+  "checks": [
+    "all_nine_routes_restore_from_direct_hash",
+    "quality_overview_exposes_real_rule_coverage_and_submission_checklist",
+    "finding_triage_combines_severity_role_and_location",
+    "unified_evidence_chain_uses_real_api_and_preserves_origin_boundaries",
+    "home_recent_session_is_a_real_restorable_record",
+    "command_palette_executes_real_report_action",
+    "workspace_assistant_returns_real_actions_that_locate_evidence",
+    "workspace_scroll_position_survives_tab_roundtrip",
+    "quality_snapshot_marks_previous_review_stale_immediately",
+    "browser_back_forward_restores_new_analysis_routes",
+    "overview_screenshot_waits_for_visible_stable_content",
+    "indexeddb_draft_requires_explicit_restore_and_preserves_author_response"
+  ],
+  "browser_errors": [],
+  "provider_calls": 0
+}

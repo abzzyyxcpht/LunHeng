@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-11-07T09:37:41.293248+00:00",
+  "passed": true,
+  "provider_calls": 0,
+  "scope": "All tool suites executed against current DEMO-relative sources. Includes failed-evidence gating, atomic archive replacement and checksum refresh; no model calls.",
+  "cleanup_tool_tests": 4,
+  "release_tool_tests": 37,
+  "quickstart_tool_tests": 3,
+  "source_sha256": {
+    "quickstart.py": "4806e5dd17a091a7564f77d4964b7618b7ee808bfe5259e6f5b9bc5936b5c906",
+    "setup.ps1": "8b6f00e7cef27a5bdc6a1b987298cc1ad0a203dee2511e6373b2f08df67d8bc5",
+    "start.ps1": "efcb4efaea9e2e7fa2b66feaa6090529b2b2ae203237607c0d31ef5b22273c1c",
+    "tools/cleanup_release.ps1": "806acfae5c11473e8fa92ecd1c4f951fcfdff758b1a5975ce9ea0fcbcd3f5168",
+    "tools/release_helpers.py": "b6d1768e08b6d2f9b6579331f2e6cf2add6b5df7bceea93c03231559b21dd8a1",
+    "tools/build_demo_package.py": "c90e36e1aa9ecc62d5c6227c41c7141f0a406605c7fbabb37ada974a009c0705",
+    "tools/verify_demo_package.py": "40954efab55676e63a99bcadbb90eeb2b78f104a653c592c23298b0996c517e4",
+    "tools/validate_demo_materials.py": "be4bccb936dd13bf510163bab000f1bdfa3494311eb87f1140d902672bc318e8",
+    "tools/tests/test_cleanup_release.py": "a9a8d958ddf1ed4d0bd75a1d6a81d1d4fcd86a9267efef16860e4430d13302cd",
+    "tools/tests/test_release_package.py": "09dfbb68caee4b50cf06e4aaf742ad574ccf8514f9c7c62091f32f5f1ff5f6d6",
+    "tools/tests/test_quickstart.py": "4ed56cc7b4895bb1091b54b609e0692ec9878d87573d0cf43e04e2720e57cde7"
+  }
+}

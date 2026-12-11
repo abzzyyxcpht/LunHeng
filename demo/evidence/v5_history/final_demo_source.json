@@ -1,0 +1,10 @@
+{
+  "case": "H2-01",
+  "preselected": true,
+  "status": "completed",
+  "actual_model_calls": 1,
+  "source_attempt": "evidence/counterevidence_v2_attempts/live_20261019T120936_023743Z",
+  "source_dataset_sha256": "d142fc32d039d0994ffa03eddec605719badb197c729e2bb5b1b70d72455c35c",
+  "audit_sha256": "285ea5db77b5b8876807c3a13a93e3ac8ee8ec4284948754336699d623affec6",
+  "export_provider_calls": 0
+}

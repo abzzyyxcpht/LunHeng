@@ -1,0 +1,158 @@
+{
+  "case_id": "H07",
+  "cohort_label": "clean",
+  "cohort_class": "clean",
+  "cohort_source": "v2",
+  "input_hash": "7705ab18a9ae75b1b63a511b1e2e37a6e8c37f817cad395abf999d0eea2339c5",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": null,
+    "label_derivation": "none",
+    "derivation_rule": "not_actionable",
+    "rationale": "The frozen label marks this case as not actionable."
+  },
+  "r0": {
+    "version": 1,
+    "findings": [],
+    "summary": {
+      "confirmed": 0,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "当前规则未发现未闭合问题"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [],
+    "open_ids": [],
+    "wallclock_ms": 0.508,
+    "integrity_valid": true,
+    "result_hash": "07877acb45f707070ea374e8030387c2c0ea9698af96346189779c990d71c0c4"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "07877acb45f707070ea374e8030387c2c0ea9698af96346189779c990d71c0c4",
+    "canonical_sha256_second": "07877acb45f707070ea374e8030387c2c0ea9698af96346189779c990d71c0c4",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [],
+    "open_ids": [],
+    "status_of_r0_open_tickets": {},
+    "wallclock_ms": 0.72,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.72,
+      "full_wallclock_ms": 0.457,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      }
+    }
+  },
+  "fix": {
+    "applicable": false,
+    "rule": null,
+    "reason": null,
+    "material_changed": false,
+    "check_after_repair": null,
+    "check_clear": false,
+    "repaired_ticket": null,
+    "targeted": null,
+    "full": null,
+    "ablation": null
+  },
+  "panel": {
+    "status": "failed",
+    "findings": [],
+    "finding_status_counts": {},
+    "disagreements": 0,
+    "rejected": 0,
+    "role_failures": [
+      {
+        "role": "methodology",
+        "round": "blind",
+        "code": "request_failed"
+      },
+      {
+        "role": "statistics",
+        "round": "blind",
+        "code": "request_failed"
+      },
+      {
+        "role": "domain_scope",
+        "round": "blind",
+        "code": "request_failed"
+      },
+      {
+        "role": "reporting",
+        "round": "blind",
+        "code": "request_failed"
+      }
+    ],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 0,
+      "total": 4
+    },
+    "usage": {},
+    "total_elapsed_ms": 17,
+    "model": null,
+    "panel_hash": "715854383aecbc3f93427cec379565e5635586e8428ef80cae7383fdbb2c8c01",
+    "prompt_hash": "aa325dc9fbd6cb49b6e9340e01782a1d00c4a708b4c7db2f53d006394a10031f",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination"
+    ],
+    "error": null,
+    "wallclock_ms": 5040.554
+  },
+  "scoring": {
+    "actionable": false,
+    "detected": false,
+    "confirmed_ids": [],
+    "localised_primary": false,
+    "localised_paragraph_kind": false,
+    "localised_any_acceptable_set": false,
+    "expected_primary_paragraph_ids": [],
+    "false_alarm": false,
+    "panel_finding_count": 0,
+    "panel_detected": false,
+    "panel_localised": false,
+    "panel_localised_acceptable": false,
+    "panel_disputed_count": 0,
+    "panel_corroborated_count": 0,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 0,
+    "panel_rule_same_paragraph": false,
+    "panel_status": "failed",
+    "panel_error": null
+  }
+}

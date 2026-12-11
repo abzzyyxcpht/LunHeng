@@ -1,0 +1,151 @@
+{
+  "checked_at_utc": "2026-10-19T12:26:32.850104+00:00",
+  "deck": {
+    "slides": 12,
+    "pdf_pages": 12,
+    "template_files_checked": 22,
+    "template_files_changed": [],
+    "small_body_text": [],
+    "outside_shapes": [],
+    "clipped_pdf_text": [],
+    "placeholders": [],
+    "sha256": "833d3704a966cd492506e9b8656a878778c405760cab6146caab69fa23e2a7a5",
+    "pdf_sha256": "fefeec1d9bdbc429d289265c8720ad8796051629988875579bdaa7127b63ac5b",
+    "visual_review": "passed",
+    "evidence_inputs": {
+      "evidence\\revision_benchmark_validation.json": "6af28dbb267607227ddb13b53a98c6e4f9cee09235c964a0a10397d24a40fc03",
+      "evidence\\runtime_validation.json": "1f17ae09555e06a6ef71773528f123d09ce70b7980a9244cd1f3dea5c5fce2c4",
+      "evidence\\ui_validation.json": "5979fb32f9a69902cf6fa2df6fcdacfc380072d85dedf137e1b4a794ef23314c",
+      "evidence\\revision_ui_validation.json": "08d3abf3d4055c9c883bafae52f0a0b22d683809ec96e8fa49674543258bca9a",
+      "evidence\\counterevidence_ui_validation.json": "9f4e1bdc627e2652627d088b9e371966bc93188983d12404b071080d6be704b1",
+      "evidence\\counterevidence_v2_validation.json": "0cef2fcb9160cc1ad4e2cde8336b7675765de16cfbb15a2209eba85ef491b5d4",
+      "evidence\\counterevidence_validation.json": "e791f028c3902a7943ea2da2a0fe8f358ea3e23a18c4dab9ea3376111a984a7d",
+      "evidence\\counterevidence_public_v2_validation.json": "2f0745a8c7b452136ca60b88b3ea25c68c45077fdace7d4e9412b7b1fd7ffc4f",
+      "evidence\\counterevidence_public_validation.json": "fe250caac04d50e1d8ef2842e8de2e4d89c98e1e39ebec3ce56c0a72ad57ef8d",
+      "evidence\\replay_demo_validation.json": "048d6575af129cf088d048d62acabdfcf0e187d88375d4f846d552d42d0f4fbc"
+    },
+    "image_inputs": {
+      "overview": {
+        "path": "assets\\ui\\overview.png",
+        "sha256": "d7abc0e88bb5c997794fe6935883fbcf8b2a77a669c73f99b85017f8a63cf40c"
+      },
+      "revision": {
+        "path": "assets\\ui\\revision.png",
+        "sha256": "03c3ec7f228abe9ded6ac1ac40e56cd3df6d46339895cba71c3ecc5375d5939d"
+      },
+      "counterevidence": {
+        "path": "assets\\ui\\counterevidence.png",
+        "sha256": "616a78a4291c51dbfb1357194c9fa1b87ff2466c5e720eda524d8e772952f167"
+      },
+      "counterevidence_detail": {
+        "path": "assets\\ui\\counterevidence_detail.png",
+        "sha256": "da85b52937de30150c6f3fb91ded1e94a568fe6c865fe1b6bbd486c38256cb8a"
+      }
+    }
+  },
+  "project_plan": {
+    "pdf_pages": 10,
+    "dom_overflow": [],
+    "pages": [
+      {
+        "page": 1,
+        "characters": 626,
+        "clipped_text": []
+      },
+      {
+        "page": 2,
+        "characters": 685,
+        "clipped_text": []
+      },
+      {
+        "page": 3,
+        "characters": 727,
+        "clipped_text": []
+      },
+      {
+        "page": 4,
+        "characters": 495,
+        "clipped_text": []
+      },
+      {
+        "page": 5,
+        "characters": 499,
+        "clipped_text": []
+      },
+      {
+        "page": 6,
+        "characters": 474,
+        "clipped_text": []
+      },
+      {
+        "page": 7,
+        "characters": 777,
+        "clipped_text": []
+      },
+      {
+        "page": 8,
+        "characters": 851,
+        "clipped_text": []
+      },
+      {
+        "page": 9,
+        "characters": 937,
+        "clipped_text": []
+      },
+      {
+        "page": 10,
+        "characters": 882,
+        "clipped_text": []
+      }
+    ],
+    "sha256": "0a289f90e91917dc533e3a5806b45ccf8fc6f280b36d9670cccb3049add2e94c",
+    "visual_review": "passed"
+  },
+  "release_status": "ready",
+  "visual_checked_at_utc": "2026-10-19T12:27:43.501874+00:00",
+  "visual_review_details": {
+    "slide_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "document_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "method": "Final rendered page contact sheets plus full-size inspection of dense metric and delivery pages.",
+    "fixed": [
+      "Draft project-plan page 10 overflow removed.",
+      "Mixed engineering/model evaluation boundary wording corrected.",
+      "Table widow shortened."
+    ],
+    "final_video_seconds": 137.59836480000013
+  },
+  "independent_root_visual_review": {
+    "checked_at_utc": "2026-10-19T12:30:52.112669+00:00",
+    "slide_pages_reviewed": 12,
+    "document_pages_reviewed": 10,
+    "video_frames_reviewed_seconds": [
+      48,
+      128
+    ],
+    "observations": "Complete contact sheets reviewed; readable hierarchy and no observed overlap. Structured conditions and source quotations checked in full-size screenshots. Final video decoded and inspected."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "lunheng.e2e-freeze.v1",
+  "frozen_at_utc": "2026-10-20T13:10:45.076482+00:00",
+  "protocol_version": "lunheng.e2e-protocol.v1",
+  "arm": "deterministic",
+  "cohorts": [
+    "dev",
+    "v2",
+    "v3",
+    "v4"
+  ],
+  "dataset": {
+    "v2": {
+      "path": "prototype/data/v2_holdout_cases.json",
+      "sha256": "136e7a685dc5ac0afd6609d98e75c20394118ce998c15e6ca9055c99066f255b",
+      "bytes": 28682
+    },
+    "v3": {
+      "path": "prototype/data/v3_holdout_cases.json",
+      "sha256": "38a905d13a1d487b1e772e1f138bcf0401471a3ff1f5ec3f4594f73e00d9f2bd",
+      "bytes": 39951
+    },
+    "v4": {
+      "path": "prototype/data/v4_holdout_cases.json",
+      "sha256": "2bb5e49961248e476875ba243d9240273018b1c0b3b106294060b088a636ac46",
+      "bytes": 70593
+    },
+    "dev": {
+      "path": "prototype/data/panel_dev_cases.json",
+      "sha256": "e81c27c95c7f40198b5f3fb987eab883a5b80172cf2deb38acae92fe215a4000",
+      "bytes": 27658
+    }
+  },
+  "prompt_hashes": {
+    "semantic_review.SYSTEM_PROMPT": "73f5fec597183a4882efa0798ff53077d79cdfb9a250cb6cb43dd494935ff8d0",
+    "model_adapter.config": "abb324a359ccd77d299837b54ffb9e9e60a3671fb64c91a3b10fc7994e133d3d"
+  },
+  "source_sha256": {
+    "prototype/engine.py": "9b7843bd7f4f69db2a3791e7b1cf440619c2f7f81b09a58a968eb371532cd73e",
+    "prototype/semantic_review.py": "4c62636cf1703a6887a5d84e5dda736c0527b7c82282f9798b4a020034a85019",
+    "prototype/expert_panel.py": "ef8219386b473c515024e8e5fa63be2b3ca95b19d978dbe91cd74693f0356dca",
+    "prototype/model_adapter.py": "0ea7f8a340cae74763a8250b6517c1a97728f404079a5e80c33085bc69a6c1a5",
+    "prototype/key_store.py": "18b11dfc5b2122cb71db305280677c9395679e3793f960570ed6ee8b0bc6c1b1",
+    "prototype/computed_facts.py": "0a3bb72384071fe5491065f0dde0c711a952217de95037860c0447d2b43a2916",
+    "prototype/numeric_gate.py": "ca8421269b618a9d647627f3b0c13952645fc281874d4f518f9dc0091fb13aaf",
+    "prototype/scope_validation.py": "5474cf2ee582b8f3136b2886ba71d9a9f7159e1cde35d062c650aec671220254",
+    "prototype/json_values.py": "8ad062023700c0aad77097101ee777601f49d82f718de1ac6854d60762348695",
+    "tools/e2e_harness.py": "8510bc42eba6a5080b171ffa7b29febf62c8c9ef9703034e8b551e794df00451",
+    "tools/evaluate_end_to_end.py": "832a7ed38ba7392daa616ebedd72dd30423763487aaf3486ad0c331c5afbc8e9"
+  },
+  "rule": "Frozen cohorts are measured once. No prompt, threshold, repair rule or scoring choice may be changed in response to a frozen outcome."
+}

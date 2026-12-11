@@ -1,0 +1,42 @@
+{
+  "python": "3.13.9",
+  "application_python": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\.venv\\Scripts\\python.exe",
+  "application_packages": {
+    "openjiuwen": "0.1.19.post2",
+    "anthropic": "1.15.0",
+    "pypdf": "6.21.1",
+    "fastmcp": "3.4.9",
+    "mcp": "1.30.0"
+  },
+  "application_expected_versions": {
+    "openjiuwen": "0.1.19.post2",
+    "anthropic": "1.15.0",
+    "pypdf": "6.21.1",
+    "fastmcp": "3.4.9",
+    "mcp": "1.30.0"
+  },
+  "application_requirements_ok": true,
+  "application_issues": [],
+  "workswarm_python": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\_wsenv\\Scripts\\python.exe",
+  "workswarm": {
+    "available": true,
+    "workswarm_version": "0.2.7",
+    "openjiuwen_version": "0.1.19",
+    "python_version": "3.13.9",
+    "implementation": "openjiuwen.agent_teams.workflow.engine",
+    "integration": "isolated-native-runtime",
+    "service_deployed": false,
+    "model_calls": 0,
+    "network_access": "external-disabled; loopback-only for asyncio IPC",
+    "capabilities": [
+      "map_parallel",
+      "phase",
+      "human",
+      "journal",
+      "wal_resume"
+    ],
+    "boundary": "四项确定性规则工具与人工回应；未部署 WorkSwarm Web 服务，未运行模型角色辩论。"
+  },
+  "repair_hints": [],
+  "provider_calls": 0
+}

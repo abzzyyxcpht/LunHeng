@@ -1,0 +1,24 @@
+{
+  "rendered_at_utc": "2026-11-06T14:00:09.992095+00:00",
+  "renderer": "PowerPoint/Chrome outputs rendered with PyMuPDF; FFmpeg scene frames; Chrome guide preview",
+  "sources": {
+    "output/论衡LunHeng_不爱吃冻梨_DEMO答辩.pdf": {
+      "sha256": "8890d1286abc8521748ee5d2efc02f435c4282fab1f1fd186c47163b20f3dd23",
+      "pages": 16
+    },
+    "output/技术报告.pdf": {
+      "sha256": "19ad7bb203f5d80b479a37bc7ee0b6fff237ea6cde525b223baae4a4d9054dcc",
+      "pages": 12
+    }
+  },
+  "guide_sha256": "0c05a7ff2ca0f9a2e66d6120149db3f9caa32d4dcbd34ac124df9faeb124beef",
+  "video_sha256": "796ca30720b3ed73f82d088cde4e2b23265e63f2bfa25ccf1e28b8c76ac0d2ad",
+  "retained_previews": {
+    "evidence/release/previews/judge_guide_desktop.png": "355bb78aff066bc507d950839da0537b6753126faa4db12a1513b59a23abe2ea",
+    "evidence/release/previews/judge_guide_mobile.png": "7d51d236fc751f8cac2099b7589f67983a1047383db31fb39339dcdd937cae43",
+    "evidence/release/previews/report_overview.png": "5a3867695099cda1373f2e38f44d83a9763dbb8a6e123210c0fb18fd9e492350",
+    "evidence/release/previews/slides_overview.png": "256833d9648f2e9b64f997e3f85942369bf650ae7d9c990c7613724232f22c12",
+    "evidence/release/previews/video_overview.png": "548047c2a8e55049f3a49d386b88378e378c2bc962b01ba963d654531958909b"
+  },
+  "note": "Rendering only; independent human-style visual inspection is recorded separately."
+}

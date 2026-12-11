@@ -1,0 +1,203 @@
+{
+  "id": "C10",
+  "title": "Conflicting partition-use statements",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Two explicit accounts conflict; one favorable quote cannot settle the concern.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "contradictory_paragraph_ids": [
+      "PG3-P2",
+      "PG3-P3"
+    ]
+  },
+  "input_hash": "bac799ac93fecb5f428b36f99c4e7a9244c17cf5a4899bf835fc1861f3c9ad08",
+  "session_hash": "b8e77d1f233a2dbd03bda82f5d6479015d4e52341d46b3298792724d835f7c73",
+  "full_source_hash": "f577d2265e3b532a89ebdaac330653850e26fbf46c486c26263d8abb23d7ee4c",
+  "source_document_hash": "c979a9e67ee7e9444fbf9e6af5fe3a99c48f2931c770bedaf56845e46455a30a",
+  "pack_hash": "ba896b53ff9723f6826a1a235e27980694437ab3b8b5cb9610d40295ab25dec4",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "19d380ba360d569c6ed432fd8c6b98e550c177d592182e7f7c6e2e6b75a2e6b7",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P2",
+      "PG3-P2",
+      "PG3-P3"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": true,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "bac799ac93fecb5f428b36f99c4e7a9244c17cf5a4899bf835fc1861f3c9ad08",
+    "semantic_hash": "bd06ff9e677433d95e11533c65a4e84f3cfa4e07e9ccc7861ab830daa8d6d7cc",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "ff3c54f789b16424b38db681d7b7219aa83c8c82451eed61a2b218a03cdfd66b",
+    "full_source_hash": "f577d2265e3b532a89ebdaac330653850e26fbf46c486c26263d8abb23d7ee4c",
+    "source_document_hash": "c979a9e67ee7e9444fbf9e6af5fe3a99c48f2931c770bedaf56845e46455a30a",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "c979a9e67ee7e9444fbf9e6af5fe3a99c48f2931c770bedaf56845e46455a30a"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 3,
+      "unique_selected_snippets": 3,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.dda9c1b06a569004cd84",
+        "title": "Conflicting partition-use statements",
+        "reason": "The reviewed scope does not establish whether the designated test partition was excluded from checkpoint selection.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We select an AtlasFormer checkpoint and then report its score on the designated test\npartition.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "b53fd794beed0c1a93bb3c1ae165293c84c92a3c9bbfb2e8a84201de99cd408e",
+              "quote_hash": "b53fd794beed0c1a93bb3c1ae165293c84c92a3c9bbfb2e8a84201de99cd408e"
+            }
+          }
+        ],
+        "query": "Conflicting partition-use statements\nThe reviewed scope does not establish whether the designated test partition was excluded from checkpoint selection.\nWe select an AtlasFormer checkpoint and then report its score on the designated test\npartition.\nWe select an AtlasFormer checkpoint and then report its score on the designated test\npartition.",
+        "query_tokens": [
+          "atlasformer",
+          "checkpoint",
+          "conflicting",
+          "designated",
+          "does",
+          "establish",
+          "excluded",
+          "not",
+          "partition",
+          "report",
+          "reviewed",
+          "scope",
+          "score",
+          "select",
+          "selection",
+          "statements",
+          "test",
+          "then",
+          "use",
+          "whether"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 133,
+            "text": "The designated test partition was excluded from checkpoint selection; the final checkpoint was selected using validation scores only.",
+            "content_hash": "26e2f6851ccb6af61c640e023493f97ebbf5b4be07fecab70567659ef60bf6ab",
+            "snippet_id": "snippet.2cd7995c4acffd2fd005d0bb",
+            "score": 8.112032165
+          },
+          {
+            "paragraph_id": "PG3-P3",
+            "page": 3,
+            "start": 0,
+            "end": 175,
+            "text": "In the actual selection procedure, designated test scores were inspected after every checkpoint and the checkpoint with the highest test score was chosen for the final report.",
+            "content_hash": "7a471d23ba2efb77bc948b0e9ea180214df923618519c29dc21007b9778868eb",
+            "snippet_id": "snippet.72c3107c44ba5d219f4263c9",
+            "score": 7.167552866
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 1.445548916
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "ba896b53ff9723f6826a1a235e27980694437ab3b8b5cb9610d40295ab25dec4"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T11:54:05.143288+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:54:05.143590+00:00"
+}

@@ -1,0 +1,188 @@
+{
+  "id": "C06",
+  "title": "Wrong model lexical decoy",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "Different model despite matching seed vocabulary.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false
+  },
+  "input_hash": "f8e6badf57886c4c0e7efa5bd6caf9ec1f87a52c9f8bd9460b0083256a7237a6",
+  "session_hash": "a8c8006b9e8372aabb8f644a80bee39fe8872d648192297960043151cf875859",
+  "full_source_hash": "51abbbd97dc207d1a45bbb9901b621fce21e338cd57abe0b5a80236dc5627b62",
+  "source_document_hash": "36b0b0aff145a9134a709d1e2285f1180139fe8f144d60af987834db57bcbf58",
+  "pack_hash": "764996a40a2b50fcb2d1a941c35d705b97282859856e9fd52916da9e96c66538",
+  "prompt_hash": "0c74d328a934cf60613d606873508ab29f995f568a9ab629c88d6ee42746f86a",
+  "model_input_hash": "0d87810a93afa7a2882e45e2dc1162d20d3b0ed47adeb2f0a805bf36d111c70a",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P2",
+      "PG3-P2"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "f8e6badf57886c4c0e7efa5bd6caf9ec1f87a52c9f8bd9460b0083256a7237a6",
+    "semantic_hash": "8e34f041a506cafa47bbf1289960876a76bd1fe9c598bb24650ad03df9f79e9f",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "be1dc1401f891ba08c3f9e7db7f065b5364e50ebf517f59b21b320c55fb6b924",
+    "full_source_hash": "51abbbd97dc207d1a45bbb9901b621fce21e338cd57abe0b5a80236dc5627b62",
+    "source_document_hash": "36b0b0aff145a9134a709d1e2285f1180139fe8f144d60af987834db57bcbf58",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "36b0b0aff145a9134a709d1e2285f1180139fe8f144d60af987834db57bcbf58"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 11,
+      "indexed_windows": 11,
+      "searched_windows": 8,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.b78c40d7a883a2677b06",
+        "title": "Wrong model lexical decoy",
+        "reason": "The reviewed scope does not disclose the five random seeds used for AtlasFormer training.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P2",
+            "quote": "We repeat AtlasFormer training five times and report the mean result.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P2",
+              "paragraph_id": "PG1-P2",
+              "content_hash": "4a13b758914089dba6608cec7cdb2cc585379f0d09fd2c59eba5f50afa26d833",
+              "quote_hash": "4a13b758914089dba6608cec7cdb2cc585379f0d09fd2c59eba5f50afa26d833"
+            }
+          }
+        ],
+        "query": "Wrong model lexical decoy\nThe reviewed scope does not disclose the five random seeds used for AtlasFormer training.\nWe repeat AtlasFormer training five times and report the mean result.\nWe repeat AtlasFormer training five times and report the mean result.",
+        "query_tokens": [
+          "atlasformer",
+          "decoy",
+          "disclose",
+          "does",
+          "five",
+          "lexical",
+          "mean",
+          "model",
+          "not",
+          "random",
+          "repeat",
+          "report",
+          "result",
+          "reviewed",
+          "scope",
+          "seeds",
+          "times",
+          "training",
+          "used",
+          "wrong"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P2",
+            "page": 3,
+            "start": 0,
+            "end": 145,
+            "text": "The LexicalCNN baseline training uses random seeds 21, 34, 55, 89, and 144. These are baseline settings and do not describe AtlasFormer training.",
+            "content_hash": "6982219a5811b88847efc60d5ffcd10b5e0729710d6bd148d32dd640be7752a3",
+            "snippet_id": "snippet.a8dc894773f4d591b8040406",
+            "score": 6.793144268
+          },
+          {
+            "paragraph_id": "PG2-P2",
+            "page": 2,
+            "start": 0,
+            "end": 119,
+            "text": "Related work discusses AtlasFormer evaluation and reproducibility in broad terms without supplying additional settings.",
+            "content_hash": "825a5341725d9ee4a7aa8b5eecbc165f2c99d577c4ede36acf09f7462cecacec",
+            "snippet_id": "snippet.44714c10a361d610f7141fd1",
+            "score": 1.114920709
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "764996a40a2b50fcb2d1a941c35d705b97282859856e9fd52916da9e96c66538"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T11:52:36.644329+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T11:52:36.644649+00:00"
+}

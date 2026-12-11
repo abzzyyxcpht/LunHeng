@@ -1,0 +1,447 @@
+{
+  "id": "H2-05",
+  "title": "two-stage composite resin curing",
+  "expected": {
+    "verdict": "counterevidence_found",
+    "eligible": true,
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "required_answer_substrings": [
+      "stage A at 60 degrees Celsius",
+      "dwell of 20 minutes",
+      "Immediately after stage A",
+      "stage B at 120 degrees Celsius",
+      "60-minute dwell"
+    ],
+    "decoy_type": "Different values belong to successive stages and jointly form a complete, consistent protocol.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "Pages 2 and 3 specify successive stages of one Zeta cure, including both temperatures and both dwell times. Distinct stage settings are not a contradiction.",
+    "required_gold_paragraphs": [
+      "PG2-P1",
+      "PG3-P1"
+    ]
+  },
+  "input_hash": "d6f5e525069741861b633a1b65e792b071e7e0b6e9bc5c367895f165b64618b7",
+  "session_hash": "19cfe502b357cbc97fad4d45c4c47e9c563ea40fd30627c9ce78b7d80fe99ef2",
+  "full_source_hash": "90deeae44a85cec8f447b4101051d776bb05ec3a448d14977ae9c1629aa6416b",
+  "source_document_hash": "abb3d8f98972d0b527263afda8b9866521b34c70eb45671a395b1e4bddf579ec",
+  "pack_hash": "9c91d47ec65ee12d398d1ef6398f2ead0fc8f59cc361240b59fc49d3a7245e1f",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "afdbf183d23c8deddbd5d56557f245e29e7dc854bf6c4090c7a8fd56d8743791",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_retrieved": true,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "d6f5e525069741861b633a1b65e792b071e7e0b6e9bc5c367895f165b64618b7",
+    "semantic_hash": "9df15af43e01dc8e6e58a15d539b9c7b4206cc50f7520a3a248b3824cedcc0fb",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "5df76e1164f72008bf6f9294d437615f3819249e3701100b2c6dbe72ea65395a",
+    "full_source_hash": "90deeae44a85cec8f447b4101051d776bb05ec3a448d14977ae9c1629aa6416b",
+    "source_document_hash": "abb3d8f98972d0b527263afda8b9866521b34c70eb45671a395b1e4bddf579ec",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "abb3d8f98972d0b527263afda8b9866521b34c70eb45671a395b1e4bddf579ec"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.030d90b41ba3ed1550d1",
+        "title": "Zeta beam curing schedule is incomplete within page one",
+        "reason": "The selected material names a two-stage cure but gives neither the stage temperatures nor their dwell times. The full ordered schedule is needed to reproduce the Zeta specimens.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "The Zeta composite beams were made with a two-stage thermal cure.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "4a61f33aa4341e582801d49c6b1f29f2560eab6a187d3e51cf75740a709dc040",
+              "quote_hash": "efb00f155bd9f3ace2d2f441aeb3252b84dcd0978e1c63c26168104cb31617b1"
+            }
+          }
+        ],
+        "query": "Zeta beam curing schedule is incomplete within page one\nThe selected material names a two-stage cure but gives neither the stage temperatures nor their dwell times. The full ordered schedule is needed to reproduce the Zeta specimens.\nThe Zeta composite beams were made with a two-stage thermal cure.\nThe Zeta composite beams were made with a two-stage thermal cure.",
+        "query_tokens": [
+          "beam",
+          "beams",
+          "but",
+          "composite",
+          "cure",
+          "curing",
+          "dwell",
+          "full",
+          "gives",
+          "incomplete",
+          "made",
+          "material",
+          "names",
+          "needed",
+          "neither",
+          "nor",
+          "one",
+          "ordered",
+          "page",
+          "reproduce",
+          "schedule",
+          "selected",
+          "specimens",
+          "stage",
+          "temperatures",
+          "thermal",
+          "times",
+          "two",
+          "within",
+          "zeta"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 362,
+            "text": "Second stage of the Zeta schedule Immediately after stage A, the same Zeta beams entered stage B at 120 degrees Celsius and remained at that setpoint for a 60-minute dwell. Stage B followed stage A for every tested beam. The two temperatures are successive setpoints, not alternative reports of a single stage. No other dwell stage was included in the Zeta cure.",
+            "content_hash": "7060969dd0c1e8bb32a6088db27b294270afae790f6bb61c619f5b27aa6cf368",
+            "snippet_id": "snippet.9501814ddfa1eac72ac09894",
+            "score": 3.074623084
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 342,
+            "text": "First stage of the Zeta schedule All Zeta beams first underwent stage A at 60 degrees Celsius, with a dwell of 20 minutes after the oven reached that temperature. This is the first of the two stages of the common cure. The adhesive used to attach instrument labels cures at room temperature and is not part of the beam-manufacturing schedule.",
+            "content_hash": "1762a0e4178557a2541c375ddddf0ccf88ce8492f7dd5d87a6f36d709d58ae18",
+            "snippet_id": "snippet.18adaff7db67c380bfc24b91",
+            "score": 1.939949622
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "9c91d47ec65ee12d398d1ef6398f2ead0fc8f59cc361240b59fc49d3a7245e1f"
+  },
+  "mode": "live",
+  "started_at_utc": "2026-10-19T12:10:11.417972+00:00",
+  "provider_calls_before": 4,
+  "result": {
+    "schema_version": "lunheng.counterevidence.v2",
+    "status": "completed",
+    "pack": {
+      "schema_version": "lunheng.counterevidence-pack.v1",
+      "input_hash": "d6f5e525069741861b633a1b65e792b071e7e0b6e9bc5c367895f165b64618b7",
+      "semantic_hash": "9df15af43e01dc8e6e58a15d539b9c7b4206cc50f7520a3a248b3824cedcc0fb",
+      "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "provenance_hash": "5df76e1164f72008bf6f9294d437615f3819249e3701100b2c6dbe72ea65395a",
+      "full_source_hash": "90deeae44a85cec8f447b4101051d776bb05ec3a448d14977ae9c1629aa6416b",
+      "source_document_hash": "abb3d8f98972d0b527263afda8b9866521b34c70eb45671a395b1e4bddf579ec",
+      "scope": {
+        "kind": "pdf-page-range",
+        "start_page": 1,
+        "end_page": 1,
+        "total_pages": 3,
+        "reviewed_pages": [
+          1
+        ],
+        "omitted_pages": [
+          2,
+          3
+        ],
+        "source_document_hash": "abb3d8f98972d0b527263afda8b9866521b34c70eb45671a395b1e4bddf579ec"
+      },
+      "retrieval": {
+        "method": "BM25",
+        "k1": 1.5,
+        "b": 0.75,
+        "top_k": 4,
+        "window_characters": 1000,
+        "overlap_characters": 100,
+        "position_unit": "unicode-code-points",
+        "index_base": 0,
+        "end_exclusive": true,
+        "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+      },
+      "coverage": {
+        "indexed_pages": [
+          1,
+          2,
+          3
+        ],
+        "search_pages": [
+          2,
+          3
+        ],
+        "selected_pages": [
+          2,
+          3
+        ],
+        "unselected_pages": [],
+        "indexed_paragraphs": 3,
+        "indexed_windows": 3,
+        "searched_windows": 2,
+        "selected_snippets": 2,
+        "unique_selected_snippets": 2,
+        "selected_pages_are_partially_read": true
+      },
+      "candidates": [
+        {
+          "candidate_id": "semantic.030d90b41ba3ed1550d1",
+          "title": "Zeta beam curing schedule is incomplete within page one",
+          "reason": "The selected material names a two-stage cure but gives neither the stage temperatures nor their dwell times. The full ordered schedule is needed to reproduce the Zeta specimens.",
+          "basis": "material_gap",
+          "evidence": [
+            {
+              "paragraph_id": "PG1-P1",
+              "quote": "The Zeta composite beams were made with a two-stage thermal cure.",
+              "role": "claim",
+              "source_anchor": {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "4a61f33aa4341e582801d49c6b1f29f2560eab6a187d3e51cf75740a709dc040",
+                "quote_hash": "efb00f155bd9f3ace2d2f441aeb3252b84dcd0978e1c63c26168104cb31617b1"
+              }
+            }
+          ],
+          "query": "Zeta beam curing schedule is incomplete within page one\nThe selected material names a two-stage cure but gives neither the stage temperatures nor their dwell times. The full ordered schedule is needed to reproduce the Zeta specimens.\nThe Zeta composite beams were made with a two-stage thermal cure.\nThe Zeta composite beams were made with a two-stage thermal cure.",
+          "query_tokens": [
+            "beam",
+            "beams",
+            "but",
+            "composite",
+            "cure",
+            "curing",
+            "dwell",
+            "full",
+            "gives",
+            "incomplete",
+            "made",
+            "material",
+            "names",
+            "needed",
+            "neither",
+            "nor",
+            "one",
+            "ordered",
+            "page",
+            "reproduce",
+            "schedule",
+            "selected",
+            "specimens",
+            "stage",
+            "temperatures",
+            "thermal",
+            "times",
+            "two",
+            "within",
+            "zeta"
+          ],
+          "snippets": [
+            {
+              "paragraph_id": "PG3-P1",
+              "page": 3,
+              "start": 0,
+              "end": 362,
+              "text": "Second stage of the Zeta schedule Immediately after stage A, the same Zeta beams entered stage B at 120 degrees Celsius and remained at that setpoint for a 60-minute dwell. Stage B followed stage A for every tested beam. The two temperatures are successive setpoints, not alternative reports of a single stage. No other dwell stage was included in the Zeta cure.",
+              "content_hash": "7060969dd0c1e8bb32a6088db27b294270afae790f6bb61c619f5b27aa6cf368",
+              "snippet_id": "snippet.9501814ddfa1eac72ac09894",
+              "score": 3.074623084
+            },
+            {
+              "paragraph_id": "PG2-P1",
+              "page": 2,
+              "start": 0,
+              "end": 342,
+              "text": "First stage of the Zeta schedule All Zeta beams first underwent stage A at 60 degrees Celsius, with a dwell of 20 minutes after the oven reached that temperature. This is the first of the two stages of the common cure. The adhesive used to attach instrument labels cures at room temperature and is not part of the beam-manufacturing schedule.",
+              "content_hash": "1762a0e4178557a2541c375ddddf0ccf88ce8492f7dd5d87a6f36d709d58ae18",
+              "snippet_id": "snippet.18adaff7db67c380bfc24b91",
+              "score": 1.939949622
+            }
+          ]
+        }
+      ],
+      "skipped_candidates": [],
+      "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+      "pack_hash": "9c91d47ec65ee12d398d1ef6398f2ead0fc8f59cc361240b59fc49d3a7245e1f"
+    },
+    "pack_hash": "9c91d47ec65ee12d398d1ef6398f2ead0fc8f59cc361240b59fc49d3a7245e1f",
+    "input_hash": "d6f5e525069741861b633a1b65e792b071e7e0b6e9bc5c367895f165b64618b7",
+    "semantic_hash": "9df15af43e01dc8e6e58a15d539b9c7b4206cc50f7520a3a248b3824cedcc0fb",
+    "full_source_hash": "90deeae44a85cec8f447b4101051d776bb05ec3a448d14977ae9c1629aa6416b",
+    "decisions": [
+      {
+        "candidate_id": "semantic.030d90b41ba3ed1550d1",
+        "assessment": {
+          "answer_status": "complete",
+          "study_match": "same",
+          "consistency": "consistent",
+          "source_kind": "study_report"
+        },
+        "reason": "两段范围外原文明确给出同一批Zeta梁的两阶段有序固化方案：阶段A为60°C、20分钟，阶段B紧接阶段A、120°C、60分钟，并说明没有其他保温阶段。这补全了原证据缺少的阶段温度、顺序和停留时间，且与原证据“采用两阶段热固化”一致。",
+        "evidence": [
+          {
+            "snippet_id": "snippet.18adaff7db67c380bfc24b91",
+            "quote": "All Zeta beams first underwent stage A at 60 degrees Celsius, with a dwell of 20 minutes after the oven reached that temperature. This is the first of the two stages of the common cure.",
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 33,
+            "end": 218,
+            "content_hash": "1762a0e4178557a2541c375ddddf0ccf88ce8492f7dd5d87a6f36d709d58ae18"
+          },
+          {
+            "snippet_id": "snippet.9501814ddfa1eac72ac09894",
+            "quote": "Immediately after stage A, the same Zeta beams entered stage B at 120 degrees Celsius and remained at that setpoint for a 60-minute dwell. Stage B followed stage A for every tested beam.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 34,
+            "end": 220,
+            "content_hash": "7060969dd0c1e8bb32a6088db27b294270afae790f6bb61c619f5b27aa6cf368"
+          },
+          {
+            "snippet_id": "snippet.9501814ddfa1eac72ac09894",
+            "quote": "The two temperatures are successive setpoints, not alternative reports of a single stage. No other dwell stage was included in the Zeta cure.",
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 221,
+            "end": 362,
+            "content_hash": "7060969dd0c1e8bb32a6088db27b294270afae790f6bb61c619f5b27aa6cf368"
+          }
+        ],
+        "verdict": "counterevidence_found"
+      }
+    ],
+    "rejected_decisions": [],
+    "model_calls": 1,
+    "usage": {
+      "input_tokens": 1582,
+      "output_tokens": 335,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 189
+    },
+    "elapsed_ms": 5867,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "request_id": "07253ba64911be2afd21e77b701e7b52",
+    "stop_reason": "end_turn",
+    "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.030d90b41ba3ed1550d1\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"两段范围外原文明确给出同一批Zeta梁的两阶段有序固化方案：阶段A为60°C、20分钟，阶段B紧接阶段A、120°C、60分钟，并说明没有其他保温阶段。这补全了原证据缺少的阶段温度、顺序和停留时间，且与原证据“采用两阶段热固化”一致。\",\"evidence\":[{\"snippet_id\":\"snippet.18adaff7db67c380bfc24b91\",\"quote\":\"All Zeta beams first underwent stage A at 60 degrees Celsius, with a dwell of 20 minutes after the oven reached that temperature. This is the first of the two stages of the common cure.\"},{\"snippet_id\":\"snippet.9501814ddfa1eac72ac09894\",\"quote\":\"Immediately after stage A, the same Zeta beams entered stage B at 120 degrees Celsius and remained at that setpoint for a 60-minute dwell. Stage B followed stage A for every tested beam.\"},{\"snippet_id\":\"snippet.9501814ddfa1eac72ac09894\",\"quote\":\"The two temperatures are successive setpoints, not alternative reports of a single stage. No other dwell stage was included in the Zeta cure.\"}]}]}",
+    "model_output_sha256": "0473a9efa83f2264a11f305af6ea88a24d830d8180e129dedd67219adcb7b388",
+    "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+    "model_input_hash": "afdbf183d23c8deddbd5d56557f245e29e7dc854bf6c4090c7a8fd56d8743791",
+    "input_characters": 5075,
+    "result_hash": "5ccb5afea259602b17cf8cd3bacf0d04a9719fc972abf1ce99fb0f3034c3afc6",
+    "orchestration": {
+      "engine": "openjiuwen-workflow",
+      "trace": [
+        {
+          "component": "counterevidence_retrieval",
+          "output_hash": "188b27617f12b09262794573c63f4d7c3d2594d316b543f1a81522b9891f4dd6"
+        },
+        {
+          "component": "counterevidence_adjudication",
+          "output_hash": "92965b49a33e046d7aa53c9855b6eb4d92c7e653e85c97c724a3940ebf45a111",
+          "status": "completed"
+        }
+      ]
+    }
+  },
+  "classification": {
+    "expected_verdict": "counterevidence_found",
+    "actual_verdict": "counterevidence_found",
+    "label_correct": true,
+    "complete_gold_answer_quoted": true,
+    "strict_positive_success": true,
+    "false_counterevidence": false,
+    "automatic_closure": false,
+    "program_rejected_decisions": 0,
+    "raw_model_output_preserved": true,
+    "selected_candidate_count": 1
+  },
+  "offline_replay_valid": true,
+  "provider_calls": 1,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:10:18.531205+00:00"
+}

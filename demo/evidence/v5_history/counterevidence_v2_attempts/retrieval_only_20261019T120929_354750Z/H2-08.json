@@ -1,0 +1,201 @@
+{
+  "id": "H2-08",
+  "title": "pollinator-camera temporal splitting",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "A fully specified rule for another model cannot answer a same-method query.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The only temporal exclusion interval belongs to RidgeNet. The text explicitly separates RidgeNet and MeadowNet and does not transfer the rule."
+  },
+  "input_hash": "ba4b09afc45955db4ee6ef5069dc8731fe981290f45330be1e445920ae2b9fc2",
+  "session_hash": "90f41d8cda5f2500dbfbfd6177eedee919fd169613c936cd2dfacb9f66ffb846",
+  "full_source_hash": "007c3a669f23d18089084f5c4c3b8562cde37e1eab721f066ed2afcd8bbcad43",
+  "source_document_hash": "a66d586b1e9ec4ad6dbe98009e0ca1156d8784810d7d9fe4ff72fd3bc5acaf30",
+  "pack_hash": "e0110d2a7fb917db86f11e12f99f4b6205922248720f65ed837d725c8f4de24d",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "7c53a61f3229245bc0c70175888f37f7341d233a7109d9fb6d88781d62242b5a",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "ba4b09afc45955db4ee6ef5069dc8731fe981290f45330be1e445920ae2b9fc2",
+    "semantic_hash": "8f1a68e04eaf8875a0339dc2c1ae4b8de4f431f5439786a057f1f59aef0015e9",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "95e1b54272f7e8b166800332e67528d8c6e6917010795f12fb58666ad5d505d2",
+    "full_source_hash": "007c3a669f23d18089084f5c4c3b8562cde37e1eab721f066ed2afcd8bbcad43",
+    "source_document_hash": "a66d586b1e9ec4ad6dbe98009e0ca1156d8784810d7d9fe4ff72fd3bc5acaf30",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "a66d586b1e9ec4ad6dbe98009e0ca1156d8784810d7d9fe4ff72fd3bc5acaf30"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.e44f809c2c08aa3dbfc0",
+        "title": "MeadowNet temporal exclusion rule is absent from the selected scope",
+        "reason": "The reviewed page does not describe the temporal exclusion interval between MeadowNet training and test images. Nearby images can share the same insect visit, so that interval is needed to interpret separation.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "MeadowNet is evaluated on images from the Clover pollinator-camera study.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "0213012d6b3b0ee8325ab20627806f7282b1581c698223c297db024e2f72299d",
+              "quote_hash": "0f24713b53a3fb8ddad2b3a3fe93b3375fc894f977023d05acefc0dedc257bde"
+            }
+          }
+        ],
+        "query": "MeadowNet temporal exclusion rule is absent from the selected scope\nThe reviewed page does not describe the temporal exclusion interval between MeadowNet training and test images. Nearby images can share the same insect visit, so that interval is needed to interpret separation.\nMeadowNet is evaluated on images from the Clover pollinator-camera study.\nMeadowNet is evaluated on images from the Clover pollinator-camera study.",
+        "query_tokens": [
+          "absent",
+          "between",
+          "camera",
+          "can",
+          "clover",
+          "describe",
+          "does",
+          "evaluated",
+          "exclusion",
+          "images",
+          "insect",
+          "interpret",
+          "interval",
+          "meadownet",
+          "nearby",
+          "needed",
+          "not",
+          "page",
+          "pollinator",
+          "reviewed",
+          "rule",
+          "same",
+          "scope",
+          "selected",
+          "separation",
+          "share",
+          "so",
+          "study",
+          "temporal",
+          "test",
+          "training",
+          "visit"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 366,
+            "text": "MeadowNet acquisition notes The Clover cameras saved one image every two seconds when motion was detected. MeadowNet input images were resized to 256 pixels along their longer edge. These acquisition and resizing settings do not define an exclusion interval between MeadowNet training and test visits. No MeadowNet temporal partition rule is recorded in\nthese notes.",
+            "content_hash": "6636e7c87abb3a287fda0876fbf0d566f74a747bec46eb2a4346f324be42a90b",
+            "snippet_id": "snippet.940f5cbf04d035521b14d2e9",
+            "score": 6.016299279
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 369,
+            "text": "RidgeNet baseline partition For RidgeNet in the Clover study, images within 48 hours of a test visit are excluded from training. RidgeNet is the baseline and is not an alias for MeadowNet. Its partition was created by a separate script. The 48-hour rule described here is specific to RidgeNet; the paper does not state that MeadowNet reused this rule or this partition.",
+            "content_hash": "178a70ecb42b9e9ea7c9291243767d52bfa45ac7fdb27237aa59838287f4e690",
+            "snippet_id": "snippet.0f3355b9ecc001ba83facdfa",
+            "score": 4.694537727
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "e0110d2a7fb917db86f11e12f99f4b6205922248720f65ed837d725c8f4de24d"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T12:09:29.440494+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:29.440824+00:00"
+}

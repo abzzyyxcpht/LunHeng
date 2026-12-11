@@ -1,0 +1,1722 @@
+{
+  "selector": ".sidebar .nav[data-tab=\"review\"]",
+  "device_scale_factor": 1,
+  "frames": [
+    {
+      "file": "frame-0000.png",
+      "received_at": 0.0181,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.572544,
+        "monotonicTimestamp": 615046.048226
+      },
+      "changed_from_baseline": 0.0
+    },
+    {
+      "file": "frame-0001.png",
+      "received_at": 0.06,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.62149,
+        "monotonicTimestamp": 615046.097172
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0002.png",
+      "received_at": 0.0673,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.638156,
+        "monotonicTimestamp": 615046.113838
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0003.png",
+      "received_at": 0.0845,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.654822,
+        "monotonicTimestamp": 615046.130504
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0004.png",
+      "received_at": 0.1011,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.671488,
+        "monotonicTimestamp": 615046.14717
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0005.png",
+      "received_at": 0.1192,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.688154,
+        "monotonicTimestamp": 615046.163836
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0006.png",
+      "received_at": 0.1344,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.70482,
+        "monotonicTimestamp": 615046.180502
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0007.png",
+      "received_at": 0.1522,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.721486,
+        "monotonicTimestamp": 615046.197168
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0008.png",
+      "received_at": 0.167,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.738152,
+        "monotonicTimestamp": 615046.213834
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0009.png",
+      "received_at": 0.1831,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.754818,
+        "monotonicTimestamp": 615046.2305
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0010.png",
+      "received_at": 0.2034,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.771484,
+        "monotonicTimestamp": 615046.247166
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0011.png",
+      "received_at": 0.2192,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.78815,
+        "monotonicTimestamp": 615046.263832
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0012.png",
+      "received_at": 0.2359,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.804816,
+        "monotonicTimestamp": 615046.280498
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0013.png",
+      "received_at": 0.2507,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.821482,
+        "monotonicTimestamp": 615046.297164
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0014.png",
+      "received_at": 0.2696,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.838148,
+        "monotonicTimestamp": 615046.31383
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0015.png",
+      "received_at": 0.2842,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.854814,
+        "monotonicTimestamp": 615046.330496
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0016.png",
+      "received_at": 0.3021,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.87148,
+        "monotonicTimestamp": 615046.347162
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0017.png",
+      "received_at": 0.3165,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.888146,
+        "monotonicTimestamp": 615046.363828
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0018.png",
+      "received_at": 0.3326,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.904812,
+        "monotonicTimestamp": 615046.380494
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0019.png",
+      "received_at": 0.3507,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.921478,
+        "monotonicTimestamp": 615046.39716
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0020.png",
+      "received_at": 0.3697,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.938144,
+        "monotonicTimestamp": 615046.413826
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0021.png",
+      "received_at": 0.3839,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.95481,
+        "monotonicTimestamp": 615046.430492
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0022.png",
+      "received_at": 0.3998,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.971476,
+        "monotonicTimestamp": 615046.447158
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0023.png",
+      "received_at": 0.4159,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888527.988142,
+        "monotonicTimestamp": 615046.463824
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0024.png",
+      "received_at": 0.4331,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.004808,
+        "monotonicTimestamp": 615046.48049
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0025.png",
+      "received_at": 0.4504,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.021474,
+        "monotonicTimestamp": 615046.497156
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0026.png",
+      "received_at": 0.4666,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.03814,
+        "monotonicTimestamp": 615046.513822
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0027.png",
+      "received_at": 0.4851,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.054806,
+        "monotonicTimestamp": 615046.530488
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0028.png",
+      "received_at": 0.5028,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.071472,
+        "monotonicTimestamp": 615046.547154
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0029.png",
+      "received_at": 0.5169,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.088138,
+        "monotonicTimestamp": 615046.56382
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0030.png",
+      "received_at": 0.5324,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.104804,
+        "monotonicTimestamp": 615046.580486
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0031.png",
+      "received_at": 0.5492,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.12147,
+        "monotonicTimestamp": 615046.597152
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0032.png",
+      "received_at": 0.5672,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.138136,
+        "monotonicTimestamp": 615046.613818
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0033.png",
+      "received_at": 0.5854,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.154802,
+        "monotonicTimestamp": 615046.630484
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0034.png",
+      "received_at": 0.6009,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.171468,
+        "monotonicTimestamp": 615046.64715
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0035.png",
+      "received_at": 0.6167,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.188134,
+        "monotonicTimestamp": 615046.663816
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0036.png",
+      "received_at": 0.6383,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.2048,
+        "monotonicTimestamp": 615046.680482
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0037.png",
+      "received_at": 0.6526,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.221466,
+        "monotonicTimestamp": 615046.697148
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0038.png",
+      "received_at": 0.6687,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.238132,
+        "monotonicTimestamp": 615046.713814
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0039.png",
+      "received_at": 0.6846,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.254798,
+        "monotonicTimestamp": 615046.73048
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0040.png",
+      "received_at": 0.7007,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.271464,
+        "monotonicTimestamp": 615046.747146
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0041.png",
+      "received_at": 0.7185,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.28813,
+        "monotonicTimestamp": 615046.763812
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0042.png",
+      "received_at": 0.7345,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.304796,
+        "monotonicTimestamp": 615046.780478
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0043.png",
+      "received_at": 0.7513,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.321462,
+        "monotonicTimestamp": 615046.797144
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0044.png",
+      "received_at": 0.7676,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.338128,
+        "monotonicTimestamp": 615046.81381
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0045.png",
+      "received_at": 0.7863,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.354794,
+        "monotonicTimestamp": 615046.830476
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0046.png",
+      "received_at": 0.8032,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.37146,
+        "monotonicTimestamp": 615046.847142
+      },
+      "changed_from_baseline": 0.001613
+    },
+    {
+      "file": "frame-0047.png",
+      "received_at": 0.8225,
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1440,
+        "deviceHeight": 900,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1796888528.388126,
+        "monotonicTimestamp": 615046.863808
+      },
+      "changed_from_baseline": 0.0
+    }
+  ],
+  "significant_frames": [],
+  "final_nonlocal_changed_ratio": 0.0,
+  "diagnostics": {
+    "mutations": [
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 1618.5
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.6000000238419
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 1668.7000000476837
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 1,
+        "removed": 0,
+        "at": 1705.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "evidence-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "counter-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "changes-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "history-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "about-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "graph-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "attributes",
+        "target": "overview-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1707.5
+      },
+      {
+        "type": "childList",
+        "target": "cmd-eyebrow",
+        "added": 1,
+        "removed": 1,
+        "at": 1707.5
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 1,
+        "removed": 0,
+        "at": 1922.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "evidence-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "counter-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "changes-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "history-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "about-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "graph-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "attributes",
+        "target": "overview-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "childList",
+        "target": "cmd-eyebrow",
+        "added": 1,
+        "removed": 1,
+        "at": 1923.8999999761581
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 0,
+        "removed": 1,
+        "at": 2036.1000000238419
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 1,
+        "removed": 0,
+        "at": 2156.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "evidence-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "counter-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "changes-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "history-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "about-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "graph-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "attributes",
+        "target": "overview-tab",
+        "added": 0,
+        "removed": 0,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "childList",
+        "target": "cmd-eyebrow",
+        "added": 1,
+        "removed": 1,
+        "at": 2157.899999976158
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 0,
+        "removed": 1,
+        "at": 2253.3000000715256
+      },
+      {
+        "type": "childList",
+        "target": "nav active",
+        "added": 0,
+        "removed": 1,
+        "at": 2486.399999976158
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 2856
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 2856
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 2856
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 2856
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 2856
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 2856.100000023842
+      },
+      {
+        "type": "attributes",
+        "target": "import-document",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import-csv",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "attach-original-pdf",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "scope-start",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "scope-end",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "reported-accuracy",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "source-sites",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "input-json",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "import",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.2000000476837
+      },
+      {
+        "type": "attributes",
+        "target": "finding-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "response",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "revision-files",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "model-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "claim-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "panel-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "counter-full-file",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "counter-consent",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-response",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "workflow-use-current",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "dossier-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "import-audit",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "session-search",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "graph-only-anchored",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "assistant-prompt",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      },
+      {
+        "type": "attributes",
+        "target": "palette-input",
+        "added": 0,
+        "removed": 0,
+        "at": 2901.3000000715256
+      }
+    ],
+    "animations": [
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 1735.2000000476837
+      },
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 1952.8000000715256
+      },
+      {
+        "name": "ink-ripple",
+        "target": "ink-ripple",
+        "pseudo": "",
+        "at": 2185.600000023842
+      }
+    ],
+    "transitions": [
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 1718.8999999761581
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 1718.8999999761581
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 1935.6000000238419
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 1935.7000000476837
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2169.8000000715256
+      },
+      {
+        "property": "transform",
+        "target": "nav active",
+        "pseudo": "",
+        "at": 2169.8000000715256
+      }
+    ]
+  },
+  "browser_errors": []
+}

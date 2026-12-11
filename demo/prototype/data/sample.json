@@ -1,0 +1,33 @@
+{
+  "project": "论衡 LunHeng · 不爱吃冻梨",
+  "case_id": "synthetic-classification-001",
+  "synthetic": true,
+  "manuscript": {
+    "title": "合成小样本二分类实验：投稿前证据审计演示",
+    "claim_scope": "global",
+    "paragraphs": [
+      {"id": "P1", "text": "本演示使用人为构造的二分类预测记录，展示投稿前证据审计流程；不存在真实训练或医疗应用结论。"},
+      {"id": "P2", "text": "我们将 8 条记录作为训练集，另取 8 条记录作为独立测试集，两个集合互不重叠。"},
+      {"id": "P3", "text": "表 1 显示测试准确率达到 95%，表明方法表现稳定。"},
+      {"id": "P4", "text": "基于本站点样本，我们认为该方法对所有来源的数据均普遍适用，并引用 R1 作为背景。"}
+    ]
+  },
+  "experiment": {
+    "train_ids": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008"],
+    "test_rows": [
+      {"id": "S007", "y_true": 0, "y_pred": 0},
+      {"id": "S008", "y_true": 1, "y_pred": 1},
+      {"id": "S009", "y_true": 0, "y_pred": 1},
+      {"id": "S010", "y_true": 1, "y_pred": 1},
+      {"id": "S011", "y_true": 0, "y_pred": 0},
+      {"id": "S012", "y_true": 1, "y_pred": 0},
+      {"id": "S013", "y_true": 0, "y_pred": 0},
+      {"id": "S014", "y_true": 1, "y_pred": 1}
+    ],
+    "reported_accuracy": 0.95,
+    "sites": ["synthetic-site-A"]
+  },
+  "references": [
+    {"id": "R1", "title": "The use of multiple measurements in taxonomic problems", "authors": "R. A. Fisher", "year": 1936, "doi": "10.1111/j.1469-1809.1936.tb02137.x", "paragraph_id": "P4", "access": "metadata-only", "provenance": "作者提供的元数据；本次程序未联网核验全文或支持关系"}
+  ]
+}

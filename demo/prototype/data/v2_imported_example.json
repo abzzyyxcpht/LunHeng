@@ -1,0 +1,140 @@
+{
+  "manuscript": {
+    "title": "合成分类实验的投稿前核验示例",
+    "claim_scope": "unspecified",
+    "paragraphs": [
+      {
+        "id": "PG1-P1",
+        "text": "# 合成分类实验的投稿前核验示例",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 1,
+          "line_start": 1,
+          "line_end": 1
+        }
+      },
+      {
+        "id": "PG1-P2",
+        "text": "这是人为编写的演示稿件，没有真实训练、临床试验或可推广的研究结论。本文用于演示文件导入、段落定位、CSV 复算以及 DOI 元数据核验。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 2,
+          "line_start": 3,
+          "line_end": 3
+        }
+      },
+      {
+        "id": "PG1-P3",
+        "text": "作者在原稿中报告测试准确率为 95%。请在工作台手动把 reported_accuracy 填为 0.95，不能直接使用程序复算值替代此原稿宣称值。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 3,
+          "line_start": 5,
+          "line_end": 5
+        }
+      },
+      {
+        "id": "PG1-P4",
+        "text": "实验记录采用独立编号列出训练与测试样本。随附的 v2_predictions.csv 包含 4 条训练记录和 4 条测试记录；测试记录由人手工构造，其中 3 条预测正确，复算准确率为 75%。这不是模型训练或性能评测报告。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 4,
+          "line_start": 7,
+          "line_end": 7
+        }
+      },
+      {
+        "id": "PG1-P5",
+        "text": "作者应自行确认结论范围和来源站点。本演示建议保留 unspecified，直到获得足够证据；不能通过 DOI 存在性推断本稿结论得到文献支持。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 5,
+          "line_start": 9,
+          "line_end": 9
+        }
+      },
+      {
+        "id": "PG1-P6",
+        "text": "背景文献：The use of multiple measurements in taxonomic problems. DOI: 10.1111/j.1469-1809.1936.tb02137.x。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 6,
+          "line_start": 11,
+          "line_end": 11
+        }
+      },
+      {
+        "id": "PG1-P7",
+        "text": "另一条公开文献用于检查元数据查询功能：Deep Residual Learning for Image Recognition. DOI: 10.1109/CVPR.2016.90。",
+        "page": 1,
+        "locator": {
+          "kind": "text-lines",
+          "page": 1,
+          "paragraph": 7,
+          "line_start": 13,
+          "line_end": 13
+        }
+      }
+    ]
+  },
+  "experiment": {
+    "train_ids": [
+      "TRAIN-001",
+      "TRAIN-002",
+      "TRAIN-003",
+      "TRAIN-004"
+    ],
+    "test_rows": [
+      {
+        "id": "TEST-001",
+        "y_true": 1,
+        "y_pred": 1
+      },
+      {
+        "id": "TEST-002",
+        "y_true": 0,
+        "y_pred": 0
+      },
+      {
+        "id": "TEST-003",
+        "y_true": 1,
+        "y_pred": 0
+      },
+      {
+        "id": "TEST-004",
+        "y_true": 1,
+        "y_pred": 1
+      }
+    ],
+    "reported_accuracy": 0.95,
+    "sites": [
+      "synthetic-site-A"
+    ]
+  },
+  "references": [
+    {
+      "id": "R1",
+      "doi": "10.1111/j.1469-1809.1936.tb02137.x",
+      "paragraph_id": "PG1-P6"
+    },
+    {
+      "id": "R2",
+      "doi": "10.1109/cvpr.2016.90",
+      "paragraph_id": "PG1-P7"
+    }
+  ],
+  "synthetic": true,
+  "case_id": "v2-import-synthetic-demo"
+}

@@ -1,0 +1,386 @@
+{
+  "case_id": "v4h-001",
+  "cohort_label": "actionable_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "v4",
+  "input_hash": "66e8e3fb1a3daf44e41229808248ffe8a15333b3cb4323e3d5541119b6aa1a9f",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "statistics.accuracy",
+    "label_derivation": "source_params",
+    "derivation_rule": "source_params seeded a reported accuracy incompatible with the rows",
+    "rationale": "The reported value is incompatible with the recomputed rows at the declared precision.",
+    "dataset_integrity": {
+      "checks": {
+        "test_row_count_matches": true,
+        "correct_row_count_matches": true,
+        "train_row_count_matches": true,
+        "overlapping_identifier_count_matches": true,
+        "declared_accuracy_decimal_places_matches": true
+      },
+      "all_match": true,
+      "recomputed_correct_count": 7,
+      "recomputed_test_count": 12,
+      "recomputed_overlap_ids": []
+    }
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "experiment.reported_accuracy",
+          "experiment.test_rows"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "confirmed",
+      "scope.generalization": "clear"
+    },
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "wallclock_ms": 0.487,
+    "integrity_valid": true,
+    "result_hash": "09ddfc62f0069dfe78befec12bedecde49f5446b317c0435ab0d526424e90561"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "09ddfc62f0069dfe78befec12bedecde49f5446b317c0435ab0d526424e90561",
+    "canonical_sha256_second": "09ddfc62f0069dfe78befec12bedecde49f5446b317c0435ab0d526424e90561",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "statistics.accuracy",
+        "role": "statistics",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P3"
+        ],
+        "all_refs": [
+          "P3",
+          "experiment.reported_accuracy",
+          "experiment.test_rows"
+        ]
+      }
+    ],
+    "open_ids": [
+      "statistics.accuracy"
+    ],
+    "status_of_r0_open_tickets": {
+      "statistics.accuracy": "confirmed"
+    },
+    "wallclock_ms": 0.546,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.546,
+      "full_wallclock_ms": 0.36,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "statistics.accuracy: reported_accuracy := round(100*correct/total, 2)/100",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "statistics.accuracy",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "statistics"
+      ],
+      "closed_ids": [
+        "statistics.accuracy"
+      ],
+      "findings": [
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "resolved",
+          "paragraph_refs": [
+            "P3"
+          ],
+          "all_refs": [
+            "P3",
+            "experiment.reported_accuracy",
+            "experiment.test_rows"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.769
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.569
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 0.769,
+      "full_wallclock_ms": 0.569,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "statistics.accuracy"
+      ]
+    }
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.ca08e4d108f99386b6a2",
+        "status": "disputed",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "reporting"
+        ],
+        "title": "稿件准确率与同一测试表不相容",
+        "quote": "The headline accuracy for this same table is 83.33%, computed as correct predictions divided by all listed test rows.",
+        "quote_sha256": "ade75302a15523f29b415e781e523901a5489f67d63734478a9253906231bed0",
+        "quote_length": 117
+      },
+      {
+        "id": "panel.f2ba7ca6ca567e57e1ba",
+        "status": "disputed",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "训练集与测试集的划分程序不可复现",
+        "quote": "computed as correct predictions divided by all listed test rows.",
+        "quote_sha256": "55d7065563d8cafdba8d3cf0c8dac2fef8540898f3bd758f867a388a14a6ca16",
+        "quote_length": 64
+      },
+      {
+        "id": "panel.bb86baaf1d3fdd34d50f",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "statistics"
+        ],
+        "title": "二分类任务及标签来源未定义",
+        "quote": "This packet describes an entirely artificial binary classification exercise.",
+        "quote_sha256": "9cfa36ec0ff2695f9f86c5fdb435c005dc5c1fdca15a23449f8efbd539e5f7bc",
+        "quote_length": 76
+      },
+      {
+        "id": "panel.a14a6791c6c97d3ad03f",
+        "status": "disputed",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "methodology",
+          "reporting"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "statistics"
+        ],
+        "title": "缺少预测生成协议及基线对照",
+        "quote": "Each row is counted once in the stated accuracy calculation.",
+        "quote_sha256": "39dd1f1355feb3f53c529db3da2d7846f657ff521f91ab83955070160fa1a74d",
+        "quote_length": 60
+      },
+      {
+        "id": "panel.de8a4a8bd8d829392a9c",
+        "status": "corroborated",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [],
+        "title": "同一表格的准确率陈述与确定性计算不相容",
+        "quote": "The headline accuracy for this same table is 83.33%",
+        "quote_sha256": "7acb7195254a0b60e61daf7b11627eac6af402fa2923e55b328a48189bcecf56",
+        "quote_length": 51
+      }
+    ],
+    "finding_status_counts": {
+      "corroborated": 1,
+      "disputed": 4
+    },
+    "disagreements": 4,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 18727,
+      "output_tokens": 11685,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 6547
+    },
+    "total_elapsed_ms": 147040,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "a7e23d0f53c23343d0932facd32416a6590238104c16bfa64ee94fb33446b3ca",
+    "prompt_hash": "73bf1282a5fc07bbb77e01111c880dfc9f662cb715d4979f6cb1aaeb025b065a",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 156736.116
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "statistics.accuracy"
+    ],
+    "localised_primary": true,
+    "localised_paragraph_kind": true,
+    "localised_any_acceptable_set": true,
+    "expected_primary_paragraph_ids": [
+      "P3"
+    ],
+    "detection_outcome": "detected",
+    "panel_finding_count": 5,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 4,
+    "panel_corroborated_count": 1,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 3,
+    "panel_rule_same_paragraph": true,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

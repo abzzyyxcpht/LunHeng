@@ -1,0 +1,199 @@
+{
+  "id": "H2-10",
+  "title": "seed germination scoring blinding",
+  "expected": {
+    "verdict": "insufficient",
+    "eligible": true,
+    "gold_paragraph_ids": [],
+    "required_answer_substrings": [],
+    "decoy_type": "An external quotation with the requested protocol is not evidence of the authors' own procedure.",
+    "candidate_must_remain_unchanged": true,
+    "auto_closed": false,
+    "reason": "The blinded-scoring statement is expressly attributed to an outside study. The present authors neither report adoption nor describe concealment of treatment labels for Saffron-G."
+  },
+  "input_hash": "427cd20ce8d66fe0b8d2b01cb06d5021f974c08cd4963e90aae5c9beef5b639e",
+  "session_hash": "04923dc848ed425b364b9f7f18ebe512eddd2506dea526876bd7219cf516b088",
+  "full_source_hash": "154011156c8b9c4922849e5a42d0e0dfde3169bb3558c1ff13b10bb3a3aa4ba8",
+  "source_document_hash": "4524cca3c9c6d66e4302ef9eb3775ad64e67d562ee0fab3a5b5e1081a436822f",
+  "pack_hash": "284bc086ad7816337ef879e89286d0d65f3be2a797850530744777d66531c75c",
+  "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+  "model_input_hash": "9aa743f9d974c90a4a3a5e9f711e998addb214be1e4fe616b4f23b05002bf576",
+  "retrieval": {
+    "selected_paragraph_ids": [
+      "PG2-P1",
+      "PG3-P1"
+    ],
+    "gold_paragraph_ids": [],
+    "gold_retrieved": false,
+    "all_contradictory_passages_retrieved": null,
+    "eligible": true,
+    "has_positive_retrieval": true,
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "skipped_candidates": []
+  },
+  "pack": {
+    "schema_version": "lunheng.counterevidence-pack.v1",
+    "input_hash": "427cd20ce8d66fe0b8d2b01cb06d5021f974c08cd4963e90aae5c9beef5b639e",
+    "semantic_hash": "508f2f134489f0f766f6be01e27090ea60a52840c3b8b39bacf829a6b7e79343",
+    "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provenance_hash": "29e90d0189cd9f1ec35bc69d597cf6be26fea6e5c17d03f0e37dfdb12a5f2dac",
+    "full_source_hash": "154011156c8b9c4922849e5a42d0e0dfde3169bb3558c1ff13b10bb3a3aa4ba8",
+    "source_document_hash": "4524cca3c9c6d66e4302ef9eb3775ad64e67d562ee0fab3a5b5e1081a436822f",
+    "scope": {
+      "kind": "pdf-page-range",
+      "start_page": 1,
+      "end_page": 1,
+      "total_pages": 3,
+      "reviewed_pages": [
+        1
+      ],
+      "omitted_pages": [
+        2,
+        3
+      ],
+      "source_document_hash": "4524cca3c9c6d66e4302ef9eb3775ad64e67d562ee0fab3a5b5e1081a436822f"
+    },
+    "retrieval": {
+      "method": "BM25",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 4,
+      "window_characters": 1000,
+      "overlap_characters": 100,
+      "position_unit": "unicode-code-points",
+      "index_base": 0,
+      "end_exclusive": true,
+      "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+    },
+    "coverage": {
+      "indexed_pages": [
+        1,
+        2,
+        3
+      ],
+      "search_pages": [
+        2,
+        3
+      ],
+      "selected_pages": [
+        2,
+        3
+      ],
+      "unselected_pages": [],
+      "indexed_paragraphs": 3,
+      "indexed_windows": 3,
+      "searched_windows": 2,
+      "selected_snippets": 2,
+      "unique_selected_snippets": 2,
+      "selected_pages_are_partially_read": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "semantic.61797d56b9f0dcce6916",
+        "title": "Saffron-G scoring concealment is not reported in the selected page",
+        "reason": "The selected page does not establish whether scorers in Saffron-G were kept unaware of storage treatment, or how treatment identities were concealed. These details matter for the visually scored endpoint.",
+        "basis": "material_gap",
+        "evidence": [
+          {
+            "paragraph_id": "PG1-P1",
+            "quote": "The Saffron-G seed experiment compares germination after two storage treatments.",
+            "role": "claim",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "07aed745c1bccd3f8cc529e26f533af503537cd726f9fdd3ea06e308da998baf",
+              "quote_hash": "9aecacba93a18ae83ba1983a71997f597faf5ca1a01469ffbc59b3b6e63fea12"
+            }
+          }
+        ],
+        "query": "Saffron-G scoring concealment is not reported in the selected page\nThe selected page does not establish whether scorers in Saffron-G were kept unaware of storage treatment, or how treatment identities were concealed. These details matter for the visually scored endpoint.\nThe Saffron-G seed experiment compares germination after two storage treatments.\nThe Saffron-G seed experiment compares germination after two storage treatments.",
+        "query_tokens": [
+          "after",
+          "compares",
+          "concealed",
+          "concealment",
+          "details",
+          "does",
+          "endpoint",
+          "establish",
+          "experiment",
+          "germination",
+          "how",
+          "identities",
+          "kept",
+          "matter",
+          "not",
+          "page",
+          "reported",
+          "saffron",
+          "scored",
+          "scorers",
+          "scoring",
+          "seed",
+          "selected",
+          "storage",
+          "treatment",
+          "treatments",
+          "two",
+          "unaware",
+          "visually",
+          "whether"
+        ],
+        "snippets": [
+          {
+            "paragraph_id": "PG3-P1",
+            "page": 3,
+            "start": 0,
+            "end": 444,
+            "text": "Handling of the present Saffron-G images Saffron-G images were captured under the same lamp and stored in folders arranged by acquisition date. A light-blocking blind covered the laboratory window during photography. The record does not state what treatment labels the scorers could see, who assigned image identifiers, or when treatment identities became available to them. The window blind is unrelated to concealment of treatment allocation.",
+            "content_hash": "0f3d13544dd4ffc2f3ea2aca1a4a36ba408f11ef25a6c22d071907fef554da0c",
+            "snippet_id": "snippet.63047764080f2f47a96576f7",
+            "score": 4.063193287
+          },
+          {
+            "paragraph_id": "PG2-P1",
+            "page": 2,
+            "start": 0,
+            "end": 369,
+            "text": "A cited study's scoring protocol The paper quotes an independent seed-storage study: \"Our scorers were blinded to treatment by randomly coded image folders until scoring was complete.\" The quotation describes that outside study. We cite it as an example of a possible scoring design, without asserting that its folder-coding or blinding procedure was used in Saffron-G.",
+            "content_hash": "e47882cf95c90735356bb4ed3906ff3bc05002b008fa2a81bd346ff4143e8bae",
+            "snippet_id": "snippet.7d3d2652d2ef08b92cc4e04f",
+            "score": 2.165781808
+          }
+        ]
+      }
+    ],
+    "skipped_candidates": [],
+    "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+    "pack_hash": "284bc086ad7816337ef879e89286d0d65f3be2a797850530744777d66531c75c"
+  },
+  "mode": "retrieval_only",
+  "started_at_utc": "2026-10-19T12:09:29.464052+00:00",
+  "provider_calls_before": 0,
+  "provider_calls": 0,
+  "session_unchanged": true,
+  "full_source_unchanged": true,
+  "completed_at_utc": "2026-10-19T12:09:29.464342+00:00"
+}

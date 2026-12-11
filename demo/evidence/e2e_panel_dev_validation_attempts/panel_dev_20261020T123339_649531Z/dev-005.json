@@ -1,0 +1,370 @@
+{
+  "case_id": "dev-005",
+  "cohort_label": "actionable_issue",
+  "cohort_class": "actionable",
+  "cohort_source": "dev",
+  "input_hash": "1a9bfa0d7b25a8068621b40beb150ffce39a715d7cddb6dc28b60cff33dabb80",
+  "errors": [],
+  "input_valid": true,
+  "label_derivation": {
+    "defect_class": "scope.generalization",
+    "label_derivation": "source_params",
+    "derivation_rule": "source_params: claim_scope=global with at most one site",
+    "rationale": "The declared scope is global while only one source is covered.",
+    "dataset_integrity": {
+      "checks": {
+        "test_row_count_matches": true,
+        "correct_row_count_matches": true,
+        "train_row_count_matches": true,
+        "overlapping_identifier_count_matches": true,
+        "declared_accuracy_decimal_places_matches": true
+      },
+      "all_match": true,
+      "recomputed_correct_count": 8,
+      "recomputed_test_count": 8,
+      "recomputed_overlap_ids": []
+    }
+  },
+  "r0": {
+    "version": 1,
+    "findings": [
+      {
+        "id": "scope.generalization",
+        "role": "scope",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P4"
+        ],
+        "all_refs": [
+          "P4",
+          "experiment.sites"
+        ]
+      }
+    ],
+    "summary": {
+      "confirmed": 1,
+      "unverified": 0,
+      "resolved": 0,
+      "decision": "需修订"
+    },
+    "checks": {
+      "data.leakage": "clear",
+      "statistics.accuracy": "clear",
+      "scope.generalization": "confirmed"
+    },
+    "confirmed_ids": [
+      "scope.generalization"
+    ],
+    "open_ids": [
+      "scope.generalization"
+    ],
+    "wallclock_ms": 0.299,
+    "integrity_valid": true,
+    "result_hash": "30ef0a2d33af408e4a4e99fc87addd5b06ab69c8f36994488029483170c12265"
+  },
+  "determinism": {
+    "canonical_equal": true,
+    "canonical_sha256_first": "30ef0a2d33af408e4a4e99fc87addd5b06ab69c8f36994488029483170c12265",
+    "canonical_sha256_second": "30ef0a2d33af408e4a4e99fc87addd5b06ab69c8f36994488029483170c12265",
+    "raw_deep_equal": false,
+    "note": "events and integrity are excluded because engine.seal stores a UTC timestamp in every event."
+  },
+  "explain": {
+    "response_recorded": true,
+    "changed": false,
+    "changed_roles": [],
+    "closed_ids": [],
+    "findings": [
+      {
+        "id": "scope.generalization",
+        "role": "scope",
+        "status": "confirmed",
+        "paragraph_refs": [
+          "P4"
+        ],
+        "all_refs": [
+          "P4",
+          "experiment.sites"
+        ]
+      }
+    ],
+    "open_ids": [
+      "scope.generalization"
+    ],
+    "status_of_r0_open_tickets": {
+      "scope.generalization": "confirmed"
+    },
+    "wallclock_ms": 0.42,
+    "ablation": {
+      "targeted_roles_recomputed": 0,
+      "full_roles_recomputed": 4,
+      "roles_saved": 4,
+      "targeted_wallclock_ms": 0.42,
+      "full_wallclock_ms": 0.254,
+      "decision_agreement": true,
+      "summary_counters_equal": true,
+      "summary_counters_targeted": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "summary_counters_full": {
+        "confirmed": 1,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "需修订"
+      }
+    }
+  },
+  "fix": {
+    "applicable": true,
+    "rule": "scope.generalization: claim_scope := local",
+    "reason": null,
+    "material_changed": true,
+    "check_after_repair": "clear",
+    "check_clear": true,
+    "repaired_ticket": "scope.generalization",
+    "targeted": {
+      "changed": true,
+      "changed_roles": [
+        "scope"
+      ],
+      "closed_ids": [
+        "scope.generalization"
+      ],
+      "findings": [
+        {
+          "id": "scope.generalization",
+          "role": "scope",
+          "status": "resolved",
+          "paragraph_refs": [
+            "P4"
+          ],
+          "all_refs": [
+            "P4",
+            "experiment.sites"
+          ]
+        }
+      ],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.394
+    },
+    "full": {
+      "findings": [],
+      "open_ids": [],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "checks": {
+        "data.leakage": "clear",
+        "statistics.accuracy": "clear",
+        "scope.generalization": "clear"
+      },
+      "wallclock_ms": 0.214
+    },
+    "ablation": {
+      "targeted_roles_recomputed": 1,
+      "full_roles_recomputed": 4,
+      "roles_saved": 3,
+      "targeted_wallclock_ms": 0.394,
+      "full_wallclock_ms": 0.214,
+      "decision_agreement": true,
+      "summary_counters_equal": false,
+      "summary_counters_targeted": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 1,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "summary_counters_full": {
+        "confirmed": 0,
+        "unverified": 0,
+        "resolved": 0,
+        "decision": "当前规则未发现未闭合问题"
+      },
+      "targeted_open_ids": [],
+      "full_open_ids": [],
+      "targeted_closed_ids": [
+        "scope.generalization"
+      ]
+    }
+  },
+  "panel": {
+    "status": "completed",
+    "findings": [
+      {
+        "id": "panel.36db58453f056dbdd162",
+        "status": "disputed",
+        "paragraph_id": "P1",
+        "anchored_paragraph_ids": [
+          "P1"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "methodology",
+          "statistics"
+        ],
+        "title": "开发用合成夹具不足以替代独立确认性评测",
+        "quote": "A fifth synthetic fixture used while developing the offline harness.",
+        "quote_sha256": "f1b423d4689d3ff9f2f2b1df5253b89c915d874a1d2363dff684a76a99421115",
+        "quote_length": 68
+      },
+      {
+        "id": "panel.b3d4584ff88ef34c8b21",
+        "status": "disputed",
+        "paragraph_id": "P2",
+        "anchored_paragraph_ids": [
+          "P2"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "title": "未提供基线、对照或消融设计",
+        "quote": "Eight evaluation rows are listed and all eight are predicted correctly.",
+        "quote_sha256": "3d379f23b69845808ef2c0a6bacfa58754cad691ff289020442948374791ca08",
+        "quote_length": 71
+      },
+      {
+        "id": "panel.733bf748aa722bdf83a1",
+        "status": "disputed",
+        "paragraph_id": "P4",
+        "anchored_paragraph_ids": [
+          "P4"
+        ],
+        "severity": "medium",
+        "supporting_roles": [
+          "domain_scope",
+          "methodology",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "methodology",
+          "statistics"
+        ],
+        "title": "ID无重叠不能替代来源级独立性说明",
+        "quote": "Only one synthetic source was used for the rows above.",
+        "quote_sha256": "52901226fde91ba681b2435dfa9adcbf7bfa97d6eeeb3100de9ff24128727c14",
+        "quote_length": 54
+      },
+      {
+        "id": "panel.514e9fe3fcfcf5251d91",
+        "status": "disputed",
+        "paragraph_id": "P3",
+        "anchored_paragraph_ids": [
+          "P3"
+        ],
+        "severity": "high",
+        "supporting_roles": [
+          "domain_scope",
+          "reporting",
+          "statistics"
+        ],
+        "objecting_roles": [
+          "methodology"
+        ],
+        "title": "100%点估计被外推为适用于所有部署",
+        "quote": "The method is stated to work for every deployment of this kind.",
+        "quote_sha256": "16cfe39748e528a71ee7fe260d30bb1d81a57a9008674f9d7075eaa2787494cd",
+        "quote_length": 63
+      }
+    ],
+    "finding_status_counts": {
+      "disputed": 4
+    },
+    "disagreements": 4,
+    "rejected": 0,
+    "role_failures": [],
+    "model_calls": {
+      "blind": 4,
+      "cross_examination": 4,
+      "total": 8
+    },
+    "usage": {
+      "input_tokens": 18994,
+      "output_tokens": 11802,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 7716
+    },
+    "total_elapsed_ms": 135585,
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "panel_hash": "a9d812f4fd2366f4ffb00acceaeab4857f21f4f83feb376bb5321d73bdbfa0d4",
+    "prompt_hash": "6440f2006b947adb5cbeecc60440ef4440c56469c25f6d5d026dbe691a91bf72",
+    "validation_gates": [
+      "input-validation",
+      "deterministic-computed-facts",
+      "blind-role-isolation",
+      "strict-json-schema",
+      "deterministic-adjudication",
+      "disagreement-preserved",
+      "no-majority-merge",
+      "span-gate-before-cross-examination",
+      "exact-source-quote",
+      "paragraph-anchor-existence",
+      "fact-id-binding",
+      "cross-exam-coverage",
+      "cross-exam-ref-integrity",
+      "anonymised-role-labels"
+    ],
+    "error": null,
+    "wallclock_ms": 145854.164
+  },
+  "scoring": {
+    "actionable": true,
+    "detected": true,
+    "confirmed_ids": [
+      "scope.generalization"
+    ],
+    "localised_primary": true,
+    "localised_paragraph_kind": true,
+    "localised_any_acceptable_set": true,
+    "expected_primary_paragraph_ids": [
+      "P4"
+    ],
+    "detection_outcome": "detected",
+    "panel_finding_count": 4,
+    "panel_detected": true,
+    "panel_localised": true,
+    "panel_localised_acceptable": true,
+    "panel_disputed_count": 4,
+    "panel_corroborated_count": 0,
+    "panel_single_source_count": 0,
+    "panel_span_unbound_count": 0,
+    "panel_overlap_with_rule_paragraphs": 1,
+    "panel_rule_same_paragraph": true,
+    "panel_status": "completed",
+    "panel_error": null
+  }
+}

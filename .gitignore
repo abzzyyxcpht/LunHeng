@@ -1,0 +1,51 @@
+# ---- 本机运行环境（不入库）----
+demo/.venv/
+demo/.workswarm-venv/
+_wsenv/
+demo/.local/
+.mimosa/
+
+# ---- Python 缓存与构建产物 ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# ---- 提交包与大体积交付产物（由 tools/build_demo_package.py 重新生成）----
+demo/*.zip
+/首次交付/
+v5/*.zip
+demo/build/
+demo/logs/
+
+# 用户交接源码归档：demo/prototype 与 demo/tools 中已有同一份源码，此处仅为历史备份。
+demo/evidence/user_handoff_source.zip
+
+# 初赛打包目录：内含 v5/{prototype,tools} 的重复副本与初赛演示材料。
+# 源码在 v5/prototype、v5/tools 中，材料在 v5/submission_source 中，打包可复现，故不入库。
+v5/output/
+
+# ---- 凭据（永远不入库）----
+*.key
+.env
+config/model.local.json
+
+# ---- 录屏与渲染中间帧（正式视频在 demo/output/，由 tools/record_demo.py 生成）----
+_render_demo/
+*.webm
+
+# ---- 本机编辑器与助手配置（含本机绝对路径，不入库）----
+.claude/
+
+# ---- 根目录成品（提交包内单独分发，避免大二进制入库）----
+/论衡-Windows-x64-免安装/
+/论衡-Windows-x64-免安装.zip
+/论衡安装程序.exe
+/论衡演示视频.mp4
+/论衡答辩PPT.pptx
+/论衡答辩PPT.pdf
+
+# portability alias
+/LunHeng-Portable/

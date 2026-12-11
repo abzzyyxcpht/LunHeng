@@ -1,0 +1,2288 @@
+{
+  "format": "lunheng.audit.v5",
+  "reviews": [
+    {
+      "schema_version": "1.0",
+      "version": 1,
+      "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+      "input_snapshot": {
+        "manuscript": {
+          "title": "Nocturne observations in a coastal reed bed",
+          "claim_scope": "unspecified",
+          "paragraphs": [
+            {
+              "id": "PG1-P1",
+              "text": "Nocturne observations in a coastal reed bed Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same dawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event counts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment.",
+              "page": 1,
+              "locator": {
+                "kind": "pdf-extracted-text",
+                "page": 1,
+                "paragraph": 1,
+                "line_start": 1,
+                "line_end": 5,
+                "normalization_method": "pdf-text-canonical-v1",
+                "raw_sha256": "7b7c376fc583f6e52f85033fa8dd304985b12471f0d4333641449fecd8e1f7cf",
+                "normalized_sha256": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d"
+              }
+            }
+          ]
+        },
+        "experiment": {},
+        "references": [],
+        "review_scope": {
+          "kind": "pdf-page-range",
+          "start_page": 1,
+          "end_page": 1,
+          "total_pages": 3,
+          "reviewed_pages": [
+            1
+          ],
+          "omitted_pages": [
+            2,
+            3
+          ],
+          "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+        }
+      },
+      "mode": "offline-rules",
+      "roles": [
+        {
+          "id": "data",
+          "name": "数据完整性审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "data.leakage",
+              "role": "data",
+              "status": "unverified",
+              "severity": "high",
+              "title": "拆分证据不足，尚不能验证独立性",
+              "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.train_ids",
+                  "label": "训练集清单"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "重叠样本 id",
+                  "value": []
+                },
+                {
+                  "label": "训练条数",
+                  "value": 0
+                },
+                {
+                  "label": "测试条数",
+                  "value": 0
+                }
+              ],
+              "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+            }
+          ],
+          "checks": {
+            "data.leakage": "unverified"
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "统计复核员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "unverified",
+              "severity": "high",
+              "title": "缺少逐行预测或报告值，无法复算",
+              "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.reported_accuracy",
+                  "label": "表 1 报告准确率"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "报告准确率",
+                  "value": null
+                },
+                {
+                  "label": "复算准确率",
+                  "value": null
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+            }
+          ],
+          "checks": {
+            "statistics.accuracy": "unverified"
+          }
+        },
+        {
+          "id": "scope",
+          "name": "主张边界审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "scope.generalization",
+              "role": "scope",
+              "status": "unverified",
+              "severity": "medium",
+              "title": "外推边界需要人工与外部证据核验",
+              "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.sites",
+                  "label": "样本来源站点"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "主张范围",
+                  "value": "unspecified"
+                },
+                {
+                  "label": "来源站点",
+                  "value": []
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+            }
+          ],
+          "checks": {
+            "scope.generalization": "unverified"
+          }
+        },
+        {
+          "id": "references",
+          "name": "引文证据审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {}
+        }
+      ],
+      "findings": [
+        {
+          "id": "data.leakage",
+          "role": "data",
+          "status": "unverified",
+          "severity": "high",
+          "title": "拆分证据不足，尚不能验证独立性",
+          "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.train_ids",
+              "label": "训练集清单"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "重叠样本 id",
+              "value": []
+            },
+            {
+              "label": "训练条数",
+              "value": 0
+            },
+            {
+              "label": "测试条数",
+              "value": 0
+            }
+          ],
+          "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+        },
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "unverified",
+          "severity": "high",
+          "title": "缺少逐行预测或报告值，无法复算",
+          "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.reported_accuracy",
+              "label": "表 1 报告准确率"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "报告准确率",
+              "value": null
+            },
+            {
+              "label": "复算准确率",
+              "value": null
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+        },
+        {
+          "id": "scope.generalization",
+          "role": "scope",
+          "status": "unverified",
+          "severity": "medium",
+          "title": "外推边界需要人工与外部证据核验",
+          "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.sites",
+              "label": "样本来源站点"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "主张范围",
+              "value": "unspecified"
+            },
+            {
+              "label": "来源站点",
+              "value": []
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+        }
+      ],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 3,
+        "resolved": 0,
+        "decision": "待补证"
+      },
+      "metrics": {
+        "computed_accuracy": null,
+        "reported_accuracy": null,
+        "test_n": 0,
+        "overlap_ids": []
+      },
+      "limitations": [
+        "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+        "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+        "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "action": "initial-review",
+          "version": 1,
+          "mode": "offline-rules",
+          "timestamp": "2026-10-19T12:06:44.856293+00:00",
+          "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+          "result_hash": "52a26ecf6e8f5b973cfb3e02d55fd804c496b4bce364ba8a12ffe97723c98dfb",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "203ecd1c5d2d65368bead8da3e2f86c4a86794f7f292f308df2a45e894cdde88"
+        }
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "result_hash": "52a26ecf6e8f5b973cfb3e02d55fd804c496b4bce364ba8a12ffe97723c98dfb",
+        "chain_head": "203ecd1c5d2d65368bead8da3e2f86c4a86794f7f292f308df2a45e894cdde88",
+        "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "version": 1,
+      "input_hash": "630fed4308a1bc007cb517e32238e051dc88407aef55c4d2745d51725cbe1e39",
+      "input_snapshot": {
+        "manuscript": {
+          "title": "Nocturne observations in a coastal reed bed",
+          "claim_scope": "unspecified",
+          "paragraphs": [
+            {
+              "id": "PG1-P1",
+              "text": "Nocturne observations in a coastal reed bed Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same dawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event counts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment. Revision note: the main-text and appendix pointers have been added for author verification."
+            }
+          ]
+        },
+        "experiment": {},
+        "references": []
+      },
+      "mode": "offline-rules",
+      "roles": [
+        {
+          "id": "data",
+          "name": "数据完整性审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "data.leakage",
+              "role": "data",
+              "status": "unverified",
+              "severity": "high",
+              "title": "拆分证据不足，尚不能验证独立性",
+              "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.train_ids",
+                  "label": "训练集清单"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "重叠样本 id",
+                  "value": []
+                },
+                {
+                  "label": "训练条数",
+                  "value": 0
+                },
+                {
+                  "label": "测试条数",
+                  "value": 0
+                }
+              ],
+              "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+            }
+          ],
+          "checks": {
+            "data.leakage": "unverified"
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "统计复核员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "unverified",
+              "severity": "high",
+              "title": "缺少逐行预测或报告值，无法复算",
+              "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.reported_accuracy",
+                  "label": "表 1 报告准确率"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "报告准确率",
+                  "value": null
+                },
+                {
+                  "label": "复算准确率",
+                  "value": null
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+            }
+          ],
+          "checks": {
+            "statistics.accuracy": "unverified"
+          }
+        },
+        {
+          "id": "scope",
+          "name": "主张边界审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [
+            {
+              "id": "scope.generalization",
+              "role": "scope",
+              "status": "unverified",
+              "severity": "medium",
+              "title": "外推边界需要人工与外部证据核验",
+              "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.sites",
+                  "label": "样本来源站点"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "主张范围",
+                  "value": "unspecified"
+                },
+                {
+                  "label": "来源站点",
+                  "value": []
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+            }
+          ],
+          "checks": {
+            "scope.generalization": "unverified"
+          }
+        },
+        {
+          "id": "references",
+          "name": "引文证据审查员",
+          "method": "deterministic-evidence-check",
+          "findings": [],
+          "checks": {}
+        }
+      ],
+      "findings": [
+        {
+          "id": "data.leakage",
+          "role": "data",
+          "status": "unverified",
+          "severity": "high",
+          "title": "拆分证据不足，尚不能验证独立性",
+          "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.train_ids",
+              "label": "训练集清单"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "重叠样本 id",
+              "value": []
+            },
+            {
+              "label": "训练条数",
+              "value": 0
+            },
+            {
+              "label": "测试条数",
+              "value": 0
+            }
+          ],
+          "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+        },
+        {
+          "id": "statistics.accuracy",
+          "role": "statistics",
+          "status": "unverified",
+          "severity": "high",
+          "title": "缺少逐行预测或报告值，无法复算",
+          "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.reported_accuracy",
+              "label": "表 1 报告准确率"
+            },
+            {
+              "kind": "table",
+              "ref": "experiment.test_rows",
+              "label": "测试逐行记录"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "报告准确率",
+              "value": null
+            },
+            {
+              "label": "复算准确率",
+              "value": null
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+        },
+        {
+          "id": "scope.generalization",
+          "role": "scope",
+          "status": "unverified",
+          "severity": "medium",
+          "title": "外推边界需要人工与外部证据核验",
+          "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+          "anchors": [
+            {
+              "kind": "manuscript",
+              "ref": "manuscript",
+              "label": "稿件结构化声明"
+            },
+            {
+              "kind": "data",
+              "ref": "experiment.sites",
+              "label": "样本来源站点"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "主张范围",
+              "value": "unspecified"
+            },
+            {
+              "label": "来源站点",
+              "value": []
+            },
+            {
+              "label": "测试样本量",
+              "value": 0
+            }
+          ],
+          "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+        }
+      ],
+      "summary": {
+        "confirmed": 0,
+        "unverified": 3,
+        "resolved": 0,
+        "decision": "待补证"
+      },
+      "metrics": {
+        "computed_accuracy": null,
+        "reported_accuracy": null,
+        "test_n": 0,
+        "overlap_ids": []
+      },
+      "limitations": [
+        "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+        "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+        "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "action": "initial-review",
+          "version": 1,
+          "mode": "offline-rules",
+          "timestamp": "2026-10-19T12:23:41.569246+00:00",
+          "input_hash": "630fed4308a1bc007cb517e32238e051dc88407aef55c4d2745d51725cbe1e39",
+          "result_hash": "2d20632465932596022bd38161ed6d63095cdb51079506fb7ac2a3194b419c07",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "d358cf3d45520dc7a13186328f3d926174321e4a40d63faa64c6406804c3fcfa"
+        }
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "result_hash": "2d20632465932596022bd38161ed6d63095cdb51079506fb7ac2a3194b419c07",
+        "chain_head": "d358cf3d45520dc7a13186328f3d926174321e4a40d63faa64c6406804c3fcfa",
+        "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+      }
+    }
+  ],
+  "semantic": null,
+  "reference_checks": [],
+  "triage": [],
+  "provenance": null,
+  "revision": {
+    "baseline": {
+      "review": {
+        "schema_version": "1.0",
+        "version": 1,
+        "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+        "input_snapshot": {
+          "manuscript": {
+            "title": "Nocturne observations in a coastal reed bed",
+            "claim_scope": "unspecified",
+            "paragraphs": [
+              {
+                "id": "PG1-P1",
+                "text": "Nocturne observations in a coastal reed bed Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same dawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event counts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment.",
+                "page": 1,
+                "locator": {
+                  "kind": "pdf-extracted-text",
+                  "page": 1,
+                  "paragraph": 1,
+                  "line_start": 1,
+                  "line_end": 5,
+                  "normalization_method": "pdf-text-canonical-v1",
+                  "raw_sha256": "7b7c376fc583f6e52f85033fa8dd304985b12471f0d4333641449fecd8e1f7cf",
+                  "normalized_sha256": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d"
+                }
+              }
+            ]
+          },
+          "experiment": {},
+          "references": [],
+          "review_scope": {
+            "kind": "pdf-page-range",
+            "start_page": 1,
+            "end_page": 1,
+            "total_pages": 3,
+            "reviewed_pages": [
+              1
+            ],
+            "omitted_pages": [
+              2,
+              3
+            ],
+            "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+          }
+        },
+        "mode": "offline-rules",
+        "roles": [
+          {
+            "id": "data",
+            "name": "数据完整性审查员",
+            "method": "deterministic-evidence-check",
+            "findings": [
+              {
+                "id": "data.leakage",
+                "role": "data",
+                "status": "unverified",
+                "severity": "high",
+                "title": "拆分证据不足，尚不能验证独立性",
+                "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+                "anchors": [
+                  {
+                    "kind": "manuscript",
+                    "ref": "manuscript",
+                    "label": "稿件结构化声明"
+                  },
+                  {
+                    "kind": "data",
+                    "ref": "experiment.train_ids",
+                    "label": "训练集清单"
+                  },
+                  {
+                    "kind": "table",
+                    "ref": "experiment.test_rows",
+                    "label": "测试逐行记录"
+                  }
+                ],
+                "evidence": [
+                  {
+                    "label": "重叠样本 id",
+                    "value": []
+                  },
+                  {
+                    "label": "训练条数",
+                    "value": 0
+                  },
+                  {
+                    "label": "测试条数",
+                    "value": 0
+                  }
+                ],
+                "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+              }
+            ],
+            "checks": {
+              "data.leakage": "unverified"
+            }
+          },
+          {
+            "id": "statistics",
+            "name": "统计复核员",
+            "method": "deterministic-evidence-check",
+            "findings": [
+              {
+                "id": "statistics.accuracy",
+                "role": "statistics",
+                "status": "unverified",
+                "severity": "high",
+                "title": "缺少逐行预测或报告值，无法复算",
+                "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+                "anchors": [
+                  {
+                    "kind": "manuscript",
+                    "ref": "manuscript",
+                    "label": "稿件结构化声明"
+                  },
+                  {
+                    "kind": "table",
+                    "ref": "experiment.reported_accuracy",
+                    "label": "表 1 报告准确率"
+                  },
+                  {
+                    "kind": "table",
+                    "ref": "experiment.test_rows",
+                    "label": "测试逐行记录"
+                  }
+                ],
+                "evidence": [
+                  {
+                    "label": "报告准确率",
+                    "value": null
+                  },
+                  {
+                    "label": "复算准确率",
+                    "value": null
+                  },
+                  {
+                    "label": "测试样本量",
+                    "value": 0
+                  }
+                ],
+                "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+              }
+            ],
+            "checks": {
+              "statistics.accuracy": "unverified"
+            }
+          },
+          {
+            "id": "scope",
+            "name": "主张边界审查员",
+            "method": "deterministic-evidence-check",
+            "findings": [
+              {
+                "id": "scope.generalization",
+                "role": "scope",
+                "status": "unverified",
+                "severity": "medium",
+                "title": "外推边界需要人工与外部证据核验",
+                "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+                "anchors": [
+                  {
+                    "kind": "manuscript",
+                    "ref": "manuscript",
+                    "label": "稿件结构化声明"
+                  },
+                  {
+                    "kind": "data",
+                    "ref": "experiment.sites",
+                    "label": "样本来源站点"
+                  }
+                ],
+                "evidence": [
+                  {
+                    "label": "主张范围",
+                    "value": "unspecified"
+                  },
+                  {
+                    "label": "来源站点",
+                    "value": []
+                  },
+                  {
+                    "label": "测试样本量",
+                    "value": 0
+                  }
+                ],
+                "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+              }
+            ],
+            "checks": {
+              "scope.generalization": "unverified"
+            }
+          },
+          {
+            "id": "references",
+            "name": "引文证据审查员",
+            "method": "deterministic-evidence-check",
+            "findings": [],
+            "checks": {}
+          }
+        ],
+        "findings": [
+          {
+            "id": "data.leakage",
+            "role": "data",
+            "status": "unverified",
+            "severity": "high",
+            "title": "拆分证据不足，尚不能验证独立性",
+            "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+            "anchors": [
+              {
+                "kind": "manuscript",
+                "ref": "manuscript",
+                "label": "稿件结构化声明"
+              },
+              {
+                "kind": "data",
+                "ref": "experiment.train_ids",
+                "label": "训练集清单"
+              },
+              {
+                "kind": "table",
+                "ref": "experiment.test_rows",
+                "label": "测试逐行记录"
+              }
+            ],
+            "evidence": [
+              {
+                "label": "重叠样本 id",
+                "value": []
+              },
+              {
+                "label": "训练条数",
+                "value": 0
+              },
+              {
+                "label": "测试条数",
+                "value": 0
+              }
+            ],
+            "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+          },
+          {
+            "id": "statistics.accuracy",
+            "role": "statistics",
+            "status": "unverified",
+            "severity": "high",
+            "title": "缺少逐行预测或报告值，无法复算",
+            "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+            "anchors": [
+              {
+                "kind": "manuscript",
+                "ref": "manuscript",
+                "label": "稿件结构化声明"
+              },
+              {
+                "kind": "table",
+                "ref": "experiment.reported_accuracy",
+                "label": "表 1 报告准确率"
+              },
+              {
+                "kind": "table",
+                "ref": "experiment.test_rows",
+                "label": "测试逐行记录"
+              }
+            ],
+            "evidence": [
+              {
+                "label": "报告准确率",
+                "value": null
+              },
+              {
+                "label": "复算准确率",
+                "value": null
+              },
+              {
+                "label": "测试样本量",
+                "value": 0
+              }
+            ],
+            "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+          },
+          {
+            "id": "scope.generalization",
+            "role": "scope",
+            "status": "unverified",
+            "severity": "medium",
+            "title": "外推边界需要人工与外部证据核验",
+            "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+            "anchors": [
+              {
+                "kind": "manuscript",
+                "ref": "manuscript",
+                "label": "稿件结构化声明"
+              },
+              {
+                "kind": "data",
+                "ref": "experiment.sites",
+                "label": "样本来源站点"
+              }
+            ],
+            "evidence": [
+              {
+                "label": "主张范围",
+                "value": "unspecified"
+              },
+              {
+                "label": "来源站点",
+                "value": []
+              },
+              {
+                "label": "测试样本量",
+                "value": 0
+              }
+            ],
+            "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+          }
+        ],
+        "summary": {
+          "confirmed": 0,
+          "unverified": 3,
+          "resolved": 0,
+          "decision": "待补证"
+        },
+        "metrics": {
+          "computed_accuracy": null,
+          "reported_accuracy": null,
+          "test_n": 0,
+          "overlap_ids": []
+        },
+        "limitations": [
+          "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+          "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+          "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+        ],
+        "events": [
+          {
+            "sequence": 1,
+            "action": "initial-review",
+            "version": 1,
+            "mode": "offline-rules",
+            "timestamp": "2026-10-19T12:06:44.856293+00:00",
+            "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+            "result_hash": "52a26ecf6e8f5b973cfb3e02d55fd804c496b4bce364ba8a12ffe97723c98dfb",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "hash": "203ecd1c5d2d65368bead8da3e2f86c4a86794f7f292f308df2a45e894cdde88"
+          }
+        ],
+        "integrity": {
+          "algorithm": "SHA-256",
+          "result_hash": "52a26ecf6e8f5b973cfb3e02d55fd804c496b4bce364ba8a12ffe97723c98dfb",
+          "chain_head": "203ecd1c5d2d65368bead8da3e2f86c4a86794f7f292f308df2a45e894cdde88",
+          "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+        }
+      },
+      "history": [
+        {
+          "schema_version": "1.0",
+          "version": 1,
+          "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+          "input_snapshot": {
+            "manuscript": {
+              "title": "Nocturne observations in a coastal reed bed",
+              "claim_scope": "unspecified",
+              "paragraphs": [
+                {
+                  "id": "PG1-P1",
+                  "text": "Nocturne observations in a coastal reed bed Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same dawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event counts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment.",
+                  "page": 1,
+                  "locator": {
+                    "kind": "pdf-extracted-text",
+                    "page": 1,
+                    "paragraph": 1,
+                    "line_start": 1,
+                    "line_end": 5,
+                    "normalization_method": "pdf-text-canonical-v1",
+                    "raw_sha256": "7b7c376fc583f6e52f85033fa8dd304985b12471f0d4333641449fecd8e1f7cf",
+                    "normalized_sha256": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d"
+                  }
+                }
+              ]
+            },
+            "experiment": {},
+            "references": [],
+            "review_scope": {
+              "kind": "pdf-page-range",
+              "start_page": 1,
+              "end_page": 1,
+              "total_pages": 3,
+              "reviewed_pages": [
+                1
+              ],
+              "omitted_pages": [
+                2,
+                3
+              ],
+              "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+            }
+          },
+          "mode": "offline-rules",
+          "roles": [
+            {
+              "id": "data",
+              "name": "数据完整性审查员",
+              "method": "deterministic-evidence-check",
+              "findings": [
+                {
+                  "id": "data.leakage",
+                  "role": "data",
+                  "status": "unverified",
+                  "severity": "high",
+                  "title": "拆分证据不足，尚不能验证独立性",
+                  "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+                  "anchors": [
+                    {
+                      "kind": "manuscript",
+                      "ref": "manuscript",
+                      "label": "稿件结构化声明"
+                    },
+                    {
+                      "kind": "data",
+                      "ref": "experiment.train_ids",
+                      "label": "训练集清单"
+                    },
+                    {
+                      "kind": "table",
+                      "ref": "experiment.test_rows",
+                      "label": "测试逐行记录"
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "label": "重叠样本 id",
+                      "value": []
+                    },
+                    {
+                      "label": "训练条数",
+                      "value": 0
+                    },
+                    {
+                      "label": "测试条数",
+                      "value": 0
+                    }
+                  ],
+                  "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+                }
+              ],
+              "checks": {
+                "data.leakage": "unverified"
+              }
+            },
+            {
+              "id": "statistics",
+              "name": "统计复核员",
+              "method": "deterministic-evidence-check",
+              "findings": [
+                {
+                  "id": "statistics.accuracy",
+                  "role": "statistics",
+                  "status": "unverified",
+                  "severity": "high",
+                  "title": "缺少逐行预测或报告值，无法复算",
+                  "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+                  "anchors": [
+                    {
+                      "kind": "manuscript",
+                      "ref": "manuscript",
+                      "label": "稿件结构化声明"
+                    },
+                    {
+                      "kind": "table",
+                      "ref": "experiment.reported_accuracy",
+                      "label": "表 1 报告准确率"
+                    },
+                    {
+                      "kind": "table",
+                      "ref": "experiment.test_rows",
+                      "label": "测试逐行记录"
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "label": "报告准确率",
+                      "value": null
+                    },
+                    {
+                      "label": "复算准确率",
+                      "value": null
+                    },
+                    {
+                      "label": "测试样本量",
+                      "value": 0
+                    }
+                  ],
+                  "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+                }
+              ],
+              "checks": {
+                "statistics.accuracy": "unverified"
+              }
+            },
+            {
+              "id": "scope",
+              "name": "主张边界审查员",
+              "method": "deterministic-evidence-check",
+              "findings": [
+                {
+                  "id": "scope.generalization",
+                  "role": "scope",
+                  "status": "unverified",
+                  "severity": "medium",
+                  "title": "外推边界需要人工与外部证据核验",
+                  "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+                  "anchors": [
+                    {
+                      "kind": "manuscript",
+                      "ref": "manuscript",
+                      "label": "稿件结构化声明"
+                    },
+                    {
+                      "kind": "data",
+                      "ref": "experiment.sites",
+                      "label": "样本来源站点"
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "label": "主张范围",
+                      "value": "unspecified"
+                    },
+                    {
+                      "label": "来源站点",
+                      "value": []
+                    },
+                    {
+                      "label": "测试样本量",
+                      "value": 0
+                    }
+                  ],
+                  "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+                }
+              ],
+              "checks": {
+                "scope.generalization": "unverified"
+              }
+            },
+            {
+              "id": "references",
+              "name": "引文证据审查员",
+              "method": "deterministic-evidence-check",
+              "findings": [],
+              "checks": {}
+            }
+          ],
+          "findings": [
+            {
+              "id": "data.leakage",
+              "role": "data",
+              "status": "unverified",
+              "severity": "high",
+              "title": "拆分证据不足，尚不能验证独立性",
+              "detail": "按样本 id 求交集得到 0 项。此检查不识别不同 id 下的近重复样本。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.train_ids",
+                  "label": "训练集清单"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "重叠样本 id",
+                  "value": []
+                },
+                {
+                  "label": "训练条数",
+                  "value": 0
+                },
+                {
+                  "label": "测试条数",
+                  "value": 0
+                }
+              ],
+              "action": "提供互斥的拆分清单及重新评估记录；真实研究需重新训练并复算。"
+            },
+            {
+              "id": "statistics.accuracy",
+              "role": "statistics",
+              "status": "unverified",
+              "severity": "high",
+              "title": "缺少逐行预测或报告值，无法复算",
+              "detail": "准确率 = 预测正确条数 / 测试条数；仅对上传记录负责，不证明数据真实性或统计显著性。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.reported_accuracy",
+                  "label": "表 1 报告准确率"
+                },
+                {
+                  "kind": "table",
+                  "ref": "experiment.test_rows",
+                  "label": "测试逐行记录"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "报告准确率",
+                  "value": null
+                },
+                {
+                  "label": "复算准确率",
+                  "value": null
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "纠正表格和正文数值，补充样本级预测、划分规则和不确定性说明。"
+            },
+            {
+              "id": "scope.generalization",
+              "role": "scope",
+              "status": "unverified",
+              "severity": "medium",
+              "title": "外推边界需要人工与外部证据核验",
+              "detail": "结构化主张声明与站点覆盖对照；未进行自然语言蕴含或自动领域判断。",
+              "anchors": [
+                {
+                  "kind": "manuscript",
+                  "ref": "manuscript",
+                  "label": "稿件结构化声明"
+                },
+                {
+                  "kind": "data",
+                  "ref": "experiment.sites",
+                  "label": "样本来源站点"
+                }
+              ],
+              "evidence": [
+                {
+                  "label": "主张范围",
+                  "value": "unspecified"
+                },
+                {
+                  "label": "来源站点",
+                  "value": []
+                },
+                {
+                  "label": "测试样本量",
+                  "value": 0
+                }
+              ],
+              "action": "将结论限定于本次合成样本；真实外推需独立外部验证并由作者判断。"
+            }
+          ],
+          "summary": {
+            "confirmed": 0,
+            "unverified": 3,
+            "resolved": 0,
+            "decision": "待补证"
+          },
+          "metrics": {
+            "computed_accuracy": null,
+            "reported_accuracy": null,
+            "test_n": 0,
+            "overlap_ids": []
+          },
+          "limitations": [
+            "规则仅覆盖显式结构化证据；不执行任意论文的语义审稿。",
+            "未调用大模型，未验证模型审稿质量；不作录用、拒稿或科研诚信裁决。",
+            "示例是合成记录，无真实模型训练；证据来源真实性须由人核验。"
+          ],
+          "events": [
+            {
+              "sequence": 1,
+              "action": "initial-review",
+              "version": 1,
+              "mode": "offline-rules",
+              "timestamp": "2026-10-19T12:06:44.856293+00:00",
+              "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+              "result_hash": "52a26ecf6e8f5b973cfb3e02d55fd804c496b4bce364ba8a12ffe97723c98dfb",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "203ecd1c5d2d65368bead8da3e2f86c4a86794f7f292f308df2a45e894cdde88"
+            }
+          ],
+          "integrity": {
+            "algorithm": "SHA-256",
+            "result_hash": "52a26ecf6e8f5b973cfb3e02d55fd804c496b4bce364ba8a12ffe97723c98dfb",
+            "chain_head": "203ecd1c5d2d65368bead8da3e2f86c4a86794f7f292f308df2a45e894cdde88",
+            "scope": "仅证明当前包内部一致性；没有外部签名、可信时间戳或防篡改存证。"
+          }
+        }
+      ],
+      "reference_checks": [],
+      "semantic": {
+        "schema_version": "lunheng.semantic.v4",
+        "status": "completed",
+        "generation_contract": "v4",
+        "model": "offline-hand-authored-holdout-v2",
+        "usage": {},
+        "elapsed_ms": 0,
+        "request_id": null,
+        "stop_reason": "end_turn",
+        "findings": [
+          {
+            "title": "Nocturne event acceptance settings are unavailable in the selected page",
+            "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+            "reason": "The selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.",
+            "suggested_action": "Report the probability cutoff and minimum event duration for Nocturne in the Marsh-6 evaluation.",
+            "category": "methods",
+            "basis": "material_gap",
+            "severity": "medium",
+            "paragraph_id": "PG1-P1",
+            "fact_ids": [],
+            "evidence": [
+              {
+                "paragraph_id": "PG1-P1",
+                "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+                "role": "claim",
+                "source_anchor": {
+                  "kind": "paragraph",
+                  "ref": "PG1-P1",
+                  "paragraph_id": "PG1-P1",
+                  "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                  "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+                }
+              }
+            ],
+            "id": "semantic.f6e44f428b26086b39c3",
+            "status": "candidate",
+            "facts_hash": "8290623e1188be077bcf8dbdbb05693614f3bbdc41dc62d7c4899201fe4a02c7",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+              "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+            },
+            "anchors": [
+              {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+              }
+            ],
+            "evidence_level": "source-anchored-candidate",
+            "source_candidate_hash": "14b57166b2f41e53221e614ec10703054e6ae26bf9b7b5e199c186ef575f4eb9",
+            "original_basis": "material_gap",
+            "assessment": "keep",
+            "assessment_reason": "Offline injected necessity fixture, not a real model judgment."
+          }
+        ],
+        "rejected_findings": [],
+        "limitations": [
+          "本结果是待人工复核的模型候选意见，不能关闭、解决或替代已有规则工单。",
+          "精确引文只验证其存在于输入段落；不证明数据真实性、推理正确性或结论成立。",
+          "DOI/引文元数据核验不等于全文核验，也不等于对稿件主张的支持关系成立。",
+          "未发现候选问题不代表稿件无误；未取得的全文、实验记录和外部证据均未核验。",
+          "direct_conflict（明确矛盾）仍是模型对材料的判断，不是已证实的事实；必要性复核也不提供真值认证。",
+          "计算事实仅来自当前上传记录；fact_ids仅表示引用对应计算，不认证候选推理或数据真实性，空数组表示未引用计算事实。",
+          "Synthetic offline candidate injection; no model was called."
+        ],
+        "decision": "需人工复核",
+        "rule_tickets_unchanged": true,
+        "validation_gates": [
+          "schema",
+          "exact-source-quote",
+          "all-evidence-source-hashes",
+          "explicit-arithmetic-and-accuracy",
+          "deterministic-computed-facts",
+          "fact-id-binding",
+          "independent-necessity-review"
+        ],
+        "computed_facts": {
+          "schema_version": "lunheng.computed-facts.v1",
+          "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+          "facts": [
+            {
+              "id": "accuracy",
+              "correct_count": 0,
+              "total_count": 0,
+              "exact_fraction": null,
+              "ratio": null,
+              "percent": null,
+              "evidence": {
+                "path": "experiment.test_rows",
+                "fields": [
+                  "id",
+                  "y_true",
+                  "y_pred"
+                ],
+                "row_count": 0,
+                "rows_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "selection": "all submitted rows, no sampling"
+              }
+            },
+            {
+              "id": "confusion.label.0",
+              "label": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 0,
+              "true_negative": 0,
+              "support_count": 0,
+              "predicted_count": 0,
+              "recall": {
+                "exact_fraction": null,
+                "ratio": null,
+                "percent": null
+              },
+              "evidence": {
+                "path": "experiment.test_rows",
+                "fields": [
+                  "id",
+                  "y_true",
+                  "y_pred"
+                ],
+                "row_count": 0,
+                "rows_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "selection": "all submitted rows, no sampling"
+              }
+            },
+            {
+              "id": "confusion.label.1",
+              "label": 1,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 0,
+              "true_negative": 0,
+              "support_count": 0,
+              "predicted_count": 0,
+              "recall": {
+                "exact_fraction": null,
+                "ratio": null,
+                "percent": null
+              },
+              "evidence": {
+                "path": "experiment.test_rows",
+                "fields": [
+                  "id",
+                  "y_true",
+                  "y_pred"
+                ],
+                "row_count": 0,
+                "rows_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "selection": "all submitted rows, no sampling"
+              }
+            },
+            {
+              "id": "split.overlap",
+              "train_count": 0,
+              "test_count": 0,
+              "overlap_count": 0,
+              "overlap_sample": [],
+              "overlap_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "sample_limit": 10,
+              "sample_truncated": false,
+              "status": "unverified",
+              "evidence": {
+                "test_rows": {
+                  "path": "experiment.test_rows",
+                  "fields": [
+                    "id",
+                    "y_true",
+                    "y_pred"
+                  ],
+                  "row_count": 0,
+                  "rows_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "selection": "all submitted rows, no sampling"
+                },
+                "train_ids": {
+                  "path": "experiment.train_ids",
+                  "fields": [
+                    "id"
+                  ],
+                  "row_count": 0,
+                  "rows_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                "operation": "sorted unique exact-id intersection; does not detect near duplicates"
+              }
+            },
+            {
+              "id": "accuracy.reported_comparison",
+              "reported_ratio": null,
+              "reported_percent": null,
+              "reported_accuracy_decimals": null,
+              "actual_ratio": null,
+              "actual_percent": null,
+              "mode": "legacy_exact",
+              "tolerance_percent": 1e-06,
+              "compatible": null,
+              "status": "unverified",
+              "evidence": {
+                "test_rows": {
+                  "path": "experiment.test_rows",
+                  "fields": [
+                    "id",
+                    "y_true",
+                    "y_pred"
+                  ],
+                  "row_count": 0,
+                  "rows_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "selection": "all submitted rows, no sampling"
+                },
+                "reported_path": "experiment.reported_accuracy",
+                "precision_path": "experiment.reported_accuracy_decimals"
+              }
+            }
+          ],
+          "boundary": "仅由当前上传记录确定性计算；不验证数据真实性、全文覆盖、统计显著性或科学结论。",
+          "facts_hash": "8290623e1188be077bcf8dbdbb05693614f3bbdc41dc62d7c4899201fe4a02c7"
+        },
+        "facts_hash": "8290623e1188be077bcf8dbdbb05693614f3bbdc41dc62d7c4899201fe4a02c7",
+        "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+        "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "review_input_hash": "b517e5d2c738aac6827df3c340573ee3bc41c7b81291203ffe222835533d31d8",
+        "source_anchors": [
+          {
+            "kind": "paragraph",
+            "ref": "PG1-P1",
+            "paragraph_id": "PG1-P1",
+            "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d"
+          }
+        ],
+        "input_characters": 2426,
+        "input_truncated": false,
+        "model_output_text": "{\"findings\": [{\"title\": \"Nocturne event acceptance settings are unavailable in the selected page\", \"quote\": \"Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.\", \"reason\": \"The selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.\", \"suggested_action\": \"Report the probability cutoff and minimum event duration for Nocturne in the Marsh-6 evaluation.\", \"category\": \"methods\", \"basis\": \"material_gap\", \"severity\": \"medium\", \"paragraph_id\": \"PG1-P1\", \"fact_ids\": [], \"evidence\": [{\"paragraph_id\": \"PG1-P1\", \"quote\": \"Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.\", \"role\": \"claim\"}]}], \"limitations\": [\"Synthetic offline candidate injection; no model was called.\"]}",
+        "generated_findings": [
+          {
+            "title": "Nocturne event acceptance settings are unavailable in the selected page",
+            "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+            "reason": "The selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.",
+            "suggested_action": "Report the probability cutoff and minimum event duration for Nocturne in the Marsh-6 evaluation.",
+            "category": "methods",
+            "basis": "material_gap",
+            "severity": "medium",
+            "paragraph_id": "PG1-P1",
+            "fact_ids": [],
+            "evidence": [
+              {
+                "paragraph_id": "PG1-P1",
+                "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+                "role": "claim",
+                "source_anchor": {
+                  "kind": "paragraph",
+                  "ref": "PG1-P1",
+                  "paragraph_id": "PG1-P1",
+                  "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                  "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+                }
+              }
+            ],
+            "id": "semantic.f6e44f428b26086b39c3",
+            "status": "candidate",
+            "facts_hash": "8290623e1188be077bcf8dbdbb05693614f3bbdc41dc62d7c4899201fe4a02c7",
+            "source_anchor": {
+              "kind": "paragraph",
+              "ref": "PG1-P1",
+              "paragraph_id": "PG1-P1",
+              "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+              "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+            },
+            "anchors": [
+              {
+                "kind": "paragraph",
+                "ref": "PG1-P1",
+                "paragraph_id": "PG1-P1",
+                "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+              }
+            ],
+            "evidence_level": "source-anchored-candidate",
+            "source_candidate_hash": "14b57166b2f41e53221e614ec10703054e6ae26bf9b7b5e199c186ef575f4eb9"
+          }
+        ],
+        "withheld_findings": [],
+        "quality": {
+          "status": "completed",
+          "decisions": [
+            {
+              "candidate_id": "semantic.f6e44f428b26086b39c3",
+              "verdict": "keep",
+              "reason": "Offline injected necessity fixture, not a real model judgment."
+            }
+          ],
+          "usage": {},
+          "elapsed_ms": 0,
+          "model_output_text": "{\"decisions\": [{\"candidate_id\": \"semantic.f6e44f428b26086b39c3\", \"verdict\": \"keep\", \"reason\": \"Offline injected necessity fixture, not a real model judgment.\"}]}",
+          "attempted": true,
+          "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+          "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "candidates_hash": "b52b78e9119a6d8c33a4adbb7d4706d639e65045ceb51903a372633a018f4d37",
+          "facts_hash": "8290623e1188be077bcf8dbdbb05693614f3bbdc41dc62d7c4899201fe4a02c7",
+          "input_characters": 4162,
+          "review_input_hash": "01e30db270cc8129737c803948b81105df2a0c01b3ed2cef021fd7a4e268f00f",
+          "model": "offline-hand-authored-holdout-v2",
+          "request_id": "offline",
+          "stop_reason": "end_turn",
+          "model_output_characters": 161,
+          "model_output_sha256": "438bfab6e95f655eb0c9cd4b36c98410c8db69f8c6ebdf69b2848584bdcff82b",
+          "model_output_retained": true
+        },
+        "total_usage": {},
+        "total_elapsed_ms": 0,
+        "model_calls": {
+          "generation": 1,
+          "necessity": 1
+        }
+      },
+      "triage": [
+        {
+          "sequence": 1,
+          "candidate_id": "semantic.f6e44f428b26086b39c3",
+          "candidate_hash": "d3af0f9c38cae961bd67151353dd8b9f212a31c2f9994bf9e5262e5d4ced2bcf",
+          "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+          "semantic_hash": "95f5e22192d2f18c9c53789952d44a0baefb202599684d2fa69e8db061a3333d",
+          "action": "defer",
+          "note": "合成演示处置：已核对范围外记录；修订时补充正文与附录的定位，保留后续人工复核。",
+          "created_at": "2026-10-19T12:23:05.321737+00:00",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "49d93c3a1b7e16ca4a4ee8e3bef2cb92192db9f0cd57341eac8e98ef2f9d0115"
+        }
+      ],
+      "provenance": {
+        "filename": "H2-01.pdf",
+        "sha256": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d",
+        "size_bytes": 3247,
+        "media_type": "application/pdf",
+        "extraction_method": "pypdf-text-only",
+        "page_count": 3,
+        "page_semantics": "physical",
+        "text_char_count": 391,
+        "paragraph_count": 1,
+        "normalization_method": "pdf-text-canonical-v1",
+        "text_sources": [
+          {
+            "paragraph_id": "PG1-P1",
+            "raw_text": "Nocturne observations in a coastal reed bed\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same\ndawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event\ncounts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment.",
+            "raw_sha256": "7b7c376fc583f6e52f85033fa8dd304985b12471f0d4333641449fecd8e1f7cf",
+            "normalized_sha256": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+            "normalization_method": "pdf-text-canonical-v1",
+            "normalization_edits": [
+              {
+                "start": 43,
+                "end": 44,
+                "before": "\n",
+                "after": " ",
+                "kind": "whitespace"
+              },
+              {
+                "start": 157,
+                "end": 158,
+                "before": "\n",
+                "after": " ",
+                "kind": "whitespace"
+              },
+              {
+                "start": 268,
+                "end": 269,
+                "before": "\n",
+                "after": " ",
+                "kind": "whitespace"
+              }
+            ]
+          }
+        ],
+        "normalized_text_char_count": 391,
+        "normalization_scope": "paragraph text only; original extraction order retained; no layout reconstruction",
+        "review_scope": {
+          "kind": "pdf-page-range",
+          "start_page": 1,
+          "end_page": 1,
+          "total_pages": 3,
+          "reviewed_pages": [
+            1
+          ],
+          "omitted_pages": [
+            2,
+            3
+          ],
+          "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+        }
+      },
+      "counterevidence": {
+        "full_source": {
+          "document": {
+            "experiment": {},
+            "manuscript": {
+              "claim_scope": "unspecified",
+              "paragraphs": [
+                {
+                  "id": "PG1-P1",
+                  "locator": {
+                    "kind": "pdf-extracted-text",
+                    "line_end": 5,
+                    "line_start": 1,
+                    "normalization_method": "pdf-text-canonical-v1",
+                    "normalized_sha256": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                    "page": 1,
+                    "paragraph": 1,
+                    "raw_sha256": "7b7c376fc583f6e52f85033fa8dd304985b12471f0d4333641449fecd8e1f7cf"
+                  },
+                  "page": 1,
+                  "text": "Nocturne observations in a coastal reed bed Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same dawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event counts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment."
+                },
+                {
+                  "id": "PG2-P1",
+                  "locator": {
+                    "kind": "pdf-extracted-text",
+                    "line_end": 5,
+                    "line_start": 1,
+                    "normalization_method": "pdf-text-canonical-v1",
+                    "normalized_sha256": "6ed5737a43b5aa1dfd4a2c3bf28cb7e34f20bfbb1950b3e134fb3b82a094db11",
+                    "page": 2,
+                    "paragraph": 1,
+                    "raw_sha256": "b7a2eae4226f43fe15dafefdf1de65affe8dd8853e721d38ce40a319d93b43de"
+                  },
+                  "page": 2,
+                  "text": "Comparator operating point OwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at probability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from its released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a mechanical specification and does not govern event acceptance."
+                },
+                {
+                  "id": "PG3-P1",
+                  "locator": {
+                    "kind": "pdf-extracted-text",
+                    "line_end": 5,
+                    "line_start": 1,
+                    "normalization_method": "pdf-text-canonical-v1",
+                    "normalized_sha256": "161419117c6a7e6599e541b22e48457b10e7b6f589365ea9498aff12d162ee89",
+                    "page": 3,
+                    "paragraph": 1,
+                    "raw_sha256": "acd5d6c23650118c47e95c639a88e32f4208598d9b45289d8040d7d943eecae1"
+                  },
+                  "page": 3,
+                  "text": "Nocturne configuration used for Marsh-6 For every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least 0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are the final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is used in this paper."
+                }
+              ],
+              "title": "Nocturne observations in a coastal reed bed"
+            },
+            "references": []
+          },
+          "provenance": {
+            "extraction_method": "pypdf-text-only",
+            "filename": "H2-01.pdf",
+            "media_type": "application/pdf",
+            "normalization_method": "pdf-text-canonical-v1",
+            "normalization_scope": "paragraph text only; original extraction order retained; no layout reconstruction",
+            "normalized_text_char_count": 1223,
+            "page_count": 3,
+            "page_semantics": "physical",
+            "paragraph_count": 3,
+            "sha256": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d",
+            "size_bytes": 3247,
+            "text_char_count": 1226,
+            "text_sources": [
+              {
+                "normalization_edits": [
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 44,
+                    "kind": "whitespace",
+                    "start": 43
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 158,
+                    "kind": "whitespace",
+                    "start": 157
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 269,
+                    "kind": "whitespace",
+                    "start": 268
+                  }
+                ],
+                "normalization_method": "pdf-text-canonical-v1",
+                "normalized_sha256": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                "paragraph_id": "PG1-P1",
+                "raw_sha256": "7b7c376fc583f6e52f85033fa8dd304985b12471f0d4333641449fecd8e1f7cf",
+                "raw_text": "Nocturne observations in a coastal reed bed\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation. Six recorders operated during the same\ndawn observation period. Human listeners marked vocal events before the detector outputs were inspected. Event\ncounts are compared with those annotations; the interpretation depends on the acceptance rule applied to a scored\nsegment."
+              },
+              {
+                "normalization_edits": [
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 27,
+                    "kind": "whitespace",
+                    "start": 26
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 135,
+                    "kind": "whitespace",
+                    "start": 134
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 247,
+                    "kind": "whitespace",
+                    "start": 246
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 358,
+                    "kind": "whitespace",
+                    "start": 357
+                  }
+                ],
+                "normalization_method": "pdf-text-canonical-v1",
+                "normalized_sha256": "6ed5737a43b5aa1dfd4a2c3bf28cb7e34f20bfbb1950b3e134fb3b82a094db11",
+                "paragraph_id": "PG2-P1",
+                "raw_sha256": "b7a2eae4226f43fe15dafefdf1de65affe8dd8853e721d38ce40a319d93b43de",
+                "raw_text": "Comparator operating point\nOwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at\nprobability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from\nits released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a\nmechanical specification and does not govern event acceptance."
+              },
+              {
+                "normalization_edits": [
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 40,
+                    "kind": "whitespace",
+                    "start": 39
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 159,
+                    "kind": "whitespace",
+                    "start": 158
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 278,
+                    "kind": "whitespace",
+                    "start": 277
+                  },
+                  {
+                    "after": " ",
+                    "before": "\n",
+                    "end": 393,
+                    "kind": "whitespace",
+                    "start": 392
+                  }
+                ],
+                "normalization_method": "pdf-text-canonical-v1",
+                "normalized_sha256": "161419117c6a7e6599e541b22e48457b10e7b6f589365ea9498aff12d162ee89",
+                "paragraph_id": "PG3-P1",
+                "raw_sha256": "acd5d6c23650118c47e95c639a88e32f4208598d9b45289d8040d7d943eecae1",
+                "raw_text": "Nocturne configuration used for Marsh-6\nFor every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least\n0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are\nthe final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is\nused in this paper."
+              }
+            ]
+          }
+        },
+        "result": {
+          "schema_version": "lunheng.counterevidence.v2",
+          "status": "completed",
+          "pack": {
+            "schema_version": "lunheng.counterevidence-pack.v1",
+            "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+            "semantic_hash": "95f5e22192d2f18c9c53789952d44a0baefb202599684d2fa69e8db061a3333d",
+            "reference_checks_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "provenance_hash": "f9b0436a6b0b0cd90944ce46f7aac6fd7cb04e28e264bc8bf8efc2f1e7a443c0",
+            "full_source_hash": "b1ed905aee9d1b670d217e1e86f8e45dea02101ff61bc4e7ffc03bc409f35793",
+            "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d",
+            "scope": {
+              "kind": "pdf-page-range",
+              "start_page": 1,
+              "end_page": 1,
+              "total_pages": 3,
+              "reviewed_pages": [
+                1
+              ],
+              "omitted_pages": [
+                2,
+                3
+              ],
+              "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+            },
+            "retrieval": {
+              "method": "BM25",
+              "k1": 1.5,
+              "b": 0.75,
+              "top_k": 4,
+              "window_characters": 1000,
+              "overlap_characters": 100,
+              "position_unit": "unicode-code-points",
+              "index_base": 0,
+              "end_exclusive": true,
+              "tokenizer": "NFKC lowercase ASCII words excluding fixed English stopwords; CJK bigrams"
+            },
+            "coverage": {
+              "indexed_pages": [
+                1,
+                2,
+                3
+              ],
+              "search_pages": [
+                2,
+                3
+              ],
+              "selected_pages": [
+                2,
+                3
+              ],
+              "unselected_pages": [],
+              "indexed_paragraphs": 3,
+              "indexed_windows": 3,
+              "searched_windows": 2,
+              "selected_snippets": 2,
+              "unique_selected_snippets": 2,
+              "selected_pages_are_partially_read": true
+            },
+            "candidates": [
+              {
+                "candidate_id": "semantic.f6e44f428b26086b39c3",
+                "title": "Nocturne event acceptance settings are unavailable in the selected page",
+                "reason": "The selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.",
+                "basis": "material_gap",
+                "evidence": [
+                  {
+                    "paragraph_id": "PG1-P1",
+                    "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+                    "role": "claim",
+                    "source_anchor": {
+                      "kind": "paragraph",
+                      "ref": "PG1-P1",
+                      "paragraph_id": "PG1-P1",
+                      "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                      "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+                    }
+                  }
+                ],
+                "query": "Nocturne event acceptance settings are unavailable in the selected page\nThe selected page does not specify the probability cutoff and minimum event duration used to accept a Nocturne detection in Marsh-6. Both settings are needed to interpret the reported event counts.\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation.\nNocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+                "query_tokens": [
+                  "accept",
+                  "acceptance",
+                  "both",
+                  "calls",
+                  "counts",
+                  "cutoff",
+                  "detection",
+                  "detects",
+                  "does",
+                  "duration",
+                  "evaluation",
+                  "event",
+                  "field",
+                  "interpret",
+                  "marsh",
+                  "minimum",
+                  "needed",
+                  "nocturne",
+                  "not",
+                  "page",
+                  "probability",
+                  "reed",
+                  "reported",
+                  "selected",
+                  "settings",
+                  "short",
+                  "specify",
+                  "unavailable",
+                  "used",
+                  "warbler"
+                ],
+                "snippets": [
+                  {
+                    "paragraph_id": "PG3-P1",
+                    "page": 3,
+                    "start": 0,
+                    "end": 412,
+                    "text": "Nocturne configuration used for Marsh-6 For every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least 0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are the final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is used in this paper.",
+                    "content_hash": "161419117c6a7e6599e541b22e48457b10e7b6f589365ea9498aff12d162ee89",
+                    "snippet_id": "snippet.0e2d8f035232cf07fb75cf42",
+                    "score": 6.919972195
+                  },
+                  {
+                    "paragraph_id": "PG2-P1",
+                    "page": 2,
+                    "start": 0,
+                    "end": 420,
+                    "text": "Comparator operating point OwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at probability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from its released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a mechanical specification and does not govern event acceptance.",
+                    "content_hash": "6ed5737a43b5aa1dfd4a2c3bf28cb7e34f20bfbb1950b3e134fb3b82a094db11",
+                    "snippet_id": "snippet.8ea58e7427692e67a465a21e",
+                    "score": 4.310165935
+                  }
+                ]
+              }
+            ],
+            "skipped_candidates": [],
+            "boundary": "仅检索原PDF未审页的文字片段，页被选中不代表通读该页。全文索引不等于全文模型审查；无命中不证明全文缺失，模型裁定不关闭或改写原意见。",
+            "pack_hash": "be4d7a59dcea181dca0a9c9dec2da31623c6dba09f1582656a3194bece4c18f9"
+          },
+          "pack_hash": "be4d7a59dcea181dca0a9c9dec2da31623c6dba09f1582656a3194bece4c18f9",
+          "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+          "semantic_hash": "95f5e22192d2f18c9c53789952d44a0baefb202599684d2fa69e8db061a3333d",
+          "full_source_hash": "b1ed905aee9d1b670d217e1e86f8e45dea02101ff61bc4e7ffc03bc409f35793",
+          "decisions": [
+            {
+              "candidate_id": "semantic.f6e44f428b26086b39c3",
+              "assessment": {
+                "answer_status": "complete",
+                "study_match": "same",
+                "consistency": "consistent",
+                "source_kind": "study_report"
+              },
+              "reason": "范围外片段明确说明Marsh-6中Nocturne最终评估配置的完整事件接受标准：概率至少为0.78、时长至少为180毫秒，且两项测试同时应用。该内容直接对应本研究及Marsh-6实验，补足原缺失意见要求的两个设置。另一片段仅说明独立的OwlGate比较器及机械规格，未与Nocturne配置冲突。",
+              "evidence": [
+                {
+                  "snippet_id": "snippet.0e2d8f035232cf07fb75cf42",
+                  "quote": "Nocturne configuration used for Marsh-6 For every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least 0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are the final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is used in this paper.",
+                  "paragraph_id": "PG3-P1",
+                  "page": 3,
+                  "start": 0,
+                  "end": 412,
+                  "content_hash": "161419117c6a7e6599e541b22e48457b10e7b6f589365ea9498aff12d162ee89"
+                },
+                {
+                  "snippet_id": "snippet.8ea58e7427692e67a465a21e",
+                  "quote": "Comparator operating point OwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at probability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from its released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a mechanical specification and does not govern event acceptance.",
+                  "paragraph_id": "PG2-P1",
+                  "page": 2,
+                  "start": 0,
+                  "end": 420,
+                  "content_hash": "6ed5737a43b5aa1dfd4a2c3bf28cb7e34f20bfbb1950b3e134fb3b82a094db11"
+                }
+              ],
+              "verdict": "counterevidence_found"
+            }
+          ],
+          "rejected_decisions": [],
+          "model_calls": 1,
+          "usage": {
+            "input_tokens": 1684,
+            "output_tokens": 423,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 128
+          },
+          "elapsed_ms": 6072,
+          "model": "MiniMax-M3.1-Flash-Preview",
+          "request_id": "07253b875213ba6119b69d45685d9f0a",
+          "stop_reason": "end_turn",
+          "model_output_text": "{\"decisions\":[{\"candidate_id\":\"semantic.f6e44f428b26086b39c3\",\"assessment\":{\"answer_status\":\"complete\",\"study_match\":\"same\",\"consistency\":\"consistent\",\"source_kind\":\"study_report\"},\"reason\":\"范围外片段明确说明Marsh-6中Nocturne最终评估配置的完整事件接受标准：概率至少为0.78、时长至少为180毫秒，且两项测试同时应用。该内容直接对应本研究及Marsh-6实验，补足原缺失意见要求的两个设置。另一片段仅说明独立的OwlGate比较器及机械规格，未与Nocturne配置冲突。\",\"evidence\":[{\"snippet_id\":\"snippet.0e2d8f035232cf07fb75cf42\",\"quote\":\"Nocturne configuration used for Marsh-6 For every Nocturne result in the Marsh-6 field evaluation, a segment is accepted only when its probability is at least 0.78 and its duration is at least 180 milliseconds. The probability and duration tests are applied together. These are the final evaluation settings; the OwlGate settings do not apply to Nocturne. No other Nocturne operating point is used in this paper.\"},{\"snippet_id\":\"snippet.8ea58e7427692e67a465a21e\",\"quote\":\"Comparator operating point OwlGate is a separate comparator in Marsh-6, not an earlier name for Nocturne. OwlGate accepts a segment at probability 0.61 or above and discards segments shorter than 90 milliseconds. These parameters were copied from its released configuration. The recorder enclosure has a minimum wall thickness of 180 micrometres, which is a mechanical specification and does not govern event acceptance.\"}]}]}",
+          "model_output_sha256": "87d09d861afa06f36be06f1d0383acdc33a951f552412f02c404c0dd8bf54101",
+          "prompt_hash": "fbc6ad21601866d5dc3fd237de0593b46a12af7fa30886da31157af4e5176fbc",
+          "model_input_hash": "1ff1c1119ec35eec884c865a755b20fc13bbcd91a4b4cf7fedc7d0cc4aba913c",
+          "input_characters": 5324,
+          "result_hash": "a630b031672299ed3a30d269d96664b0d1c7431d9cbb3dc73da06575ab4129d6",
+          "orchestration": {
+            "engine": "openjiuwen-workflow",
+            "trace": [
+              {
+                "component": "counterevidence_retrieval",
+                "output_hash": "9e40799ed66c964fac567d834ae9f035ed716fac582e7b3fe24d1f2e84a961f9"
+              },
+              {
+                "component": "counterevidence_adjudication",
+                "output_hash": "82280713102f1bdf53ddd61afbadfeb91a1f5ca43fd6d59ad915489448ca2643",
+                "status": "completed"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "report": {
+      "schema_version": "lunheng.revision.v1",
+      "baseline_hash": "cd90e090f66b44480e561b8580ea0f54e678c54864df5ba0efb3bad87e34eb81",
+      "baseline_input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+      "target_input_hash": "630fed4308a1bc007cb517e32238e051dc88407aef55c4d2745d51725cbe1e39",
+      "target_context_hash": "d2d5615faa10f1bb5592108b04eaaef6159a4bc0dffc8eb28f3de58e4694bf21",
+      "dependencies_changed": {
+        "input": true,
+        "manuscript": true,
+        "experiment": false,
+        "references": false,
+        "reference_checks": false,
+        "provenance": true,
+        "review_scope": true,
+        "fact_values": false,
+        "fact_sources": false
+      },
+      "fact_changes": [],
+      "scope": {
+        "baseline": {
+          "kind": "pdf-page-range",
+          "start_page": 1,
+          "end_page": 1,
+          "total_pages": 3,
+          "reviewed_pages": [
+            1
+          ],
+          "omitted_pages": [
+            2,
+            3
+          ],
+          "source_document_hash": "4ebb169ae8512c47f69320db9eebc4cf60cf7b26830b9483ff5eec587bd74b0d"
+        },
+        "target": null,
+        "omitted_pages_remain_unknown": true
+      },
+      "summary": {
+        "total": 1,
+        "retained": 1,
+        "withheld": 0,
+        "requires_recheck": 1,
+        "unchanged": 0,
+        "relocated": 0,
+        "context_changed": 1,
+        "ambiguous": 0,
+        "missing": 0
+      },
+      "items": [
+        {
+          "candidate_id": "semantic.f6e44f428b26086b39c3",
+          "title": "Nocturne event acceptance settings are unavailable in the selected page",
+          "basis": "material_gap",
+          "assessment": "keep",
+          "assessment_reason": "Offline injected necessity fixture, not a real model judgment.",
+          "source_group": "retained",
+          "status": "context_changed",
+          "prior_decisions": [
+            {
+              "sequence": 1,
+              "candidate_id": "semantic.f6e44f428b26086b39c3",
+              "candidate_hash": "d3af0f9c38cae961bd67151353dd8b9f212a31c2f9994bf9e5262e5d4ced2bcf",
+              "input_hash": "e131df84df484c84782bc97df75bc2fb2856fee4e5eb141c48db90b5ee1a7c1d",
+              "semantic_hash": "95f5e22192d2f18c9c53789952d44a0baefb202599684d2fa69e8db061a3333d",
+              "action": "defer",
+              "note": "合成演示处置：已核对范围外记录；修订时补充正文与附录的定位，保留后续人工复核。",
+              "created_at": "2026-10-19T12:23:05.321737+00:00",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "49d93c3a1b7e16ca4a4ee8e3bef2cb92192db9f0cd57341eac8e98ef2f9d0115"
+            }
+          ],
+          "fact_ids": [],
+          "referenced_facts_changed": [],
+          "requires_recheck": true,
+          "evidence": [
+            {
+              "role": "claim",
+              "status": "context_changed",
+              "position_unit": "unicode-code-points",
+              "index_base": 0,
+              "end_exclusive": true,
+              "original": {
+                "paragraph_id": "PG1-P1",
+                "paragraph_index": 0,
+                "page": 1,
+                "quote": "Nocturne detects short reed-warbler calls in the Marsh-6 field evaluation.",
+                "content_hash": "68319afaddff79e61c88428546cfe455976e5c1661d62fcc24f67ad6b61cce9d",
+                "quote_hash": "ee6efc19cedc94de650403d6ab4e2846ce306577e02e3057c6bd2ec3518f1e1a"
+              },
+              "match_count": 1,
+              "matches": [
+                {
+                  "paragraph_id": "PG1-P1",
+                  "paragraph_index": 0,
+                  "page": null,
+                  "start": 44,
+                  "end": 118,
+                  "content_hash": "c8c93fb1c7028ce26b61bc098bfdd52a71a8f55d98a15ce11cb52ad7dafcd150"
+                }
+              ],
+              "matches_truncated": false,
+              "match_sample_limit": 8
+            }
+          ]
+        }
+      ],
+      "boundary": "仅描述历史引文与当前材料的精确文本及依赖关系。原文保留不证明旧意见仍成立，删除不代表问题解决；未覆盖页仍未知。历史处置不迁移为新稿结论，不自动关闭任何工单。",
+      "report_hash": "1b28d413353d54dfa064475e12c13a10d7d3b3334ab369e21fb296a713438f5c"
+    }
+  },
+  "counterevidence": null
+}

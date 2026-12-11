@@ -1,0 +1,3 @@
+# Isolated orchestration runtime. Do not install into the application's .venv.
+workswarm==0.2.7
+openjiuwen==0.1.19

@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-12-10T12:35:50.231107+00:00",
+  "example_cases": {
+    "Word": {
+      "initial": {
+        "confirmed": 1,
+        "unverified": 3,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "revised": {
+        "confirmed": 0,
+        "unverified": 3,
+        "resolved": 1,
+        "decision": "待补证"
+      }
+    },
+    "LaTeX": {
+      "initial": {
+        "confirmed": 4,
+        "unverified": 4,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "revised": {
+        "confirmed": 0,
+        "unverified": 4,
+        "resolved": 4,
+        "decision": "待补证"
+      }
+    },
+    "Markdown + CSV": {
+      "initial": {
+        "confirmed": 1,
+        "unverified": 2,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "revised": {
+        "confirmed": 0,
+        "unverified": 2,
+        "resolved": 1,
+        "decision": "待补证"
+      }
+    },
+    "初赛结构化 JSON": {
+      "initial": {
+        "confirmed": 3,
+        "unverified": 1,
+        "resolved": 0,
+        "decision": "需修订"
+      },
+      "revised": {
+        "confirmed": 0,
+        "unverified": 1,
+        "resolved": 3,
+        "decision": "待补证"
+      }
+    }
+  },
+  "cli_report_byte_exact": true,
+  "network_model_calls": 0,
+  "artifacts": {
+    "初稿审计.json": "d38a0eb82575dde1f4eaa0b6c99a0f40ed1ed7c2bad0bc6157373a98b701a486",
+    "复核审计.json": "29bceaf2b9c4578c8c0d1b0d350ed3a3e5b53fb4ee1026a8e6de60108fdb6f9d",
+    "Word作者报告.html": "689493d77fa7656e0881b42d93de4828bd333927b185fe19e8e092798f8aac48"
+  }
+}
