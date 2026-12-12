@@ -40,6 +40,7 @@
         ${flags.length ? `<p class="dossier-flags">${flags.map(flag => `<span>${esc(flag)}</span>`).join('')}</p>` : ''}
         <footer>
           <a class="btn small" href="${open}" target="_blank" rel="noopener">打开 ↗</a>
+          <button class="text-btn" type="button" data-dossier-report="${esc(item.id)}">预览此版报告</button>
           <a class="text-btn" href="/api/sessions/${encodeURIComponent(item.id)}/audit">审计 JSON</a>
           <code title="记录链头">${esc((item.chain_head || '').slice(0, 10))}</code>
         </footer>`
@@ -98,6 +99,10 @@
   }
 
   function bind() {
+    $('dossier-board')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-dossier-report]');
+      if (button) window.openSavedReportPreview(button.dataset.dossierReport, button);
+    });
     const search = $('dossier-search');
     if (search) search.addEventListener('input', () => { state.query = search.value; render(); });
     const refresh = $('dossier-refresh');

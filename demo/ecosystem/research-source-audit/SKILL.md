@@ -15,10 +15,10 @@ description: 安全读取单文件或多文件 LaTeX 科研源稿，复算实验
 
 ## 准备公开入口
 
-需要 Python 3.11–3.13。将 `<公开仓库地址>` 替换为团队实际发布地址；不得使用不存在的占位链接发布本资产。
+需要 Python 3.11–3.13。公开源码仓库地址：`https://github.com/abzzyyxcpht/LunHeng`。
 
 ```bash
-git clone <公开仓库地址> lunheng
+git clone https://github.com/abzzyyxcpht/LunHeng.git lunheng
 cd lunheng/demo
 python -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt  # Windows

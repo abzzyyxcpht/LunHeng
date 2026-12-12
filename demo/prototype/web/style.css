@@ -1,78 +1,10 @@
-/* 论衡 LunHeng · workbench styles
-   Paper and ink carry the surface. One accent, the brand purple, belongs to the seal and to the
-   single primary action. Vermilion is reserved for the reviewer's marks: evidence the system
-   located, and tickets it confirmed. Every size here is at least 12px; running text is 14px or more. */
-
-/* ---------- 1. Tokens ---------- */
-:root {
-  /* Paper (neutrals) */
-  --paper: #f3eee5;
-  --paper-2: #e9e1d4;
-  --sheet: #fcfaf6;
-  --sheet-2: #f5efe4;
-  --manuscript: #faf4e9;
-  /* Ink */
-  --ink: #201c17;
-  --ink-2: #50483f;
-  --ink-3: #625a50;
-  --ink-rgb: 32, 28, 23;
-  /* Rules and controls */
-  --rule: #dcd3c4;
-  --rule-2: #c6bba8;
-  --control: #867b6d;
-  /* Accent: plum ink and the seal */
-  --purple: #5b3a62;
-  --purple-dark: #452b4b;
-  --purple-rgb: 91, 58, 98;
-  --pale: #f1e9f0;
-  /* Semantic: the reviewer's marks */
-  --mark: #a33a22;
-  --mark-rgb: 163, 58, 34;
-  --mark-wash: #f8e8e1;
-  --amber: #7d560a;
-  --warn-wash: #f6ead1;
-  --green: #1e6547;
-  --green-rgb: 30, 101, 71;
-  --clear-wash: #e3efe7;
-  --candidate: #6f520f;
-  --quote-paper: #f7efdf;
-  --quote-rule: #af9874;
-  --quote-rule-rgb: 175, 152, 116;
-  /* Legacy names kept as aliases so older rules and scripts keep resolving */
-  --sub: var(--ink-2);
-  --line: var(--rule);
-  --bg: var(--paper);
-  --red: var(--mark);
-  --serif: var(--font-display);
-  --sans: var(--font-body);
-  /* Type */
-  --font-display: "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "STZhongsong", "SimSun", serif;
-  --font-body: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
-  --font-brush: "Kaiti SC", "STKaiti", "KaiTi", var(--font-display);
-  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;
-  /* Shape, depth, motion */
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 12px;
-  --shadow: 0 1px 0 rgba(var(--ink-rgb), .03), 0 0 0 1px var(--rule);
-  --shadow-lift: 0 8px 24px -14px rgba(var(--ink-rgb), .28), 0 0 0 1px var(--rule-2);
-  --ease: cubic-bezier(.2, 0, 0, 1);
-  --dur-fast: 80ms;
-  --dur: 150ms;
-  --dur-enter: 240ms;
-  --sidebar: 236px;
-  --gutter: 22px;
-  --pane-height: clamp(340px, 52vh, 560px);
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .18  0 0 0 0 .13  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
+/* Workbench layout and controls. Theme roles live in tokens.css. */
 
 /* ---------- 2. Base ---------- */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  /* The page is flat paper: every piece of running text sits on a plain colour, so its contrast
-     can be measured. The paper grain is kept for the chrome (sidebar and header) in --grain. */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -92,15 +24,6 @@ a { color: var(--ink); text-underline-offset: 3px; }
 main:focus, h1:focus { outline: none; }
 [hidden] { display: none !important; }
 ::selection { background: rgba(var(--mark-rgb), .18); }
-/* A restrained drop of ink follows a real press; keyboard activation gets a centred drop. */
-.ink-ripple {
-  position: absolute; z-index: 0; width: 14px; height: 14px; border-radius: 50%;
-  pointer-events: none; transform: translate(-50%, -50%) scale(.25);
-  background: radial-gradient(circle, rgba(var(--ink-rgb), .17) 0, rgba(var(--mark-rgb), .10) 38%, transparent 72%);
-  animation: ink-ripple 300ms cubic-bezier(.23, 1, .32, 1) forwards;
-}
-@keyframes ink-ripple { to { transform: translate(-50%, -50%) scale(18); opacity: 0; } }
-
 .skip-link {
   position: fixed; left: 24px; top: -80px; z-index: 30;
   padding: 12px 18px; background: var(--ink); color: var(--sheet);
@@ -144,7 +67,7 @@ main:focus, h1:focus { outline: none; }
   .btn.primary:hover:not(:disabled) span { transform: translate(2px, -2px); }
 }
 .btn:active:not(:disabled) { transform: translateY(1px) scale(.99); box-shadow: none; }
-.btn.primary { background: var(--purple); color: #fff; border-color: var(--purple); font-weight: 600; }
+.btn.primary { background: var(--purple); color: var(--on-accent); border-color: var(--purple); font-weight: 600; }
 .btn.primary:hover:not(:disabled) { background: var(--purple-dark); border-color: var(--purple-dark); }
 .btn.primary span { margin-left: 10px; transition: transform var(--dur-fast) var(--ease); }
 .btn.small { min-height: 32px; padding: 4px 11px; font-size: 13px; }
@@ -181,7 +104,7 @@ main:focus, h1:focus { outline: none; }
   position: fixed; inset: 0 auto 0 0; z-index: 2;
   width: var(--sidebar); padding: 28px 20px 22px;
   display: flex; flex-direction: column; overflow-y: auto;
-  background-color: var(--paper); background-image: var(--grain);
+  background-color: var(--paper);
   border-right: 1px solid var(--rule);
 }
 .brand { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; text-decoration: none; color: var(--ink); }
@@ -231,7 +154,7 @@ main { position: relative; z-index: 1; margin-left: var(--sidebar); max-width: 1
 header {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 64px; padding: 10px 32px; border-bottom: 1px solid var(--rule);
-  background-color: var(--paper); background-image: var(--grain);
+  background-color: var(--paper);
 }
 .breadcrumb { font-size: 13px; color: var(--ink-2); }
 .breadcrumb span { margin-left: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -321,15 +244,9 @@ header {
 .pane-clip { display: flex; flex-direction: column; height: var(--pane-height); min-height: 0; overflow: hidden; }
 .has-margin-label .pane-clip { margin-left: 0; }
 /* The pane label is retired with the decorative margin rail; panel titles carry the same context. */
-.margin-label { display: none; }
+
 /* The margin column is one real element: full height, its own right border, the label at its top. */
-.margin-label {
-  position: absolute; inset: 0 auto 0 0; z-index: 1; width: 40px; box-sizing: border-box;
-  display: grid; writing-mode: vertical-rl; justify-content: start; align-content: center;
-  padding-top: 22px; border-right: 1px solid var(--rule);
-  font: 400 15px/1 var(--font-brush); letter-spacing: .3em;
-  color: var(--ink-3); user-select: none; pointer-events: none;
-}
+
 .source-panel, .review-panel { display: flex; flex-direction: column; }
 .source-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 var(--gutter) 14px; border-bottom: 1px solid var(--rule); }
 .source-toolbar .btn { font-size: 13px; min-height: 34px; padding: 4px 11px; }
@@ -822,7 +739,7 @@ header {
   .stats .decision strong { font-size: 20px; line-height: 2; }
   :root { --pane-height: 400px; --gutter: 16px; }
   .panel.has-margin-label > .panel-heading { padding-left: var(--gutter); }
-  .margin-label { display: none; }
+  
   .has-margin-label .pane-clip { margin-left: 0; }
   .source-content { padding: 6px 16px 6px 18px; }
   .panel-heading { padding: 16px var(--gutter) 12px; }
@@ -867,5 +784,4 @@ main > section:not([hidden]) > *:nth-child(4) { animation-delay: 105ms; }
 @keyframes content-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
-  .ink-ripple { display: none; }
 }

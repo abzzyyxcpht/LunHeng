@@ -1,0 +1,68 @@
+#lunheng-palette {
+  color: var(--text);
+  background: var(--surface);
+  padding: 0;
+  width: min(660px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(80dvh, 680px);
+  margin: min(11vh, 90px) auto auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+#lunheng-palette[open] { display: flex; flex-direction: column; }
+#lunheng-palette::backdrop { background: var(--overlay); }
+#lunheng-palette .navigator-heading, #lunheng-palette footer, #lunheng-palette .navigator-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#lunheng-palette .navigator-heading { padding: 17px 20px 4px; }
+#lunheng-palette .navigator-heading h2 { font-size: 14px; font-family: inherit; font-weight: 600; color: var(--text-secondary); margin: 0; }
+#lunheng-palette button { font: inherit; color: var(--text-secondary); cursor: pointer; }
+#lunheng-palette #navigator-close {
+  border: 1px solid var(--border); border-radius: 5px; background: var(--surface); padding: 3px 8px; font-size: 12px;
+}
+#lunheng-palette .navigator-field { display: flex; align-items: center; gap: 12px; margin: 0 20px; color: var(--text-secondary); }
+#lunheng-palette .navigator-field .icon { width: 23px; height: 23px; flex: none; }
+#lunheng-palette #palette-input {
+  min-width: 0; width: 100%; height: 53px; padding: 2px 0; border: 0; border-radius: 0; outline: none;
+  background: var(--surface); color: var(--text); font-size: 18px; font-family: inherit; box-shadow: none;
+}
+#lunheng-palette #palette-input::placeholder { color: var(--text-muted); }
+#lunheng-palette .navigator-scopes { display: flex; gap: 5px; padding: 4px 18px 12px; border-bottom: 1px solid var(--border); }
+#lunheng-palette .navigator-scopes button, #lunheng-palette .navigator-controls button {
+  padding: 5px 10px; background: transparent; border: 1px solid transparent; border-radius: 5px; font-size: 13px;
+}
+#lunheng-palette .navigator-scopes button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+#lunheng-palette .navigator-scopes button:hover, #lunheng-palette .navigator-controls button:hover { background: var(--surface-subtle); }
+#lunheng-palette #palette-results { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 4px 9px 10px; }
+#lunheng-palette #palette-results h3 { color: var(--text-muted); font-family: inherit; font-size: 12px; line-height: 1.7; font-weight: 600; margin: 12px 10px 4px; }
+#lunheng-palette .palette-item {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; padding: 8px 10px;
+  gap: 10px; border-radius: 6px; cursor: pointer; color: var(--text); line-height: 1.45;
+}
+#lunheng-palette .palette-item:hover { background: var(--surface-subtle); }
+#lunheng-palette .palette-item[aria-selected="true"] { background: var(--accent-soft); }
+#lunheng-palette .palette-kind { min-width: 0; font-size: 12px; color: var(--text-secondary); letter-spacing: 0; }
+#lunheng-palette .navigator-result { display: grid; gap: 2px; min-width: 0; }
+#lunheng-palette .navigator-result strong { font: inherit; font-size: 14px; font-weight: 600; }
+#lunheng-palette .navigator-result small { color: var(--text-secondary); margin: 0; font-size: 12px; }
+#lunheng-palette .navigator-result strong, #lunheng-palette .navigator-result small {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#lunheng-palette mark { color: var(--accent); background: transparent; font-weight: 600; }
+#lunheng-palette .navigator-empty { color: var(--text-secondary); padding: 16px 12px; font-size: 14px; }
+#lunheng-palette .navigator-controls { padding: 0 12px; justify-content: flex-start; flex-wrap: wrap; }
+#lunheng-palette .navigator-controls button { color: var(--accent); }
+#navigator-feedback { font-size: 12px; color: var(--text-secondary); padding: 3px 0; }
+#navigator-feedback:empty { display: none; }
+#lunheng-palette footer { padding: 10px 18px; border-top: 1px solid var(--border); background: var(--surface-subtle); color: var(--text-secondary); font-size: 12px; }
+#lunheng-palette [hidden] { display: none; }
+#lunheng-palette button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#lunheng-palette .navigator-field:focus-within { color: var(--accent); }
+@media (max-width: 560px), (max-height: 520px) {
+  #lunheng-palette { margin-top: 12px; max-height: calc(100dvh - 24px); }
+  #lunheng-palette .navigator-heading { padding-top: 10px; }
+  #lunheng-palette .navigator-scopes { gap: 2px; }
+  #lunheng-palette #palette-input { font-size: 16px; }
+}

@@ -1,0 +1,19 @@
+services:
+  lunheng:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lunheng-studio
+    ports:
+      # 严格绑定本机回环地址，确保评委浏览器通过 http://127.0.0.1:8770 访问，避免暴露至公网
+      - "127.0.0.1:8770:8770"
+    environment:
+      # 零密钥即可完整体验确定性核查、证据图谱、经验工作室与离线双轨 WorkSwarm 蜂群；
+      # 如需启用实时联网 ReAct 调查员与联网 4 角色盲审，可在启动前设置宿主机 LUNHENG_API_KEY。
+      - LUNHENG_API_KEY=${LUNHENG_API_KEY:-}
+    volumes:
+      - lunheng_local:/app/.local
+    restart: unless-stopped
+
+volumes:
+  lunheng_local:

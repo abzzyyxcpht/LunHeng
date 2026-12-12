@@ -87,6 +87,8 @@ class Desktop:
         self.root = root
         self.density = max(1.0, root.winfo_fpixels("1i") / 96) if sys.platform == "win32" else 1.0
         self.data_dir = str(Path(data_dir).resolve()) if data_dir else None
+        from .desktop_web import DesktopStudio
+        self.studio = DesktopStudio(self)
         from .desktop_settings_store import load_settings
         self.settings = load_settings(self.data_dir)
         self.theme = self.settings["theme"]
@@ -129,18 +131,12 @@ class Desktop:
         self.root.minsize(min(700, root.winfo_screenwidth()-20), min(510, root.winfo_screenheight()-80))
         self.root.configure(bg=PAPER)
         ttk.Style(root).theme_use("clam")
+        widgets.theme_controls(root, self.fonts)
         self.seal = None
-        self.balance = self.balance_small = None
         try:
             original = tk.PhotoImage(file=str(SOURCE / "prototype/web/lunheng-seal.png"))
             self.seal = original.subsample(max(1, (original.width()+37)//38))
             root.iconphoto(True, self.seal)
-        except tk.TclError:
-            pass
-        try:
-            plate = tk.PhotoImage(file=str(DATA / "desktop-balance.png"))
-            self.balance = plate.subsample(2)
-            self.balance_small = plate.subsample(4)
         except tk.TclError:
             pass
         self.home = DesktopHome(self, CASES, VIEW_NAMES, local_time)
@@ -195,7 +191,13 @@ class Desktop:
             pattern = "<"+seq+">"
             self.root.unbind(pattern)
             if self.settings["shortcuts"]:
-                self.root.bind(pattern, lambda _, fn=action: (fn(), "break")[1])
+                def activate(event, fn=action, sequence=seq):
+                    zoom_keys = (mod+"-equal", mod+"-plus", mod+"-minus", mod+"-0")
+                    if sequence not in zoom_keys and isinstance(event.widget, (tk.Text, tk.Entry, ttk.Entry)):
+                        return
+                    fn()
+                    return "break"
+                self.root.bind(pattern, activate)
 
     def sheet(self, key, title):
         """在主窗口内打开一层工作页面，返回可放内容的容器。"""
@@ -231,9 +233,16 @@ class Desktop:
         self.status.set('已返回工作台')
 
     def open_commands(self):
+        if self.pending:
+            self.status.set('当前操作完成后可搜索工作台。')
+            return
+        previous_focus = self.root.focus_get()
+        def close():
+            self.close_sheet('sheet_commands')
+            if previous_focus is not None and previous_focus.winfo_exists():
+                previous_focus.focus_set()
         from .desktop_commands import open_palette
-        open_palette(self, host=self.sheet('sheet_commands', '搜索工作台操作'),
-                     on_close=lambda: self.close_sheet('sheet_commands'))
+        open_palette(self, host=self.sheet('sheet_commands', '工作台搜索'), on_close=close)
 
     def zoom(self,step):
         from .desktop_settings_store import save_settings
@@ -285,6 +294,7 @@ class Desktop:
         self.root.compact_ui = new["compact"]
         self.apply_palette()
         self.fonts = Type(self.root, new["font_size"])
+        widgets.theme_controls(self.root, self.fonts)
         self.bind_shortcuts()
         for w in (self.root, self.shell, self.workspace, self.scroll.canvas, self.body):
             w.configure(bg=PAPER)
@@ -343,7 +353,7 @@ class Desktop:
         return w
 
     def shell_chrome(self):
-        key = (self.view, self.new_form, self.compact, self.home.tight_for(self.root.winfo_width()),
+        key = (self.view, self.new_form, bool(self.session), self.compact, self.home.tight_for(self.root.winfo_width()),
                self.theme, self.settings["font_size"], self.settings["shortcuts"], self.root.compact_ui)
         if key == self._chrome_key:
             return
@@ -501,6 +511,7 @@ class Desktop:
         if self.pending:
             self.status.set("正在处理本机任务，结束后可关闭窗口")
         elif self.abandon():
+            self.studio.close()
             self.remember_geometry()
             for ident in self.root.tk.call('after', 'info'):
                 self.root.after_cancel(ident)
@@ -566,6 +577,7 @@ class Desktop:
 
     def accept_session(self, result):
         self.capture()
+        self.home.recent_key = None
         self.reply_editor = None
         self.session, self.view = result, "review"
         assistant = getattr(self, 'assistant_panel', None)
@@ -619,10 +631,6 @@ class Desktop:
     def welcome(self):
         self.home.render()
 
-    def art(self, parent, picture):
-        bg = "#ddd2bd" if self.theme == "dark" else parent.cget("bg")
-        tk.Label(parent, image=picture, bg=bg, bd=0, padx=9).pack(side="right", padx=(15, 5))
-
     def choose_case(self, case):
         self.home.select(CASES.index(case))
 
@@ -634,7 +642,6 @@ class Desktop:
     def doc_heading(self):
         from .desktop_evidence_ui import tab, wrap_actions
         p, doc = self.content, self.session
-        line(p, color=INK).pack(fill="x", pady=(0, 8))
         head = frame(p)
         head.pack(fill="x")
         details = frame(head)
@@ -648,6 +655,7 @@ class Desktop:
         for key, title in (("review", "核查工单"), ("revision", "修订复核"), ("report", "作者报告")):
             tab(self, tabs, key, title)
         self.btn(tabs, "证据夹", self.open_notebook, "quiet", name="open_notebook", side="right")
+        self.btn(tabs, "读原稿", self.read_manuscript, "quiet", name="read_manuscript", side="right")
         wrap_actions(tabs)
 
     def review_view(self):
@@ -658,8 +666,8 @@ class Desktop:
         evidence_ui.stats_strip(p, self.session["summary"], self.fonts)
         panels = frame(p)
         panels.pack(fill="x", pady=2)
-        panels.columnconfigure(0, weight=3, uniform="main")
-        panels.columnconfigure(1, weight=6, uniform="main")
+        panels.columnconfigure(0, weight=6, uniform="main")
+        panels.columnconfigure(1, weight=3, uniform="main")
         ledger = card(panels)
         evidence = card(panels)
         self.evidence_panel = evidence
@@ -667,16 +675,18 @@ class Desktop:
             ledger.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 9))
             evidence.grid(row=1, column=0, columnspan=2, sticky="ew")
         else:
-            ledger.grid(row=0, column=0, sticky="nsew", padx=(0, 7))
-            evidence.grid(row=0, column=1, sticky="nsew", padx=(7, 0))
+            evidence.grid(row=0, column=0, sticky="nsew", padx=(0, 7))
+            ledger.grid(row=0, column=1, sticky="nsew", padx=(7, 0))
         self.txt(ledger, "核查工单", 14, bold=True, padx=13, pady=(12, 6))
-        choices = {"全部状态": "all", **{v[0]: k for k, v in STATUS.items()}}
+        choices = {"全部状态": "all", **{v[0]: k for k, v in STATUS.items()}, "缺段落定位": "gaps"}
         chooser = ttk.Combobox(ledger, name="filter", values=tuple(choices), state="readonly", width=12, font=self.fonts(9))
         chooser.set(next((k for k, v in choices.items() if v == self.filter), "全部状态"))
         chooser.pack(anchor="w", padx=13, pady=(0, 8))
         chooser.bind("<<ComboboxSelected>>", lambda _: self.filter_by(choices[chooser.get()]))
         rows = self.session["findings"]
-        visible = [(index, item) for index, item in enumerate(rows) if self.filter in ("all", item["status"])]
+        visible = [(index, item) for index, item in enumerate(rows)
+                   if self.filter in ("all", item["status"]) or
+                   self.filter == "gaps" and evidence_ui.lacks_paragraph_location(item)]
         if visible and self.finding not in [i for i, _ in visible]:
             self.finding, self.anchor = visible[0][0], 0
         for index, finding in visible:
@@ -705,7 +715,7 @@ class Desktop:
                 self._restore_finding_focus = False
                 band.after_idle(lambda current=band: current.winfo_exists() and current.focus_set())
         if not visible:
-            self.txt(ledger, "当前状态没有工单。", color=MUTED, padx=13, pady=10)
+            self.txt(ledger, "当前筛选没有工单。", color=MUTED, padx=13, pady=10)
             self.txt(evidence, "选择有记录的状态以查看原文。", color=MUTED, padx=14, pady=18)
         else:
             self.evidence_view(evidence, rows[self.finding])
@@ -740,13 +750,8 @@ class Desktop:
             background = PAPER if selected else CARD
             band.configure(bg=background, highlightbackground=background)
             marker.configure(bg=RED if selected else CARD)
-            title.configure(font=self.fonts(10, bold=selected))
-            pending = [part]
-            while pending:
-                widget = pending.pop()
-                if isinstance(widget, (tk.Frame, tk.Label, tk.Canvas)):
-                    widget.configure(bg=background)
-                pending.extend(widget.winfo_children())
+            part.configure(bg=background)
+            title.configure(bg=background, font=self.fonts(10, bold=selected))
         self.refresh_evidence()
         row = self.finding_rows.get(index)
         if row:
@@ -762,11 +767,11 @@ class Desktop:
         replacement = frame(panel)
         self.evidence_view(replacement, self.session['findings'][self.finding])
         if previous is not None:
-            replacement.pack(before=previous)
+            replacement.pack(before=previous, fill="x")
             replacement.update_idletasks()
             previous.destroy()
         else:
-            replacement.pack()
+            replacement.pack(fill="x")
 
     def refresh_anchor(self):
         from . import desktop_evidence_ui as evidence_ui
@@ -881,6 +886,19 @@ class Desktop:
         from .desktop_notebook import open_notebook
         return open_notebook(self, host=self.sheet('sheet_notebook', '证据夹'),
                              on_close=lambda: self.close_sheet('sheet_notebook'))
+
+    def read_manuscript(self):
+        if not self.session or self.pending:
+            return
+        from .desktop_evidence_ui import manuscript_reader
+        findings = self.session['findings']
+        anchors = findings[self.finding].get('anchors', []) if 0 <= self.finding < len(findings) else []
+        pid = anchors[self.anchor].get('paragraph_id') if 0 <= self.anchor < len(anchors) else None
+        def show(payload):
+            body = self.sheet('sheet_reader', '稿件原文')
+            self.clear(body)
+            manuscript_reader(self, body, payload, pid)
+        self.request('读取核查版本的稿件文字', {'op': 'manuscript_text', 'id': self.session['id']}, show)
 
     def bookmark_evidence(self):
         from .desktop_notebook import bookmark
@@ -1031,6 +1049,19 @@ class Desktop:
         if not self.pending and self.abandon():
             self.request("打开核查记录", {"op": "open", "id": row["id"]}, self.accept_session)
 
+    def resume_queue(self, row, scope):
+        if self.pending:
+            return
+        if self.session and self.session["id"] == row["id"]:
+            self.filter = scope
+            self.back_current()
+            return
+        if self.abandon():
+            def restored(session):
+                self.accept_session(session)
+                self.filter_by(scope)
+            self.request("恢复稿件工单", {"op": "open", "id": row["id"]}, restored)
+
     def delete_saved(self, row):
         if self.pending or not messagebox.askyesno("移除复审记录", "从本机移除这份记录？\n"+row.get("title",""), parent=self.root):
             return
@@ -1175,12 +1206,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, help="本机复审记录与任务目录")
     parser.add_argument("--sample", action="store_true", help="启动后直接核查随包 Word 稿例")
+    parser.add_argument("--studio", action="store_true", help="同时打开本机研究工作室")
     options = parser.parse_args(argv)
     if sys.platform == "win32":
         import ctypes
         ctypes.windll.user32.SetProcessDPIAware()
     root = tk.Tk()
-    Desktop(root, options.data_dir, options.sample)
+    app = Desktop(root, options.data_dir, options.sample)
+    if options.studio:
+        root.after(100, app.studio.open)
     root.mainloop()
 
 

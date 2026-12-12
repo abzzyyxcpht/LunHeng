@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "name": "home_light_1440",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": null,
+      "clipped": false
+    },
+    {
+      "name": "smart_reader_cited_only_toggle",
+      "ok": true
+    },
+    {
+      "name": "investigator_drawer_with_verbatim_citations",
+      "ok": true
+    },
+    {
+      "name": "graph_unclipped_and_hover",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": 106,
+      "clipped": false
+    },
+    {
+      "name": "overview_svg_rings_and_radar",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": 106,
+      "clipped": false
+    },
+    {
+      "name": "swarm_arena_dual_track",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": 111,
+      "clipped": false
+    },
+    {
+      "name": "swarm_arena_wal_resume",
+      "ok": true
+    },
+    {
+      "name": "completed_fixture_reopened_from_persistent_run_after_reload",
+      "ok": true
+    },
+    {
+      "name": "ecosystem_hub_and_live_rail_sandbox",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": 201,
+      "clipped": false
+    },
+    {
+      "name": "settings_evolution_light",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": 200,
+      "clipped": false
+    },
+    {
+      "name": "explicit_approve_then_rollback",
+      "ok": true
+    },
+    {
+      "name": "viewport_1280x800",
+      "overflow": -10,
+      "barBottom": 52,
+      "headingTop": null,
+      "clipped": false
+    },
+    {
+      "name": "viewport_390x844",
+      "overflow": -10,
+      "barBottom": 175,
+      "headingTop": null,
+      "clipped": false
+    },
+    {
+      "name": "late_investigation_cannot_populate_restored_workspace",
+      "ok": true
+    }
+  ],
+  "screenshots": [
+    "01_home_light.png",
+    "02_investigator_drawer.png",
+    "03_graph_hover_focus.png",
+    "04_overview_rings.png",
+    "05_swarm_arena_dispute.png",
+    "05a_swarm_topology.png",
+    "05b_swarm_arena_resumed.png",
+    "05c_ecosystem_hub_sandbox.png",
+    "05d_ecosystem_assets_prs.png",
+    "06_settings_evolution_light.png",
+    "07_settings_dark.png",
+    "08_home_dark.png"
+  ],
+  "js_errors": [],
+  "http_errors": [],
+  "source": "arXiv:2403.00241 original.zip",
+  "swarm_mode": "offline-fixture, real WorkSwarm engine and WAL",
+  "provider_key_reads": 0,
+  "ok": true
+}

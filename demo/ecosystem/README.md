@@ -1,0 +1,23 @@
+# 论衡（LunHeng）× openJiuwen Agentic Hub 生态资产矩阵
+
+本目录沉淀了论衡（LunHeng）在深度集成 `openjiuwen`（`agent-core`）与 `WorkSwarm`（`SwarmFlow`）过程中抽象出的 **4 类零 UI 依赖、跨领域可复用生态资产**，全部符合 openJiuwen Agentic Hub 发布规范（根级 `SKILL.md` + `icon.png` + `LICENSE` + 独立离线自检脚本）：
+
+| 资产目录 | 资产类型 | 通用能力与跨领域复用价值 | 独立离线自检证据 |
+| --- | --- | --- | --- |
+| [`research-source-audit/`](research-source-audit/SKILL.md) | **Skill** | 单/多文件 LaTeX 安全静态解析 + 确定性数值复算 + CLI/FastMCP/Native MCP 调用 | `demo/evidence/ecosystem/skill_verification.json` |
+| [`verbatim-evidence-rail-plugin/`](verbatim-evidence-rail-plugin/SKILL.md) | **Plugin（插件）** | 继承原生 `openjiuwen.core.single_agent.rail.AgentRail` 的逐字证据护栏：拦截 `span_unbound` 引文幻觉、工具白名单、预算熔断、密钥脱敏与权限边界守护 | `demo/evidence/ecosystem/plugin_verification.json` |
+| [`evidence-gated-review-swarm/`](evidence-gated-review-swarm/SKILL.md) | **SwarmSkill（蜂群技能）** | 基于 `WorkSwarm SwarmFlow` 的通用五阶段双轨编排模板（`map_parallel` + `parallel/agent` + 逐字闸门 + `verify()` 一票否决 + `human()` WAL 零重复恢复），已通过法务云服务 MSA 合同跨领域实测 | `demo/evidence/ecosystem/swarmskill_verification.json` |
+| [`research-audit-expert-team/`](research-audit-expert-team/SKILL.md) | **Expert Team（专家团）** | 5 名确定性计算审查员 + 4 名并行盲审语义专家双轨专家团定义、JSON Schema 与一票否决仲裁协议 | `demo/evidence/ecosystem/expert_team_verification.json` |
+
+## 一键运行全部 4 项生态资产离线自检
+
+从 `demo/` 目录执行：
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 ecosystem\research-source-audit\scripts\verify_asset.py --repo $PWD --output evidence\ecosystem\skill_verification.json
+.\.venv\Scripts\python.exe -B -X utf8 ecosystem\verbatim-evidence-rail-plugin\scripts\verify_plugin.py --output evidence\ecosystem\plugin_verification.json
+.\.workswarm-venv\Scripts\python.exe -B -X utf8 ecosystem\evidence-gated-review-swarm\scripts\verify_swarmskill.py --output evidence\ecosystem\swarmskill_verification.json
+.\.venv\Scripts\python.exe -B -X utf8 ecosystem\research-audit-expert-team\scripts\verify_expert_team.py --output evidence\ecosystem\expert_team_verification.json
+```
+
+公开源码仓：`https://github.com/abzzyyxcpht/LunHeng`（Apache-2.0）。

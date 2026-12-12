@@ -40,6 +40,88 @@ def source_title(anchor):
     return pieces[0]
 
 
+def lacks_paragraph_location(finding):
+    """Whether an open ticket lacks a direct jump into the stored manuscript."""
+    if finding.get("status") == "resolved":
+        return False
+    return not any(a.get("paragraph_id") for a in finding.get("anchors", []))
+
+
+def manuscript_reader(app, host, snapshot, target_id):
+    """Read the stored review input; a jump requires an exact paragraph identifier."""
+    rows = snapshot["paragraphs"]
+    width = 16
+    query = tk.StringVar(host)
+    position = tk.StringVar(host)
+    bar = ui.frame(host)
+    bar.pack(fill="x", padx=16, pady=(12, 6))
+    ui.label(bar, f"核查稿 v{snapshot['version']}", app.fonts(11, bold=True)).pack(side="left", padx=(0, 10))
+    entry = ttk.Entry(bar, textvariable=query, font=app.fonts(10), name="paragraph_query")
+    entry.pack(side="left", fill="x", expand=True)
+    frame = ui.frame(host, bg=ui.CARD)
+    frame.pack(fill="both", expand=True, padx=16, pady=(0, 7))
+    reader = tk.Text(frame, name="paragraphs", wrap="word", font=app.fonts(11), bg=ui.CARD, fg=ui.INK,
+                     selectbackground=ui.NAV_ACTIVE, selectforeground=ui.INK, padx=18, pady=12,
+                     bd=0, highlightthickness=1, highlightcolor=ui.ACCENT, highlightbackground=ui.RULE)
+    scroll = ttk.Scrollbar(frame, command=reader.yview)
+    reader.configure(yscrollcommand=scroll.set)
+    scroll.pack(side="right", fill="y")
+    reader.pack(fill="both", expand=True)
+    reader.tag_configure("location", font=app.fonts(9), foreground=ui.MUTED, spacing1=10, spacing3=3)
+    reader.tag_configure("source", spacing2=3, spacing3=7)
+    reader.tag_configure("target", background=ui.NAV_ACTIVE)
+    footer = ui.frame(host)
+    footer.pack(fill="x", padx=16, pady=(0, 10))
+    indices = list(range(len(rows)))
+    target = next((i for i, row in enumerate(rows) if row["id"] == target_id), None)
+    page = target // width if target is not None else 0
+    def render(select_target=False):
+        reader.configure(state="normal")
+        reader.delete("1.0", "end")
+        first = page * width
+        for i in indices[first:first + width]:
+            row = rows[i]
+            if i == target:
+                reader.mark_set("source_target", "end-1c")
+                reader.mark_gravity("source_target", "left")
+            reader.insert("end", row["location"] + "\n", "location")
+            reader.insert("end", row["text"] + "\n", ("source", "target") if i == target else "source")
+        if not indices:
+            reader.insert("end", "没有匹配的核查段落。" if query.get().strip() else "此版本未记录稿件段落。")
+        reader.configure(state="disabled")
+        reader.yview_moveto(0)
+        if select_target and target is not None:
+            reader.see("source_target")
+        pos = f"{first + 1}–{min(first + width, len(indices))} / {len(indices)} 段" if indices else "0 段"
+        position.set(pos)
+        prior.state(["disabled"] if page == 0 else ["!disabled"])
+        following.state(["disabled"] if first + width >= len(indices) else ["!disabled"])
+    def move(step):
+        nonlocal page
+        page += step
+        render()
+    def search(_event=None):
+        nonlocal page
+        words = query.get().strip().casefold().split()
+        indices[:] = [i for i, row in enumerate(rows) if all(
+            word in (row["text"] + " " + row["location"]).casefold() for word in words)]
+        page = 0
+        render()
+        return "break"
+    ui.button(bar, "查找段落", search, app.fonts(10), width=0).pack(side="left", padx=(5, 0))
+    prior = ui.button(footer, "上一页", lambda: move(-1), app.fonts(9), width=0)
+    following = ui.button(footer, "下一页", lambda: move(1), app.fonts(9), width=0)
+    following.pack(side="right")
+    prior.pack(side="right", padx=5)
+    ui.label(footer, "", app.fonts(9), color=ui.MUTED, textvariable=position).pack(side="left")
+    entry.bind("<Return>", search)
+    reader.bind("<Tab>", lambda event: (event.widget.tk_focusNext().focus_set(), "break")[1])
+    for control in (entry, reader, prior, following):
+        control.bind("<Escape>", lambda _: (app.close_sheet("sheet_reader"), "break")[1])
+    render(select_target=True)
+    entry.focus_set()
+
+
 def display_quote(anchor):
     quote = str(anchor.get("quote") or "").strip()
     context = str(anchor.get("context") or "")

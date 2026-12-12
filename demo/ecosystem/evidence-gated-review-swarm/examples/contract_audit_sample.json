@@ -1,0 +1,28 @@
+{
+  "document": {
+    "title": "Enterprise Cloud MSA — Vendor Agreement Draft v2",
+    "paragraphs": [
+      {
+        "id": "C1",
+        "text": "Section 4.2 Liability Cap: Vendor aggregate liability under this Agreement shall not exceed the fees paid in the preceding twelve (12) months, except for willful misconduct or data breach."
+      },
+      {
+        "id": "C2",
+        "text": "Section 7.1 Auto-Renewal: This Agreement automatically renews for successive 24-month terms unless written notice is delivered 90 days prior to expiration."
+      },
+      {
+        "id": "C3",
+        "text": "Section 9.3 Data Residency: Customer production data shall remain strictly within designated regional data centers and shall not be transferred cross-border without prior written consent."
+      }
+    ]
+  },
+  "deterministic_rules": [
+    {"id": "rule_auto_renewal", "name": "自动续约条款扫描", "pattern": "automatically\\s+renews"},
+    {"id": "rule_liability_cap", "name": "责任上限扫描", "pattern": "aggregate\\s+liability"}
+  ],
+  "roles": [
+    {"id": "commercial_risk", "name": "商务条款风险官", "focus": "检查自动续约、付款周期与锁定风险"},
+    {"id": "liability_counsel", "name": "赔偿与责任法务官", "focus": "检查责任上限例外与违约救济"},
+    {"id": "privacy_compliance", "name": "数据合规审查官", "focus": "检查数据驻留与跨境传输约束"}
+  ]
+}

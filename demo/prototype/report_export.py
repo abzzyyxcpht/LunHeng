@@ -53,58 +53,62 @@ PANEL_BOUNDARY = (
 
 CSS = """
 @page {size:A4; margin:16mm 15mm 18mm}
+:root {color-scheme:light dark;--canvas:#f5f7f8;--surface:#fff;--subtle:#f2f5f6;--text:#19232b;--muted:#576570;--border:#d9e0e4;--accent:#17685f;--selection:#e2f2ee}
+@media screen and (prefers-color-scheme:dark) {
+ :root {--canvas:#171e23;--surface:#1e282f;--subtle:#242f37;--text:#edf2f5;--muted:#a9b7c0;--border:#38454e;--accent:#86d5c6;--selection:#233e3b}
+}
 * {box-sizing:border-box}
-body {margin:0;background:#f2eee6;color:#28231d;font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",
+body {margin:0;background:var(--canvas);color:var(--text);font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",
  "PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.78}
-main {max-width:920px;margin:24px auto;padding:34px 46px 42px;background:#fffdf8;border-top:1px solid #cfc5b5}
-h1,h2 {font-family:"Noto Serif CJK SC","Songti SC",SimSun,Georgia,serif}
+main {max-width:920px;margin:24px auto;padding:34px 46px 42px;background:var(--surface);border-top:1px solid var(--border)}
+h1,h2 {font-family:inherit;font-weight:600;text-wrap:pretty}
 h1 {font-size:30px;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
-h1 + p {color:#63594e;margin:0 0 20px;font-size:14px}
-h2 {font-size:20px;border-bottom:1px solid #cfc5b5;padding-bottom:6px;margin-top:30px;break-after:avoid}
+h1 + p {color:var(--muted);margin:0 0 20px;font-size:14px}
+h2 {font-size:20px;border-bottom:1px solid var(--border);padding-bottom:6px;margin-top:30px;break-after:avoid}
 h3 {font-size:16px;margin:21px 0 8px;break-after:avoid}
 h4 {font-size:14px;line-height:1.5;margin:15px 0 4px;break-after:avoid;overflow-wrap:anywhere}
 p,li,td,th,blockquote {overflow-wrap:anywhere;word-break:normal}
 p {margin:8px 0;white-space:pre-wrap}
 table {border-collapse:collapse;table-layout:fixed;width:100%;margin:12px 0}
 thead {display:table-header-group} tr {break-inside:avoid}
-th,td {text-align:left;vertical-align:top;padding:9px 10px;border:0;border-bottom:1px solid #e2d9ca}
-th {background:#f7f2e8;font-weight:600;border-bottom-color:#c8bcaa}
+th,td {text-align:left;vertical-align:top;padding:9px 10px;border:0;border-bottom:1px solid var(--border)}
+th {background:var(--subtle);font-weight:600;border-bottom-color:var(--border)}
 .revision-excerpts th:first-child {width:20%}
 .revision-excerpts td {line-height:1.55}
-.revision-excerpts td:first-child {color:#554c40}
+.revision-excerpts td:first-child {color:var(--text)}
 .revision-excerpts del {text-decoration:line-through;text-decoration-thickness:.1em}
-.revision-excerpts ins {color:#94391f;font-weight:700;text-decoration:underline double;text-underline-offset:.14em}
-.excerpt-location {display:block;margin-top:3px;font-size:.88em;line-height:1.4;color:#62584b}
-.action-ref {font:600 .85em/1.5 Consolas,monospace;color:#675949;white-space:nowrap}
+.revision-excerpts ins {color:var(--accent);font-weight:700;text-decoration:underline double;text-underline-offset:.14em}
+.excerpt-location {display:block;margin-top:3px;font-size:.88em;line-height:1.4;color:var(--muted)}
+.action-ref {font:600 .85em/1.5 Consolas,monospace;color:var(--muted);white-space:nowrap}
 .action-items a,.action-back {color:inherit;text-decoration:underline;text-underline-offset:3px}
 .action-detail {display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;break-after:avoid}
 .action-detail :is(h3,h4) {flex:1 1 16em;overflow-wrap:anywhere}
-.action-back {font-size:13px;color:#62584b;white-space:nowrap}
+.action-back {font-size:13px;color:var(--muted);white-space:nowrap}
 :is(.action-items a,.action-detail h3,.action-detail h4) {scroll-margin-top:12px}
-:focus-visible {outline:2px solid #664184;outline-offset:3px}
-blockquote mark {background:#f6e8df;color:#84321d;text-decoration:underline;text-underline-offset:3px}
-blockquote {border-left:2px solid #a69377;padding:9px 14px;margin:10px 0;background:#f7f2e7;white-space:pre-wrap}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+blockquote mark {background:var(--selection);color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+blockquote {border-left:2px solid var(--border);padding:9px 14px;margin:10px 0;background:var(--subtle);white-space:pre-wrap}
 @media screen and (max-width:650px) {
  main {margin:0;padding:20px 14px} body {font-size:14px} h1 {font-size:24px}
  .wide-table {overflow-x:auto} .wide-table table {min-width:32rem}
  :is(.revision-excerpts,.action-items), :is(.revision-excerpts,.action-items) :is(tbody,tr,td) {display:block}
  :is(.revision-excerpts,.action-items) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- :is(.revision-excerpts,.action-items) tr {border-top:1px solid #918674;margin:12px 0}
- .revision-excerpts td {border:0;border-bottom:1px solid #e6dfd4}
- .revision-excerpts td:first-child {font-weight:600;background:#f2ede3}
+ :is(.revision-excerpts,.action-items) tr {border-top:1px solid var(--border);margin:12px 0}
+ .revision-excerpts td {border:0;border-bottom:1px solid var(--border)}
+ .revision-excerpts td:first-child {font-weight:600;background:var(--subtle)}
  .action-items td {border:0;padding:3px 0}
- .action-items td:first-child {font-size:12px;color:#62584b;padding-top:8px}
+ .action-items td:first-child {font-size:12px;color:var(--muted);padding-top:8px}
  .action-items td:nth-child(2) {font-weight:700}
- td[data-side]::before {content:attr(data-side);display:block;font-size:12px;color:#62584b}
+ td[data-side]::before {content:attr(data-side);display:block;font-size:12px;color:var(--muted)}
 }
 @media print {
- body {background:#fff;font-size:10pt} main {max-width:none;margin:0;padding:0}
+ body {background:#fff;color:#111;font-size:10pt} main {max-width:none;margin:0;padding:0}
  h1 {font-size:22pt} h2 {font-size:15pt} h3 {font-size:12pt}
  th,td {padding:5px 7px} blockquote {border-left-width:2px}
  h4 {font-size:10.5pt} p,blockquote {orphans:2;widows:2}
  .action-back {display:none} .action-detail {display:block} .action-items a {color:inherit;text-decoration:none}
  .revision-excerpts {margin:4pt 0 10pt}
- .revision-excerpts th {border-top:1pt solid #534d45}
+ .revision-excerpts th {border-top:1pt solid var(--text)}
  .revision-excerpts ins {color:#000}
 }
 """

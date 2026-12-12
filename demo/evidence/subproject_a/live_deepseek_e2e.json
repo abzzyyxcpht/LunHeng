@@ -1,0 +1,115 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go",
+  "protocol": "openai",
+  "connectivity": {
+    "ok": true,
+    "provider": "OpenAI-Compatible",
+    "protocol": "openai",
+    "model": "deepseek-v4.1-flash",
+    "elapsed_ms": 2957,
+    "usage": {
+      "input_tokens": 44,
+      "output_tokens": 17
+    },
+    "sdk": "openjiuwen.core.foundation.llm"
+  },
+  "evolution_operator": {
+    "engine": "openjiuwen.core.operator.LLMCallOperator",
+    "operator_id": "react_llm",
+    "evolution_version": 1,
+    "approved_experiences": 1
+  },
+  "investigator": {
+    "mode": "openjiuwen-react-agent",
+    "model": "deepseek-v4.1-flash",
+    "answer_preview": "结论：ledger.count_conflict.sample.test 判为「子集限定词导致的误报」，已获原文与内部交叉证据支持，但确定性规则仍标 confirmed，需作者请求人工签核关闭（我无权关闭规则工单）。核验要点：(1) inspect_manuscript_span 读取 PG1-P63 原文，同一句以 large test / small test 两个限定词分别限定两处数值：large test 为 3,733 pairs / 1,597 articles，small test 为 1,062 pairs / 468 articles，并非同一对象的两个取值；同段并说明推理在 10% 与 3% 两个测试划分上分别进行，且 178K / 51K 句规模也按 large / small 分列。(2",
+    "citations_verified": 4,
+    "citations_rejected": 0,
+    "patches_verified": 1,
+    "rail_audit": {
+      "rail": "VerbatimEvidenceRail",
+      "citations_checked": 4,
+      "citations_verified": 4,
+      "citations_rejected": 0,
+      "authority_violations": 0,
+      "tool_calls": 7,
+      "max_tool_calls": 8,
+      "warnings": []
+    },
+    "context_budget": {
+      "used_tokens": 0,
+      "max_tokens": 16000,
+      "compressed": false
+    },
+    "usage": {
+      "input_tokens": 21832,
+      "output_tokens": 2498
+    },
+    "trace_steps": 24,
+    "trace_tools": [
+      "inspect_manuscript_span",
+      "query_audit_experience",
+      "compute_verified_facts",
+      "search_counterevidence",
+      "search_counterevidence",
+      "run_deterministic_check",
+      "propose_verbatim_patch"
+    ],
+    "evolution": {
+      "engine": "openjiuwen.core.operator.LLMCallOperator",
+      "operator_id": "react_llm",
+      "evolution_version": 1,
+      "approved_experiences": 1
+    }
+  },
+  "agentic_swarm": {
+    "started_status": "awaiting_author",
+    "resumed_status": "completed",
+    "history_versions": 2,
+    "model": "deepseek-v4.1-flash",
+    "blind_roles": [
+      {
+        "id": "methodology",
+        "name": "方法学与实验设计审查员",
+        "status": "completed",
+        "accepted": 5,
+        "rejected": 0
+      },
+      {
+        "id": "statistics",
+        "name": "统计推断审查员",
+        "status": "completed",
+        "accepted": 5,
+        "rejected": 0
+      },
+      {
+        "id": "domain_scope",
+        "name": "领域合理性与主张边界审查员",
+        "status": "completed",
+        "accepted": 4,
+        "rejected": 0
+      },
+      {
+        "id": "reporting",
+        "name": "表述与可复现性审查员",
+        "status": "completed",
+        "accepted": 6,
+        "rejected": 0
+      }
+    ],
+    "gate_stats": {
+      "total": 20,
+      "passed": 20,
+      "rejected_unbound": 0
+    },
+    "verified_count": 3,
+    "disputed_count": 0,
+    "budget": {
+      "total": 24000,
+      "spent": 23959,
+      "remaining": 41,
+      "capped": false
+    }
+  }
+}

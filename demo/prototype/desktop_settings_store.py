@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
 DEFAULTS = {
-    'theme': 'paper',
+    'theme': 'light',
     'font_size': 11,
     'notifications': True,
     'shortcuts': True,

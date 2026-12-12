@@ -1,37 +1,4 @@
-/* Author journey on the review tab: the guided route, the record of the last round, and the
-   review's own art. Loaded after style.css; it adds to the shared primitives and never restyles them. */
-
-/* ---------- Hero: the title on the left, the balance on the right ---------- */
-.cover-main {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(185px, 16vw, 224px);
-  grid-template-areas: "copy balance" "actions balance"; align-items: center; gap: 18px 36px;
-  margin-top: 2px; padding: clamp(18px, 2.4vw, 32px); border-top: 1px solid var(--rule-2);
-}
-.cover-copy { grid-area: copy; min-width: 0; }
-.cover-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--ink-3); font-size: 12px; }
-.cover-meta > :first-child { padding-right: 12px; border-right: 1px solid var(--rule-2); font-weight: 600; color: var(--ink-2); }
-.cover-copy h1 {
-  margin: 12px 0 8px; font: 600 clamp(25px, 2.45vw, 38px)/1.35 var(--font-display);
-  letter-spacing: 0; overflow-wrap: anywhere; text-wrap: pretty;
-}
-.cover-brief { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.75; }
-.cover-brief strong { font-weight: 600; color: var(--ink); }
-.cover-actions { grid-area: actions; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
-.cover-actions .primary { min-height: 42px; padding-inline: 20px; }
-.cover-actions .text-btn { text-decoration: none; }
-.cover-actions .text-btn:hover { text-decoration: underline; }
-.cover-actions #open-examples { border-bottom: 1px solid var(--rule-2); border-radius: 0; padding-inline: 2px; }
-.cover-balance { position: relative; isolation: isolate; }
-.cover-balance::before {
-  content: ''; position: absolute; z-index: 0; inset: -10px -8px; pointer-events: none;
-  border: 1px solid rgba(var(--purple-rgb), .10); border-radius: 50%;
-  transform: rotate(-7deg);
-}
-.cover-balance::after {
-  content: ''; position: absolute; z-index: 0; top: 12%; right: 3%; width: 7px; height: 7px;
-  border-radius: 50%; background: var(--mark); opacity: .55; pointer-events: none;
-}
-.cover-balance .balance { position: relative; z-index: 1; }
+/* Material intake, review evidence, revision notes and source navigation. */
 
 /* A catalog leaf: file format in the margin, reading notes next to the title. */
 html:has(#example-catalog[open]) { overflow: hidden; scrollbar-gutter: stable; }
@@ -41,7 +8,7 @@ html:has(#example-catalog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   border: 1px solid var(--rule-2); border-radius: 8px;
   box-shadow: 2px 2px 0 var(--sheet-2), 3px 3px 0 var(--rule-2), 0 20px 62px rgba(var(--ink-rgb), .23);
 }
-#example-catalog::backdrop { background: rgba(36, 29, 22, .42); }
+#example-catalog::backdrop { background: var(--overlay); }
 
 /* The document has its own scroll area, so its printing and export controls stay within reach. */
 html:has(#report-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
@@ -52,7 +19,7 @@ html:has(#report-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
   border-radius: 4px; box-shadow: 0 16px 60px rgba(var(--ink-rgb), .25);
 }
 #report-preview[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
-#report-preview::backdrop { background: rgba(36, 29, 22, .44); }
+#report-preview::backdrop { background: var(--overlay); }
 .report-preview-heading, .report-preview-tools {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding-inline: 22px;
@@ -126,29 +93,6 @@ html:has(#report-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .catalog-copy strong { font-size: 16px; }
   .catalog-arrow { font-size: 16px; }
 }
-/* Engraved beam, turned column and hanging pans. Only the beam and its load move. */
-.balance { display: block; width: 100%; height: auto; color: var(--ink); }
-.balance .metal, .balance .pan { fill: #d2c4a9; stroke: #3d3427; stroke-width: 1.45; stroke-linejoin: round; }
-.balance .pan.empty { fill: #e8decb; }
-.balance .shade { fill: url(#balance-hatch); }
-.balance .thin, .balance .etch, .balance .wire, .balance .rim {
-  fill: none; stroke: #655844; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round;
-}
-.balance .wire { stroke: #40392f; stroke-width: 1.25; }
-.balance .rear { stroke: #8e806e; stroke-width: .8; }
-.balance .rim { stroke: #4d4132; stroke-width: 1.4; }
-.balance .nose, .balance .pin, .balance .indicator { fill: #493d2a; }
-.balance .cap { font: 500 17px var(--font-display); fill: var(--ink-2); text-anchor: middle; letter-spacing: .12em; }
-.balance .beam { transform-origin: 130px 30px; transform: rotate(var(--tilt, 0deg)); transition: transform 480ms var(--ease); }
-.balance .pan-group { transform: translate(var(--x), var(--y)); transition: transform 480ms var(--ease); }
-.balance .weight { fill: currentColor; }
-.balance .weight.confirmed { color: var(--mark); }
-.balance .weight.unverified { color: var(--amber); }
-.balance .weight.resolved { color: var(--green); }
-.balance .mass-body { fill: inherit; stroke: #463a2b; stroke-width: .9; stroke-linejoin: round; }
-.balance .mass-cut { fill: none; stroke: #f2e5c7; stroke-width: .65; stroke-linecap: round; }
-
-
 /* ---------- The guided route ---------- */
 /* Thick rule over thin (文武线): the frame a printed page gives its opening section. Both rules
    are real borders, so nothing is painted over the card's text. */
@@ -303,17 +247,10 @@ html:has(#report-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- The seal ---------- */
 /* Stamped only after the browser has recomputed every link of the record chain and found it intact. */
-.seal-stamp {
-  display: grid; grid-template-columns: repeat(2, 1fr); place-content: center; gap: 1px 3px;
-  width: 52px; height: 52px; padding: 4px; box-sizing: border-box;
-  border: 2px solid var(--mark); border-radius: 5px; color: var(--mark);
-  font: 600 14px/1.1 var(--font-brush); text-align: center;
-  transform: rotate(-5deg); mix-blend-mode: multiply;
-  animation: stamp 240ms var(--ease);
-}
+.seal-stamp { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: var(--radius-s); background: var(--success-soft); color: var(--success); font-size: 12px; font-weight: 600; }
 .seal-stamp i { display: block; font-style: normal; }
 .seal-stamp.broken { border-color: var(--ink); color: var(--ink); animation: none; }
-@keyframes stamp { from { transform: rotate(-10deg) scale(1.5); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: 1; } }
+
 
 /* ---------- Accent discipline on this tab ---------- */
 /* The guided button is the one accent here. The workbench's own run and re-review buttons are ink,
@@ -335,17 +272,13 @@ main > section:not([hidden]) { animation: pane-in var(--dur-enter) var(--ease); 
 }
 @media (max-width: 1100px) {
   .cover-main { grid-template-columns: minmax(0, 1fr) 150px; gap: 14px 22px; }
-  .balance .cap { font-size: 20px; }
 }
 @media (max-width: 650px) {
-  .cover-main { grid-template-columns: minmax(0, 1fr) clamp(75px, 23vw, 108px); grid-template-areas: "copy copy" "actions balance"; gap: 12px 8px; padding: 18px 16px 14px; }
+
   .cover-copy h1 { margin: 10px 0 8px; font-size: 25px; }
   .cover-actions { gap: 4px 10px; }
   .cover-actions .primary { padding-inline: 14px; }
   .cover-actions .text-btn { font-size: 13px; }
-  .balance .cap, .balance .etch, .balance .rear { display: none; }
-  .balance .metal, .balance .pan, .balance .rim { stroke-width: 2.1; }
-  .balance .wire { stroke-width: 1.8; }
   .journey-steps button { flex-direction: column; gap: 2px; min-height: 60px; padding: 8px 2px; font-size: 12px; }
   .journey-steps button span { display: block; }
   .review-proof { padding: 16px; }
@@ -413,7 +346,7 @@ main > section:not([hidden]) { animation: pane-in var(--dur-enter) var(--ease); 
 .drop-veil {
   position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px;
   pointer-events: none;
-  background: rgba(244, 240, 232, .86); backdrop-filter: blur(2px);
+  background: var(--surface-subtle); backdrop-filter: blur(2px);
   animation: drop-in var(--dur-enter) var(--ease);
 }
 .drop-veil[hidden] { display: none; }

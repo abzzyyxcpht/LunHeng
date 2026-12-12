@@ -1,9 +1,10 @@
 """从已验证会话派生统一证据链，不修改规则、模型或作者原始记录。"""
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
-from .insights import build_insights
+from .insights import build_insights, rule_paragraph_id
 
 SCHEMA = 'lunheng.evidence-chain.v1'
 MODEL_BOUNDARY = '模型候选，不是确定性事实；必须回到逐字证据并由作者核对。'
@@ -49,7 +50,10 @@ def build_evidence_chain(session: dict) -> dict:
                           'kind': kind, 'origin': origin})
 
     def add_location(anchor: dict, owner: str, origin: str) -> tuple[str, bool]:
-        paragraph_id = anchor.get('paragraph_id') or anchor.get('ref')
+        if origin == 'deterministic':
+            paragraph_id = rule_paragraph_id(anchor)
+        else:
+            paragraph_id = anchor.get('paragraph_id') or anchor.get('ref')
         if not isinstance(paragraph_id, str) or paragraph_id not in paragraphs:
             return '', False
         paragraph = paragraphs[paragraph_id]
@@ -161,19 +165,33 @@ def build_evidence_chain(session: dict) -> dict:
         if f'candidate:{candidate_id}' in node_ids:
             add_edge(owner, f'candidate:{candidate_id}', 'decides', 'author')
         timeline.append({'kind': 'author', 'node_id': owner, 'sequence': sequence,
+                         'timestamp': _text(event.get('created_at'), 100),
                          'title': f'作者处置 {candidate_id}', 'status': _text(event.get('action'), 100)})
 
     for item in history or [review]:
         version = item.get('version')
-        node_id = add_node({'id': f'review:{version}', 'kind': 'review_version', 'origin': 'system',
+        chain_head = _text((item.get('integrity') or {}).get('chain_head'), 128)
+        identity = f'review:{version}'
+        if identity in node_ids and chain_head:
+            identity += ':' + chain_head
+        events = _items(item.get('events'))
+        timestamp = _text(events[-1].get('timestamp'), 100) if events else ''
+        node_id = add_node({'id': identity,
+                            'chain_head': chain_head, 'kind': 'review_version', 'origin': 'system',
                             'title': f'审查版本 v{version}', 'status': 'recorded',
                             'detail': _text((item.get('rebuttal') or {}).get('response')),
                             'input_hash': _text(item.get('input_hash'), 128)})
         rebuttal = item.get('rebuttal') if isinstance(item.get('rebuttal'), dict) else {}
-        timeline.append({'kind': 'review', 'node_id': node_id, 'version': version,
+        timeline.append({'kind': 'review', 'node_id': node_id, 'version': version, 'timestamp': timestamp,
                          'title': f'审查 v{version}', 'changed_roles': rebuttal.get('changed_roles') or [],
                          'closed_ids': rebuttal.get('closed_ids') or []})
-    timeline.sort(key=lambda item: (item.get('version') is None, item.get('version') or item.get('sequence') or 0))
+    def event_time(entry):
+        try:
+            value = datetime.fromisoformat(entry['timestamp'])
+            return value.timestamp() if value.tzinfo is not None else float('inf')
+        except (TypeError, ValueError, OverflowError, OSError):
+            return float('inf')
+    timeline.sort(key=event_time)
 
     insights = build_insights(document, review, history, provenance)
     counts = {origin: sum(node['origin'] == origin for node in nodes)

@@ -35,7 +35,8 @@ def source_material(relative):
     return ROOT / 'submission_source/final_release' / Path(relative).name
 
 
-def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付'):
+def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付',
+             soak_report=FINAL_SOAK, portable=None, check_report=None):
     repository = require_repository_url(repository)
     remote = subprocess.run(['git', 'ls-remote', repository], capture_output=True, timeout=45)
     if remote.returncode or not remote.stdout.strip():
@@ -45,7 +46,7 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付')
     target = destination / NAME
     if target.exists():
         raise FileExistsError('正式目录已存在，拒绝覆盖：' + str(target))
-    soak = _read(FINAL_SOAK)
+    soak = _read(soak_report)
     video_source = base / 'materials/demo_video.mp4' if base is not None else DEFAULT_VIDEO
     deck_source = base / 'materials/defense.pptx' if base is not None else DEFAULT_DECK
     video = _video(video_source)
@@ -54,12 +55,25 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付')
             or len(set(soak.get('judges', []))) < 2 or soak.get('errors')
             or not soak.get('launcher_alive_at_end')):
         raise ValueError('30 分钟稳定性尚未通过。')
+    if portable is not None and (not soak.get('meets_competition_30_minutes')
+            or (soak.get('verified_distribution') or {}).get('sha256') != _sha(portable)):
+        raise ValueError('长稳回执与本轮免安装包不匹配。')
+    check_summary = '源码内提供后端与发布工具的 unittest 回归入口。'
+    if check_report is not None:
+        checks = _read(check_report)
+        if not all(isinstance(checks.get(k), int) and checks[k] > 0 for k in ('backend', 'tools')) or checks.get('passed') is not True:
+            raise ValueError('回归回执缺少通过状态或实测数量。')
+        check_summary = f"本轮后端 {checks['backend']} 项、发布与工具 {checks['tools']} 项，均通过。"
+        if checks.get('git_binding_rechecked') is True:
+            check_summary += '其中 Git 绑定用例在后端全量运行中跳过，随后在仓库内单独复测通过。'
     replacements = {
         '{{REPOSITORY_URL}}': repository,
-        '{{SOAK_RESULT}}': (f"最终 EXE 活动运行 {soak['elapsed_seconds']:.3f} 秒，"
-                            f"双评委 {soak['cycles']} 轮，失败 {len(soak['errors'])} 项"),
+        '{{SOAK_RESULT}}': (('本轮 Windows 成品' if portable is not None else '归档 Windows 成品') +
+                            f"运行 {soak['elapsed_seconds']:.3f} 秒，两套隔离配置，"
+                            f"{soak['cycles']} 轮，错误 {len(soak['errors'])} 项"),
+        '{{CHECK_RESULT}}': check_summary,
         '{{VIDEO_RESULT}}': (f"{video['width']}×{video['height']}，"
-                             f"{video['seconds']:.2f} 秒，H.264/AAC，真实源稿修订闭环，完整解码通过"),
+                             f"{video['seconds']:.2f} 秒，H.264/AAC，完整解码通过"),
     }
     destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.final-submission-', dir=destination) as scratch:
@@ -83,11 +97,12 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付')
         archive = destination / (NAME + '.zip')
         if archive.exists():
             raise FileExistsError('正式 ZIP 已存在，拒绝覆盖：' + str(archive))
-        with ZipFile(archive, 'x', compression=ZIP_DEFLATED) as bundle:
+        prepared_archive = Path(scratch) / archive.name
+        with ZipFile(prepared_archive, 'x', compression=ZIP_DEFLATED) as bundle:
             for path in sorted(stage.rglob('*')):
                 if path.is_file():
                     bundle.write(path, (NAME + '/' + path.relative_to(stage).as_posix()))
-        with ZipFile(archive) as bundle:
+        with ZipFile(prepared_archive) as bundle:
             if bundle.testzip() is not None:
                 raise ValueError('正式 ZIP CRC 校验失败。')
             for name in bundle.namelist():
@@ -103,8 +118,11 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付')
                         raise ValueError('独立解压后的文件哈希不一致：' + relative)
                 verify(extracted, repository)
                 result['independent_extract_verified'] = True
-        archive.with_suffix('.zip.sha256').write_text(_sha(archive) + '  ' + archive.name + '\n', encoding='utf-8')
+        if prepared_archive.stat().st_size > 500_000_000:
+            raise ValueError('提交包超出 500 MB。')
         stage.rename(target)
+        prepared_archive.rename(archive)
+        archive.with_suffix('.zip.sha256').write_text(_sha(archive) + '  ' + archive.name + '\n', encoding='utf-8')
     return {'archive': str(archive), 'bytes': archive.stat().st_size, 'sha256': _sha(archive),
             'verification': result}
 
@@ -115,5 +133,9 @@ if __name__ == '__main__':
     parser.add_argument('--base', type=Path, default=None,
                         help='仅用于测试旧材料目录；正式交付默认读取根目录当前视频与 PPT。')
     parser.add_argument('--destination', type=Path, default=ROOT.parent / '决赛交付')
+    parser.add_argument('--soak', type=Path, default=FINAL_SOAK)
+    parser.add_argument('--portable', type=Path, help='与长测回执核对的本轮免安装 ZIP')
+    parser.add_argument('--checks', type=Path, help='本轮通过的两套 unittest 回归计数')
     args = parser.parse_args()
-    print(json.dumps(assemble(args.repository, base=args.base, destination=args.destination), ensure_ascii=False))
+    print(json.dumps(assemble(args.repository, base=args.base, destination=args.destination,
+                              soak_report=args.soak, portable=args.portable, check_report=args.checks), ensure_ascii=False))

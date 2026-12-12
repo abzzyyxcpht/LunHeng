@@ -1,6 +1,7 @@
 """Small bounded job runner for explicit model calls; errors never include requests."""
 import copy
 import json
+from contextvars import copy_context
 from pathlib import Path
 import threading
 import time
@@ -95,7 +96,8 @@ class JobManager:
                     self.jobs[job_id].update(state='failed', error=safe, error_code=code,
                                             usage=usage, elapsed_ms=elapsed if type(elapsed) is int and elapsed >= 0 else None)
                     self._persist_locked()
-        threading.Thread(target=run, daemon=True, name='lunheng-model-job').start()
+        context = copy_context()
+        threading.Thread(target=context.run, args=(run,), daemon=True, name='lunheng-model-job').start()
         return {'job_id': job_id, 'state': 'queued'}
 
     def get(self, job_id):

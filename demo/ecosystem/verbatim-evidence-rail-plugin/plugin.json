@@ -1,0 +1,13 @@
+{
+  "name": "verbatim-evidence-rail-plugin",
+  "version": "1.0.0",
+  "kind": "plugin",
+  "ecosystem": "openJiuwen Agentic Hub",
+  "sdk_dependency": "openjiuwen>=0.1.19",
+  "entry_point": "verbatim_evidence_rail:VerbatimEvidenceRail",
+  "license": "Apache-2.0",
+  "author": "不爱吃冻梨队 (LunHeng)",
+  "repository": "https://github.com/abzzyyxcpht/LunHeng",
+  "tags": ["AgentRail", "guardrail", "hallucination-prevention", "evidence-grounding", "audit"],
+  "description": "Zero-UI framework-level openJiuwen AgentRail plugin that enforces exact verbatim citation grounding (quarantining span_unbound hallucinations), tool allowlists, call-budget caps, secret redaction, and domain authority boundaries for any ReActAgent / ReActAgentEvolve."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "openjiuwen.plugin-verification.v1",
+  "plugin": "verbatim-evidence-rail-plugin",
+  "verified_at_utc": "2026-12-11T14:56:01.906661+00:00",
+  "inherits_openjiuwen_agent_rail": true,
+  "provider_calls": 0,
+  "checks": {
+    "tool_allowlist_enforced": true,
+    "tool_budget_cap_enforced": true,
+    "secret_redacted": true,
+    "verbatim_citation_verified": 1,
+    "span_unbound_quarantined": 1,
+    "authority_violations_caught": 2,
+    "context_tokens_captured": 612
+  },
+  "ok": true
+}

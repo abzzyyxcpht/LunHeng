@@ -11,6 +11,7 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
 from urllib.parse import quote, unquote, urlsplit
 
 if __package__ in (None, ''):
@@ -49,6 +50,15 @@ def resolve_static_path(root, request_path):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def handle(self):
+        # Legacy semantic tools and new Studio calls share this server's public configuration.
+        from prototype.llm_bridge import request_config_path
+        token = request_config_path.set(self.server.local_model_config_path)
+        try:
+            super().handle()
+        finally:
+            request_config_path.reset(token)
+
     server_version = 'LunHeng/DEMO-1.0'
 
     def request_is_local(self):
@@ -164,6 +174,40 @@ class Handler(BaseHTTPRequestHandler):
         if route == '/api/model-status':
             from prototype.model_adapter import model_status
             return self.send_payload(200, model_status())
+        if route == '/api/model-config':
+            from prototype.llm_bridge import ModelError, detailed_model_status
+            try:
+                return self.send_payload(200, detailed_model_status(local_path=self.server.local_model_config_path))
+            except ModelError as error:
+                return self.send_payload(400, {'error': str(error)})
+        if route == '/api/experience':
+            return self.send_payload(200, self.server.experience_store.snapshot())
+        if route == '/api/fixtures':
+            from prototype.ecosystem_telemetry import list_fixtures
+            return self.send_payload(200, {'fixtures': list_fixtures()})
+        if route == '/api/ecosystem-telemetry':
+            from prototype.ecosystem_telemetry import build_ecosystem_telemetry
+            from prototype.jiuwen_swarm import runtime_status
+            try:
+                ws_status = runtime_status(getattr(self.server.agentic_swarm_runner, 'python_executable', None))
+            except Exception:
+                ws_status = {'available': False}
+            return self.send_payload(200, build_ecosystem_telemetry(
+                experience_store=self.server.experience_store,
+                workswarm_status=ws_status,
+            ))
+        if route == '/api/agentic-workflows':
+            try:
+                return self.send_payload(200, {'runs': self.server.agentic_swarm_runner.list(), 'available': True})
+            except RuntimeError as exc:
+                return self.send_payload(200, {'runs': [], 'available': False, 'reason': str(exc)})
+        if route.startswith('/api/agentic-workflows/'):
+            try:
+                return self.send_payload(200, self.server.agentic_swarm_runner.get(route.rsplit('/', 1)[-1]))
+            except ValueError as error:
+                return self.send_payload(400, {'error': str(error)})
+            except RuntimeError as error:
+                return self.send_payload(503, {'error': str(error)})
         if route == '/api/dossier':
             from prototype.dossier import build_dossier
             return self.send_payload(200, build_dossier(self.server.session_store))
@@ -221,6 +265,14 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
+        if route.startswith('/api/experience/') and '/' not in route.removeprefix('/api/experience/'):
+            exp_id = route.removeprefix('/api/experience/')
+            if not exp_id:
+                return self.send_payload(400, {'error': '经验编号无效'})
+            deleted = self.server.experience_store.delete_experience(exp_id)
+            if not deleted:
+                return self.send_payload(404, {'error': '经验条目不存在'})
+            return self.send_payload(200, {'id': exp_id, 'deleted': True, **self.server.experience_store.snapshot()})
         if not route.startswith('/api/sessions/') or '/' in route.removeprefix('/api/sessions/'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
@@ -243,7 +295,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/load-fixture','/api/rail-sandbox'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
@@ -251,8 +303,10 @@ class Handler(BaseHTTPRequestHandler):
             limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
             if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate'):
                 limit = MAX_SESSION_BODY
+            if route == '/api/archive-search':
+                limit = 4096
             if not 0 < length <= limit:
                 self._discard_body()
                 return self.send_payload(413, {'error': '请求正文为空或超过接口大小限制'})
@@ -264,6 +318,182 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('请求必须为 JSON 对象')
             if route in ('/api/workflow/start','/api/workflow/respond'):
                 return self.send_payload(202,self.server.workflow_service.submit(self.server.jobs,route.rsplit('/',1)[-1],data))
+            if route == '/api/model-config':
+                from prototype.key_store import KeyStoreError, clear_api_key, set_api_key
+                from prototype.llm_bridge import ModelError, detailed_model_status, normalize_model_config, save_local_model_config
+                public_fields = {k: v for k, v in data.items() if k not in ('api_key', 'clear_key', 'reuse_key_for')}
+                path = self.server.local_model_config_path
+                key = data.get('api_key')
+                clear = data.get('clear_key', False)
+                if type(clear) is not bool or (key is not None and (not isinstance(key, str) or not 0 < len(key.strip()) <= 2048 or clear)):
+                    raise ValueError('请输入有效的新密钥，或单独选择清除密钥。')
+                try:
+                    with self.server.model_settings_lock:
+                        current = detailed_model_status(local_path=path)
+                        old_config = normalize_model_config(local_path=path)
+                        config = normalize_model_config({**old_config, **public_fields})
+                        reuse = current['configured'] and (current['environment_key'] or (not clear and not key))
+                        if config['base_url'] != current['base_url'] and reuse and data.get('reuse_key_for') != config['base_url']:
+                            raise ValueError('切换服务地址前，请明确确认现有凭据适用于新地址，或提供新服务的密钥。')
+                        had_override = path.is_file()
+                        if public_fields:
+                            save_local_model_config(config, local_path=path)
+                        try:
+                            if clear:
+                                clear_api_key()
+                            elif key:
+                                set_api_key(key)
+                        except (OSError, KeyStoreError):
+                            if public_fields:
+                                if had_override:
+                                    save_local_model_config(old_config, local_path=path)
+                                else:
+                                    path.unlink(missing_ok=True)
+                            raise
+                        status = detailed_model_status(local_path=path)
+                except (ModelError, KeyStoreError) as exc:
+                    return self.send_payload(400, {'error': str(exc)})
+                return self.send_payload(200, status)
+            if route == '/api/model-test':
+                from prototype.llm_bridge import ModelError, detailed_model_status, normalize_model_config, test_model_connection
+                from prototype.key_store import KeyStoreError, get_api_key
+                cfg_override = {k: v for k, v in data.items() if k not in ('api_key', 'reuse_key_for')} or None
+                api_key = data.get('api_key') if isinstance(data.get('api_key'), str) and data['api_key'].strip() else None
+                try:
+                    with self.server.model_settings_lock:
+                        path = self.server.local_model_config_path
+                        current = detailed_model_status(local_path=path)
+                        cfg = normalize_model_config(cfg_override, local_path=path)
+                        if not api_key and current['configured'] and cfg['base_url'] != current['base_url'] and data.get('reuse_key_for') != cfg['base_url']:
+                            raise ValueError('测试新服务前，请确认凭据目的地或单独输入该服务的密钥。')
+                        if not api_key:
+                            api_key = get_api_key() or ''
+                    result = test_model_connection(cfg, api_key=api_key)
+                except KeyStoreError:
+                    return self.send_payload(400, {'error': '本地模型凭据不可用。'})
+                except ModelError as exc:
+                    return self.send_payload(400, {'ok': False, 'code': exc.code, 'error': str(exc), 'diagnostic': exc.diagnostic})
+                return self.send_payload(200, result)
+            if route == '/api/agent/investigate':
+                from prototype.jiuwen_investigator import investigate_workspace
+                from prototype.llm_bridge import normalize_model_config
+                from prototype.key_store import KeyStoreError, get_api_key
+                from prototype.session_store import SessionStore
+                if 'session' not in data or 'prompt' not in data:
+                    raise ValueError('调查请求须提供 session 与 prompt')
+                session = SessionStore.validate_payload(data['session'])
+                allow_model = data.get('allow_model', False)
+                if type(allow_model) is not bool:
+                    raise ValueError('模型授权须为明确布尔值。')
+                finding_id = data.get('finding_id') if isinstance(data.get('finding_id'), str) else None
+                cfg, key = None, ''
+                if allow_model:
+                    with self.server.model_settings_lock:
+                        cfg = normalize_model_config(local_path=self.server.local_model_config_path)
+                        try:
+                            key = get_api_key() or ''
+                        except KeyStoreError:
+                            return self.send_payload(409, {'error': '模型凭据暂不可读取，请检查配置或使用本机调查。'})
+                result = investigate_workspace(
+                    data['prompt'],
+                    session,
+                    finding_id=finding_id,
+                    allow_model=allow_model,
+                    experience_store=self.server.experience_store,
+                    config=cfg,
+                    api_key=key,
+                )
+                result['investigation_id'] = self.server.experience_store.record_investigation(
+                    session['review']['integrity']['chain_head'], result['rail_audit'])
+                return self.send_payload(200, result)
+            if route == '/api/agentic-workflow/start':
+                from prototype.key_store import KeyStoreError, get_api_key
+                from prototype.llm_bridge import normalize_model_config
+                from prototype.provenance import validate_provenance
+                doc = data.get('input')
+                validate_input(doc)
+                provenance = data.get('provenance')
+                validate_provenance(doc, provenance)
+                mock_mode = data.get('mock_mode', False)
+                token_budget = data.get('token_budget', 24000)
+                if type(mock_mode) is not bool or type(token_budget) is not int or not 2000 <= token_budget <= 100000:
+                    raise ValueError('双轨蜂群需要明确运行模式与 2000—100000 的整数预算。')
+                if not mock_mode:
+                    if data.get('consent') is not True:
+                        raise ValueError('启动联网双轨协同蜂群前，须由作者明确勾选模型授权同意。')
+                    with self.server.model_settings_lock:
+                        cfg = normalize_model_config(local_path=self.server.local_model_config_path)
+                        try:
+                            key = get_api_key()
+                        except KeyStoreError:
+                            return self.send_payload(409, {'error': '模型凭据暂不可读取。'})
+                    if not key:
+                        return self.send_payload(409, {'error': '尚未配置模型密钥；可在设置页配置，或改用离线夹具模式体验蜂群机制。'})
+                else:
+                    cfg, key = None, None
+                return self.send_payload(202, self.server.jobs.submit(
+                    lambda: self.server.agentic_swarm_runner.start(
+                        doc, provenance=provenance, model_config=cfg, api_key=key,
+                        token_budget=token_budget, mock_mode=mock_mode,
+                    )
+                ))
+            if route == '/api/agentic-workflow/respond':
+                from prototype.provenance import validate_provenance
+                run_id = data.get('run_id')
+                cid = data.get('correlation_id')
+                resp_text = data.get('response')
+                if not isinstance(run_id, str) or not isinstance(cid, str) or not isinstance(resp_text, str) or not resp_text.strip():
+                    raise ValueError('双轨蜂群作者回应字段不完整')
+                rev_doc = data.get('input')
+                prov = data.get('provenance')
+                if rev_doc is not None:
+                    validate_input(rev_doc)
+                    validate_provenance(rev_doc, prov)
+                # Author response resumes the persisted WAL. Paid blind review is complete.
+                # This operation never supplies external credentials to the child process.
+                return self.send_payload(202, self.server.jobs.submit(
+                    lambda: self.server.agentic_swarm_runner.resume(
+                        run_id, cid, resp_text, document=rev_doc, provenance=prov
+                    )
+                ))
+            if route == '/api/experience':
+                exp = self.server.experience_store.add_experience(
+                    data.get('category', ''),
+                    data.get('title', ''),
+                    data.get('pattern_text', ''),
+                    data.get('guidance', ''),
+                    source_finding_id=data.get('source_finding_id'),
+                )
+                return self.send_payload(200, {'experience': exp, **self.server.experience_store.snapshot()})
+            if route == '/api/experience/evolve':
+                from prototype.audit_experience import generate_evolution_proposal
+                receipt = data.get('investigation_id')
+                if receipt is not None and not isinstance(receipt, str):
+                    raise ValueError('调查记录编号无效。')
+                rail_stats = self.server.experience_store.investigation_counters(receipt) if receipt else {}
+                prop = generate_evolution_proposal(self.server.experience_store, rail_stats=rail_stats)
+                return self.send_payload(200, {'proposal': prop, **self.server.experience_store.snapshot()})
+            if route == '/api/experience/decision':
+                prop = self.server.experience_store.decide_proposal(
+                    data.get('proposal_id', ''),
+                    data.get('decision', ''),
+                )
+                return self.send_payload(200, {'proposal': prop, **self.server.experience_store.snapshot()})
+            if route == '/api/load-fixture':
+                from prototype.ecosystem_telemetry import load_built_in_fixture
+                return self.send_payload(200, load_built_in_fixture(data.get('fixture_id', '')))
+            if route == '/api/rail-sandbox':
+                from prototype.ecosystem_telemetry import run_rail_sandbox_probe
+                return self.send_payload(200, run_rail_sandbox_probe(data))
+            if route == '/api/archive-search':
+                from prototype.archive_search import search_archives
+                if not self.server.archive_search_lock.acquire(blocking=False):
+                    return self.send_payload(429, {'error': '另一项档案检索正在进行，请稍后重试。'})
+                try:
+                    result = search_archives(self.server.session_store, data)
+                finally:
+                    self.server.archive_search_lock.release()
+                return self.send_payload(200, result)
             if route == '/api/workspace-assistant':
                 from prototype.session_store import SessionStore
                 from prototype.workspace_assistant import answer_workspace
@@ -426,30 +656,38 @@ class Handler(BaseHTTPRequestHandler):
             self.send_payload(500, {'error': '审计执行失败，请检查服务端运行环境；未返回成功报告'})
 
 
-def create_server(port=8769, mode='offline-rules', *, db_path=None):
+def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.0.1'):
     missing = missing_assets(WEB)
     if missing:
         raise ValueError('无法启动工作台，缺少或无法读取 ' + '、'.join(missing))
-    server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    server = ThreadingHTTPServer((host, port), Handler)
     server.audit_mode = mode
+    server.model_settings_lock = Lock()
+    server.archive_search_lock = Lock()
     server.session_store = SessionStore(db_path or Path(__file__).resolve().parents[1] / '.local' / 'sessions.sqlite3')
     server.jobs = JobManager(state_path=server.session_store.path.parent / 'jobs.json')
     from prototype.workflow_api import WorkflowService
+    from prototype.audit_experience import AuditExperienceStore
+    from prototype.jiuwen_swarm import AgenticSwarmRunner
     server.workflow_service=WorkflowService(server.session_store.path.parent/'workswarm')
+    server.agentic_swarm_runner = AgenticSwarmRunner(storage_root=server.session_store.path.parent / 'workswarm_agentic')
+    server.experience_store = AuditExperienceStore(server.session_store.path.parent / 'experience.sqlite3')
+    server.local_model_config_path = server.session_store.path.parent / 'model_config.json'
     return server
 
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--host', default='127.0.0.1', help='Bind address (default 127.0.0.1; use 0.0.0.0 inside containers)')
     parser.add_argument('--port', type=int, default=8770)
     parser.add_argument('--engine', choices=('offline-rules', 'openjiuwen-workflow'), default='offline-rules')
     parser.add_argument('--db-path', help='Optional local session database path')
     args = parser.parse_args()
     try:
-        server = create_server(args.port, args.engine, db_path=args.db_path)
+        server = create_server(args.port, args.engine, db_path=args.db_path, host=args.host)
     except ValueError as exc:
         parser.error(str(exc))
-    print(f'LunHeng listening on http://127.0.0.1:{server.server_port} ({args.engine})', flush=True)
+    print(f'LunHeng listening on http://{args.host}:{server.server_port} ({args.engine})', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LunHengBlindReviewOutput",
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string", "minLength": 2, "maxLength": 120},
+          "severity": {"type": "string", "enum": ["high", "medium", "low"]},
+          "paragraph_id": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 4},
+          "reason": {"type": "string", "minLength": 4},
+          "suggested_action": {"type": "string", "minLength": 2},
+          "fact_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["title", "severity", "paragraph_id", "quote", "reason", "suggested_action"]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "required": ["findings", "limitations"]
+}

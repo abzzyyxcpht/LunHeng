@@ -310,6 +310,13 @@ class SessionStore:
         return [{'id': sid, 'title': session_title(title), 'version': version, 'saved_at': saved_at}
                 for sid, title, version, saved_at in rows]
 
+    def archive_page(self, before=None):
+        """Eight searchable snapshots plus one look-ahead, without loading payloads."""
+        with self._connect() as db:
+            return db.execute('SELECT rowid,id,title,version FROM sessions '
+                              'WHERE rowid < ? ORDER BY rowid DESC LIMIT 9',
+                              (before if before is not None else 2**63 - 1,)).fetchall()
+
     def recent(self, limit=100):
         """Raw rows for the archive index; callers must tolerate invalid payloads."""
         limit = max(1, min(int(limit), 500))
@@ -324,7 +331,10 @@ class SessionStore:
         if not valid_session_id(sid):
             raise ValueError('会话ID格式不正确')
         with self._connect() as db:
-            row = db.execute('SELECT payload FROM sessions WHERE id=?', (sid,)).fetchone()
+            row = db.execute('SELECT CASE WHEN length(CAST(payload AS BLOB)) <= 4194304 THEN payload END '
+                             'FROM sessions WHERE id=?', (sid,)).fetchone()
+        if row is not None and row[0] is None:
+            raise ValueError('单个会话不能超过4 MiB')
         return self.validate_payload(json.loads(row[0])) if row else None
 
     def delete(self, sid):

@@ -40,8 +40,13 @@ def _anchors(finding):
     return [a for a in _as_list(finding.get('anchors')) if isinstance(a, dict)]
 
 
-def _anchor_paragraph(anchor):
-    return anchor.get('paragraph_id') or anchor.get('ref')
+def rule_paragraph_id(anchor):
+    kind = anchor.get('kind')
+    if kind in ('span', 'cell') and anchor.get('paragraph_id') == anchor.get('ref'):
+        return anchor.get('ref')
+    if kind == 'paragraph':
+        return anchor.get('ref')
+    return None
 
 
 def _paragraph_has_source(paragraph, pdf_pages=False):
@@ -185,7 +190,7 @@ def build_insights(document, review, history=None, provenance=None, *, material_
         resolved_anchor = False
         linked = False
         for anchor in anchors:
-            paragraph = by_id.get(_anchor_paragraph(anchor))
+            paragraph = by_id.get(rule_paragraph_id(anchor))
             if paragraph is not None:
                 resolved_anchor = True
                 if (_paragraph_has_source(paragraph, pdf_pages)
@@ -257,6 +262,8 @@ def build_insights(document, review, history=None, provenance=None, *, material_
         },
         'findings': finding_summary,
         'evidence': evidence_summary,
+        # Actionable IDs are kept separate from the capped overview previews.
+        'source_gap_ids': orphan + unlinked,
         'coverage': coverage,
         'recheck': recheck,
         'progress': {

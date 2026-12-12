@@ -1,23 +1,30 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>论衡 LunHeng · 科研预审工作台</title><link rel="icon" type="image/png" href="lunheng-seal.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="flagship.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="editorial.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>论衡 LunHeng · 科研预审工作台</title><link rel="icon" type="image/png" href="lunheng-seal.png"><script src="display_preferences.js"></script><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="flagship.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="work_queue.css"><link rel="stylesheet" href="navigator.css"><link rel="stylesheet" href="studio.css"></head>
 <body>
 <a class="skip-link" href="#workspace">跳到当前工作区</a>
 <aside class="sidebar">
   <a class="brand" href="/" aria-label="论衡首页"><img class="brand-seal" src="lunheng-seal.png" width="60" height="60" alt=""><span>论衡<small>LUNHENG</small></span></a>
   <div class="workspace-label">科研预审工作台</div>
-  <nav aria-label="工作区"><span class="nav-divider nav-divider-first" aria-hidden="true"><i>核查工作流</i></span><button class="nav active" data-tab="review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>证据预审</button><button class="nav" data-tab="evidence"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>联网与模型</button><button class="nav" data-tab="counter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="M14.8 14.8L20 20"/><path d="M8 10.5h5"/></svg>全文反证</button><button class="nav" data-tab="changes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>修订对照</button><button class="nav" data-tab="workflow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="7" height="5.5" rx="1"/><rect x="14" y="14" width="7" height="5.5" rx="1"/><path d="M10 7.3h5a2 2 0 0 1 2 2V14"/></svg>作者复核任务</button><span class="nav-divider" aria-hidden="true"><i>记录与帮助</i></span><button class="nav" data-tab="history"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>复审记录</button><button class="nav" data-tab="about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.7a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.6"/><path d="M12 16.3v.3"/></svg>使用说明</button><span class="nav-divider" aria-hidden="true"><i>分析</i></span><button class="nav" data-tab="graph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.2 6h7.4M8.2 18h7.4M8 7.6l8 3.2"/></svg>证据图谱</button><button class="nav" data-tab="overview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>质量总览</button></nav>
+  <nav aria-label="工作区"><span class="nav-divider nav-divider-first" aria-hidden="true"><i>核查工作流</i></span><button class="nav active" data-tab="review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>证据预审</button><button class="nav" data-tab="evidence"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>联网与模型</button><button class="nav" data-tab="counter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="M14.8 14.8L20 20"/><path d="M8 10.5h5"/></svg>全文反证</button><button class="nav" data-tab="changes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>修订对照</button><button class="nav" data-tab="workflow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="7" height="5.5" rx="1"/><rect x="14" y="14" width="7" height="5.5" rx="1"/><path d="M10 7.3h5a2 2 0 0 1 2 2V14"/></svg>作者复核任务</button><span class="nav-divider" aria-hidden="true"><i>记录与帮助</i></span><button class="nav" data-tab="history"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>复审记录</button><button class="nav" data-tab="about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.7a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.6"/><path d="M12 16.3v.3"/></svg>使用说明</button><button class="nav" data-tab="settings" data-search="主题 外观 浅色 深色 跟随系统 字号 阅读"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>显示设置</button><span class="nav-divider" aria-hidden="true"><i>分析</i></span><button class="nav" data-tab="graph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.2 6h7.4M8.2 18h7.4M8 7.6l8 3.2"/></svg>证据图谱</button><button class="nav" data-tab="overview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>质量总览</button><button class="nav" data-tab="ecosystem" data-search="openJiuwen 生态 AgentRail 沙盒 Hub PR 开源 护栏"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>openJiuwen 生态</button></nav>
   <section class="case-box"><span class="eyebrow">当前材料</span><h3 id="case-title">小样本二分类实验</h3><p id="case-description">合成稿件与结构化实验记录</p><button id="recent-session" class="recent-session" type="button" hidden><span>最近保存</span><strong></strong><small></small></button></section>
+  <div class="sidebar-studio-foot">
+    <div class="sidebar-engine-pill" title="openJiuwen Core + VerbatimEvidenceRail + WorkSwarm 双轨引擎就绪"><i class="engine-dot" aria-hidden="true"></i><span>openJiuwen 双轨就绪</span></div>
+    <button type="button" class="sidebar-theme-btn" id="quick-theme-toggle" title="一键切换 Porcelain Ink 浅色 / Obsidian Atelier 深色主题" aria-label="切换浅色或深色主题">◐ 主题</button>
+  </div>
 </aside>
 <main id="workspace" tabindex="-1">
 <div class="command-bar" role="region" aria-label="工作台工具栏">
   <div class="cmd-context">
+    <button type="button" class="cmd-sidebar-toggle" id="toggle-sidebar" title="折叠或展开导航栏（快捷键 [ ）" aria-label="折叠或展开导航栏" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
     <span class="cmd-eyebrow">科研质量工作台</span>
     <strong id="cmd-material">本地示例</strong>
     <span class="cmd-meta" id="cmd-meta"></span>
   </div>
   <div class="cmd-actions">
-    <button type="button" class="cmd-chip" id="open-palette" aria-keyshortcuts="Control+K" aria-haspopup="dialog" title="快速搜索页面、工单与会话（Ctrl + K）"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20 20"/></svg><span>搜索</span><kbd class="cmd-kbd">Ctrl K</kbd></button><span class="cmd-quality" id="cmd-quality" hidden><i class="cmd-dot" aria-hidden="true"></i><b id="cmd-quality-text">—</b></span>
+    <button type="button" class="cmd-chip" id="open-palette" aria-keyshortcuts="Control+K" aria-haspopup="dialog" title="快速搜索页面、工单与会话（Ctrl + K）"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20 20"/></svg><span>搜索与命令</span><kbd class="cmd-kbd">Ctrl K</kbd></button><span class="cmd-quality" id="cmd-quality" hidden><i class="cmd-dot" aria-hidden="true"></i><b id="cmd-quality-text">—</b></span>
+    <button type="button" class="cmd-chip cmd-model-chip" id="cmd-model-badge" data-tab="settings" title="切换或测试 openJiuwen 多协议模型引擎"><i class="model-dot" aria-hidden="true"></i><span id="cmd-model-label">离线确定性</span></button>
+    <button type="button" class="cmd-chip cmd-ai-cta" id="open-investigator" title="打开 openJiuwen ReAct 自主证据调查抽屉"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>AI 调查员</span></button>
     <button type="button" class="cmd-chip" id="open-workspace-assistant" aria-haspopup="dialog" aria-controls="workspace-assistant" title="查询当前工单、证据与复核记录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>助手</span></button>
     <button type="button" class="cmd-chip" data-tab="overview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg><span>质量总览</span></button>
     <button type="button" class="cmd-chip" data-tab="graph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.2 6h7.4M8.2 18h7.4M8 7.6l8 3.2"/></svg><span>证据图谱</span></button>
@@ -29,68 +36,16 @@
     <section class="journey review-cover" aria-labelledby="review-title">
       <div class="cover-main">
         <div class="cover-copy">
-          <div class="cover-meta"><span>证据预审</span><span id="guide-material">正在载入材料</span></div>
+          <div class="cover-meta"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h4"/></svg>当前稿件</span><span id="guide-material">正在载入材料</span></div>
           <h1 id="review-title">当前稿件</h1>
-          <p class="cover-brief" role="status"><strong id="guide-title">正在读取稿件。</strong> <span id="guide-detail"></span></p><div class="cover-facts" aria-label="工作方式"><span>离线规则</span><span>来源可回溯</span><span>人工作出决定</span></div>
+          <p class="cover-brief" role="status"><strong id="guide-title">正在读取稿件。</strong> <span id="guide-detail"></span></p>
         </div>
-        <div class="cover-balance">
-          <svg class="balance" viewBox="8 0 244 147" role="img" aria-labelledby="balance-caption">
-            <title id="balance-caption">天平示意：尚未核查</title>
-            <defs>
-              <pattern id="balance-hatch" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
-                <path d="M.3 0v2.8" stroke="#534330" stroke-width=".64"/>
-              </pattern>
-              <g id="balance-suspension">
-                <path class="wire" d="M0 7C-5 23-17 43-25 58M0 7C5 23 17 43 25 58"/>
-                <path class="wire rear" d="M0 7c-.8 17-.8 33 0 48"/>
-                <path class="metal" d="M-.3 1.4c-3.3.2-3.3 6.8.2 7.1 3.5-.1 3.3-6.7-.2-7.1Z"/>
-                <path class="thin" d="M0 3.4v3"/>
-              </g>
-              <g id="balance-rim">
-                <path class="rim" d="M-28.5 58.2c7.2 3 15.2 4.2 28.5 4.4 12.8.1 23.9-1.8 28.5-4.3"/>
-                <path class="etch" d="M-23 62.3l4.1 2.9m.5-2 3.9 3.4m1-2.5 3.4 3.5m1.7-2.8 2.6 3.6M7 65.9l-1.2 2.3m5.7-3.1-1.2 2"/>
-              </g>
-              <g id="balance-mass">
-                <path class="mass-body" d="M-2.6-9.5c-.2-2.2 5.5-2.4 5.2 0l-.6 1.3.2 1c.8.7 1.8.9 2.3 2.1l1.6 5C3.7 1.6-3.9 1.6-6 0l1.5-5c.4-1.2 1.5-1.5 2.3-2.2l.2-.9Z"/>
-                <path class="mass-cut" d="M-3.3-4.4-4.1-1m2.6-7.2h3M.8-.6l2-.2"/>
-              </g>
-            </defs>
-            <g class="balance-stand">
-              <path class="metal" d="M128 31h4l-.3 69.5c.2 6.2 1.8 9.4 5 12.5v3h-13.4v-3c3.1-3.3 4.7-7.4 5-12.5Z"/>
-              <path class="shade" d="M130.6 32h1.4l-.3 69c.3 6.3 2 9.4 4.9 12.9h-4c-1.8-7.4-2.2-18.1-2-25Z"/>
-              <path class="metal" d="M125.4 103.5c2.3-1.2 7.4-1.1 9.2 0l-.7 2.5c-2.7.9-5.3 1-8 0Zm-2.5 9.4c3.6-1.2 10.6-1.2 14.1 0l.6 3.1c-4.5 1.4-10.8 1.5-15.3.1Z"/>
-              <path class="metal" d="M124 117c-1.8 3.9-6.8 5.4-13 6.4l-8.6 1.5-.8 3.7c15 3.5 41.5 3.5 56.7-.1l-.7-3.5-8.9-1.8c-6.5-.9-10.9-3.1-12.7-6.2-4.3 1.1-8.6 1.1-12 0Z"/>
-              <path class="shade" d="M102 125.7c16 2.4 37.6 2.7 55.9-.3l.4 3.1c-15.8 3.4-42.2 3.5-56.7.2Z"/>
-              <path class="thin" d="M106 124.9c14.2 2.4 35.2 2.4 47.4-.2m-34.7-3.4c5.1 1.6 16.7 1.9 22 .2"/>
-              <path class="nose" d="M129.8 2.9c-1.7 2.7-3.3 4.6-3 6.2.2 1.9 1.8 3 3.2 3.1 2-.2 3.3-1.8 3.1-3.4-.1-1.6-1.9-4.1-3.3-5.9Z"/>
-              <path class="metal" d="m128.2 12.4 3.6.1 3.9 15h-11.3Z"/>
-              <path class="thin" d="M128 13.3h4.2m-5.3 7.4h6.3"/>
-            </g>
-            <g class="beam">
-              <path class="metal" d="M43.9 28.2c12.2 1.7 25.8.7 40.5-1.9 14.2-2.6 28.4-6.6 34.7-5.1 4.9 1 7.1 5.5 10.9 5.6 4.1 0 6.2-4.5 11.1-5.5 6.4-1.4 20.7 2.8 34.5 5.1 15.5 2.6 28.4 3.7 40.5 1.9l.6 3.2c-16.4 2.9-31.1 2.3-45-.1-12.3-2.1-25.2-5.3-30-4-3.2.8-5.8 5.9-11.7 6.2-5.7-.3-8.5-5.6-11.5-6.3-5.6-1.6-17.9 1.9-30.4 4.1-15.2 2.8-30.2 2.7-44.9 0Z"/>
-              <path class="etch" d="M52.2 30.3c25.1 2 40.5-3.6 56.6-5.8m94.8 5.7c-23.2 1-40.8-4.2-53.9-5.8"/>
-              <circle class="pin" cx="44" cy="30" r="2.6"/><circle class="pin" cx="216" cy="30" r="2.6"/>
-              <path class="indicator" d="m128.1 34.5 1.9 20.4 1.9-20.4Z"/>
-            </g>
-            <circle class="metal" cx="130" cy="30" r="6.2"/><circle class="pin" cx="130" cy="30" r="2.6"/>
-            <g class="pan-group pan-left" style="--x:44px;--y:30px">
-              <use href="#balance-suspension"/>
-              <path class="pan empty" d="M-28.5 58.1c3.6-2.1 17.1-3.4 28.5-3.3 12.9 0 24.8 1.4 28.5 3.3-3.8 5.1-15 11.2-28.5 11.3-14.9.1-24.7-6.1-28.5-11.3Z"/>
-              <g class="weights"></g><use href="#balance-rim"/>
-            </g>
-            <g class="pan-group pan-right" style="--x:216px;--y:30px">
-              <use href="#balance-suspension"/>
-              <path class="pan empty" d="M-28.5 58.1c3.6-2.1 17.1-3.4 28.5-3.3 12.9 0 24.8 1.4 28.5 3.3-3.8 5.1-15 11.2-28.5 11.3-14.9.1-24.7-6.1-28.5-11.3Z"/>
-              <g class="weights"></g><use href="#balance-rim"/>
-            </g>
-            <text class="cap" x="44" y="131">证据</text><text class="cap" x="216" y="131">主张</text>
-          </svg>
-        </div>
-        <div class="cover-actions"><button class="btn primary" id="guide-primary" disabled>开始本机核查</button><button class="text-btn" id="open-examples" type="button" aria-haspopup="dialog" aria-controls="example-catalog">打开稿例</button><button class="text-btn" id="guide-workflow">作者复核任务 →</button></div>
+        <div class="stats" aria-live="polite"><div><span>已确认问题</span><strong id="confirmed">—</strong><small>需要修订或补充证据</small></div><div><span>待核实事项</span><strong id="unverified">—</strong><small>不等于结论错误</small></div><div><span>已解决问题</span><strong id="resolved">—</strong><small>保留复核依据</small></div><div class="decision"><span>当前建议</span><strong id="decision">待开始</strong><small>用于自查，不预测录用结果</small></div></div>
+        <div class="cover-actions"><button class="btn primary" id="guide-primary" disabled>开始本机核查</button><button id="toggle-reading" type="button" class="btn" aria-controls="review-tab">进入稿件工作区</button><button id="cover-import" type="button" class="text-btn">导入稿件</button><button class="text-btn" id="open-examples" type="button" aria-haspopup="dialog" aria-controls="example-catalog">打开稿例</button><button class="text-btn" id="guide-workflow">作者复核任务 →</button></div>
       </div>
       <nav class="flow journey-steps" aria-label="作者核查步骤"><button id="step-input" data-guide-step="input"><i class="step-dot" aria-hidden="true"></i><span>01</span> 载入材料</button><button id="step-review" data-guide-step="review"><i class="step-dot" aria-hidden="true"></i><span>02</span> 本机核查</button><button id="step-evidence" data-guide-step="evidence"><i class="step-dot" aria-hidden="true"></i><span>03</span> 定位证据</button><button id="step-rebuttal" data-guide-step="rebuttal"><i class="step-dot" aria-hidden="true"></i><span>04</span> 修订复核</button><button id="step-report" data-guide-step="report" aria-haspopup="dialog" aria-controls="report-preview" disabled><i class="step-dot" aria-hidden="true"></i><span>05</span> 预览报告</button></nav>
     </section>
-    <div class="stats" aria-live="polite"><div><span>已确认问题</span><strong id="confirmed">—</strong><small>需要修订或补充证据</small></div><div><span>待核实事项</span><strong id="unverified">—</strong><small>不等于结论错误</small></div><div><span>已解决问题</span><strong id="resolved">—</strong><small>保留复核依据</small></div><div class="decision"><span>当前建议</span><strong id="decision">待开始</strong><small>用于自查，不预测录用结果</small></div></div>
+    <section id="work-inbox"></section>
     <section id="review-proof" class="review-proof" hidden aria-labelledby="proof-summary"><div class="proof-heading"><div><h2 id="proof-summary"></h2></div><div class="proof-status"><span class="seal-stamp" id="chain-seal" role="img" aria-label="浏览器已重算记录链，结果一致" hidden><i>校</i><i>验</i><i>一</i><i>致</i></span><span id="proof-version" class="pill neutral"></span></div></div><p id="proof-method" class="proof-method"></p><details id="proof-details"><summary>逐条查看本轮结论与依据</summary><div class="proof-fetch"><span id="proof-change-status" role="status"></span><button type="button" class="text-btn" id="proof-change-retry" hidden>重新读取对照</button></div><div id="proof-items" class="proof-items"></div><p id="proof-binding" class="proof-binding"></p></details></section>
     <details class="numeric-evidence" id="numeric-evidence" hidden>
       <summary><span>本版数值底稿</span><span id="numeric-total"></span></summary>
@@ -110,8 +65,8 @@
     </details>
     <div id="notice" role="status" class="notice"></div>
     <div class="work-grid">
-      <section id="quality-strip" class="quality-strip" hidden aria-label="质量快照"><div id="quality-strip-body" class="quality-strip-body"></div></section>
-      <section class="panel source-panel has-margin-label"><span class="margin-label" aria-hidden="true">原稿</span><div class="panel-heading"><div><h2>稿件与实验记录</h2></div><button class="text-btn" id="reset">重置示例</button></div>
+      <section class="panel source-panel"><div class="panel-heading"><div><h2>稿件与实验记录</h2></div><button class="text-btn" id="reset">重置示例</button></div>
+        <details class="reader-tools" id="reader-intake" open><summary>导入与核查设置</summary>
         <div class="import-toolbar">
           <label class="manuscript-picker">
             <span class="intake-copy"><strong><span class="intake-desktop">把稿件拖到这里</span><span class="intake-touch">导入稿件</span></strong><span id="intake-formats">Word（.docx）、LaTeX、Markdown、PDF 或 TXT，可附实验 CSV。</span></span>
@@ -123,23 +78,27 @@
         <div class="import-hint" id="import-status"><p id="import-message" role="status" aria-atomic="true">可在本机选择文件，也可拖入窗口。</p><details id="import-notes" hidden><summary>查看读取说明</summary><ul></ul></details></div>
         <div class="action-bar"><button class="btn primary" id="run-review">开始证据预审 <span>↗</span></button><span>无需账号与 API 密钥</span></div>
         <section id="pdf-scope" class="pdf-scope" hidden aria-labelledby="scope-heading"><div class="scope-heading"><h3 id="scope-heading">本次审查哪些页</h3><span id="scope-page-hint">原 PDF 物理页码</span></div><p id="scope-coverage" class="scope-coverage"></p><div id="scope-pages" class="scope-pages" aria-label="页码覆盖图"></div><div id="attach-original-controls" class="attach-original-controls" hidden><label class="btn small file-label" tabindex="0" role="button">关联原 PDF<input type="file" id="attach-original-pdf" accept="application/pdf,.pdf"></label><span id="attach-original-status" role="status"></span></div><p id="scope-omitted" class="scope-boundary"></p><div class="scope-controls"><label for="scope-start">起始页<input id="scope-start" type="number" min="1" step="1" inputmode="numeric"></label><span>至</span><label for="scope-end">结束页<input id="scope-end" type="number" min="1" step="1" inputmode="numeric"></label><button id="apply-scope" class="btn small">应用范围</button></div><p id="scope-reimport" class="scope-boundary" hidden>此会话只保存当前范围。要调整范围，请重新导入完整原 PDF，再选择页码。</p><p id="scope-status" class="task-status" role="status">改变范围会清空旧审查和处置；需要保留时，请先保存会话。</p></section><details id="experiment-info" class="experiment-info"><summary>确认实验信息 <span>按稿件填写，不自动推断</span></summary><div class="experiment-fields"><label for="reported-accuracy">报告准确率（%）<input type="number" id="reported-accuracy" min="0" max="100" step="any" inputmode="decimal" placeholder="未提供"></label><label for="claim-scope">结论适用范围<select id="claim-scope"><option value="unspecified">未说明</option><option value="local">本地 / 当前来源</option><option value="global">所有来源 / 普遍适用</option></select></label><label for="source-sites" class="sites-field">来源站点<input id="source-sites" type="text" placeholder="多个站点用逗号分隔"></label></div><div class="experiment-confirm"><button class="btn small" id="confirm-experiment">确认实验信息</button><p id="experiment-info-status" role="status">按原稿填写并保留小数位（最多 12 位）；留空按“未提供”审查。</p></div></details>
+        </details>
         <div class="pane-clip"><div id="source-content" class="source-content"><p class="loading">正在载入本地示例…</p></div></div>
         <div id="input-editor" hidden><label for="input-json">编辑结构化稿件与实验记录</label><textarea id="input-json" spellcheck="false"></textarea><div class="button-row"><button id="apply-input" class="btn">应用输入</button><label class="btn file-label" tabindex="0">导入 JSON<input type="file" id="import" accept="application/json,.json"></label></div></div>
       </section>
       <div class="splitter" id="pane-splitter" role="separator" aria-orientation="vertical" aria-label="调整原稿与工单两栏的宽度" aria-valuemin="30" aria-valuemax="70" aria-valuenow="46" tabindex="0" title="拖动，或用左右方向键调整两栏宽度"></div>
-      <section class="panel review-panel has-margin-label"><span class="margin-label" aria-hidden="true">旁批</span><div class="panel-heading"><div><h2>核查工单</h2></div><span class="pill neutral" id="finding-total">未开始</span></div>
+      <section class="panel review-panel"><div class="panel-heading"><div><h2>核查工单</h2></div><span class="pill neutral" id="finding-total">未开始</span></div>
         <div id="roles" class="roles"><span>数据完整性</span><span>统计复核</span><span>主张边界</span><span>引文证据</span><span>数值一致性</span><span>协调归并</span></div>
         <div class="filter-bar" aria-label="筛选问题"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="confirmed">已确认</button><button class="filter" data-filter="unverified">待核实</button><button class="filter" data-filter="resolved">已解决</button></div>
+        <details class="reader-tools" id="reader-filters" open><summary>严重度、规则与排序</summary>
         <div class="triage-controls" aria-label="工单智能分诊">
           <label for="finding-severity">严重度<select id="finding-severity"><option value="all">全部</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select></label>
           <label for="finding-role">规则类别<select id="finding-role"><option value="all">全部</option><option value="data">数据一致性</option><option value="statistics">数值与统计</option><option value="scope">论证与证据</option><option value="references">引用与来源</option><option value="ledger">数值一致性</option></select></label>
           <label for="finding-location">稿件位置<select id="finding-location"><option value="all">全部</option><option value="manuscript">稿件正文</option><option value="data">实验记录</option><option value="reference">参考文献</option></select></label>
           <label for="finding-sort">排序<select id="finding-sort"><option value="priority">严重程度</option><option value="location">稿件位置</option><option value="status">处理状态</option></select></label>
         </div>
+        </details>
         <div class="finding-search"><label class="sr-only" for="finding-search">搜索工单、原文或证据</label><input id="finding-search" type="search" maxlength="200" placeholder="搜索工单、原文或证据" autocomplete="off"><button id="clear-finding-search" class="text-btn" hidden>清除搜索</button><span id="finding-search-status" role="status"></span></div>
-        <div class="pane-clip"><div id="findings" class="findings"><div class="empty"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span><h3>让审查从一份记录开始</h3><p>点击“开始证据预审”。系统将独立检查数据划分、指标一致性和证据可用性，再汇总可定位的问题。</p></div></div></div>
+        <div class="pane-clip"><div id="findings" class="findings"><div class="empty"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span><h3>等待首次核查</h3><p>点击“开始证据预审”。核查完成后，可在这里按状态筛选问题并定位原文。</p></div></div></div>
         <p class="keyboard-hint" aria-hidden="true"><kbd data-key="j">J</kbd><kbd data-key="k">K</kbd> 下一条 / 上一条工单 · <kbd data-key="enter">Enter</kbd> 展开或收起依据 · <kbd data-key="l">L</kbd> 在原稿中定位</p>
       </section>
+      <section id="quality-strip" class="quality-strip" hidden aria-label="质量快照"><div id="quality-strip-body" class="quality-strip-body"></div></section>
     </div>
     <section class="panel rebuttal-panel">
       <div><h2>补证与定向复审</h2><p id="revision-help">写明修改的位置和依据，再提交复审。</p></div>
@@ -168,7 +127,7 @@
       </div>
     </section>
     <section id="computed-facts-panel" class="panel computed-facts-panel" hidden><div class="panel-heading"><div><h2>先看可复算的记录</h2></div><span class="pill resolved">程序计算 · 只读</span></div><p class="facts-boundary">以下数值从本次提供的实验记录计算，模型不能改写。它们不证明实验真实性，也不自动确认模型候选。</p><div id="computed-facts" class="computed-facts"></div><details class="facts-binding"><summary>查看材料与事实校验值</summary><p id="facts-hash" class="hash"></p></details></section><p class="state-warning" id="state-warning">更换材料、引文核验或模型结果前，请先保存原会话；未保存的模型意见与作者处置会被清空。</p><section class="panel semantic-panel"><div class="panel-heading"><div><h2>待人工复核的候选意见</h2></div><span class="pill neutral" id="semantic-count">尚无结果</span></div><div id="semantic-denominators" class="semantic-denominators" aria-live="polite"></div><p id="quality-status" class="quality-status" role="status">必要性复核尚未开始</p><div id="semantic-meta" class="semantic-meta"></div><div id="semantic-findings" class="semantic-findings"><div class="empty"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 8-7 8-7-8z"/></svg></span><h3>从候选意见回到证据</h3><p>发起审查后，任务状态和带段落定位的候选意见会出现在这里。</p></div></div></section>
-    <section id="expert-panel-panel" class="panel expert-panel-panel"><div class="panel-heading"><div><span class="eyebrow">FOUR-ROLE PANEL</span><h2>多角色评审团</h2></div><span class="pill neutral" id="panel-count">尚未发起</span></div><div class="panel-body"><p class="muted">四个模型角色分别盲审同一份材料，互相看不到对方意见；每条意见必须绑定原文的逐字片段，随后互相质询，最后由程序裁决。</p><p class="muted">四个角色来自同一后端模型的不同提示，不是四位人类专家，也不是多个不同厂商模型；角色之间的一致不等于独立信源印证。</p><label class="consent" for="panel-consent"><input type="checkbox" id="panel-consent"><span>我同意将当前稿件段落及相关计算事实发送至上方所示模型服务，用于本次多角色评审（最多 16 次模型调用：4 个角色 × 2 轮 × 最多 2 次，其中 1 次是输出不合规时的格式修复请求，可能产生费用）；失败不会自动重试。</span></label><div class="button-row"><button class="btn primary" id="run-panel">发起多角色评审 ↗</button><button class="btn small" id="panel-resume-poll" hidden>继续查询任务状态</button></div><p class="task-status" id="panel-status" role="status">尚未发起多角色评审。</p><div id="panel-roles" class="computed-facts"></div><div id="panel-findings" class="semantic-findings"></div><div id="panel-disagreements" class="semantic-findings"></div><div id="panel-rejected" class="semantic-findings"></div></div></section>
+    <section id="expert-panel-panel" class="panel expert-panel-panel"><div class="panel-heading"><div><h2>多角色评审团</h2></div><span class="pill neutral" id="panel-count">尚未发起</span></div><div class="panel-body"><p class="muted">四个模型角色分别盲审同一份材料，互相看不到对方意见；每条意见必须绑定原文的逐字片段，随后互相质询，最后由程序裁决。</p><p class="muted">四个角色来自同一后端模型的不同提示，不是四位人类专家，也不是多个不同厂商模型；角色之间的一致不等于独立信源印证。</p><label class="consent" for="panel-consent"><input type="checkbox" id="panel-consent"><span>我同意将当前稿件段落及相关计算事实发送至上方所示模型服务，用于本次多角色评审（最多 16 次模型调用：4 个角色 × 2 轮 × 最多 2 次，其中 1 次是输出不合规时的格式修复请求，可能产生费用）；失败不会自动重试。</span></label><div class="button-row"><button class="btn primary" id="run-panel">发起多角色评审 ↗</button><button class="btn small" id="panel-resume-poll" hidden>继续查询任务状态</button></div><p class="task-status" id="panel-status" role="status">尚未发起多角色评审。</p><div id="panel-roles" class="computed-facts"></div><div id="panel-findings" class="semantic-findings"></div><div id="panel-disagreements" class="semantic-findings"></div><div id="panel-rejected" class="semantic-findings"></div></div></section>
   </section>
   <section id="counter-tab" hidden>
     <div class="heading"><div><h1>全文反证</h1><p>先检查审查范围之外的原文，再决定是否要求作者补充材料。</p></div></div>
@@ -186,7 +145,39 @@
     <div id="revision-items"></div><details class="revision-bindings"><summary>查看对照报告的校验值</summary><pre class="hash" id="revision-hash"></pre></details>
   </section>
   <section id="workflow-tab" hidden>
-    <div class="heading"><div><h1>作者复核任务</h1><p>并行检查当前材料，等待作者补证，再复核真正变化的部分。</p></div><span class="stage-tag">WorkSwarm · 实际编排</span></div>
+    <div class="heading"><div><h1>作者复核任务</h1><p>并行检查当前材料，等待作者补证，再复核真正变化的部分。</p></div><span class="stage-tag">WorkSwarm · 双轨编排</span></div>
+    <section id="swarm-arena-panel" class="panel swarm-arena" aria-labelledby="swarm-arena-title">
+      <div class="panel-heading swarm-arena-head">
+        <div>
+          <h2 id="swarm-arena-title">双轨协同蜂群拓扑（WorkSwarm SwarmFlow）</h2>
+          <p class="muted">轨道 A 确定性事实基线（map_parallel）+ 轨道 B 四角色并发盲审（agent）→ 逐字证据闸门 → 一票否决交叉质询（verify）→ WAL 作者暂停与定向复核。</p>
+        </div>
+        <span class="pill neutral" id="swarm-arena-badge">就绪</span>
+      </div>
+      <div class="panel-body">
+        <div class="swarm-phases" id="swarm-arena-phases">
+          <div class="swarm-phase" data-swarm-phase="0"><b>01 确定性基线</b><small>map_parallel 5 规则</small></div>
+          <div class="swarm-phase" data-swarm-phase="1"><b>02 四角色盲审</b><small>parallel + agent()</small></div>
+          <div class="swarm-phase" data-swarm-phase="2"><b>03 逐字闸门</b><small>拦截 span_unbound</small></div>
+          <div class="swarm-phase" data-swarm-phase="3"><b>04 一票否决质询</b><small>verify() 保留分歧</small></div>
+          <div class="swarm-phase" data-swarm-phase="4"><b>05 作者人工关口</b><small>human() WAL 暂停</small></div>
+          <div class="swarm-phase" data-swarm-phase="5"><b>06 定向复核</b><small>按变化重算闭环</small></div>
+        </div>
+        <label class="consent" for="swarm-arena-consent"><input type="checkbox" id="swarm-arena-consent"><span>仅本次启动：我同意将当前稿件与计算事实发给已配置模型执行 4 角色盲审与交叉质询（受 BudgetLedger 预算上限保护）；若未勾选可改用「离线演示模式」体验完整蜂群引擎。</span></label>
+        <div class="button-row">
+          <button type="button" class="btn primary" id="swarm-arena-start-live">启动双轨协同蜂群（联网模型）↗</button>
+          <button type="button" class="btn" id="swarm-arena-start-mock">离线蜂群引擎体验（0 费用）</button>
+          <span class="muted" id="swarm-arena-budget">BudgetLedger：待启动</span>
+        </div>
+        <p class="task-status" id="swarm-arena-status" role="status">点击上方任一模式启动真实 WorkSwarm 双轨协同蜂群。</p>
+        <div id="swarm-arena-body" hidden></div>
+        <div id="swarm-arena-human" class="workflow-human" hidden>
+          <h3>蜂群已暂停于 WAL 人工关口 · 等待作者回应</h3>
+          <textarea id="swarm-arena-response" rows="3" maxlength="10000" placeholder="结合上方蜂群证据与分歧论点，说明你的核查与修改…"></textarea>
+          <div class="button-row"><button type="button" class="btn primary" id="swarm-arena-resume">提交回应并从 WAL 恢复定向复核 ↗</button></div>
+        </div>
+      </div>
+    </section>
     <section class="panel"><div class="panel-heading"><div><h2 id="workflow-state">尚未开始</h2></div><span id="workflow-run-id" class="muted"></span></div><div class="panel-body"><p id="workflow-runtime">打开此页后检查本机运行环境。</p><div class="button-row"><button class="btn primary" id="workflow-start">以当前材料开始任务 ↗</button><button class="btn" id="workflow-refresh">刷新环境与任务</button><button class="btn" id="workflow-apply" disabled>载入此任务结果</button><button class="btn" id="workflow-undo" disabled>撤销载入</button></div><p class="task-status" id="workflow-status" role="status">五类确定性检查分别核对数据、统计、主张范围、引文材料和数值一致性。本任务不调用模型；模型意见需在其他页单独同意后生成。</p><button class="btn" id="workflow-resume-poll" hidden>继续查询任务状态</button></div></section>
     <section id="workflow-human-panel" class="panel workflow-human" hidden><div class="panel-heading"><div><h2>需要你的回应与修订材料</h2></div></div><div class="panel-body"><p id="workflow-question"></p><label for="workflow-response">作者回应</label><textarea id="workflow-response" maxlength="10000" placeholder="说明实际修改了什么，或者哪些项目仍需补证。"></textarea><p class="muted" id="workflow-material-choice"></p><label class="workflow-choice"><input type="checkbox" id="workflow-use-current" checked>使用当前工作区材料复核（如有修订，请先在证据预审页载入）</label><div class="button-row"><button class="btn primary" id="workflow-respond">提交回应并继续复核 ↗</button></div><details><summary>查看本轮关联标识</summary><code id="workflow-pending-id"></code></details></div></section>
     <section id="workflow-result" class="panel workflow-result" hidden><div class="panel-heading"><div><h2 id="workflow-result-title"></h2></div><b id="workflow-result-counts"></b></div><div class="panel-body"><p id="workflow-history-note"></p><div id="workflow-result-findings"></div></div></section>
@@ -211,11 +202,11 @@
   <section id="about-tab" hidden><div class="heading"><div><h1>使用说明</h1></div></div><article class="panel about-content"><h2>从自己的材料开始</h2><p>可导入 Word（.docx）、LaTeX（.tex）、Markdown、TXT 或含文字层的 PDF。Word 稿件可按正文段落和表格顺序定位。Word、LaTeX 和 Markdown 中能识别的表格会保留行列，点击数值工单可查看原单元格。导入新稿件会清空原实验记录，避免把示例结果用于自己的研究。扫描 PDF 需先完成 OCR。CSV 列为 id、split（train/test）、y_true、y_pred；训练行可留空标签，测试行需提供 0/1 标签。CSV 不会覆盖稿件已报告的准确率。展开“确认实验信息”，按稿件填写百分数、结论范围和来源站点；准确率留空会明确标为未提供。</p><h2>选择页码与计算事实</h2><p>导入 PDF 后可按原文件物理页码选择范围，未覆盖页中的内容保持未知。改变范围会重新开始审查并清空旧候选、处置及规则记录；若需保留请先保存。范围选择保留当前实验数据，不会从页码推断实验归属。恢复范围会话后需重新导入原 PDF 才能调整范围。计算事实以只读形式展示数值、来源及校验值，独立于模型判断。</p><h2>三种证据分别理解</h2><p><b>规则工单：</b>检查结构化材料中的记录矛盾和缺失。<b>DOI 核验：</b>从 Crossref 查询元数据，不能证明全文支持关系。<b>模型候选：</b>经你同意后调用本机配置的模型，所有候选都需人工复核；不计入规则“已确认”数量。</p><h2>怎样理解意见分层</h2><p><b>材料内冲突（模型判断）：</b>模型认为所引材料存在矛盾，需查看全部证据。<b>材料缺口：</b>当前材料中还缺少支持判断的信息。<b>可选建议：</b>按研究目标选择，不默认要求补实验。<b>复核弃权：</b>不列入优先处理，但保留原始意见和复核理由。分层与第二次模型复核均不是真值证明；生成总数、未通过引文校验数与弃权数会完整展示。</p><h2>怎样理解状态</h2><p><b>已确认：</b>当前规则发现可复现的问题。<b>待核实：</b>现有材料不足以作出判断。<b>已解决：</b>材料变化后，对应规则重新检查通过。规则通过不等于研究结论已获科学证明，也不能预测录用。</p><h2>模型与联网边界</h2><p>文件导入与规则审查在本机运行。点击 DOI 核验才向 Crossref 发出查询；勾选同意并点击模型审查才向显示的模型服务发送材料。页面不接收或展示 API 密钥；模型配置在本机完成。MiniMax 是模型服务，openJiuwen 是可选的工作流引擎，两者职责不同。</p><h2>键盘与焦点</h2><p><kbd>Alt</kbd> + <kbd>1</kbd> 至 <kbd>Alt</kbd> + <kbd>9</kbd> 切换工作区；鼠标悬停或键盘聚焦左侧导航时，会显示对应数字。工单区使用 <kbd data-key="j">J</kbd> / <kbd data-key="k">K</kbd> 移动，<kbd data-key="enter">Enter</kbd> 展开依据，<kbd data-key="l">L</kbd> 回到原稿定位。按下的键帽会下沉，鼠标点击按钮会落下一次低对比墨晕；系统开启“减少动态效果”时，这些反馈自动关闭。</p><h2>数据与记录</h2><p>会话保存在运行服务的这台电脑中，恢复会替换当前工作区。导出的审计 JSON 可以在“复审记录”中重新导入；通过校验后恢复材料、历史及处置，不自动调用模型或保存到数据库。如需持久保留，请再点击“保存当前会话”。材料变化后，旧规则审查记录仍可在历史中查看。模型意见和作者处置只对应当前材料，材料、引文核验或模型结果更换时会清空；请先保存原会话，未保存的旧模型记录不会自动留存；在“修订对照”固定基线后，可随新会话一起保存或导出。对照结果仅描述证据与依赖变化，不自动关闭模型意见。导出的哈希链可检查规则记录一致性，不等于第三方可信存证。模型初始候选、必要性复核、联网结果与作者处置均作为独立附件导出。作者处置事件的哈希用于检查记录一致性，不证明作者判断正确。</p><h2>质量全景与操作助手</h2><p>质量总览显示五类规则实际执行覆盖、投稿准备清单和证据缺口；所有指标都有分母与口径，不生成论文综合分。完整证据链分别标记确定性规则、模型建议与作者决定，并列出定向复核实际重算与沿用的角色。顶部“助手”使用本地确定性工具查询未解决工单、证据、关联工单和上次复核，返回真实跳转，不自动修改记录。</p><h2>本地草稿与任务中断</h2><p>修改材料或填写作者回应后，浏览器用 IndexedDB 保存草稿。刷新后由你选择恢复或丢弃，不静默覆盖；原始二进制附件可能需要重新关联。模型任务 ID 可在刷新后续查，本地服务重启后未完成任务会明确标为已中断，需要重新发起。jobs.json 不保存任务参数或模型结果。WorkSwarm 人工等待点继续使用原生 journal/WAL 恢复。</p></article></section>
 
   <section id="overview-tab" hidden>
-    <div class="heading overview-heading"><div><span class="eyebrow">QUALITY COCKPIT</span><h1>质量总览</h1><p>所有数字都来自当前审查、工单锚点与来源记录，实时计算，不含模型评分。</p></div></div>
+    <div class="heading overview-heading"><div><h1>质量总览</h1><p>所有数字都来自当前审查、工单锚点与来源记录，实时计算，不含模型评分。</p></div></div>
     <div id="overview-body" class="overview-body"></div>
   </section>
   <section id="graph-tab" hidden>
-    <div class="heading graph-heading"><div><span class="eyebrow">EVIDENCE MAP</span><h1>证据图谱</h1><p>从工单沿锚点走到稿件位置，再走到来源文件。点击节点查看证据，Enter 同样可选。</p></div>
+    <div class="heading graph-heading"><div><h1>证据图谱</h1><p>从工单沿锚点走到稿件位置，再走到来源文件。点击节点查看证据，Enter 同样可选。</p></div>
       <div class="graph-tools" role="group" aria-label="图谱筛选">
         <button type="button" class="filter active" data-graph-filter="all" aria-pressed="true">全部</button>
         <button type="button" class="filter" data-graph-filter="high" aria-pressed="false">仅高风险</button>
@@ -229,7 +220,65 @@
       <aside id="graph-detail" class="graph-detail" aria-live="polite"></aside>
     </div>
     <div class="graph-legend" aria-label="图例"><span><i class="lg lg-finding"></i>工单</span><span><i class="lg lg-paragraph"></i>稿件位置</span><span><i class="lg lg-source"></i>来源</span><span><i class="lg lg-high"></i>高风险</span><span><i class="lg lg-open"></i>未解决</span></div>
-    <section id="evidence-chain" class="evidence-chain" aria-labelledby="evidence-chain-title"><div class="chain-heading"><div><span class="eyebrow">TRACEABLE REVIEW</span><h2 id="evidence-chain-title">完整证据链与复核时间线</h2><p>确定性事实、模型建议、作者决定分别呈现；模型建议不等于事实，作者处置不自动关闭工单。</p></div><span id="chain-counts" class="pill neutral">等待审查</span></div><div id="chain-recheck" class="chain-recheck" hidden></div><div id="chain-nodes" class="chain-nodes"><p class="muted">完成审查后读取真实证据关系。</p></div><ol id="chain-timeline" class="chain-timeline"></ol></section>
+    <section id="evidence-chain" class="evidence-chain" aria-labelledby="evidence-chain-title"><div class="chain-heading"><div><h2 id="evidence-chain-title">完整证据链与复核时间线</h2><p>确定性事实、模型建议、作者决定分别呈现；模型建议不等于事实，作者处置不自动关闭工单。</p></div><span id="chain-counts" class="pill neutral">等待审查</span></div><div id="chain-recheck" class="chain-recheck" hidden></div><div id="chain-nodes" class="chain-nodes"><p class="muted">完成审查后读取真实证据关系。</p></div><ol id="chain-timeline" class="chain-timeline"></ol></section>
+  </section>
+  <section id="ecosystem-tab" hidden>
+    <div class="heading"><div><h1>openJiuwen 生态与护栏攻防中心</h1><p>查看 7 项核心 SDK 实时运行状态、零费用交互攻击 VerbatimEvidenceRail 护栏、体验 4 大跨领域 Agentic Hub 资产与上游开源贡献。</p></div><span class="stage-tag">openJiuwen Core · Agentic Hub</span></div>
+    <div id="ecosystem-body" class="ecosystem-body"></div>
+  </section>
+  <section id="settings-tab" hidden>
+    <div class="heading"><div><h1>显示设置与智能体工作台</h1><p>调整外观主题、配置 openJiuwen 多协议模型引擎，并管理可审签的审稿经验记忆与自演进提案。</p></div></div>
+    <div id="display-preferences" class="panel">
+      <fieldset><legend>工作台主题</legend>
+        <label><input type="radio" name="theme" value="system" checked>跟随系统</label>
+        <label><input type="radio" name="theme" value="light">浅色</label>
+        <label><input type="radio" name="theme" value="dark">深色</label>
+      </fieldset>
+      <fieldset><legend>原稿字号</legend>
+        <label><input type="radio" name="reading" value="normal" checked>常规 · 16px</label>
+        <label><input type="radio" name="reading" value="large">大字 · 19px</label>
+      </fieldset>
+      <p id="display-preferences-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="studio-settings-grid">
+      <section class="panel" id="model-engine-panel" aria-labelledby="model-engine-title">
+        <div class="panel-heading"><div><h2 id="model-engine-title">openJiuwen 多协议模型引擎</h2><p class="muted">基于 openjiuwen.core.foundation.llm，密钥仅保存在本机 Windows DPAPI，绝不写入仓库。</p></div><span class="pill neutral" id="model-engine-pill">读取中</span></div>
+        <div class="panel-body">
+          <div id="model-preset-grid" class="preset-grid"></div>
+          <div class="studio-form-grid">
+            <label>服务商标识<input id="cfg-provider" type="text" placeholder="OpenAI-Compatible"></label>
+            <label>协议类型<select id="cfg-protocol"><option value="openai">OpenAI 兼容（ModelArts / DeepSeek / Qwen）</option><option value="anthropic">Anthropic 协议（MiniMax / Claude）</option></select></label>
+            <label class="span-2">API Base URL<input id="cfg-base-url" type="url" placeholder="https://opencode.ai/zen/go"></label>
+            <label>模型 ID<input id="cfg-model" type="text" placeholder="deepseek-v4.1-flash"></label>
+            <label>本机安全 API 密钥（留空保留现密钥）<input id="cfg-api-key" type="password" autocomplete="off" placeholder="保存在本机 DPAPI，不入仓不回显"></label>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn primary" id="cfg-save">保存配置与密钥</button>
+            <button type="button" class="btn" id="cfg-test">测试连通性</button>
+            <button type="button" class="text-btn" id="cfg-clear-key">清除本机密钥</button>
+          </div>
+          <p class="task-status" id="cfg-status" role="status"></p>
+        </div>
+      </section>
+      <section class="panel" id="experience-studio-panel" aria-labelledby="experience-studio-title">
+        <div class="panel-heading"><div><h2 id="experience-studio-title">可审签经验记忆与自演进工作室</h2><p class="muted">沉淀误报限定词（如 large/small 子集）与领域口径；演进提案经人工批准才通过 LLMCallOperator 生效，支持一键回滚。</p></div><span class="pill neutral" id="evo-version-pill">演进 v0</span></div>
+        <div class="panel-body">
+          <div class="studio-form-grid">
+            <label>经验类别<select id="exp-category"><option value="false_positive_pattern">疑似误报 / 语境限定</option><option value="domain_convention">领域术语口径</option><option value="revision_playbook">高频修订清单</option></select></label>
+            <label>标题<input id="exp-title" type="text" maxlength="120" placeholder="例如：large/small 测试集规模修饰"></label>
+            <label class="span-2">原文或触发片段<input id="exp-pattern" type="text" maxlength="800" placeholder="例如：large test encompasses 3,733 ... small test encompasses 1,062"></label>
+            <label class="span-2">后续调查指引<textarea id="exp-guidance" rows="2" maxlength="800" placeholder="比较测试集样本量时须区分 large/small 限定词，不合并为同一子集。"></textarea></label>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn" id="exp-add">沉淀此经验</button>
+            <button type="button" class="btn primary" id="exp-evolve">生成 openJiuwen 演进提案 ↗</button>
+          </div>
+          <p class="task-status" id="exp-status" role="status"></p>
+          <div id="exp-list" class="exp-list"></div>
+          <div id="evo-list" class="evo-list"></div>
+        </div>
+      </section>
+    </div>
   </section>
 </main>
 <dialog id="session-remove-dialog" aria-labelledby="session-remove-title" aria-describedby="session-remove-record session-remove-note">
@@ -288,5 +337,37 @@
     </nav>
   </div>
 </dialog>
-<dialog id="workspace-assistant" aria-labelledby="workspace-assistant-title"><div class="assistant-heading"><div><span class="eyebrow">LOCAL WORKSPACE TOOLS</span><h2 id="workspace-assistant-title">工作台操作助手</h2><p>本地确定性工具 · 查询当前真实记录，不替代作者决定</p></div><button id="close-workspace-assistant" class="text-btn" type="button">关闭</button></div><div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite"><div class="assistant-welcome"><b>我可以直接带你到证据和记录。</b><p>不会自动修改、关闭工单或发送稿件到模型。</p><div class="assistant-suggestions"><button data-assistant-prompt="帮我定位尚未解决的问题">定位未解决问题</button><button data-assistant-prompt="查看上一次复核结果">上次复核结果</button><button data-assistant-prompt="总结当前稿件尚未完成的工作">总结剩余工作</button></div></div></div><form id="assistant-form" class="assistant-form"><label for="assistant-prompt">询问当前工作区</label><textarea id="assistant-prompt" maxlength="500" rows="2" placeholder="例如：展开 data.leakage 的证据" required></textarea><div><span>Enter 发送 · Shift+Enter 换行</span><button id="assistant-send" class="btn primary" type="submit">查询并给出操作</button></div></form></dialog>
-<div id="toast" role="status" hidden></div><script src="findings.js"></script><script src="integrity.js"></script><script src="app.js"></script><script src="revision.js"></script><script src="counterevidence.js"></script><script src="workflow.js"></script><script src="workbench.js"></script><script src="claim_extraction.js"></script><script src="numeric_evidence.js"></script><script src="example_catalog.js"></script><script src="session_actions.js"></script><script src="polish.js"></script><script src="insight.js"></script><script src="graph.js"></script><script src="assistant.js"></script><script src="dossier.js"></script><script src="draft.js"></script></body></html>
+<dialog id="workspace-assistant" aria-labelledby="workspace-assistant-title"><div class="assistant-heading"><div><h2 id="workspace-assistant-title">工作台操作助手</h2><p>本地确定性工具 · 查询当前真实记录，不替代作者决定</p></div><button id="close-workspace-assistant" class="text-btn" type="button">关闭</button></div><div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite"><div class="assistant-welcome"><b>我可以直接带你到证据和记录。</b><p>不会自动修改、关闭工单或发送稿件到模型。</p><div class="assistant-suggestions"><button data-assistant-prompt="帮我定位尚未解决的问题">定位未解决问题</button><button data-assistant-prompt="查看上一次复核结果">上次复核结果</button><button data-assistant-prompt="总结当前稿件尚未完成的工作">总结剩余工作</button></div></div></div><form id="assistant-form" class="assistant-form"><label for="assistant-prompt">询问当前工作区</label><textarea id="assistant-prompt" maxlength="500" rows="2" placeholder="例如：展开 data.leakage 的证据" required></textarea><div><span>Enter 发送 · Shift+Enter 换行</span><button id="assistant-send" class="btn primary" type="submit">查询并给出操作</button></div></form></dialog>
+<div id="investigator-backdrop" class="investigator-backdrop" hidden></div>
+<aside id="investigator-drawer" class="investigator-drawer" aria-label="openJiuwen ReAct 自主证据调查员" aria-hidden="true">
+  <div class="inv-head">
+    <div class="inv-head-title">
+      <h2>论衡 ReAct 调查员 <span class="inv-badge" id="inv-engine-badge">openJiuwen</span></h2>
+      <p class="inv-head-sub" id="inv-context-sub">自主调用 6 个核查工具 · VerbatimEvidenceRail 逐字护栏实时审计</p>
+    </div>
+    <button type="button" class="text-btn" id="close-investigator" aria-label="关闭调查抽屉">关闭 Esc</button>
+  </div>
+  <div class="inv-telemetry">
+    <label class="inv-mode-toggle"><input type="checkbox" id="inv-allow-model"><span>仅本次允许将问题、已批准的经验和调查工具读取的原稿证据发给配置的模型，可能产生费用。</span></label>
+    <span class="inv-budget-bar" title="openJiuwen ContextEngine 上下文窗口预算"><span id="inv-budget-text">Context 0/16k</span><span class="inv-budget-track"><i id="inv-budget-fill" style="width:0%"></i></span></span>
+  </div>
+  <div id="inv-stream" class="inv-stream" role="log" aria-live="polite">
+    <div class="inv-empty">
+      <h3>把任意工单交给 openJiuwen ReAct 调查员</h3>
+      <p>调查员会自主规划步骤、调用原稿读取/事实复算/全文反证/经验记忆工具，并经 VerbatimEvidenceRail 逐字校验每条引用后给出红删绿增的修订建议。</p>
+      <div class="inv-prompts">
+        <button type="button" data-inv-prompt="请逐字核查高风险未决工单的原文上下文，判断是否存在规模限定词歧义，并给出精确修订建议。">核查高风险工单并给修订 Diff</button>
+        <button type="button" data-inv-prompt="请复算当前实验事实并与稿件中的报告数值逐条核对。">复算实验事实与正文核对</button>
+        <button type="button" data-inv-prompt="帮我检索全文是否有其他章节已经回应了未决事项。">检索全文反证与补充材料</button>
+      </div>
+    </div>
+  </div>
+  <form id="inv-form" class="inv-form">
+    <textarea id="inv-input" rows="2" maxlength="1000" placeholder="输入调查问题，或直接点击工单卡上的「⚡ AI 调查」…" required></textarea>
+    <div class="inv-form-bar">
+      <span id="inv-target-label">范围：当前稿件全部已核查记录</span>
+      <button type="submit" class="btn primary small" id="inv-send">发起调查 ↗</button>
+    </div>
+  </form>
+</aside>
+<div id="toast" role="status" hidden></div><script src="findings.js"></script><script src="integrity.js"></script><script src="app.js"></script><script src="revision.js"></script><script src="counterevidence.js"></script><script src="workflow.js"></script><script src="workbench.js"></script><script src="claim_extraction.js"></script><script src="numeric_evidence.js"></script><script src="example_catalog.js"></script><script src="session_actions.js"></script><script src="polish.js"></script><script src="insight.js"></script><script src="graph.js"></script><script src="assistant.js"></script><script src="dossier.js"></script><script src="draft.js"></script><script src="work_queue.js"></script><script src="navigator.js"></script><script src="model_settings.js"></script><script src="experience_studio.js"></script><script src="investigator.js"></script><script src="swarm_arena.js"></script><script src="studio_innovations.js"></script><script src="ecosystem_hub.js"></script></body></html>

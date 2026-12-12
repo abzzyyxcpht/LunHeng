@@ -89,7 +89,7 @@ RESOURCES = {
     ),
 }
 LABELS = {
-    "theme": ("纸色", "浅色", "深色"),
+    "theme": ("雾灰", "浅色", "深色"),
     "output_language": ("简体中文", "English", "跟随提问"),
 }
 
@@ -408,23 +408,23 @@ class SettingsWindow:
         grid.pack(fill='x',pady=(0,14))
         grid.columnconfigure((0,1,2),weight=1,uniform='themes')
         for i,(key,title) in enumerate(zip(('paper','light','dark'),LABELS['theme'])):
-            bg,paper,_,_,_,accent,side,_=ui.THEMES[key]
+            bg,paper,_,muted,_,accent,side,_=ui.THEMES[key]
             selected=self.values['theme']==key
             sample=tk.Frame(grid,bg=ui.CARD,highlightthickness=2,highlightbackground=ui.RED if selected else ui.RULE)
             sample.grid(row=0,column=i,sticky='ew',padx=3)
             plate=tk.Canvas(sample,width=75,height=65,bg=bg,highlightthickness=0,bd=0,cursor='hand2')
             plate.pack(fill='x',padx=5,pady=(5,0))
-            def draw(event,c=plate,p=paper,s=side,a=accent):
+            def draw(event,c=plate,p=paper,s=side,a=accent,m=muted):
                 width=event.width
                 c.delete('all')
                 left=width*.27
                 c.create_rectangle(0,0,left,65,fill=s,outline='')
                 c.create_line(5,13,max(6,left-5),13,fill=a,width=3)
-                c.create_line(5,23,max(6,left-8),23,fill='#a4a99f')
+                c.create_line(5,23,max(6,left-8),23,fill=m)
                 c.create_rectangle(left+5,10,width-5,28,fill=p,outline='')
                 c.create_line(left+9,19,width-12,19,fill=a,width=2)
                 c.create_rectangle(left+5,33,width-5,56,fill=p,outline='')
-                c.create_line(left+9,41,width-16,41,fill='#919488')
+                c.create_line(left+9,41,width-16,41,fill=m)
             plate.bind('<Configure>',draw)
             choose=lambda k=key:self.guard(lambda:self.saved({'theme':k}))
             plate.bind('<Button-1>',lambda _,fn=choose:fn())
@@ -502,7 +502,7 @@ class SettingsWindow:
             controls=[
                 self.action(changes,'缩小字号',lambda:self.saved({'font_size':max(9,size-1)})),
                 self.action(changes,'放大字号',lambda:self.saved({'font_size':min(18,size+1)})),
-                self.action(changes,'恢复默认外观',lambda:self.saved({'font_size':10,'theme':'paper'}))]
+                self.action(changes,'恢复默认外观',lambda:self.saved({'font_size':11,'theme':'light'}))]
             controls[0].state(['disabled'] if size==9 else ['!disabled'])
             controls[1].state(['disabled'] if size==18 else ['!disabled'])
             for btn in controls:

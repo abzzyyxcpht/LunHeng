@@ -295,6 +295,7 @@ function canBuildAuthorReport(){
 
   function clearFrame() {
     const frame = $('report-preview-frame');
+    frame.themeObserver?.disconnect();
     frame.hidden = true;
     frame.onload = null;
     frame.removeAttribute('srcdoc');
@@ -327,6 +328,27 @@ function canBuildAuthorReport(){
       if (active !== view || !dialog.open || frame.contentDocument?.URL !== 'about:srcdoc') return;
       // A srcdoc iframe inherits the workbench URL for relative links. Keep fragment navigation inside the report.
       const doc = frame.contentDocument;
+      // The downloaded report stays standalone. Match the live preview to the author's UI preference.
+      const previewStyle = doc.createElement('style');
+      previewStyle.media = 'screen';
+      doc.head.appendChild(previewStyle);
+      const roles = {canvas:'canvas', surface:'surface', subtle:'surface-subtle', text:'text',
+        muted:'text-muted', border:'border', accent:'accent', selection:'accent-soft'};
+      const syncTheme = () => {
+        const sheet = getComputedStyle(document.documentElement);
+        const declarations = Object.entries(roles).map(([reportRole, appRole]) =>
+          '--' + reportRole + ':' + sheet.getPropertyValue('--' + appRole));
+        previewStyle.textContent = ':root{' + declarations.join(';') + ';color-scheme:' + sheet.colorScheme + '}';
+      };
+      syncTheme();
+      frame.themeObserver = new MutationObserver(syncTheme);
+      frame.themeObserver.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+      doc.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !event.isComposing && dialog.open && active === view) {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
       doc.addEventListener('click', event => {
         const link = event.target.closest?.('a[href^="#"]');
         if (!link) return;

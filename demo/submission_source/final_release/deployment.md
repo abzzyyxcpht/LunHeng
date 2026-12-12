@@ -1,74 +1,47 @@
-# 论衡部署与使用说明
+# 论衡 · 部署与评委体验说明
 
-## 1. 环境要求
+本说明对应 `LunHeng-20261212`。个人公开源码仓库为 {{REPOSITORY_URL}}（已同步本版完整源码、Studio v2 前端、生态资产与 Docker 配置）。首次安装 Python 依赖需要联网。
 
-- 当前完整验收环境为 Windows 10/11 x64；安装与启动使用 Windows PowerShell。
-- 源码运行需要 Python 3.11–3.13，本轮实测为 3.13.9。
-- `setup.ps1` 和 `start.ps1` 使用 `.venv/Scripts/python.exe`，本材料不提供 Linux/macOS 一键安装承诺。
-- 首次安装依赖需要联网。核心规则、真实源稿核查和作者复核不需要模型凭据。
+## Windows 10/11 x64
 
-个人公开源码仓库：{{REPOSITORY_URL}}。
+如使用发行包，将免安装 ZIP 解压到一个独立目录，运行 `论衡.exe`。从桌面左侧打开“研究工作室”即可在浏览器进入调查员、双轨蜂群和经验界面。工作室仅监听本机回环地址，使用同一份本地复审库；退出桌面前可先保存会话。Windows 包内使用独立的 SwarmFlow 引擎执行流程，源码双环境部署另安装完整的 WorkSwarm 发行版。
 
-## 2. 从源码启动
+如使用源码，安装 Python 3.11–3.13 后，在源码根目录使用 PowerShell 执行：
 
 ```powershell
-git clone {{REPOSITORY_URL}}
-cd <克隆目录>/demo
-./setup.ps1
-./start.ps1
+cd demo
+.\setup.ps1
+.\start.ps1
 ```
 
-浏览器打开 `http://127.0.0.1:8770`。安装脚本创建两个隔离环境：应用 `.venv` 使用 openjiuwen 0.1.19.post2，编排 `.workswarm-venv` 使用 workswarm 0.2.7 / openjiuwen 0.1.19。不要混装两个 Core 版本。
+浏览器访问 `http://127.0.0.1:8770`。默认启动真实的 openJiuwen Core 工作流；`.venv` 与 `.workswarm-venv` 分别承载应用和 WorkSwarm 运行时，两者需要不同版本的 Core。若选定的端口被占用，可运行 `.\start.ps1 -Port 8771` 并打开相应地址。安装环境后也可运行 `.\.venv\Scripts\python.exe -m prototype.desktop_app` 启动原生工作台。
 
-只运行基础规则可使用：
+## 离线核查与智能体体验
+
+1. 在浏览器首页点击「⚡ 一键实稿快启」中的 **QASPER 实稿冲突** 或 **CASIMIR 限定词**（也可手动导入 `prototype/data/real_sources/holdout/2403-00241/original.zip`），立即完成零密钥本机预审；可使用交互式五角色筛选条、「仅看涉证段落」与「导出证据批注稿（.md）」，并点击任一工单直达源码行或表格单元格。
+2. 核查后打开左侧 **openJiuwen 生态**（或点击左下角 `● openJiuwen 双轨就绪` 徽章），直接体验零费用 **VerbatimEvidenceRail 实时攻防演练沙盒**（一键发起引文篡改幻觉、越权结案或非白名单工具调用攻击，现场查看真实 `AgentRail` 拦截报告与生命周期轨迹），并查看 7 项核心 SDK 状态、4 类 Hub 资产接入代码与 2 项上游 PR 链接。
+3. 打开 **作者复核任务** 中的双轨协同蜂群，选择离线样例。SVG 拓扑图实时点亮执行阶段，界面标明角色夹具来源；填写作者回应后从 WAL 恢复任务，查看 0 重复模型调用的新版本与保留的分歧。
+4. 要观察可重复验证的修订关闭闭环，可在 QASPER 实稿核查后点击「载入 QASPER 修复稿」（或手动导入 `dev/2105-03011/repaired.zip`），填写修订说明并复审，查看目标探针工单自动关闭并预览作者报告。
+5. 在 **显示设置** 的经验工作室新增、查看或移除本机经验，生成并审签提示词演进提案（支持批准与一键回滚）。实时联网调查需先配置模型协议、地址、模型与凭据，并对本次任务明确勾选授权。
+
+本地数据保存在所选数据目录中。源码默认使用 `demo/.local/`；个人密钥、原稿和本机数据库应保留在用户自己的环境。可从 `/api/health` 检查基础服务状态。
+
+## Docker Compose 配置
+
+源码包包含 Compose 配置。本轮验收使用 Windows 发行包与源码双环境；本机没有 Docker CLI，不提供 Linux/macOS 一键安装承诺。在具备 Docker Engine 和 Compose 的环境，可从 `demo/` 运行：
+
+```sh
+docker compose up --build
+```
+
+服务映射到宿主机 `127.0.0.1:8770`，本机数据卷挂载到 `/app/.local`。普通停止使用 `docker compose down`；保留数据卷即可在下次启动后继续。镜像首次构建需要能够拉取基础镜像和安装依赖。
+
+## CLI 与离线报告
+
+在 Web 中导出审计 JSON，例如 `audit.json`，再从 `demo/` 执行：
 
 ```powershell
-python quickstart.py
+.\.venv\Scripts\python.exe -m prototype.cli report audit.json --html author-report.html
 ```
 
-## 3. Windows 桌面成品
-
-构建产物为 `论衡-Windows-x64-免安装.zip` 和 `论衡安装程序.exe`。免安装版须完整解压，再双击 `论衡.exe`；安装版提供当前用户中文安装向导。正式发布时这些本地部署附件通过个人仓库 Release 或单独附件提供，不把项目源码 ZIP 夹带进官方材料包。
-
-## 4. 两个核心场景
-
-### 场景 A：真实源稿核查与修订
-
-1. 桌面首页选择“真实源稿”，或在 Web/CLI 导入 `prototype/data/real_sources/dev/2105-03011/mutated.zip`。
-2. 运行核查，打开 AuditProbe 工单，核对正文和表格各自的真实文件、行和单元格。
-3. 导入同目录 `repaired.zip`，填写“修复合成探针”，提交复核。
-4. 查看目标工单关闭、其他待核实事项和两版报告。
-
-该工程是开放许可 QASPER 源稿加明确合成探针；探针不是原论文主张。
-
-### 场景 B：独立 Agent 使用 Skill/MCP
-
-按 `ecosystem/research-source-audit/SKILL.md` 安装公开入口。启动 `tools/serve_mcp.py`，用 `lunheng_check_numeric_consistency` 提交完整稿件 JSON。可在独立目录运行：
-
-```powershell
-python ecosystem/research-source-audit/scripts/verify_asset.py --repo <仓库>/demo --output verification.json
-```
-
-该自检真实运行 CLI、FastMCP 和桌面 MCP，并验证非法输入后服务继续可用。
-
-## 5. 示例数据与许可
-
-示例包括 Word、LaTeX、Markdown+CSV、结构化 JSON、公开 PDF 和 8 篇开放许可真实源工程。所有合成数据均标明合成；公开论文署名与许可见 `THIRD_PARTY.md`、`prototype/data/public_papers/ATTRIBUTION.md` 和 `prototype/data/real_sources/ATTRIBUTION.md`。
-
-## 6. 可选在线能力
-
-模型配置使用 `tools/configure_model.ps1` 或文档规定的环境变量。当前只实测 MiniMax Anthropic 兼容协议，不宣称任意 OpenAI 兼容服务可用。模型、Crossref 和外部检索均需用户明确授权；不要把凭据写入仓库。
-
-## 7. 验证与故障
-
-```powershell
-.venv/Scripts/python.exe -B tools/check_environment.py --require-workswarm
-.venv/Scripts/python.exe -B -m unittest discover -s prototype/tests -p "test_*.py"
-.venv/Scripts/python.exe -B -m unittest discover -s tools/tests -p "test_*.py"
-```
-
-无效文件、路径穿越、循环引用和损坏审计会返回明确错误，不应覆盖当前工作区。若 WorkSwarm 不可用，基础规则仍可使用，但作者任务不会伪装成框架成功。会话保存在本机用户目录；卸载桌面程序不会主动删除用户稿件和会话数据库。
-
-## 8. 已知限制
-
-扫描 PDF、通用 PDF 表格、复杂统计和科学创新性判断不在当前范围。模型候选不等于事实；哈希不是外部存证。本文所有指标仅对应所记录的工程、语料与本机环境。
+报告包含当前审查范围、未决工单和作者回应。遇到仅有 DOI 的记录，元数据核验与全文支持关系仍需分别判断。

@@ -6,10 +6,10 @@
   const STATUS = {confirmed: '已确认', unverified: '待核实', resolved: '已解决', clear: '通过'};
   const SEVERITY = {high: '高', medium: '中', low: '低'};
 
-  const model = {data: null, pending: 0, error: '', stale: false, timer: 0, key: ''};
+  const model = {data: null, review: null, pending: 0, error: '', stale: false, timer: 0, key: ''};
 
   function signature(payload) {
-    return [payload.review.input_hash, payload.review.version,
+    return [workspaceEpoch, payload.review.integrity?.chain_head || payload.review.input_hash, payload.review.version,
       (payload.review.findings || []).length, state.dirty ? 1 : 0, payload.history.length].join('|');
   }
 
@@ -51,13 +51,14 @@
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
-      if (ticket !== model.pending) return;
+      if (ticket !== model.pending || payload.review !== state.review || state.dirty || key !== signature(payload)) return;
       model.data = data;
+      model.review = payload.review;
       model.key = key;
       model.error = '';
       model.stale = Boolean(state.dirty);
     } catch (error) {
-      if (ticket !== model.pending) return;
+      if (ticket !== model.pending || payload.review !== state.review || key !== signature(payload)) return;
       model.error = '质量指标读取失败';
       model.stale = true;
     }
@@ -115,8 +116,15 @@
     $('quality-strip-refresh').onclick = () => refresh(true);
   }
 
-  function kpi(value, label, note, tone = '') {
-    return `<div class="kpi ${tone}"><span class="kpi-value">${value}</span><span class="kpi-label">${esc(label)}</span>${note ? `<span class="kpi-note">${esc(note)}</span>` : ''}</div>`;
+  function kpi(value, label, note, tone = '', ratio = null) {
+    let ring = '';
+    if (typeof ratio === 'number' && Number.isFinite(ratio)) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const r = 13, c = 2 * Math.PI * r;
+      const offset = (c * (1 - clamped)).toFixed(2);
+      ring = `<svg class="kpi-ring" viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-track" cx="17" cy="17" r="${r}"/><circle class="ring-fill" cx="17" cy="17" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset}"/></svg>`;
+    }
+    return `<div class="kpi ${tone}"><div class="kpi-ring-row"><span class="kpi-value">${value}</span>${ring}</div><span class="kpi-label">${esc(label)}</span>${note ? `<span class="kpi-note">${esc(note)}</span>` : ''}</div>`;
   }
 
   function bar(rows) {
@@ -139,6 +147,52 @@
         <span class="risk-state">${esc(STATUS[finding.status] || finding.status || '')}</span>
       </button></li>`;
     }).join('');
+  }
+
+  function radarCard(coverage) {
+    const roles = (coverage && Array.isArray(coverage.roles) && coverage.roles.length) ? coverage.roles : [];
+    if (!roles.length) return '';
+    const cx = 150, cy = 122, maxR = 78;
+    const n = roles.length;
+    const pts = roles.map((role, idx) => {
+      const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+      const executed = role.status === 'executed';
+      const checks = Math.max(1, Number(role.checks_total || 0));
+      const open = Number(role.open_findings || 0);
+      const ratio = !executed ? 0.14 : Math.max(0.22, Math.min(1, (checks - Math.min(open, checks)) / checks));
+      const x = cx + Math.cos(angle) * maxR * ratio;
+      const y = cy + Math.sin(angle) * maxR * ratio;
+      const lx = cx + Math.cos(angle) * (maxR + 24);
+      const ly = cy + Math.sin(angle) * (maxR + 18);
+      return {role, idx, angle, executed, checks, open, ratio, x, y, lx, ly};
+    });
+    const ringPoly = scale => pts.map(p => `${(cx + Math.cos(p.angle) * maxR * scale).toFixed(1)},${(cy + Math.sin(p.angle) * maxR * scale).toFixed(1)}`).join(' ');
+    const dataPoly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const roleShort = name => String(name || '').replace(/(审查员|核查员|员)$/, '') || String(name || '');
+    const svg = `<svg class="coverage-radar-svg" viewBox="0 0 300 244" role="img" aria-label="五类确定性规则无未决比例雷达图">
+      ${[0.25, 0.5, 0.75, 1].map(s => `<polygon class="radar-ring" points="${ringPoly(s)}"/>`).join('')}
+      ${pts.map(p => `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(p.angle) * maxR).toFixed(1)}" y2="${(cy + Math.sin(p.angle) * maxR).toFixed(1)}"/>`).join('')}
+      <polygon class="radar-area" points="${dataPoly}"/>
+      ${pts.map(p => `<circle class="radar-dot ${p.open > 0 ? 'has-open' : 'is-clear'}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2"><title>${esc(p.role.name)}：已执行 ${p.checks} 项 · 未决 ${p.open} 项</title></circle>`).join('')}
+      ${pts.map(p => `<text class="radar-label" x="${p.lx.toFixed(1)}" y="${p.ly.toFixed(1)}" text-anchor="${Math.abs(Math.cos(p.angle)) < 0.2 ? 'middle' : (Math.cos(p.angle) > 0 ? 'start' : 'end')}" dominant-baseline="middle">${esc(roleShort(p.role.name))}</text>`).join('')}
+    </svg>`;
+    const legend = pts.map(p => `
+      <button type="button" class="radar-legend-row" data-radar-role="${esc(p.role.id || '')}" title="跳转到证据预审并筛选「${esc(p.role.name)}」工单">
+        <i class="radar-dot-swatch ${p.open > 0 ? 'has-open' : 'is-clear'}"></i>
+        <span class="radar-legend-name">${esc(p.role.name)}</span>
+        <b>${p.open > 0 ? `${p.open} 未决` : '0 未决'}</b>
+        <small>${p.checks} 项规则</small>
+      </button>`).join('');
+    return `<section class="panel overview-card span-2 radar-card">
+      <div class="panel-heading">
+        <div><h3>五维确定性核查轮廓（Radar）</h3><p class="muted">外圈代表该维度无未决规则工单，内缩代表存在需复核项；点击维度可直达筛选工单。不构成论文评分。</p></div>
+        <span class="pill neutral">${coverage.executed_roles} / ${coverage.expected_roles} 维已复算</span>
+      </div>
+      <div class="radar-layout">
+        <div class="radar-canvas">${svg}</div>
+        <div class="radar-legend">${legend}</div>
+      </div>
+    </section>`;
   }
 
   function coverageCard(coverage) {
@@ -180,13 +234,32 @@
       </div>
       <div class="kpi-grid">
         ${kpi(findings.total, '工单总数', '来自确定性规则')}
-        ${kpi(findings.high_open, '高风险未决', '严重度 high 且未解决', findings.high_open ? 'tone-risk' : 'tone-clear')}
-        ${kpi(pct(evidence.anchored_coverage), '证据锚点覆盖', evidence.anchored_findings + ' / ' + findings.total + ' 张可定位')}
-        ${kpi(pct(evidence.source_linked_coverage), '来源可追溯', evidence.source_linked_findings + ' / ' + findings.total + ' 张有来源')}
-        ${kpi(pct(resolution.rate), '解决率', resolution.resolved + ' / ' + resolution.denominator + ' 张已解决')}
+        ${kpi(findings.high_open, '高风险未决', '严重度 high 且未解决', findings.high_open ? 'tone-risk' : 'tone-clear', findings.total ? findings.high_open / findings.total : 0)}
+        ${kpi(pct(evidence.anchored_coverage), '证据锚点覆盖', evidence.anchored_findings + ' / ' + findings.total + ' 张可定位', '', evidence.anchored_coverage ?? 0)}
+        ${kpi(pct(evidence.source_linked_coverage), '来源可追溯', evidence.source_linked_findings + ' / ' + findings.total + ' 张有来源', '', evidence.source_linked_coverage ?? 0)}
+        ${kpi(pct(resolution.rate), '解决率', resolution.resolved + ' / ' + resolution.denominator + ' 张已解决', resolution.rate === 1 ? 'tone-clear' : '', resolution.rate ?? 0)}
         ${kpi(versions.history_reviews, '版本深度', '本会话保留的审查版本')}
       </div>
+      <section class="panel dual-track-banner" aria-label="openJiuwen 双轨智能体协作概览">
+        <div class="dual-track-item">
+          <span class="inv-badge">轨道 A · 确定性基线</span>
+          <b>${data.coverage.executed_roles} / ${data.coverage.expected_roles} 规则专家已复算</b>
+          <small class="muted">0 幻觉权威事实底稿，模型意见不可自动关闭</small>
+        </div>
+        <div class="dual-track-item">
+          <span class="inv-badge">轨道 B · openJiuwen Agent</span>
+          <b>ReAct 6 工具链 + VerbatimEvidenceRail</b>
+          <small class="muted">逐字引文校验、WorkSwarm 一票否决与 LLMCallOperator 演进</small>
+        </div>
+        <div class="dual-track-actions">
+          <button type="button" class="btn small" id="ov-open-inv">⚡ 打开 AI 调查员</button>
+          <button type="button" class="btn small" id="ov-open-swarm">双轨协同蜂群 ↗</button>
+          <button type="button" class="btn small" id="ov-open-eco">🛡️ openJiuwen 生态</button>
+          <button type="button" class="btn small" id="ov-open-evo">演进工作室</button>
+        </div>
+      </section>
       <div class="overview-grid">
+        ${radarCard(data.coverage)}
         ${coverageCard(data.coverage)}
         ${checklistCard(data.submission_checklist)}
         <section class="panel overview-card"><div class="panel-heading"><div><h3>工单状态分布</h3><p class="muted">规则结论，不含模型候选。</p></div></div>
@@ -212,6 +285,20 @@
       </div>
       <details class="definitions"><summary>这些指标如何计算</summary><dl>${Object.entries(data.definitions).map(([key, text]) => `<dt>${esc(key)}</dt><dd>${esc(text)}</dd>`).join('')}</dl></details>`;
     $('overview-refresh').onclick = () => refresh(true);
+    if ($('ov-open-inv')) $('ov-open-inv').onclick = () => window.lunhengInvestigator?.open(null);
+    if ($('ov-open-swarm')) $('ov-open-swarm').onclick = () => window.lunhengApp?.showTab('workflow');
+    if ($('ov-open-eco')) $('ov-open-eco').onclick = () => window.lunhengApp?.showTab('ecosystem');
+    if ($('ov-open-evo')) $('ov-open-evo').onclick = () => window.lunhengApp?.showTab('settings');
+    root.querySelectorAll('[data-radar-role]').forEach(btn => btn.onclick = () => {
+      const roleId = btn.dataset.radarRole;
+      window.lunhengApp?.showTab('review');
+      const sel = $('finding-role');
+      if (sel && roleId) {
+        sel.value = roleId;
+        if (typeof renderFindings === 'function') renderFindings();
+        window.lunhengInnovations?.enhanceRoleBar();
+      }
+    });
     root.querySelectorAll('[data-open-graph]').forEach(button => button.onclick = () => window.lunhengApp?.showTab('graph'));
     root.querySelectorAll('[data-graph-finding]').forEach(button => button.onclick = () => {
       window.lunhengApp?.showTab('graph');
@@ -219,16 +306,24 @@
     });
   }
 
-  function render() { renderStrip(); renderOverview(); }
+  function render() {
+    renderStrip();
+    renderOverview();
+    const payload = currentPayload();
+    window.lunhengQueue?.render(payload && signature(payload) === model.key && !model.error ? model.data : null);
+  }
 
   window.addEventListener('lunheng:state', () => {
     model.stale = Boolean(state.review && state.dirty);
-    if (!state.review) {
+    if (!state.review || (model.review && model.review !== state.review)) {
       ++model.pending;
       model.data = null;
+      model.review = null;
       model.key = '';
+      model.error = '';
       clearChrome();
-    } else if (!state.dirty) schedule();
+    }
+    if (state.review && !state.dirty) schedule();
     render();
   });
 

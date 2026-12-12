@@ -99,7 +99,8 @@ def source_anchors(finding, document, paragraphs):
                 context = json.dumps(value[:8] if isinstance(value, list) else value, ensure_ascii=False)
                 if isinstance(value, list) and len(value) > 8:
                     context += f'（显示前 8 条，共 {len(value)} 条）'
-        result.append({'label': label, 'quote': quote, 'context': context})
+        result.append({'label': label, 'quote': quote, 'context': context,
+                       **({'paragraph_id': pid} if paragraph else {})})
     return result
 
 
@@ -249,8 +250,47 @@ def dispatch(request):
     if op == 'evidence_chain':
         from .evidence_chain import build_evidence_chain
         return build_evidence_chain(load_session(store, sid))
+    if op == 'investigate':
+        from .audit_experience import AuditExperienceStore
+        from .jiuwen_investigator import investigate_workspace
+        payload = load_session(store, sid) if sid else {}
+        exp_store = AuditExperienceStore(data_folder(request.get('data_dir')) / 'experience.sqlite3')
+        return investigate_workspace(
+            request.get('prompt', ''),
+            payload,
+            finding_id=request.get('finding_id'),
+            allow_model=bool(request.get('allow_model', False)),
+            experience_store=exp_store,
+        )
+    if op == 'experience_list':
+        from .audit_experience import AuditExperienceStore
+        exp_store = AuditExperienceStore(data_folder(request.get('data_dir')) / 'experience.sqlite3')
+        return exp_store.snapshot()
+    if op == 'experience_add':
+        from .audit_experience import AuditExperienceStore
+        exp_store = AuditExperienceStore(data_folder(request.get('data_dir')) / 'experience.sqlite3')
+        exp = exp_store.add_experience(
+            request.get('category', 'false_positive_pattern'),
+            request.get('title', ''),
+            request.get('pattern_text', ''),
+            request.get('guidance', ''),
+            source_finding_id=request.get('source_finding_id'),
+        )
+        return {'experience': exp, **exp_store.snapshot()}
+    if op == 'model_config':
+        from .llm_bridge import detailed_model_status
+        return detailed_model_status()
     if op == 'open':
         return describe(sid, load_session(store, sid))
+    if op == 'manuscript_text':
+        current = load_session(store, sid)['review']
+        manuscript = current['input_snapshot']['manuscript']
+        paragraphs = manuscript.get('paragraphs', [])
+        index = {p['id']: p for p in paragraphs}
+        return {'version': current['version'], 'title': manuscript.get('title') or '当前稿件',
+                'paragraphs': [{'id': p['id'], 'text': p['text'],
+                                'location': _location({'kind': 'paragraph', 'ref': p['id']}, index)}
+                               for p in paragraphs]}
     if op == 'report':
         return {'markdown': build_author_report(load_session(store, sid))['markdown']}
     if op == 'export':

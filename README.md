@@ -1,60 +1,48 @@
-# 论衡 LunHeng
+# DEMO-不爱吃冻梨队-论衡
 
-科研作者投稿前自查 Agent 工作台，由不爱吃冻梨队开发，参加首届 openJiuwen 智能体创新大赛。
+## 一、项目公开源码仓库
 
-论衡先复算确定性事实，再让作者依据真实证据处理工单。模型只提供候选解释与修订建议，不能替代作者确认。稿件导入、来源映射、核查、修订、定向复核、审计链和报告导出构成完整闭环。
+个人公开源码仓库：https://github.com/abzzyyxcpht/LunHeng（Apache-2.0，已同步最新 `LunHeng-20261212` 完整源码、双轨蜂群、ReAct 调查员、生态护栏攻防中心及 4 类 Agentic Hub 资产）。
 
-## 公开地址
+## 二、项目简介
 
-https://github.com/abzzyyxcpht/LunHeng
+**论衡（LunHeng）** 是面向科研作者的投稿前自查工作台。轨道 A 根据导入的稿件和实验记录执行可复算检查。作者可以继续在本机定位证据，也可针对本次任务授权轨道 B 使用配置的模型调查工单、提出修订建议或开展多角色质询。规则工单的状态由规则复核决定。离线蜂群样例使用真实 WorkSwarm 引擎和本地角色夹具。
 
-## Windows 快速启动
+## 三、核心创新与产品亮点
 
-要求 Windows 10/11 x64、Python 3.11–3.13 和 Windows PowerShell。首次安装依赖需要联网；核心核查与作者复核不需要模型凭据。
+1. **双轨可信 Agent 架构（可复算的规则基线 + 自主工具推理）**：
+   - **轨道 A（确定性事实内核）**：支持 Word、单文件/多文件 LaTeX ZIP（安全内存展开 `\input/\include`）、Markdown、文字 PDF 与逐行实验 CSV，提供数据完整性、统计复算、主张边界、引文登记、数值一致性 5 类规则与 SHA-256 链式审计。
+   - **轨道 B（openJiuwen 自主证据调查员）**：基于原生 `ReActAgentEvolve` 挂载 6 个 `LocalFunction` 核查工具，经真实 `deepseek-v4.1-flash` 端到端实测，在真实 CASIMIR 论文上自主调用全部 6 个工具（7 次调用 / 24 步轨迹），在该次运行中指出 `large test (3,733)` 与 `small test (1,062)` 子集规模限定误报，生成逐字 Diff 补丁建议。
+2. **逐字证据护栏**：`VerbatimEvidenceRail` 继承 `AgentRail`，在工具调用前检查白名单与步数，记录工具和模型轨迹。调查结束后，系统把建议所引文字与指定段落逐字比对，将未命中的引文单列。规则识别到越权结案等措辞时会记录告警，模型没有修改规则工单的操作入口。
+3. **WorkSwarm 双轨协同蜂群（Swarm Arena）**：基于 `openjiuwen.agent_teams.workflow.engine.swarmflow` 实现 `map_parallel`（确定性基线）+ `parallel/agent`（4 角色盲审）→ 逐字证据闸门 → `verify(Reviewer(kind='verdict'))` **一票否决交叉质询** → `human()` WAL 暂停/恢复 + `BudgetLedger` 令牌熔断。
+4. **可审签经验库**：本机保存作者录入的经验，可在调查时检索。本机根据经验与已记录的调查统计生成提示词提案。批准后，`LLMCallOperator` 将新增指引加入同一数据目录后续稿件的调查提示词。作者可撤回该提案。
+5. **现代科研工作台 Flagship Studio v2 UI/UX**：Porcelain Ink（瓷墨浅色）与 Obsidian Atelier（曜石深色）双主题（WCAG AA 对比度 + 键盘导航与可见焦点）、52px 毛玻璃吸顶命令栏、`Ctrl+K` 命令面板、**一键实稿快启场景卡**（QASPER 冲突/修复稿、CASIMIR 限定词、合成 CSV）、**交互式五角色筛选条**、**智能原稿阅读器**（仅看涉证段落 + 行内双向定位徽章 + 一键导出证据批注稿 `.md`）、悬浮 ReAct 调查抽屉、**WorkSwarm 双轨动态 SVG 拓扑画布**、2 跳悬停聚焦证据图谱、**SVG 环形 KPI + 五维核查雷达图**，以及内置**零密钥 `VerbatimEvidenceRail` 实时攻防演练沙盒**的「openJiuwen 生态中心」。
 
-```powershell
-git clone https://github.com/abzzyyxcpht/LunHeng.git
-cd LunHeng/demo
-./setup.ps1
-./start.ps1
-```
+## 四、提交包目录结构
 
-浏览器打开 `http://127.0.0.1:8770`。安装脚本创建两个隔离环境：应用 `.venv` 使用 openjiuwen 0.1.19.post2，编排 `.workswarm-venv` 使用 workswarm 0.2.7 / openjiuwen 0.1.19，不要混装。
+- `README.md`：项目公开仓库地址、核心能力与运行验证总览。
+- `docs/architecture.md`：双轨可信 Agent 系统架构设计与执行链路。
+- `docs/technical_solution.md`：核心模块、开放论文工程评测、历史联网运行记录与本版验收。
+- `docs/deployment.md`：源码双环境启动、Windows 发行版、Docker Compose 配置及评委体验路径。
+- `demo/demo_video.mp4`：1080P 实机全流程演示视频（含中文语音解说）。
+- `ecosystem/ecosystem_report.md`：openJiuwen 7 项核心能力深度集成、4 大 Agentic Hub 生态资产与 2 组上游真实 Issue/PR 贡献说明。
+- `presentation/defense.pptx`：决赛答辩 PPT。
 
-## 两个核心场景
+## 五、快速体验与运行方式
 
-1. **真实源稿修订**：在桌面首页选择“真实源稿”，或导入 `demo/prototype/data/real_sources/dev/2105-03011/mutated.zip`。运行核查并定位正文与表格证据，再导入同目录 `repaired.zip` 提交复核，查看目标工单关闭和两版报告。
-2. **独立 Agent 调用**：按 `demo/ecosystem/research-source-audit/SKILL.md` 使用 CLI/MCP。可在 `demo` 目录运行：
+详见 `docs/deployment.md`，Windows 评委可直接使用发行版，也可按以下方式从本版源码启动。
+- **Docker Compose 配置**（需 Docker Engine，本轮未在本机运行）：进入仓库 `demo/` 执行 `docker compose up --build`，浏览器打开 `http://127.0.0.1:8770`（基础规则无需密钥，蜂群的离线样例明确标明角色输出来源）。
+- **Windows 本地启动**：`demo/setup.ps1` 安装源码依赖，`demo/start.ps1` 启动浏览器工作台。原生桌面端可使用独立 Windows 发行版，解压后运行 `论衡.exe`。
+- **模型配置**：支持 OpenAI 兼容和 Anthropic 两种协议，并提供 ModelArts、DeepSeek、DashScope、MiniMax 等配置预设。本次交付沿用的历史联网记录来自 OpenCode Zen 网关。密钥可通过本机 Windows DPAPI 或 `LUNHENG_API_KEY` 提供。
 
-```powershell
-python ecosystem/research-source-audit/scripts/verify_asset.py --repo <当前仓库>/demo --output verification.json
-```
+## 六、验证摘要与诚实边界
 
-该自检真实执行 CLI、FastMCP 和桌面 MCP，不需要桌面 UI 或模型凭据。
+- **正式演示视频**：1920×1080，147.23 秒，H.264/AAC，完整解码通过。
+- **30 分钟持续稳定性**：归档 Windows 成品运行 1801.403 秒，两套隔离配置，707 轮，错误 0 项。
+- **历史联网运行记录**：发行源码的 `demo/evidence/subproject_a/live_deepseek_e2e.json` 保留一次经 OpenCode Zen 网关调用 `deepseek-v4.1-flash` 的探活、调查、提示词演进及蜂群结果。本版 Chrome 验收另用 CASIMIR 原稿和离线角色夹具检验交互与 WAL 恢复。
+- **社区贡献**：针对当时检出的 `develop` 提交，团队向 `openJiuwen-ai/agent-core` 提交两项 Issue 与两项修复 PR（`#3728/#3729`、`#3730/#3731`）。2026-12-12 核对时两项 PR 仍处于 open 状态。4 类 Agentic Hub 资产随发行源码提供自检记录与待上传包。
+- **诚实边界**：论衡不替代同行评审，不作录用/拒稿或学术不端裁决；同源模型多角色不等价于多位独立人类专家；不含未经证实的真实作者收益声明。
 
-## 仓库结构
+## 七、团队介绍
 
-- `demo/prototype/`：核查内核、openJiuwen 工作流、桌面/Web、CLI、MCP 与报告。
-- `demo/tools/`：构建、评测、验证与正式材料组装工具。
-- `demo/ecosystem/research-source-audit/`：可独立复用的 Skill、示例和自检。
-- `docs/`：架构、核心技术、部署与 readiness 说明。
-- `ecosystem/ecosystem_report.md`：openJiuwen 实际接入和外部贡献状态。
-- `presentation/`：12 页答辩 PPTX/PDF。
-- `demo/demo_video.mp4`：1920×1080 实机演示，含语音解说。
-
-## 验证
-
-在 `demo` 目录完成依赖安装后执行：
-
-```powershell
-.venv/Scripts/python.exe -B -X utf8 -m unittest discover -s prototype/tests -p "test_*.py"
-.venv/Scripts/python.exe -B -X utf8 -m unittest discover -s tools/tests -p "test_*.py"
-```
-
-当前提交口径：后端 767 项、工具 116 项、浏览器九组 177 项通过；最终 EXE 长测 1801.403 秒、707 轮、双评委、0 错误。详细边界见 `docs/technical_solution.md`。
-
-## 功能边界与许可
-
-扫描件 OCR、通用 PDF 表格理解、复杂统计推断和科学创新性判断不在当前范围。合成 AuditProbe 指标不代表自然缺陷检出率，真实论文发现仍需作者或专家核对。
-
-源码采用 Apache-2.0，第三方组件、公开论文署名和许可见 `THIRD_PARTY.md` 及数据目录中的 `ATTRIBUTION.md`。Agentic Hub 与上游 issue/PR 的当前状态以 `ecosystem/ecosystem_report.md` 为准，不以本地路径冒充外部贡献链接。
+**不爱吃冻梨队（科研方向）**。团队围绕科研论文投稿前真实痛点，独立完成论衡确定性核查内核、openJiuwen 双轨 Agent 与 WorkSwarm 深度集成、Flagship Studio 前后端工程、4 大跨领域生态资产沉淀及上游开源社区修复贡献，并对所有代码、实验数据与功能边界声明承担完整责任。

@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const ROUTES = Object.freeze(['review','evidence','counter','changes','workflow','history','about','graph','overview']);
-const ROUTE_LABELS = Object.freeze({review:'证据预审',evidence:'联网与模型',counter:'全文反证',changes:'修订对照',workflow:'作者复核任务',history:'复审记录',about:'使用说明',graph:'证据图谱',overview:'质量总览'});
+const ROUTES = Object.freeze(['review','evidence','counter','changes','workflow','history','about','graph','overview','ecosystem','settings']);
+const ROUTE_LABELS = Object.freeze({review:'证据预审',evidence:'联网与模型',counter:'全文反证',changes:'修订对照',workflow:'作者复核任务',history:'复审记录',about:'使用说明',graph:'证据图谱',overview:'质量总览',ecosystem:'openJiuwen 生态',settings:'显示设置'});
 const tabScroll = Object.create(null);
 let workspaceEpoch = 0;
 const nextWorkspaceEpoch = () => ++workspaceEpoch;
@@ -118,6 +118,7 @@ function commitInput(value) {
   updateControls();
 }
 function acceptReview(result) {
+  if (state.revisionTrack?.report) invalidateRevision();
   state.review = result;
   state.reviewedInput = lunhengJSON.stringify(state.input);
   state.dirty = false;
@@ -189,7 +190,7 @@ function sourceParagraph(p){
   const kind=p.kind==='reference'?'参考文献':p.kind==='caption'?(p.locator?.kind==='docx-paragraph'?'题注':'图注'):'稿件';
   return `<div class="source-block${p.kind==='reference'?' source-reference':''}" id="${id}"><span class="ref">${kind} §${esc(p.id)}${sourceLines(p)}</span><p>${esc(p.text)}</p></div>`;
 }
-function section(key,title,value){return `<div class="source-block" id="src-${esc(key)}"><span class="ref">${esc(key)}</span><h3>${esc(title)}</h3>${typeof value==='string'?`<p>${esc(value)}</p>`:`<pre style="white-space:pre-wrap;font:10px/1.8 Consolas,monospace;color:#716a7c">${esc(display(value))}</pre>`}</div>`}
+function section(key,title,value){return `<div class="source-block" id="src-${esc(key)}"><span class="ref">${esc(key)}</span><h3>${esc(title)}</h3>${typeof value==='string'?`<p>${esc(value)}</p>`:`<pre class="source-record">${esc(display(value))}</pre>`}</div>`}
 function renderInput(){if(!state.input)return;$('input-json').value=lunhengJSON.stringify(state.input,null,2);const m=state.input.manuscript||{},e=state.input.experiment||{};let parts=[`<div class="source-block" id="src-manuscript"><h3>${esc(m.title||'导入的稿件')}</h3></div>`];if(Array.isArray(m.paragraphs))m.paragraphs.forEach(p=>parts.push(sourceParagraph(p)));parts.push(`<div class="source-block" id="src-experiment.reported_accuracy"><span class="ref">表 1 · 结构化实验记录</span><table><tr><td>报告准确率</td><td><b>${Number.isFinite(e.reported_accuracy)?formatReportedAccuracy(e)+'%':'未提供'}</b></td></tr><tr><td>测试记录</td><td>${Array.isArray(e.test_rows)?e.test_rows.length:0} 条</td></tr><tr><td>主张范围</td><td>${esc(m.claim_scope||'未提供')}</td></tr><tr><td>来源站点</td><td>${esc((e.sites||[]).join(', '))}</td></tr></table></div>`);parts.push(`<div class="source-block" id="src-experiment.train_ids"><span class="ref">训练集清单</span><p><code>${esc((e.train_ids||[]).join(' · '))}</code></p></div>`);parts.push(`<div class="source-block" id="src-experiment.test_rows"><span class="ref">测试集逐行预测</span><table><tr><td>样本 ID</td><td>真实标签</td><td>预测标签</td></tr>${(e.test_rows||[]).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.y_true)}</td><td>${esc(r.y_pred)}</td></tr>`).join('')}</table></div>`);(state.input.references||[]).forEach(r=>parts.push(`<div class="source-block" id="source-reference:${esc(r.id)}"><span class="ref">引用 ${esc(r.id)}</span><p>${esc(r.title)}</p><code>${esc(r.doi)}</code><p>${esc(r.provenance||r.access||'来源未提供')}</p></div>`));$('source-content').innerHTML=parts.join('');renderExperimentFields();}
 function renderReview(){const r=state.review,s=r.summary||{};for(const k of ['confirmed','unverified','resolved'])$(k).textContent=s[k]??0;$('decision').textContent=s.decision||'请核对意见';$('version').textContent='材料版本 v'+r.version;$('finding-total').textContent=r.findings.length+' 张工单';$('roles').innerHTML=(r.roles||[]).map(x=>`<span>${esc(x.name||x.id)}</span>`).join('')+'<span>协调归并</span>';['step-review','step-evidence'].forEach(id=>$(id).classList.add('current'));$('step-rebuttal').classList.toggle('current',Boolean(r.rebuttal));['rerun','load-revision','export'].forEach(id=>$(id).disabled=false);renderFindings();renderHistory();
   window.lunhengInsight?.schedule();
@@ -220,7 +221,7 @@ function renderHistory() {
           ${closed.map(id => `<li>${esc(titles.get(id) || '工单')}<code>${esc(id)}</code></li>`).join('')}</ul></details>` : ''}</div>`;
     }
     const check = review.integrity || {};
-    return `<article class="history-entry">
+    return `<article class="history-entry" data-history-head="${esc(check.chain_head || '')}">
       <div class="history-meta"><span>版本 ${esc(review.version)} · ${rebuttal ? '修订复核' : '初次核查'}</span>${time}</div>
       <h3>${esc(review.input_snapshot?.manuscript?.title || '未命名稿件')}</h3>
       <p><b>${esc(summary.decision)}</b> · 已确认 ${esc(summary.confirmed)} 项 · 待核实 ${esc(summary.unverified)} 项 · 已解决 ${esc(summary.resolved)} 项</p>
@@ -330,18 +331,22 @@ $('load-revision').onclick = async () => {
   finally { busy(false); }
 };
 $('rerun').onclick = async () => {
+  if (state.locked || !state.review) return;
   if (!$('response').value.trim()) {
     toast('请填写作者回应');
     $('response').focus();
     return;
   }
+  const epoch = nextWorkspaceEpoch(), review = state.review, input = state.input;
   busy(true);
   try {
-    acceptReview(await api('/api/rebuttal', {review:state.review, input:state.input, response:$('response').value}));
+    const result = await api('/api/rebuttal', {review, input, response:$('response').value});
+    if (epoch !== workspaceEpoch || review !== state.review || input !== state.input) return;
+    acceptReview(result);
     status('revision-status', state.review.rebuttal?.changed ? '材料已变化，已复核相关工单' : '材料没有变化，原有问题继续保留');
     toast('复审完成，请查看状态变化与复核记录');
-  } catch (error) { showError(error); }
-  finally { busy(false); }
+  } catch (error) { if (epoch === workspaceEpoch) showError(error); }
+  finally { if (epoch === workspaceEpoch) busy(false); }
 };
 $('reset').onclick = () => {
   const url = new URL(location.href);
@@ -425,8 +430,10 @@ function showTab(tab, options = {}) {
   if(tab==='history'){loadSessions(); window.lunhengDossier?.load();}
   if(tab==='graph') window.lunhengGraph?.render();
   if(tab==='overview') window.lunhengInsight?.refresh();
+  if(tab==='ecosystem') window.lunhengEcosystem?.refresh();
   if(tab==='counter')renderCounter();
   if(tab==='workflow'){renderWorkflow();refreshWorkflows();if(!authorFlow.runtime)loadWorkflowRuntime();}
+  window.lunhengNavigator?.recordPage(tab);
 }
 function status(id,message,error=false) {
   const target = id === 'import-status' ? $('import-message') : $(id);
@@ -1302,11 +1309,11 @@ function applySavedSession(saved) {
     invalidateEvidence();
     state.provenance=next.provenance;state.fullImport=null;
     state.input=window.lunhengJSON.clone(review.input_snapshot);
-    restoreRevision(saved.revision);
     state.history=history.slice(0,-1);state.revision=false;
     renderInput();renderMaterialIdentity();acceptReview(review);
     state.semantic=next.semantic;state.referenceChecks=next.reference_checks;state.triage=next.triage;
     state.panel=saved.expert_panel||null;
+    restoreRevision(saved.revision);
     restoreClaimExtractions(extractions);
     renderTriageHistory();
     renderReferences();renderSemantic();renderPanel();restoreCounter(saved.counterevidence);
@@ -1333,7 +1340,10 @@ async function restoreSession(id, openedFromLink = false) {
     }
     status('session-status','已恢复本地会话 · v'+saved.review.version+'。');
     toast(openedFromLink ? '已在本页打开保存的稿件' : '会话已恢复，可返回证据预审继续');
+    window.lunhengNavigator?.recordArchive(id);
+    if (openedFromLink) window.lunhengNavigator?.openArchiveTarget(id);
   } catch(error){
+    if (epoch !== workspaceEpoch) return;
     if (openedFromLink) {
       await reset();
       if (error.status === 404 || error.status === 400) {
@@ -1346,7 +1356,7 @@ async function restoreSession(id, openedFromLink = false) {
     }
     status('session-status','恢复失败：'+error.message,true);
   }
-  finally{busy(false);}
+  finally{if(epoch===workspaceEpoch)busy(false);}
 }
 function planImport(files) {
   const plan = {};

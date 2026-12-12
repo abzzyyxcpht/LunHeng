@@ -1,0 +1,22 @@
+{
+  "schema": "openjiuwen.swarmskill-verification.v1",
+  "swarmskill": "evidence-gated-review-swarm",
+  "verified_at_utc": "2026-12-11T14:59:23.155937+00:00",
+  "domain_fixture": "Enterprise Cloud MSA Legal Contract (cross-domain proof)",
+  "phase1_llm_calls": 7,
+  "wal_resume_llm_calls": 0,
+  "gate_stats": {
+    "total": 3,
+    "passed": 2,
+    "rejected_unbound": 1
+  },
+  "verified_findings": 1,
+  "disputed_findings_preserved": 1,
+  "budget": {
+    "total": 10000,
+    "spent": 820,
+    "remaining": 9180,
+    "capped": false
+  },
+  "ok": true
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "openjiuwen.expert-team.v1",
+  "id": "research-audit-expert-team",
+  "name": "科研双轨证据预审专家团 (LunHeng Expert Team)",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/abzzyyxcpht/LunHeng",
+  "orchestration_engine": "openjiuwen.agent_teams.workflow.engine.swarmflow",
+  "tracks": {
+    "track_a_deterministic": {
+      "authority": "authoritative_baseline",
+      "can_auto_close_by_llm": false,
+      "specialists": [
+        {"id": "data", "name": "数据完整性审查员", "focus": "训练/测试样本 ID 交集、缺失记录与划分证据"},
+        {"id": "statistics", "name": "统计复核员", "focus": "由原始逐行实验记录复算准确率与分母一致性"},
+        {"id": "scope", "name": "主张边界审查员", "focus": "结论外推范围与来源站点覆盖核验"},
+        {"id": "references", "name": "引文证据审查员", "focus": "参考文献登记、DOI 格式与正反引用锚点"},
+        {"id": "ledger", "name": "数值一致性审查员", "focus": "正文与表格同一指标/数据划分数值区间比对"}
+      ]
+    },
+    "track_b_semantic_blind_swarm": {
+      "authority": "advisory_only",
+      "can_auto_close_track_a": false,
+      "blind_isolation": true,
+      "verbatim_gate_required": true,
+      "cross_examination_rule": "one_vote_veto_preserve_dissent",
+      "specialists": [
+        {
+          "id": "methodology",
+          "name": "方法学与实验设计审查员",
+          "focus": "检查实验划分合理性、数据泄漏风险、对照基线与消融完整性",
+          "system_prompt": "你是科研方法学审查专家。仅基于提供的稿件段落与只读事实表指出可核验的方法学漏洞；每条意见必须附精确 paragraph_id 与原文逐字 quote。"
+        },
+        {
+          "id": "statistics",
+          "name": "统计推断审查员",
+          "focus": "检查统计检验前提、多重比较校正、不确定度与样本量支撑",
+          "system_prompt": "你是科研统计推断专家。聚焦统计口径、分母合理性与显著性表述；不得凭空捏造原稿未出现的统计数字，每条意见必须逐字锚定原文。"
+        },
+        {
+          "id": "domain_scope",
+          "name": "领域合理性与主张边界审查员",
+          "focus": "辨识规模限定词（如 large/small 子集）与结论过度外推边界",
+          "system_prompt": "你是领域范围与主张边界审查专家。重点检查摘要/结论是否超出实验语料与子集限定；明确区分语境限定与真实矛盾，每条意见必须逐字锚定原文。"
+        },
+        {
+          "id": "reproducibility",
+          "name": "表述与可复现性审查员",
+          "focus": "检查实验超参、数据切分说明、代码与复现条件完备性",
+          "system_prompt": "你是可复现性与学术表述专家。识别阻碍独立复现的缺失配置与表述歧义；给出最小可行补证建议，每条意见必须逐字锚定原文。"
+        }
+      ]
+    }
+  },
+  "governance": {
+    "quarantine_unbound_reason_code": "span_unbound",
+    "forbid_majority_override": true,
+    "human_wal_pause_required": true,
+    "single_model_caveat": "当 4 位语义专家共享同一底层模型端点时，必须向用户显式披露其并非 4 位独立人类审稿人，最终裁决权归作者本人。"
+  }
+}

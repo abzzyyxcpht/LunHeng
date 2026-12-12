@@ -21,6 +21,7 @@ BOOKS = (
     ("source", "真实源稿", "多文件工程与证据"),
 )
 ICON_LINES = {
+    "studio": [[(2, 3), (15, 3), (15, 14), (2, 14), (2, 3)], [(2, 6), (15, 6)]],
     "review": [
         [(3, 2), (11, 2), (14, 5), (14, 15), (3, 15), (3, 2)],
         [(10, 2), (10, 6), (14, 6)],
@@ -171,7 +172,7 @@ class CaseShelf(tk.Frame):
         for pos, idx in enumerate(self.choices):
             key, title, description = BOOKS[idx]
             selected = idx == self.selected
-            bg = ui.STATUS["confirmed"][2] if selected else ui.CARD
+            bg = ui.NAV_ACTIVE if selected else ui.CARD
             self.columnconfigure(pos % cols, weight=1, uniform="formats")
             tile = ui.frame(self, bg=bg)
             tile.grid(
@@ -305,7 +306,7 @@ class DesktopHome:
         app.clear(app.header)
         rail, active, soft = ui.SIDEBAR, ui.NAV_ACTIVE, ui.MUTED
         nav_width = (
-            app.fonts(10, bold=True).measure("  智能助手")
+            app.fonts(10, bold=True).measure("  研究工作室")
             + round(22 * app.density)
             + 44
         )
@@ -314,7 +315,7 @@ class DesktopHome:
             + (app.seal.width() if app.seal else 0)
             + 44
         )
-        compact_width = max(app.fonts(10,bold=True).measure("  助手")+round(18*app.density)+33,97)
+        compact_width = max(app.fonts(10,bold=True).measure("  工作室")+round(18*app.density)+33,97)
         app.sidebar.configure(
             bg=rail,
             width=compact_width if self.tight else max(
@@ -338,7 +339,7 @@ class DesktopHome:
 
         def nav(box, key, text, action, on=False):
             if self.tight:
-                text = {"review":"稿件","tasks":"任务","assistant":"助手","history":"历史","settings":"设置"}[key]
+                text = {"review":"稿件","tasks":"任务","assistant":"助手","history":"历史","settings":"设置","studio":"工作室"}[key]
             bg = active if on else rail
             row = ui.frame(box, bg=bg)
             row.pack(fill="x", padx=8, pady=2)
@@ -361,9 +362,10 @@ class DesktopHome:
             )
             btn.pack(fill="x")
 
-        ui.label(app.sidebar, "工作台", app.fonts(9), color=soft).pack(
-            anchor="w", padx=18, pady=(17, 4)
-        )
+        if not self.tight:
+            ui.label(app.sidebar, "工作台", app.fonts(9), color=soft).pack(
+                anchor="w", padx=18, pady=(17, 4)
+            )
         nav(
             app.sidebar,
             "review",
@@ -379,9 +381,11 @@ class DesktopHome:
             app.view == "tasks",
         )
         nav(app.sidebar, "assistant", "智能助手", app.open_assistant)
-        ui.label(app.sidebar, "资料库", app.fonts(9), color=soft).pack(
-            anchor="w", padx=18, pady=(15, 4)
-        )
+        nav(app.sidebar, "studio", "研究工作室", app.studio.open)
+        if not self.tight:
+            ui.label(app.sidebar, "资料库", app.fonts(9), color=soft).pack(
+                anchor="w", padx=18, pady=(15, 4)
+            )
         nav(
             app.sidebar,
             "history",
@@ -400,7 +404,7 @@ class DesktopHome:
         top.pack(fill="x", padx=16 if app.compact else 24, pady=6)
         large = app.settings["font_size"] >= 14
         hotkey = "⌘K" if sys.platform == "darwin" else "Ctrl+K"
-        search = "搜索操作" + (
+        search = "搜索" + (
             "  " + hotkey if app.settings["shortcuts"] and not app.compact else ""
         )
         for key, text, fn in (
@@ -433,17 +437,21 @@ class DesktopHome:
 
     def render(self):
         app, parent = self.app, self.app.content
-        app.txt(parent, "稿件核查", 21, bold=True, pady=(1, 3))
+        app.txt(parent, "稿件工作台", 21, bold=True, pady=(1, 3))
         app.txt(
-            parent, "选择本机稿件开始核查，可同时附上实验记录 CSV。", 10, color=ui.MUTED
+            parent, "继续处理已保存的稿件，或导入原稿开始核查。", 10, color=ui.MUTED
         )
+        self.recent = ui.frame(parent)
+        self.recent.pack(fill="x", pady=(9, 1))
+        self.recent_rows()
+        self.refresh_recent()
         actions = ui.frame(parent)
         actions.pack(fill="x", pady=(9, 10))
         app.btn(
             actions,
             "选择稿件…",
             app.open_manuscript,
-            "primary",
+            "secondary" if self.recents else "primary",
             name="browse",
             side="left",
         )
@@ -495,11 +503,6 @@ class DesktopHome:
                 anchor="w",
                 pady=(5, 0),
             )
-        else:
-            self.recent = ui.frame(parent)
-            self.recent.pack(fill="x", pady=(0, 5))
-            self.recent_rows()
-            self.refresh_recent()
         ui.line(parent).pack(fill="x", pady=(2, 10))
         choices = [
             i
@@ -600,7 +603,13 @@ class DesktopHome:
             try:
                 from .session_store import SessionStore
 
-                result.put(SessionStore(db).list()[:3])
+                store = SessionStore(db)
+                rows = store.list()[:3]
+                if rows:
+                    payload = store.get(rows[0]["id"])
+                    if payload:
+                        rows[0]["summary"] = payload["review"]["summary"]
+                result.put(rows)
             except (sqlite3.Error, OSError, ValueError):
                 result.put(None)
 
@@ -627,42 +636,30 @@ class DesktopHome:
             return
         app = self.app
         app.clear(self.recent)
-        row = ui.frame(self.recent)
-        row.pack(fill="x", pady=2)
         if not self.recents:
             return
         latest = self.recents[0]
-
-        def restore():
-            if app.session and latest["id"] == app.session["id"]:
-                app.back_current()
-            else:
-                app.open_saved(latest)
-
-        ui.label(row, "继续上次", app.fonts(10, bold=True), color=ui.MUTED).pack(
-            side="left", padx=(0, 5)
-        )
-        title = latest.get("title") or "未命名稿件"
-        max_len = 12 if app.compact else 28
-        caption = title if len(title) <= max_len else title[: max_len - 1] + "…"
-        if self.tight:
-            # Long CJK or Latin titles need different amounts of space.
-            limit=max(72,app.root.winfo_width()-app.sidebar.winfo_width()
-                      - app.fonts(10,bold=True).measure("继续上次")-155)
-            while len(caption)>1 and app.fonts(10).measure(caption+"  ·  v100  ›")>limit:
-                caption=caption.rstrip("…")[:-1]+"…"
-        link = style_button(
-            row,
-            "recent_0",
-            f"{caption}  ·  v{latest.get('version', 1)}  ›",
-            restore,
-            app.fonts(10),
-            ui.PAPER,
-            ui.INK,
-            ui.CARD,
-            padding=(5, 5),
-        )
-        link.pack(side="left")
-        if not app.compact:
-            stamp = self.local_time(latest.get("saved_at"))
-            ui.label(row, stamp, app.fonts(9), color=ui.MUTED).pack(side="left", padx=5)
+        block = ui.frame(self.recent, bg=ui.CARD)
+        block.pack(fill="x")
+        ui.frame(block, bg=ui.ACCENT, width=3).pack(side="left", fill="y")
+        body = ui.frame(block)
+        body.pack(fill="x", padx=16, pady=12)
+        stamp = self.local_time(latest.get("saved_at"))
+        app.txt(body, f"最近核查  ·  v{latest['version']}  ·  {stamp}", 9, color=ui.MUTED)
+        app.txt(body, latest["title"], 15, bold=True, pady=(3, 4))
+        summary = latest.get("summary", {})
+        confirmed, unverified = summary.get("confirmed", 0), summary.get("unverified", 0)
+        scope = "confirmed" if confirmed else "unverified" if unverified else "all"
+        if summary:
+            app.txt(body, f"已确认问题 {confirmed} 项    待作者核实 {unverified} 项    已解决 {summary.get('resolved', 0)} 项",
+                    10, color=ui.MUTED, pady=(0, 5))
+        caption = {"confirmed": "处理已确认问题", "unverified": "查看待核实工单", "all": "继续工作"}[scope]
+        ui.button(body, caption, lambda: app.resume_queue(latest, scope), app.fonts(10), kind="primary",
+                  name="recent_0").pack(anchor="w")
+        if len(self.recents) > 1:
+            history = ui.frame(self.recent)
+            history.pack(fill="x", pady=(5, 0))
+            for idx, row in enumerate(self.recents[1:], 1):
+                text = row["title"][:(15 if app.compact else 38)]
+                ui.button(history, text, lambda r=row: app.open_saved(r), app.fonts(9), kind="quiet",
+                          width=0, name="recent_" + str(idx)).pack(anchor="w")

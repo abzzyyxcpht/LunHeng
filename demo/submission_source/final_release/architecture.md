@@ -1,66 +1,97 @@
-# 论衡系统架构设计
+# 论衡（LunHeng）系统架构设计
 
-## 1. 设计目标
+## 1. 架构设计目标
 
-论衡面向科研作者的投稿前自查。系统把稿件、实验记录、规则工单、模型候选和作者处置放在同一条可复核链路中。模型不能替代程序裁决，作者口头解释不能关闭问题，任何数值结论都应能回到原文位置。
+科研论文投稿前自查面对两类互相矛盾的挑战：**纯规则程序无法理解自然语言语境限定**（例如 CASIMIR 论文同一句中的 `large test` 与 `small test`），而**纯大模型审稿存在引文幻觉、数值算错、多数决抹平反证以及越权拍板风险**。
 
-## 2. 总体架构
+论衡提出**双轨可信智能体架构（Dual-Track Trustworthy Agent Architecture）**：
+- **轨道 A（确定性事实内核）**：按规则复算数据划分、混淆矩阵、正文/表格数值区间与来源文件哈希，产生独立于模型意见的规则工单基线；
+- **轨道 B（openJiuwen 自主推理与双轨蜂群）**：以原生 `ReActAgentEvolve`、`VerbatimEvidenceRail`、`WorkSwarm SwarmFlow` 与 `LLMCallOperator` 承担深度工具调查、多角色盲审、逐字补丁生成与人机共治自演进，**模型意见仅作证据化参考，绝不自动关闭确定性工单**。
+
+## 2. 总体系统架构
 
 ```text
-Windows 桌面 / 本地 Web / CLI / 独立 Agent
-                  │
-                  ▼
-        材料导入与来源映射层
-  Word / 单文件 TeX / 多文件 ZIP / Markdown / PDF
-                  │
-                  ▼
-          确定性核查内核
-  数据划分 / 统计复算 / 主张范围 / 引文 / 数值一致性
-                  │
-          ┌───────┴────────┐
-          ▼                ▼
- openJiuwen Core      WorkSwarm SwarmFlow
- Workflow 并行图       map_parallel → human → 定向复核
-          │                │ journal / WAL 恢复
-          └───────┬────────┘
-                  ▼
-        审计链 / SQLite / HTML / Markdown
-                  │
-                  ▼
-        作者复核与明确的人工决定
+┌────────────────────────────────────────────────────────────────────────────┐
+│  Flagship Studio v2 交互层（瓷墨/曜石双主题 · Windows 桌面 · CLI · MCP）   │
+│  [一键实稿+智能阅读] [ReAct 抽屉] [Swarm SVG拓扑] [雷达/图谱] [护栏攻防沙盒] │
+└─────────────────────────────────┬──────────────────────────────────────────┘
+                                  │ Loopback HTTP / Desktop IPC / FastMCP
+┌─────────────────────────────────▼──────────────────────────────────────────┐
+│  材料导入与来源映射层（ingest / latex_project / tables / computed_facts）    │
+│  Word · 单/多文件 LaTeX ZIP（安全内存展开）· Markdown · 文字 PDF · 实验 CSV │
+│  → 统一 Document 快照 + 文件 SHA-256 + 源码行号/表格单元格坐标 + 只读事实表   │
+└───────────────────┬────────────────────────────────────┬───────────────────┘
+                    │ 轨道 A：确定性权威基线              │ 轨道 B：openJiuwen 智能体引擎
+┌───────────────────▼────────────────────┐  ┌────────────▼───────────────────┐
+│ openJiuwen Core Workflow 并行图        │  │ openJiuwen ReActAgentEvolve    │
+│ (Workflow / WorkflowComponent)         │  │ + 6 个原生 LocalFunction 工具   │
+│ 5 类确定性规则专家：                   │  │ + VerbatimEvidenceRail 护栏    │
+│ · data（数据划分）· statistics（复算）  │  │ + ContextEngine 预算治理       │
+│ · scope（范围）   · references（引文）  │  │ + LLMCallOperator 提示词演进   │
+│ · ledger（数值一致性账本）              │  └────────────┬───────────────────┘
+└───────────────────┬────────────────────┘               │
+                    └─────────────────┬──────────────────┘
+                                      ▼
+┌────────────────────────────────────────────────────────────────────────────┐
+│  WorkSwarm 双轨协同蜂群（隔离环境 .workswarm-venv · SwarmFlow Engine）       │
+│  Phase 1 map_parallel(5规则) → Phase 2 parallel+agent(4角色盲审, JSONSchema)│
+│  → Phase 3 逐字证据闸门(隔离 span_unbound) → Phase 4 verify(一票否决留分歧)  │
+│  → Phase 5 human() WAL 暂停/恢复 + BudgetLedger 令牌熔断 → Phase 6 定向复核 │
+└─────────────────────────────────┬──────────────────────────────────────────┘
+                                  │
+┌─────────────────────────────────▼──────────────────────────────────────────┐
+│  本地安全与持久化层（零密钥入仓）                                            │
+│  · openjiuwen.core.foundation.llm 多协议桥（ModelArts/DeepSeek/Qwen/MiniMax）│
+│  · Windows DPAPI 密钥保险箱（%LOCALAPPDATA%\LunHeng\api.key）               │
+│  · SQLite WAL（会话历史 + 可审签经验库 + 演进提案）· SHA-256 审计链与报告     │
+└────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 3. 多文件源稿读取
+## 3. 多文件源稿解析与安全防线
 
-`latex_project.py` 负责 ZIP 安全、主文件发现和引用图；`latex_import.py` 负责文本与表格转换；`ingest.py` 生成统一的稿件结构。引用只在工程内进行，不编译或执行 TeX。来源映射把展开后的字符区间翻译回 `source_path`、文件 SHA-256 和行范围；表格另有与网格一致的 `source_cells`。
+- `latex_project.py` 与 `latex_import.py` 仅在内存中安全解析 `.zip` 中的 `\input`、`\include`、`\subfile` 引用图，**绝不调用 TeX 编译器或执行宏命令**。
+- 将展开后的段落字符区间精确映射回 `source_path`、文件 SHA-256、起止行号及表格 `source_cells` 网格坐标。
+- 对路径穿越、符号链接、加密 ZIP、循环引用、缺失引用、ZIP 炸弹压缩比及超限字节均执行原子拒绝，失败导入绝不破坏当前工作区。
 
-路径穿越、重复路径、链接、加密、非 UTF-8、循环、缺失引用、异常压缩比和超限输入均失败，导入失败不改变当前工作区。单文件与旧审计不增加新来源字段，保持历史账本兼容。
+## 4. 双轨 Agent 编排与执行机制
 
-## 4. Agent 执行与协作
+### 4.1 自主证据调查员（`prototype/jiuwen_investigator.py`）
+- 基于 `ReActAgentEvolve`、`ReActAgentConfig` 和 `ContextEngineConfig` 注册 6 个 `LocalFunction`：`inspect_manuscript_span`、`compute_verified_facts`、`run_deterministic_check`、`search_counterevidence`（局部段落关键词匹配排序）、`query_audit_experience`、`propose_verbatim_patch`。
+- 调查默认使用本机模式。作者明确同意后才可向所选服务发送本次问题、检索证据及调查所用经验。更换服务地址要重新核对凭据目的地。工作区切换后，前一稿件的迟到响应不会填入新稿件。
 
-openJiuwen Core 的 `Workflow / WorkflowComponent / Start / End` 把五类确定性角色组织成并行图，汇总节点等待全部结果后签发记录。SwarmFlow 用 `map_parallel` 执行同一组规则，在 `human` 节点等待作者，恢复后只重算受材料变化影响的角色。
+### 4.2 框架级护栏 `VerbatimEvidenceRail`（`prototype/jiuwen_rails.py`）
+- 直接继承 `openjiuwen.core.single_agent.rail.AgentRail`，通过 `await agent.register_rail(rail)` 挂载：
+  - `before_tool_call`：强制工具白名单与最大调用步数（`max_tool_calls=8`）熔断；
+  - `after_tool_call`：脱敏潜在密钥回显并记录毫秒级执行轨迹；
+  - `after_model_call` 记录该轮规划、耗时及服务返回的 token 用量。
+  - `after_invoke` 检查最终输出中预设的越权措辞并记录告警。在组装调查结果时，`audit_citations()` 将各候选引文与指定段落逐字比对，未匹配项进入 `rejected_citations`。上下文用量在模型调用前读取。
 
-五类规则不是五位人类专家。模型评审团是另一条候选生成链路，四个角色由同一后端模型扮演，分歧保留，不能与确定性工单混算。
+### 4.3 WorkSwarm 双轨协同蜂群（`prototype/swarmflow/lunheng_agentic_swarm_flow.py`）
+- 运行于独立隔离解释器 `.workswarm-venv`（`workswarm 0.2.7` + `openjiuwen 0.1.19`），通过 JSON IPC 子进程隔离依赖与凭据：
+  1. `map_parallel` 并行执行 5 类确定性基线；
+  2. `parallel` + `agent(schema=BLIND_SCHEMA)` 并行调度 4 位语义专家盲审（彼此隔离防锚定）；
+  3. 逐字证据闸门隔离未绑定原文的 `span_unbound` 候选项；
+  4. 对通过逐字闸门的前 3 个候选，`verify()` 最多调度两个其他角色交叉质询。`fail` 票生成分歧记录，供作者查看论据。
+  5. `human(label='author_revision')` 触发真实 `WorkflowAborted(reason='pause')` 并落盘 `journal.json` / `journal.json.wal`，作者补证恢复后原生从日志重放已完成盲审与投票（0 重复模型调用），并仅对受材料变化影响的确定性规则执行定向复核；
+  6. `BudgetLedger` 按返回用量更新账本。质询前检查剩余预算，触及上限的候选保留为待核实。并发请求已发生的用量仍需按模型服务账单核对。
 
-## 5. 上下文、记忆与恢复
+## 5. 上下文、可审签经验记忆与自演进机制
 
-任务状态、材料快照、作者回应、框架原生事件和审计历史在本地持久化。跨版本连续性由材料哈希、逐字引文和规则依赖提供，不宣称接入了 openJiuwen 长期记忆或向量检索。
+- `prototype/audit_experience.py` 以 SQLite WAL 持久化维护 `experiences` 与 `evolution_proposals` 表，允许作者一键将工单误报限定词（如 `large test` vs `small test`）或领域核查口径沉淀为结构化经验。
+- 本机从经验和已记录的调查统计生成待审提案。单条提案批准后，`LLMCallOperator.set_parameter("system_prompt", ...)` 在同一数据目录的后续调查中加入其指引，撤回后停止注入。已保存的经验也可单独由工具检索。界面的演进版本值统计当前已批准提案数。
 
-## 6. 接口设计
+## 6. 多协议安全模型桥与可观测性
 
-- 桌面与 Web：导入、核查、证据定位、修订、任务恢复、报告导出。
-- CLI：`check / recheck / verify / report`，可用于 pre-commit 和 CI。
-- MCP：六个标准工具暴露同一规则内核；FastMCP 与桌面轻量 stdio 实现均通过真实客户端验收。
-- Skill：`ecosystem/research-source-audit/` 为第三方 Agent 提供使用流程、示例和独立自检。
+- 调查员与探活使用 `prototype/llm_bridge.py` 的 openJiuwen 客户端配置，支持 OpenAI 兼容与 Anthropic 协议。ModelArts、DeepSeek、DashScope 和 MiniMax 各有预设；历史联网回执对应 OpenCode Zen 网关。隔离 WorkSwarm 子进程由 `swarm_agentic_worker.py` 按所选协议发送请求。
+- 模型桥将 `max_retries` 设为 0，校验服务地址并默认要求 HTTPS。显式配置时可使用本机回环 HTTP。公开默认配置在 `config/model.json`，本地覆盖在所选数据目录。密钥另从 Windows DPAPI 或环境变量读取。
 
-## 7. 可靠性与安全边界
+## 7. 质量视图与证据图谱架构
 
-失败导入保持原子性；作者回应绑定任务轮次；损坏审计和错轮次被拒绝。哈希只证明包内一致性，不是外部签名或可信时间戳。在线模型和 Crossref 需要单独授权；核心规则不调用模型。
+- `insights.py` 与 `dossier.py` 仅从当前冻结审查快照和本地会话数据库只读计算带分子/分母与文字口径的质量指标，前端 `insight.js` 以 **SVG 环形仪表盘 + 五维确定性核查轮廓雷达图** 可视化呈现（不生成伪论文综合评分）。
+- `graph.js` 严格按真实 `anchors` 构建「工单 → 稿件位置 → 来源文件」三层关系图，新增缩放工具栏与 2 跳悬停路径聚焦高亮，点击节点直达原稿段落并触发聚光灯脉冲动画。
+- `ecosystem_telemetry.py` + `ecosystem_hub.js` 提供 **openJiuwen 生态与护栏攻防中心**，实时展示 7/7 核心 SDK 运行态、4 类跨领域 Agentic Hub 资产与 2 组上游开源 PR，并开放零费用、零 API 密钥的 `POST /api/rail-sandbox` 实时探针，支持评委在浏览器内交互测试 `VerbatimEvidenceRail` 的工具白名单阻断、逐字引文拦截（`span_unbound`）与权限边界告警。
 
-## 8. 质量视图与证据图谱
+## 8. 边界与安全约束
 
-`insights.py` 只读当前审查快照，输出带分母与口径的计数：状态/严重度分布、锚点覆盖、来源可追溯率、解决率、高风险未决；PDF 页码计入可追溯来源。`dossier.py` 以同一计数器汇总已保存会话，损坏记录单项降级。前端 `graph.js` 由 `anchors` 构建“工单 → 稿件位置 → 来源”三层图，节点点击可回到原稿对应 `source-block`；没有锚点的工单不参与连线。`/api/insights` 与 `/api/dossier` 都不写数据库、不调用模型，报告导出复用同一计数函数。
-
-## 9. 已知限制
-
-不支持通用 PDF 表格理解、扫描件 OCR、复杂统计推断和科学性判断。真实论文中的规则发现仍需人工核对。冻结组 CASIMIR 的 large/small 测试集规模修饰会被合并，已保留一例疑似误报；未根据已读冻结结果现场调参。
+- 仅绑定本机回环地址（Docker 容器内显式 `--host 0.0.0.0` 并由 Compose 映射至宿主机 `127.0.0.1:8770`）；
+- 不支持扫描 PDF OCR、复杂统计模型重训或科学创新性裁决；SHA-256 链式事件证明包内一致性与可重放性，不替代第三方司法存证或可信时间戳。

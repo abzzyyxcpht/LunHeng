@@ -60,20 +60,25 @@
   }
 
   function revealFinding(id) {
+    if (state.dirty || !state.review?.findings.some(item => item.id === id)) return false;
+    showTab('review');
     let finding = [...$('findings').querySelectorAll('[data-finding]')].find(item => item.dataset.finding === id);
     if (!finding) {
       setFilter('all');
+      for (const name of ['finding-severity', 'finding-role', 'finding-location']) $(name).value = 'all';
       $('finding-search').value = id;
       renderFindings();
       finding = [...$('findings').querySelectorAll('[data-finding]')].find(item => item.dataset.finding === id);
     }
-    if (!finding) return;
+    if (!finding) return false;
     focusArea('.review-panel', '#findings');
     finding.querySelector('details').open = true;
     finding.tabIndex = -1;
     finding.focus({preventScroll: true});
     finding.scrollIntoView({block: 'center', behavior: 'auto'});
+    return true;
   }
+  window.lunhengRevealFinding = revealFinding;
 
   // A ledger anchor quotes the exact characters it read. Mark them inside the
   // paragraph block, but only after the quote matches the text on screen.
@@ -434,6 +439,17 @@
   }
 
   $('proof-details').addEventListener('toggle', loadProofChanges);
+  window.lunhengRevealClosure = id => {
+    if (state.dirty || state.locked || !state.review?.rebuttal?.closed_ids?.includes(id)) return;
+    showTab('review');
+    $('proof-details').open = true;
+    const card = $('proof-items').querySelector(`[data-proof-change-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    card.tabIndex = -1;
+    card.focus({preventScroll:true});
+    card.scrollIntoView({block:'center'});
+    loadProofChanges();
+  };
   $('proof-change-retry').onclick = () => {
     if (proofView?.phase === 'failed') { proofView.phase = 'ready'; loadProofChanges(); }
   };
@@ -533,45 +549,7 @@
     area.scrollIntoView({block: 'center', behavior: 'auto'});
   }
 
-  // ---- The review's own art: the balance, the pulse of the numbers, the seal ----
-  const balance = document.querySelector('.balance');
-  const SVG = 'http://www.w3.org/2000/svg';
   const seen = {result: null, head: null};
-
-  function setPan(name, x, y, blocks) {
-    const pan = balance.querySelector('.' + name);
-    pan.style.setProperty('--x', x.toFixed(1) + 'px');
-    pan.style.setProperty('--y', y.toFixed(1) + 'px');
-    pan.querySelector('.pan').classList.toggle('empty', blocks.length === 0);
-    const holder = pan.querySelector('.weights');
-    holder.replaceChildren();
-    blocks.forEach((kind, index) => {
-      const mass = document.createElementNS(SVG, 'use');
-      mass.setAttribute('href', '#balance-mass');
-      mass.setAttribute('class', 'weight ' + kind);
-      mass.setAttribute('x', String((index - (blocks.length - 1) / 2) * 10));
-      mass.setAttribute('y', String(58 + (index % 2)));
-      holder.append(mass);
-    });
-  }
-
-  // A beam balance: evidence sinks under each confirmed issue, the claim recovers under each
-  // resolved one. It only restates the counts printed below it, never adds a judgement.
-  function renderBalance() {
-    const review = state.review && !state.dirty ? state.review : null;
-    const count = name => Number(review?.summary?.[name]) || 0;
-    const confirmed = count('confirmed'), unverified = count('unverified'), resolved = count('resolved');
-    const tilt = -Math.max(-9, Math.min(9, 2.4 * (confirmed - resolved)));
-    const angle = tilt * Math.PI / 180;
-    const left = [...Array(Math.min(confirmed, 3)).fill('confirmed'), ...Array(unverified ? Math.min(unverified, 2) : 0).fill('unverified')];
-    const right = Array(Math.min(resolved, 4)).fill('resolved');
-    balance.style.setProperty('--tilt', tilt + 'deg');
-    setPan('pan-left', 130 - 86 * Math.cos(angle), 30 - 86 * Math.sin(angle), left);
-    setPan('pan-right', 130 + 86 * Math.cos(angle), 30 + 86 * Math.sin(angle), right);
-    balance.querySelector('title').textContent = review
-      ? `天平示意：已确认 ${confirmed} 项，待核实 ${unverified} 项，已解决 ${resolved} 项`
-      : '天平示意：尚未核查';
-  }
 
   function pulseNumbers() {
     const head = state.review?.integrity?.result_hash || null;
@@ -617,7 +595,6 @@
   }
 
   function renderReviewArt() {
-    if (balance) renderBalance();
     pulseNumbers();
     renderSeal();
   }
@@ -729,6 +706,7 @@
     if (tableFinding) labels.evidence = '核对正文与表格';
     $('guide-primary').textContent = state.locked ? '正在处理材料…' : labels[action];
     $('guide-primary').disabled = Boolean(blocked);
+    $('cover-import').disabled = Boolean(blocked);
     const material = {latex:'合成 LaTeX 稿例', 'latex-revised':'合成 LaTeX 修订稿',
       word:'合成 Word 稿例', 'word-revised':'合成 Word 修订稿', qasper:'QASPER 公开论文'}[example]
       || (state.provenance?.media_type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ? 'Word 稿件' : '');
@@ -791,6 +769,14 @@
       const at = f.anchors.findIndex(a => state.input.manuscript.paragraphs.some(p => p.id === a.ref && p.kind === 'table'));
       $('findings').querySelector(`[data-finding="${CSS.escape(f.id)}"] [data-anchor-index="${at}"]`)?.click();
     }
+  };
+  $('cover-import').onclick = () => $('import-document').click();
+  $('toggle-reading').onclick = () => {
+    const reading = $('review-tab').classList.toggle('reading-mode');
+    $('reader-intake').open = !reading;
+    $('reader-filters').open = !reading;
+    $('toggle-reading').textContent = reading ? '返回稿件概览' : '进入稿件工作区';
+    window.scrollTo({top: 0, behavior: 'instant'});
   };
   $('guide-workflow').onclick = () => showTab('workflow');
   document.querySelectorAll('[data-guide-step]').forEach(button => {

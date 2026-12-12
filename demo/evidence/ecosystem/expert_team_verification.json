@@ -1,0 +1,11 @@
+{
+  "schema": "openjiuwen.expert-team-verification.v1",
+  "expert_team": "research-audit-expert-team",
+  "verified_at_utc": "2026-12-11T14:56:09.780787+00:00",
+  "track_a_specialists": 5,
+  "track_b_specialists": 4,
+  "verbatim_gate_required": true,
+  "one_vote_veto_enforced": true,
+  "llm_cannot_close_deterministic": true,
+  "ok": true
+}

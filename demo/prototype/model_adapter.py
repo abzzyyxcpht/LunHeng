@@ -1,14 +1,12 @@
-"""MiniMax via the official Anthropic SDK, with no retries or reasoning retention.
+"""Unified model adapter supporting openJiuwen OpenAI-compatible & Anthropic SDK protocols.
 
-This is a single-turn text adapter. MiniMax-M3.1 always thinks; only final text
-blocks are returned. The API key is never added to the prompt or public status.
+Preserves backward compatibility with MiniMax Anthropic tests and DPAPI key isolation,
+while enabling Huawei Cloud ModelArts MaaS, DeepSeek, DashScope/Qwen and any
+OpenAI-compatible HTTPS gateway via openjiuwen.core.foundation.llm.
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
 import time
-from urllib.parse import urlsplit
 
 try:
     from anthropic import Anthropic, DefaultHttpxClient, APITimeoutError, AuthenticationError, RateLimitError
@@ -17,68 +15,24 @@ except ImportError:
     APITimeoutError = AuthenticationError = RateLimitError = None
 
 from .key_store import KeyStoreError, get_api_key, key_is_configured
-
-CONFIG_PATH = Path(__file__).resolve().parent.parent / 'config' / 'model.json'
-DEFAULT_CONFIG = {
-    'provider': 'MiniMax', 'protocol': 'anthropic',
-    'base_url': 'https://api.minimaxi.com/anthropic',
-    'model': 'MiniMax-M3.1-Flash-Preview',
-    'max_tokens': 8192, 'effort': 'medium', 'timeout_seconds': 120,
-}
-MAX_PROMPT_CHARS = 100_000
-MAX_RESPONSE_CHARS = 60_000
-
-
-class ModelError(RuntimeError):
-    def __init__(self, code, message, *, usage=None, elapsed_ms=None, diagnostic=None):
-        super().__init__(message)
-        self.code = code
-        self.usage = usage or {}
-        self.elapsed_ms = elapsed_ms
-        # Numeric status only; never expose raw exception text, response body,
-        # request headers, URLs or a provider credential through diagnostics.
-        self.diagnostic = diagnostic or {}
+from .llm_bridge import (
+    CONFIG_PATH,
+    DEFAULT_CONFIG,
+    MAX_PROMPT_CHARS,
+    MAX_RESPONSE_CHARS,
+    ModelError,
+    invoke_via_openjiuwen,
+    normalize_model_config,
+)
 
 
 def _configuration(config=None):
-    if config is None:
-        try:
-            supplied = json.loads(CONFIG_PATH.read_text(encoding='utf-8-sig')) if CONFIG_PATH.exists() else {}
-        except (ValueError, OSError):
-            raise ModelError('invalid_config', '模型公开配置无法读取。') from None
-    else:
-        supplied = config
-    allowed = set(DEFAULT_CONFIG) | {'allow_localhost_http'}
-    if not isinstance(supplied, dict) or set(supplied) - allowed:
-        raise ModelError('invalid_config', '模型配置只能包含公开的受支持字段；密钥须单独配置。')
-    result = {**DEFAULT_CONFIG, **supplied}
-    if result['provider'] != 'MiniMax' or result['protocol'] != 'anthropic':
-        raise ModelError('invalid_config', '此适配器仅支持 MiniMax 的 Anthropic 兼容协议。')
-    if not isinstance(result['model'], str) or not result['model'].strip() or len(result['model']) > 128:
-        raise ModelError('invalid_config', '模型名称无效。')
-    if (type(result['max_tokens']) is not int or not 4096 <= result['max_tokens'] <= 16384
-            or result['effort'] not in ('low', 'medium', 'high', 'xhigh', 'max')
-            or type(result['timeout_seconds']) not in (int, float)
-            or not 1 <= result['timeout_seconds'] <= 120
-            or type(result.get('allow_localhost_http', False)) is not bool):
+    settings = normalize_model_config(config)
+    # Preserve original 4096 minimum check for Anthropic MiniMax configs while
+    # allowing lighter budgets for OpenAI-compatible health/agent calls.
+    if settings['protocol'] == 'anthropic' and settings['max_tokens'] < 4096:
         raise ModelError('invalid_config', '模型预算或超时配置无效。')
-    base_url = result['base_url']
-    try:
-        if not isinstance(base_url, str) or any(c.isspace() or ord(c) < 32 for c in base_url) or '\\' in base_url:
-            raise ValueError
-        parsed = urlsplit(base_url)
-        # Test HTTP is explicit and limited to literal loopback names/addresses.
-        local_http = (parsed.scheme == 'http' and result.get('allow_localhost_http') is True
-                      and parsed.hostname in ('localhost', '127.0.0.1', '::1'))
-        if (not parsed.hostname or parsed.username is not None or parsed.password is not None
-                or parsed.query or parsed.fragment or '?' in base_url or '#' in base_url
-                or (parsed.scheme != 'https' and not local_http)):
-            raise ValueError
-        _ = parsed.port
-    except (ValueError, TypeError):
-        raise ModelError('invalid_config', '模型地址须为无用户凭据、查询串或片段的 HTTPS 地址。') from None
-    result['base_url'] = base_url.rstrip('/')
-    return result
+    return settings
 
 
 def model_status():
@@ -98,20 +52,7 @@ def _usage(response):
             if type(_field(usage, key)) is int and _field(usage, key) >= 0}
 
 
-def call_model(system: str, user: str, config: dict | None = None, api_key: str | None = None):
-    """Return final text/usage or raise ModelError containing only safe diagnostics."""
-    settings = _configuration(config)
-    if not isinstance(system, str) or not isinstance(user, str) or not system.strip() or not user.strip():
-        raise ModelError('invalid_input', '模型提示必须是非空字符串。')
-    if len(system) + len(user) > MAX_PROMPT_CHARS:
-        raise ModelError('input_limit', '模型输入超过本地长度上限；未截断，也未发送请求。')
-    try:
-        key = api_key if api_key is not None else get_api_key()
-    except KeyStoreError:
-        raise ModelError('credential_error', '本地模型凭据不可用，请重新配置。') from None
-    if not isinstance(key, str) or not key.strip():
-        raise ModelError('not_configured', '尚未配置 MiniMax 密钥；请设置 LUNHENG_API_KEY 或运行 tools/configure_model.ps1。')
-    key = key.strip()
+def _call_anthropic(system: str, user: str, settings: dict, key: str):
     if Anthropic is None or DefaultHttpxClient is None:
         raise ModelError('missing_sdk', '缺少官方 anthropic SDK，请运行 V2 依赖安装脚本。')
 
@@ -168,3 +109,26 @@ def call_model(system: str, user: str, config: dict | None = None, api_key: str 
     finally:
         if transport is not None:
             transport.close()
+
+
+def call_model(system: str, user: str, config: dict | None = None, api_key: str | None = None):
+    """Return final text/usage or raise ModelError containing only safe diagnostics."""
+    settings = _configuration(config)
+    if not isinstance(system, str) or not isinstance(user, str) or not system.strip() or not user.strip():
+        raise ModelError('invalid_input', '模型提示必须是非空字符串。')
+    if len(system) + len(user) > MAX_PROMPT_CHARS:
+        raise ModelError('input_limit', '模型输入超过本地长度上限；未截断，也未发送请求。')
+    try:
+        key = api_key if api_key is not None else get_api_key()
+    except KeyStoreError:
+        raise ModelError('credential_error', '本地模型凭据不可用，请重新配置。') from None
+    if not isinstance(key, str) or not key.strip():
+        raise ModelError('not_configured', '尚未配置模型 API 密钥；请在工作台设置中配置或设置 LUNHENG_API_KEY。')
+    key = key.strip()
+    if settings['protocol'] == 'openai':
+        result = invoke_via_openjiuwen(system, user, settings, key)
+        result['text'] = str(result.get('text', '')).replace(key, '[REDACTED]')
+        if result.get('request_id'):
+            result['request_id'] = str(result['request_id']).replace(key, '[REDACTED]')[:256]
+        return result
+    return _call_anthropic(system, user, settings, key)

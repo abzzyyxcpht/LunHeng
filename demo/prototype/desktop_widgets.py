@@ -10,23 +10,45 @@ from tkinter import ttk
 
 THEMES = {
     # Page, surface, text, secondary text, divider, accent, navigation, selection.
-    "paper": ("#f5f4f1","#fdfcf9","#24211f","#686159","#ddd9d1","#9d3b27","#eeede9","#e4e1db"),
-    "light": ("#fafbfc","#ffffff","#27292b","#5e6267","#dce0e3","#87493f","#f1f3f5","#e3e6e9"),
-    "dark": ("#212223","#282a2b","#ececeb","#b7bab7","#404343","#d6a298","#1c1d1e","#383b3c"),
+    "light": ("#f6f8fa", "#ffffff", "#18262e", "#52636c", "#d8dfe3", "#116b68", "#edf2f4", "#dbe9e9"),
+    # Existing saved preferences use this key for the softer background.
+    "paper": ("#eef2f5", "#f8fafb", "#192930", "#4e6068", "#cdd8dd", "#116b68", "#e3e9ed", "#cddfdf"),
+    "dark": ("#171e23", "#1f292f", "#eff4f5", "#b3c1c8", "#3c4850", "#8ed5ce", "#192329", "#30494a"),
 }
 
 def palette(theme):
-    global PAPER, CARD, INK, MUTED, RULE, RED, SIDEBAR, NAV_ACTIVE, STATUS, ACCENT
-    PAPER,CARD,INK,MUTED,RULE,RED,SIDEBAR,NAV_ACTIVE = THEMES.get(theme,THEMES["paper"])
-    ACCENT = "#d3b4d9" if theme == "dark" else "#50344f"
-    STATUS = {"confirmed": ("已确认", RED, "#382f2d" if theme=="dark" else "#f4ebe8"),
-              "unverified": ("待核实", "#d6a298" if theme=="dark" else "#7b5a20",
-                             "#383b3c" if theme=="dark" else "#f3ecdc"),
-              "resolved": ("已解决", "#9fc5ae" if theme=="dark" else "#38654e",
-                           "#383b3c" if theme=="dark" else "#e5eee8")}
+    global PAPER, CARD, INK, MUTED, RULE, RED, SIDEBAR, NAV_ACTIVE, STATUS, ACCENT, ON_ACCENT, ACCENT_HOVER
+    PAPER,CARD,INK,MUTED,RULE,RED,SIDEBAR,NAV_ACTIVE = THEMES.get(theme, THEMES["light"])
+    ACCENT = RED
+    dark = theme == "dark"
+    ON_ACCENT, ACCENT_HOVER = ("#132a29", "#a6e0db") if dark else ("#ffffff", "#0d5655")
+    STATUS = {"confirmed": ("已确认", "#ffa9a6" if dark else "#a33238", "#472e34" if dark else "#fbeef0"),
+              "unverified": ("待核实", "#eac283" if dark else "#7d5415", "#40382b" if dark else "#fbf2e2"),
+              "resolved": ("已解决", "#9dd4b7" if dark else "#34664c", "#273b32" if dark else "#e8f2ed")}
 
 
-palette("paper")
+palette("light")
+
+
+def theme_controls(root, fonts):
+    """Give shared Tk controls the same surface, selection and focus roles as content."""
+    style = ttk.Style(root)
+    style.configure(".", background=CARD, foreground=INK, font=fonts(10),
+                    lightcolor=CARD, darkcolor=RULE, bordercolor=RULE, focuscolor=ACCENT)
+    style.configure("TEntry", fieldbackground=CARD, foreground=INK, padding=4, insertcolor=INK)
+    style.configure("TCombobox", fieldbackground=CARD, background=PAPER, foreground=INK, padding=3)
+    style.map("TCombobox", fieldbackground=[("readonly", CARD)],
+              selectbackground=[("readonly", CARD)], selectforeground=[("readonly", INK)])
+    style.configure("Vertical.TScrollbar", background=RULE, troughcolor=PAPER,
+                    lightcolor=RULE, darkcolor=RULE, arrowcolor=MUTED, borderwidth=0)
+    style.configure("Treeview.Heading", background=PAPER, foreground=MUTED,
+                    font=fonts(9, bold=True), relief="flat", padding=(4, 3))
+    style.configure("Horizontal.TProgressbar", background=ACCENT, troughcolor=PAPER,
+                    lightcolor=ACCENT, darkcolor=ACCENT)
+    root.option_add("*TCombobox*Listbox.background", CARD)
+    root.option_add("*TCombobox*Listbox.foreground", INK)
+    root.option_add("*TCombobox*Listbox.selectBackground", NAV_ACTIVE)
+    root.option_add("*TCombobox*Listbox.selectForeground", INK)
 
 
 class Type:
@@ -37,8 +59,8 @@ class Type:
             return next((available[n.casefold()] for n in candidates if n.casefold() in available), fallback)
 
         default = tkfont.nametofont("TkDefaultFont").actual("family")
-        self.sans = pick(("Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Microsoft YaHei"), default)
-        self.serif = pick(("Songti SC", "Noto Serif CJK SC", "SimSun", "STSong"), self.sans)
+        self.sans = pick(("Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", "WenQuanYi Micro Hei"), default)
+        self.serif = self.sans  # Legacy reading-role callers inherit the workspace typography.
         self.mono = pick(("Cascadia Mono", "Menlo", "Consolas", "DejaVu Sans Mono"), default)
         self.cache = {}
         self.base_size = base_size
@@ -76,9 +98,8 @@ def line(parent, *, color=None):
 
 
 def button(parent, text, command, font, *, kind="secondary", name=None, **kwargs):
-    dark = PAPER == THEMES["dark"][0]
     palette = {
-        "primary": (ACCENT, "#242120" if dark else "#ffffff", "#b594bd" if dark else "#3f283e", ACCENT),
+        "primary": (ACCENT, ON_ACCENT, ACCENT_HOVER, ACCENT),
         "secondary": (CARD, INK, SIDEBAR, RULE),
         "quiet": (parent.cget("bg"), INK, NAV_ACTIVE, parent.cget("bg")),
         "nav": (SIDEBAR, MUTED, NAV_ACTIVE, SIDEBAR),
@@ -116,18 +137,22 @@ class Scroller:
         self.canvas.configure(yscrollcommand=self.position)
         self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self.item, width=e.width))
         self.body.bind("<Configure>", lambda _: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind_all("<MouseWheel>", self.wheel, add="+")
-        self.canvas.bind_all("<Button-4>", self.wheel, add="+")
-        self.canvas.bind_all("<Button-5>", self.wheel, add="+")
+        self.canvas.lunheng_scroller = True
+        root = self.canvas.nametowidget(".")
+        if not getattr(root, "_lunheng_wheel_bound", False):
+            for sequence in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+                root.bind_all(sequence, self.wheel, add="+")
+            root._lunheng_wheel_bound = True
 
     def position(self, first, last):
         self.scrollbar.set(first, last)
 
-    def wheel(self, event):
-        if isinstance(event.widget, (tk.Text, tk.Listbox)):
+    @staticmethod
+    def wheel(event):
+        if isinstance(event.widget, (tk.Text, tk.Listbox, ttk.Treeview)):
             return
         widget = event.widget
-        while widget is not None and widget not in (self.body, self.canvas):
+        while widget is not None and not getattr(widget, "lunheng_scroller", False):
             widget = getattr(widget, "master", None)
         if widget is None:
             return
@@ -136,4 +161,4 @@ class Scroller:
         else:
             delta = event.delta
             steps = -int(delta/120) if abs(delta) >= 120 else (-delta if sys.platform == "darwin" else (-1 if delta > 0 else 1))
-        self.canvas.yview_scroll(int(steps), "units")
+        widget.yview_scroll(int(steps), "units")

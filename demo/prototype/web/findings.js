@@ -49,7 +49,7 @@ function paragraphSourceTarget(ref) {
   return $(paragraphSourceId(ref));
 }
 function paragraphAnchorRef(anchor) {
-  if (anchor.kind === 'span') return anchor.paragraph_id === anchor.ref ? anchor.ref : null;
+  if (['span','cell'].includes(anchor.kind)) return anchor.paragraph_id === anchor.ref ? anchor.ref : null;
   return anchor.kind === 'paragraph' ? anchor.ref : null;
 }
 function findingSourceTarget(anchor) {
@@ -132,7 +132,7 @@ function renderFindings() {
   }
   $('findings').innerHTML = selected.map((f, index) => `
     <article class="finding" data-finding="${esc(f.id)}">
-      <div class="finding-head"><span class="pill ${esc(f.status)}">${esc(FINDING_LABELS[f.status] || f.status)}</span><span class="finding-id">${esc(f.id)} · ${esc(f.severity)}</span></div>
+      <div class="finding-head"><div class="finding-head-left"><span class="pill ${esc(f.status)}">${esc(FINDING_LABELS[f.status] || f.status)}</span><span class="finding-id">${esc(f.id)} · ${esc(({high:'高', medium:'中', low:'低'})[f.severity] || '未标注')}优先级</span></div><div class="finding-quick-actions"><button type="button" class="finding-ai-btn" data-investigate-finding="${esc(f.id)}" title="交给 openJiuwen ReAct 调查员深挖原文与修订建议">⚡ AI 调查</button><button type="button" class="finding-exp-btn" data-exp-finding="${esc(f.id)}" title="将此工单的语境或误报特征沉淀到经验记忆库">沉淀经验</button></div></div>
       <h3>${esc(f.title)}</h3>${f.status === 'resolved'
         ? `<p class="finding-resolution">${esc(f.resolution || '保留此前已解决状态，请查看历史复核记录。')}</p>`
         : `<p>${esc(f.detail)}</p>`}
@@ -144,6 +144,18 @@ function renderFindings() {
       </div></details>
     </article>`).join('');
   const visibleById = new Map(selected.map(finding => [finding.id, finding]));
+  $('findings').querySelectorAll('[data-investigate-finding]').forEach(button => {
+    button.onclick = () => {
+      const finding = visibleById.get(button.dataset.investigateFinding);
+      if (finding && window.lunhengInvestigator) window.lunhengInvestigator.investigateFinding(finding);
+    };
+  });
+  $('findings').querySelectorAll('[data-exp-finding]').forEach(button => {
+    button.onclick = () => {
+      const finding = visibleById.get(button.dataset.expFinding);
+      if (finding && window.lunhengExperience) window.lunhengExperience.prefillFromFinding(finding);
+    };
+  });
   $('findings').querySelectorAll('[data-anchor]').forEach(button => {
     button.onclick = () => {
       const ref = button.dataset.anchor;
