@@ -420,6 +420,40 @@
     toast('已导出行内证据批注稿：' + filename);
   }
 
+  /* ---------- 4. Embedded Desktop Studio Bridge (?embed=1) ---------- */
+  function initEmbeddedMode() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('embed') === '1') {
+      document.body.classList.add('sidebar-collapsed', 'is-embedded-studio');
+      const toggle = $('toggle-sidebar');
+      if (toggle) toggle.setAttribute('aria-pressed', 'true');
+      const reqTheme = params.get('theme');
+      if (reqTheme === 'dark' || reqTheme === 'light') {
+        document.documentElement.dataset.theme = reqTheme;
+      }
+      const reqTab = params.get('tab');
+      if (reqTab && window.lunhengApp?.showTab) {
+        queueMicrotask(() => window.lunhengApp.showTab(reqTab));
+      }
+    }
+  }
+
+  window.lunhengEmbedded = {
+    setTheme(mode) {
+      if (mode !== 'light' && mode !== 'dark' && mode !== 'system') return;
+      const radio = document.querySelector(`input[name="theme"][value="${mode}"]`);
+      if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', {bubbles: true}));
+      } else {
+        document.documentElement.dataset.theme = mode === 'dark' ? 'dark' : 'light';
+      }
+    },
+    openTab(tab) {
+      if (window.lunhengApp?.showTab) window.lunhengApp.showTab(tab);
+    },
+  };
+
   /* ---------- Lifecycle Wiring ---------- */
   function refreshAll() {
     ensureScenarioDeck();
@@ -428,6 +462,8 @@
     syncSmartReader();
     updateScenarioActiveState();
   }
+
+  initEmbeddedMode();
 
   // If user jumps to a hidden paragraph from findings, reveal it seamlessly
   window.addEventListener('lunheng:source', () => {

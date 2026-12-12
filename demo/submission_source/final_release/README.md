@@ -32,7 +32,7 @@
 
 详见 `docs/deployment.md`，Windows 评委可直接使用发行版，也可按以下方式从本版源码启动。
 - **Docker Compose 配置**（需 Docker Engine，本轮未在本机运行）：进入仓库 `demo/` 执行 `docker compose up --build`，浏览器打开 `http://127.0.0.1:8770`（基础规则无需密钥，蜂群的离线样例明确标明角色输出来源）。
-- **Windows 本地启动**：`demo/setup.ps1` 安装源码依赖，`demo/start.ps1` 启动浏览器工作台。原生桌面端可使用独立 Windows 发行版，解压后运行 `论衡.exe`。
+- **Windows 本地启动**：`demo/setup.ps1` 安装源码依赖，`demo/start.ps1` 启动浏览器工作台；原生桌面端可运行 `.\.venv\Scripts\python.exe -m prototype.desktop_app` 或直接运行免安装 `LunHeng-Portable\论衡.exe`，点击左侧 **「研究工作室」**（或 `Ctrl+Shift+S` / `F6`）即可在应用窗口内随时切换内置研究工作室，无需跳转外部浏览器。
 - **模型配置**：支持 OpenAI 兼容和 Anthropic 两种协议，并提供 ModelArts、DeepSeek、DashScope、MiniMax 等配置预设。本次交付沿用的历史联网记录来自 OpenCode Zen 网关。密钥可通过本机 Windows DPAPI 或 `LUNHENG_API_KEY` 提供。
 
 ## 六、验证摘要与诚实边界

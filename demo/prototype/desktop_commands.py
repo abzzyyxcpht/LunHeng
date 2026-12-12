@@ -24,7 +24,9 @@ def actions(app):
     from .desktop_app import CASES
     rows = [
         Action('打开稿件', '工作台', '导入 Word PDF LaTeX Markdown TXT Ctrl O', app.open_manuscript),
-        Action('打开研究工作室', '工作台', '浏览器 证据调查 双轨蜂群 经验中心 模型设置', app.studio.open),
+        Action('切换到研究工作室（内置）', '工作台', '研究工作室 studio 证据调查 双轨蜂群 经验中心 模型设置 Ctrl Shift S F6', app.open_studio),
+        Action('内置双轨协同蜂群（WorkSwarm）', '工作台', '蜂群 swarm 一票否决 WAL', partial(app.open_studio, 'workflow')),
+        Action('内置 openJiuwen 生态与护栏沙盒', '工作台', '生态 ecosystem rail 沙盒 护栏 Hub PR', partial(app.open_studio, 'ecosystem')),
         Action('查看复审记录', '工作台', '历史 稿件 恢复', partial(app.navigate,'history')),
         Action('打开证据夹', '工作台', '收藏 摘录 笔记 回应', app.open_notebook),
         Action('打开智能助手', '工作台', '对话 查询 手册', app.open_assistant),

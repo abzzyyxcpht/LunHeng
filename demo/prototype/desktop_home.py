@@ -381,7 +381,7 @@ class DesktopHome:
             app.view == "tasks",
         )
         nav(app.sidebar, "assistant", "智能助手", app.open_assistant)
-        nav(app.sidebar, "studio", "研究工作室", app.studio.open)
+        nav(app.sidebar, "studio", "研究工作室", lambda: app.open_studio(), app.view == "studio")
         if not self.tight:
             ui.label(app.sidebar, "资料库", app.fonts(9), color=soft).pack(
                 anchor="w", padx=18, pady=(15, 4)

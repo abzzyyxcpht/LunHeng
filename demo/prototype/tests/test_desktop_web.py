@@ -56,3 +56,47 @@ serve(profile)
                 proc.stdin.close()
                 proc.stdout.close()
                 proc.stderr.close()
+
+    def test_embedded_studio_switches_in_app_and_pauses_under_overlay_sheets(self):
+        import tkinter as tk
+        from unittest.mock import patch
+        from prototype.desktop_app import Desktop
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            root = tk.Tk()
+            root.withdraw()
+            try:
+                desk = Desktop(root, folder)
+                root.update()
+                with patch.object(desk.studio, '_ensure_server') as ensure_server:
+                    desk.open_studio()
+                    root.update()
+                    self.assertEqual(desk.view, 'studio')
+                    self.assertTrue(desk.studio._shown)
+                    self.assertNotEqual(desk.native_stage.winfo_manager(), 'pack')
+                    self.assertEqual(desk.studio.container.winfo_manager(), 'pack')
+                    ensure_server.assert_called()
+
+                    # Opening an overlay sheet must pause WebView2 Z-order cleanly and resume on close
+                    desk.sheet('sheet_test', '测试弹层')
+                    self.assertTrue(desk.studio._overlay_paused)
+                    desk.close_sheet('sheet_test')
+                    self.assertFalse(desk.studio._overlay_paused)
+
+                    # Switching to another view hides embedded studio and restores native canvas
+                    desk.navigate('review')
+                    root.update()
+                    self.assertEqual(desk.view, 'review')
+                    self.assertFalse(desk.studio._shown)
+                    self.assertEqual(desk.native_stage.winfo_manager(), 'pack')
+
+                    # F6 / toggle_studio toggles cleanly back and forth
+                    desk.toggle_studio()
+                    root.update()
+                    self.assertEqual(desk.view, 'studio')
+                    desk.toggle_studio()
+                    root.update()
+                    self.assertEqual(desk.view, 'review')
+            finally:
+                desk.studio.close()
+                root.destroy()

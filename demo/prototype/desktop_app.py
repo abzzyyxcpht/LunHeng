@@ -51,7 +51,7 @@ CASES = (
 )
 MANUSCRIPTS = [("稿件", "*.docx *.tex *.md *.txt *.pdf *.json *.zip"), ("所有文件", "*")]
 TASK_STATUS = {"awaiting_author": "等待作者回应", "completed": "复核完成", "running": "正在核查", "failed": "运行失败"}
-VIEW_NAMES = {"review": "稿件核查", "revision": "修订复核", "report": "作者报告", "history": "复审记录", "tasks": "作者任务"}
+VIEW_NAMES = {"review": "稿件核查", "revision": "修订复核", "report": "作者报告", "history": "复审记录", "tasks": "作者任务", "studio": "研究工作室"}
 
 
 def local_time(value):
@@ -159,8 +159,11 @@ class Desktop:
         self.receipt_timer = None
         self.message = label(footer, "", self.fonts(9), color=MUTED, textvariable=self.status)
         self.message.pack(side="left", padx=18, pady=6)
-        self.scroll = Scroller(self.workspace)
+        self.native_stage = frame(self.workspace)
+        self.native_stage.pack(fill="both", expand=True)
+        self.scroll = Scroller(self.native_stage)
         self.body = self.scroll.body
+        self._open_sheets = set()
         self.root.bind("<Configure>", self.resize, add="+")
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.bind_shortcuts()
@@ -186,6 +189,7 @@ class Desktop:
         for seq, action in ((mod+"-o", self.open_manuscript), (mod+"-n", self.new_review),
                             (mod+"-s", lambda: self.export("json")), (mod+"-h", lambda: self.navigate("history")),
                             (mod+"-comma", self.open_settings), (mod+"-k", self.open_commands),
+                            (mod+"-Shift-S", self.toggle_studio), ("F6", self.toggle_studio),
                             (mod+"-equal", lambda:self.zoom(1)), (mod+"-plus", lambda:self.zoom(1)),
                             (mod+"-minus", lambda:self.zoom(-1)), (mod+"-0", lambda:self.zoom(0))):
             pattern = "<"+seq+">"
@@ -201,6 +205,8 @@ class Desktop:
 
     def sheet(self, key, title):
         """在主窗口内打开一层工作页面，返回可放内容的容器。"""
+        self._open_sheets.add(key)
+        self.studio.set_overlay_paused(True)
         host = getattr(self, key, None)
         body_name = key + '_body'
         if host is not None and host.winfo_exists():
@@ -224,6 +230,9 @@ class Desktop:
 
     def close_sheet(self, key):
         host = getattr(self, key, None)
+        self._open_sheets.discard(key)
+        if not self._open_sheets:
+            self.studio.set_overlay_paused(False)
         if host is None:
             return
         setattr(self, key, None)
@@ -231,6 +240,28 @@ class Desktop:
         if host.winfo_exists():
             host.destroy()
         self.status.set('已返回工作台')
+
+    def open_studio(self, tab=None):
+        if self.pending:
+            self.status.set('当前操作完成后可切换到内置研究工作室。')
+            return
+        for key in list(self._open_sheets):
+            self.close_sheet(key)
+        if self.view == "studio":
+            self.studio.show(tab=tab)
+            return
+        self._last_native_view = self.view
+        self.view = "studio"
+        self.paint()
+        if tab:
+            self.studio.select_tab(tab)
+
+    def toggle_studio(self):
+        if self.view == "studio":
+            target = getattr(self, "_last_native_view", "review")
+            self.navigate("review" if target == "studio" else target)
+        else:
+            self.open_studio()
 
     def open_commands(self):
         if self.pending:
@@ -296,8 +327,9 @@ class Desktop:
         self.fonts = Type(self.root, new["font_size"])
         widgets.theme_controls(self.root, self.fonts)
         self.bind_shortcuts()
-        for w in (self.root, self.shell, self.workspace, self.scroll.canvas, self.body):
+        for w in (self.root, self.shell, self.workspace, self.native_stage, self.scroll.canvas, self.body):
             w.configure(bg=PAPER)
+        self.studio.sync_theme(self.theme)
         for w in (self.header, self.footer):
             w.configure(bg=CARD)
         self.sidebar.configure(bg=SIDEBAR)
@@ -369,6 +401,18 @@ class Desktop:
                 self.reply, self.task_reply, self.new_material, self.new_csv)
 
     def _paint(self):
+        if self.view == "studio":
+            self.capture()
+            self.reply_editor = None
+            if self.native_stage.winfo_manager() == "pack":
+                self.native_stage.pack_forget()
+            self.studio.show()
+            self.shell_chrome()
+            self._navigation_key = self._view_navigation_key(self.view)
+            return
+        self.studio.hide()
+        if self.native_stage.winfo_manager() != "pack":
+            self.native_stage.pack(fill="both", expand=True)
         previous = getattr(self, 'content', None)
         previous_editor = self.reply_editor
         previous_owner = self.reply_owner
@@ -1214,7 +1258,7 @@ def main(argv=None):
     root = tk.Tk()
     app = Desktop(root, options.data_dir, options.sample)
     if options.studio:
-        root.after(100, app.studio.open)
+        root.after(100, app.open_studio)
     root.mainloop()
 
 

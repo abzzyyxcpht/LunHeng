@@ -28,7 +28,7 @@ REQUIRED = TOP | {'config/model.json', 'prototype/server.py', 'prototype/data/sa
 OMIT = {'__pycache__', 'cache', 'caches', 'tmp', 'temp', 'node_modules', 'venv', 'env', '_wsenv',
         'build', 'dist', 'logs', 'output', 'evidence', 'submission_source', 'credentials', 'secrets'}
 DATA_TYPES = {'.py', '.js', '.css', '.html', '.json', '.toml', '.yaml', '.yml', '.tex', '.md', '.txt',
-              '.pdf', '.csv', '.svg', '.png', '.jpg', '.webp', '.woff', '.woff2', '.zip'}
+              '.pdf', '.csv', '.svg', '.png', '.jpg', '.webp', '.woff', '.woff2', '.zip', '.cpp', '.dll'}
 SECRET_NAME = re.compile(r'(?:^|[._-])(?:credentials?|secrets?|passwords?|tokens?|api[_-]?key)(?:[._-]|$)', re.I)
 SECRET_BYTES = re.compile(rb'sk-(?:cp-)?[A-Za-z0-9_-]{32,}|-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----')
 SECRET_JSON = re.compile(rb'"(?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|private[_-]?key)"\s*:\s*"[^"]+', re.I)
@@ -44,7 +44,8 @@ def allowed(name):
     parts = name.split('/')
     if (not name or any(not p or omitted(p) or p.endswith((' ', '.'))
                         or is_reserved(p) for p in parts)
-            or '\\' in name or ':' in name or SECRET_NAME.search(parts[-1])):
+            or '\\' in name or ':' in name
+            or (SECRET_NAME.search(parts[-1]) and name != 'prototype/web/tokens.css')):
         return False
     if name in TOP or name in DEMO_DOCS or name == 'config/model.json' or re.fullmatch(r'requirements-[\w-]+\.txt', name):
         return True
