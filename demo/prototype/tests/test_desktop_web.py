@@ -100,3 +100,6 @@ serve(profile)
             finally:
                 desk.studio.close()
                 root.destroy()
+                del desk, root
+                import gc
+                gc.collect()

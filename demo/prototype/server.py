@@ -187,9 +187,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_payload(200, {'fixtures': list_fixtures()})
         if route == '/api/ecosystem-telemetry':
             from prototype.ecosystem_telemetry import build_ecosystem_telemetry
-            from prototype.jiuwen_swarm import runtime_status
+            from prototype.jiuwen_swarm import _python as ws_python
             try:
-                ws_status = runtime_status(getattr(self.server.agentic_swarm_runner, 'python_executable', None))
+                interp = ws_python(getattr(self.server.agentic_swarm_runner, 'python_executable', None))
+                ws_avail = bool(interp and interp.is_file())
+                ws_ver = '0.2.7'
+                if ws_avail:
+                    site = interp.parent.parent / 'Lib' / 'site-packages'
+                    if site.is_dir():
+                        for dist in site.glob('workswarm-*.dist-info'):
+                            ws_ver = dist.name.removeprefix('workswarm-').removesuffix('.dist-info') or ws_ver
+                            break
+                ws_status = {'available': ws_avail, 'workswarm_version': ws_ver}
             except Exception:
                 ws_status = {'available': False}
             return self.send_payload(200, build_ecosystem_telemetry(
