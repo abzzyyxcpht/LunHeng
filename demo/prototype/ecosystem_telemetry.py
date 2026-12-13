@@ -258,6 +258,7 @@ def build_ecosystem_telemetry(
     skill_v = _safe_read_json(ev_eco / 'skill_verification.json')
     plugin_v = _safe_read_json(ev_eco / 'plugin_verification.json')
     swarm_v = _safe_read_json(ev_eco / 'swarmskill_verification.json')
+    conn_v = _safe_read_json(ev_eco / 'connector_verification.json')
     team_v = _safe_read_json(ev_eco / 'expert_team_verification.json')
 
     hub_assets = [
@@ -296,6 +297,17 @@ def build_ecosystem_telemetry(
                 if swarm_v else '待运行离线自检'
             ),
             'snippet': 'await run_workflow("swarmflow_template.py", args=contract_args, budget=BudgetLedger(total=10000))',
+        },
+        {
+            'id': 'academic-citation-connector',
+            'kind': 'Connector',
+            'name': '学术引文元数据连接器（Crossref / arXiv）',
+            'path': 'demo/ecosystem/academic-citation-connector/',
+            'domains': ['科研论文', '基金标书', '专利比对', '引文治理'],
+            'verified': bool(conn_v and conn_v.get('ok')),
+            'summary': '零 UI 标准化外部文献连接器，统一封装 Crossref DOI 与 arXiv Atom 查询、防 SSRF 校验、SHA-256 摘要及一键导出 openJiuwen LocalFunction。',
+            'evidence': 'Crossref DOI / arXiv Atom / 防 SSRF / LocalFunction.invoke() 离线全绿' if conn_v else '待运行离线自检',
+            'snippet': 'connector = AcademicCitationConnector()\nfor tool in connector.as_openjiuwen_tools(): agent.ability_manager.add_ability(tool)',
         },
         {
             'id': 'research-audit-expert-team',

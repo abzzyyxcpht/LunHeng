@@ -162,7 +162,7 @@
         <div class="eco-metric-card"><span>openJiuwen Core</span><strong>v${esc(rt.openjiuwen_version || '—')}</strong><small>foundation.llm / ReAct / Rail / Operator</small></div>
         <div class="eco-metric-card"><span>WorkSwarm 编排</span><strong>v${esc(rt.workswarm_version || '0.2.7')}</strong><small>${rt.workswarm_available ? '● 真实蜂群与 WAL 就绪' : '按需启用'}</small></div>
         <div class="eco-metric-card"><span>核心链路 SDK 接入</span><strong>${activeSdkCount} / ${sdks.length}</strong><small>全部深入业务闭环，非静态展示</small></div>
-        <div class="eco-metric-card"><span>Agentic Hub 生态资产</span><strong>${verifiedAssets} / ${assets.length}</strong><small>Skill · Plugin · SwarmSkill · Expert Team</small></div>
+        <div class="eco-metric-card"><span>Agentic Hub 生态资产</span><strong>${verifiedAssets} / ${assets.length}</strong><small>Skill · Plugin · SwarmSkill · Connector · Expert Team</small></div>
         <div class="eco-metric-card eco-metric-pr"><span>上游社区开源贡献</span><strong>${prs.length} PR / ${prs.length} Issue</strong><small>openJiuwen-ai/agent-core 真实提交</small></div>
       </section>
 
@@ -234,7 +234,7 @@
       <section class="panel eco-section-panel">
         <div class="panel-heading">
           <div>
-            <h2>Agentic Hub 可复用开源资产矩阵（4 大跨领域资产包）</h2>
+            <h2>Agentic Hub 可复用开源资产矩阵（${assets.length} 大跨领域资产包）</h2>
             <p class="muted">全部零 UI 依赖、含标准 SKILL.md / LICENSE / 离线验真脚本，可跨科研、法务合同与财报审计直接复用。</p>
           </div>
           <span class="pill resolved">${verifiedAssets} / ${assets.length} 已验真</span>

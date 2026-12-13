@@ -93,7 +93,9 @@
     "05d_ecosystem_assets_prs.png",
     "06_settings_evolution_light.png",
     "07_settings_dark.png",
-    "08_home_dark.png"
+    "08_home_dark.png",
+    "09_desktop_embedded_light.png",
+    "10_desktop_embedded_dark.png"
   ],
   "js_errors": [],
   "http_errors": [],

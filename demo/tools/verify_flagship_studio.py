@@ -174,7 +174,7 @@ def main():
                 page.wait_for_selector('#ecosystem-body .eco-sdk-card', timeout=15000)
                 page.wait_for_selector('#rail-sb-result .rail-verdict.is-intercepted', timeout=15000)
                 assert page.locator('#ecosystem-body .eco-sdk-card').count() == 7
-                assert page.locator('#ecosystem-body .eco-asset-card').count() == 4
+                assert page.locator('#ecosystem-body .eco-asset-card').count() == 5
                 assert page.locator('#ecosystem-body .eco-pr-card').count() == 2
                 m_eco = check_layout(page, 'ecosystem-1440-light', expect_heading='#ecosystem-tab .heading h1')
                 page.evaluate("window.scrollTo(0, 0)")

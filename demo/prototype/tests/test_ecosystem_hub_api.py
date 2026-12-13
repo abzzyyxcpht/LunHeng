@@ -44,7 +44,8 @@ class EcosystemHubAPITests(unittest.TestCase):
     def test_ecosystem_telemetry_reports_7_sdk_integrations_4_assets_and_2_prs(self):
         data = self._get('/api/ecosystem-telemetry')
         self.assertEqual(len(data['sdk_integrations']), 7)
-        self.assertEqual(len(data['hub_assets']), 4)
+        self.assertEqual(len(data['hub_assets']), 5)
+        self.assertTrue(all(a['verified'] for a in data['hub_assets']))
         self.assertEqual(len(data['upstream_contributions']), 2)
         pr_nums = {p['pr_number'] for p in data['upstream_contributions']}
         self.assertEqual(pr_nums, {3729, 3731})

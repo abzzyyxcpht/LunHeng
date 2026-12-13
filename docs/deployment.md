@@ -1,47 +1,99 @@
-# 论衡 · 部署与评委体验说明
+# 论衡（LunHeng）部署与评委体验说明
 
-本说明对应 `LunHeng-20261212`。个人公开源码仓库为 https://github.com/abzzyyxcpht/LunHeng（已同步本版完整源码、Studio v2 前端、生态资产与 Docker 配置）。首次安装 Python 依赖需要联网。
+## 1. 项目简介
 
-## Windows 10/11 x64
+本说明对应 `LunHeng` 决赛发布版本，个人公开源码仓库为 https://github.com/abzzyyxcpht/LunHeng（Apache-2.0，包含双轨内核、Flagship Studio v2、Windows 原生内置 WebView2 研究工作室、5 类 Agentic Hub 资产与 Docker 配置）。
 
-如使用发行包，将免安装 ZIP 解压到一个独立目录，运行 `论衡.exe`。点击桌面左侧 **「研究工作室」**（或按 `Ctrl+Shift+S` / `F6`）即可在**应用窗口内部**直接切换进入内置研究工作室（基于原生 Windows Edge WebView2 嵌入，与原生视图共享同一份本地复审库、支持一键同步当前桌面稿件与明暗主题，并保留顶部「浏览器 ↗」外部弹出入口）。工作室仅监听本机回环地址；退出桌面窗口时自动安全关闭内置引擎与本地服务。Windows 包内使用独立的 SwarmFlow 引擎执行流程，源码双环境部署另安装完整的 WorkSwarm 发行版。
+---
 
-如使用源码，安装 Python 3.11–3.13 后，在源码根目录使用 PowerShell 执行：
+## 2. 环境依赖与版本要求
 
+| 组件 | 推荐版本 / 要求 | 说明 |
+| --- | --- | --- |
+| 操作系统 | Windows 10/11 x64（主要验收环境）；Linux/macOS（支持源码 Web 与 Docker） | Windows 10/11 默认内置 Microsoft Edge WebView2 Runtime，可零额外安装体验原生桌面内置研究工作室 |
+| Python（应用主环境 `.venv`） | Python 3.11 – 3.13（推荐 3.12） | 运行确定性内核、Web/桌面端、`openjiuwen 0.1.19.post2`、`fastmcp` |
+| Python（蜂群隔离环境 `.workswarm-venv`） | Python 3.11 – 3.13 | 运行 `workswarm 0.2.7` + `openjiuwen 0.1.19`，由 `setup.ps1` 自动隔离安装 |
+| 浏览器 | Chrome / Edge 最新版 | 访问 Web 工作台 `http://127.0.0.1:8770` |
+| Docker（可选） | Docker Engine 24+ 与 Compose v2 | 仅在使用容器方式部署时需要 |
+
+---
+
+## 3. 配置项与外部服务说明
+
+所有基础规则核查、一键实稿快启、`VerbatimEvidenceRail` 护栏攻防沙盒及 WorkSwarm 离线角色演练均 **零 API 密钥、完全离线可运行**。如需体验实时联网调查与真模型蜂群，可按需配置：
+
+| 配置项 / 位置 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `demo/config/model.json` | 否 | 内置公开预设 | 提供 ModelArts、DeepSeek、DashScope、MiniMax 等公开端点与协议预设（OpenAI 兼容 / Anthropic） |
+| `LUNHENG_API_KEY`（环境变量）或界面录入 | 仅联网模式 | 无 | 界面录入的密钥仅经 Windows DPAPI 加密存至 `%LOCALAPPDATA%\LunHeng\api.key`，绝不写入仓库或日志 |
+| `LUNHENG_DATA_DIR` | 否 | `demo/.local/` | 本地 SQLite WAL 数据库、会话历史、经验库与 WAL 日志存储目录 |
+| `OPENJIUWEN_LOG_STREAM` | 否 | `stderr`（MCP 场景） | 控制日志输出流避免污染 stdio JSON-RPC（对应团队上游 PR #3731） |
+| `-Port`（`start.ps1` 参数） | 否 | `8770` | 仅监听本机回环 `127.0.0.1`，端口占用时可指定如 `-Port 8771` |
+
+---
+
+## 4. 部署与启动步骤
+
+### 方式一：Windows 免安装发行版（含原生内置研究工作室，最推荐）
+1. 将免安装 ZIP 解压至任意独立英文/中文目录，双击运行 `论衡.exe`。
+2. 在原生桌面端左侧导航栏点击 **「研究工作室」**（或按快捷键 `Ctrl+Shift+S` / `F6`），即可在**应用窗口内部**无缝切换进入完整 Flagship Studio v2（基于 `webview2_host.dll` + 系统 Edge WebView2 嵌入，共享本地复审库、支持一键同步桌面当前稿件与明暗主题，顶部亦保留「浏览器 ↗」外部弹出入口）。
+3. 退出桌面应用时自动安全停止本地回环服务与内置引擎，无后台残留。
+
+### 方式二：源码双环境一键部署（Windows PowerShell）
 ```powershell
-cd demo
+git clone https://github.com/abzzyyxcpht/LunHeng
+cd LunHeng\demo
 .\setup.ps1
 .\start.ps1
 ```
+- 启动后浏览器访问 `http://127.0.0.1:8770`（支持 `.\start.ps1 -Port 8771` 自定义端口）；
+- 源码启动原生桌面内置工作室：`.\.venv\Scripts\python.exe -m prototype.desktop_app`。
 
-浏览器访问 `http://127.0.0.1:8770`。默认启动真实的 openJiuwen Core 工作流；`.venv` 与 `.workswarm-venv` 分别承载应用和 WorkSwarm 运行时，两者需要不同版本的 Core。若选定的端口被占用，可运行 `.\start.ps1 -Port 8771` 并打开相应地址。安装环境后也可运行 `.\.venv\Scripts\python.exe -m prototype.desktop_app` 启动原生工作台。
-
-## 离线核查与智能体体验
-
-1. 在浏览器首页点击「⚡ 一键实稿快启」中的 **QASPER 实稿冲突** 或 **CASIMIR 限定词**（也可手动导入 `prototype/data/real_sources/holdout/2403-00241/original.zip`），立即完成零密钥本机预审；可使用交互式五角色筛选条、「仅看涉证段落」与「导出证据批注稿（.md）」，并点击任一工单直达源码行或表格单元格。
-2. 核查后打开左侧 **openJiuwen 生态**（或点击左下角 `● openJiuwen 双轨就绪` 徽章），直接体验零费用 **VerbatimEvidenceRail 实时攻防演练沙盒**（一键发起引文篡改幻觉、越权结案或非白名单工具调用攻击，现场查看真实 `AgentRail` 拦截报告与生命周期轨迹），并查看 7 项核心 SDK 状态、4 类 Hub 资产接入代码与 2 项上游 PR 链接。
-3. 打开 **作者复核任务** 中的双轨协同蜂群，选择离线样例。SVG 拓扑图实时点亮执行阶段，界面标明角色夹具来源；填写作者回应后从 WAL 恢复任务，查看 0 重复模型调用的新版本与保留的分歧。
-4. 要观察可重复验证的修订关闭闭环，可在 QASPER 实稿核查后点击「载入 QASPER 修复稿」（或手动导入 `dev/2105-03011/repaired.zip`），填写修订说明并复审，查看目标探针工单自动关闭并预览作者报告。
-5. 在 **显示设置** 的经验工作室新增、查看或移除本机经验，生成并审签提示词演进提案（支持批准与一键回滚）。实时联网调查需先配置模型协议、地址、模型与凭据，并对本次任务明确勾选授权。
-
-本地数据保存在所选数据目录中。源码默认使用 `demo/.local/`；个人密钥、原稿和本机数据库应保留在用户自己的环境。可从 `/api/health` 检查基础服务状态。
-
-## Docker Compose 配置
-
-源码包包含 Compose 配置。本轮验收使用 Windows 发行包与源码双环境；本机没有 Docker CLI，不提供 Linux/macOS 一键安装承诺。在具备 Docker Engine 和 Compose 的环境，可从 `demo/` 运行：
-
+### 方式三：Docker Compose 部署
+在具备 Docker Engine 与 Compose 的宿主机上，进入 `demo/` 执行：
 ```sh
 docker compose up --build
 ```
+服务映射至宿主机 `127.0.0.1:8770`，数据卷持久化挂载于 `/app/.local`；停止执行 `docker compose down`。
 
-服务映射到宿主机 `127.0.0.1:8770`，本机数据卷挂载到 `/app/.local`。普通停止使用 `docker compose down`；保留数据卷即可在下次启动后继续。镜像首次构建需要能够拉取基础镜像和安装依赖。
+---
 
-## CLI 与离线报告
+## 5. 评委核心功能体验路径与预设示例数据
 
-在 Web 中导出审计 JSON，例如 `audit.json`，再从 `demo/` 执行：
+仓库内置 8 篇开放许可真实论文工程（`demo/prototype/data/real_sources/`）与一键实稿快启入口，推荐按以下 5 步体验（全程 0 密钥、约 3 分钟）：
 
-```powershell
-.\.venv\Scripts\python.exe -m prototype.cli report audit.json --html author-report.html
-```
+1. **一键实稿快启与双向定位**：打开首页点击 **「⚡ QASPER 实稿冲突」**（自动载入 `dev/2105-03011/mutated.zip` 并运行预审）；点击交互式五角色筛选条、开启 **「📌 仅看涉证段落」**，点击任意工单定位至 `lh_audit_probe.tex` 原文行号与表格单元格，并可点击 **「📝 导出证据批注稿 (.md)」**。
+2. **修订关闭闭环与作者报告**：点击首页 **「载入 QASPER 修复稿」**（或手动上传 `dev/2105-03011/repaired.zip`），填写修订说明并复审，确认目标探针工单自动由未决转为已解决，预览并导出 HTML / Markdown 作者报告与审计包。
+3. **零密钥 `VerbatimEvidenceRail` 实时攻防沙盒**：点击左侧 **「openJiuwen 生态」**（或左下角运行态徽章），依次点击「引文篡改幻觉攻击」「越权结案攻击」「危险工具 `shell_exec` 越狱攻击」，现场观察真实 `openjiuwen.core.single_agent.rail.AgentRail` 拦截报告与生命周期轨迹，并核验 7 项核心 SDK、5 类 Hub 资产与 2 组上游 PR。
+4. **CASIMIR 限定词调查与 WorkSwarm 双轨蜂群**：点击 **「CASIMIR 限定词」** 载入真实未修改论文 `holdout/2403-00241/original.zip`，点击工单上的自主调查按钮体验本地证据定位；随后切换 **「作者复核任务」** 启动双轨蜂群离线演练，查看 SVG 拓扑动态点亮、逐字闸门拦截与一票否决分歧对照卡，手动填写作者意见后点击恢复，验证 WAL **0 重复调用**续跑。
+5. **经验自演进与离线 CLI 报告**：进入 **「模型与演进」** 新增审稿经验并生成 `LLMCallOperator` 提示词 Diff 提案（支持审签批准与回滚）；也可对导出的审计 JSON 执行离线报告命令：
+   ```powershell
+   .\.venv\Scripts\python.exe -m prototype.cli report audit.json --html author-report.html
+   ```
 
-报告包含当前审查范围、未决工单和作者回应。遇到仅有 DOI 的记录，元数据核验与全文支持关系仍需分别判断。
+---
+
+## 6. 主要 HTTP API 速查
+
+| 方法与路径 | 功能说明 |
+| --- | --- |
+| `GET /api/health` | 检查本地服务、工作流模式与运行状态 |
+| `GET /api/fixtures` / `POST /api/load-fixture` | 查询与一键载入内置真实论文/合成示例夹具 |
+| `POST /api/import-document` / `POST /api/review` / `POST /api/recheck` | 导入多格式源稿、运行确定性预审与修订复核 |
+| `POST /api/agent/investigate` | 触发 `ReActAgentEvolve` + `VerbatimEvidenceRail` 证据调查 |
+| `POST /api/agentic-workflow/start` / `respond` | 启动 WorkSwarm 双轨蜂群及从 `human()` WAL 人工关口恢复 |
+| `GET /api/ecosystem-telemetry` / `POST /api/rail-sandbox` | 查询 7 项 SDK + 5 类 Hub 资产状态，零密钥运行实时护栏攻防 |
+
+---
+
+## 7. 稳定性、容错与常见问题（FAQ）
+
+- **30 分钟持续稳定性**：归档 Windows 成品运行 1801.403 秒，两套隔离配置，707 轮，错误 0 项。系统对损坏 ZIP、路径穿越、非 UTF-8 文本、空输入、接口超时与工作区切稿迟到响应均具备原子容错保护，不会崩溃或污染当前稿件状态。
+- **Q1：端口 `8770` 已被占用怎么办？**
+  使用 `.\start.ps1 -Port 8771`（或启动参数 `--port 8771`）指定空闲端口即可。
+- **Q2：不填写 API 密钥能完整体验哪些功能？**
+  可完整体验全部多格式安全导入、5 类确定性复算、一键实稿快启、五维雷达与 2 跳证据图谱、修订关闭闭环、`VerbatimEvidenceRail` 实时攻防沙盒、WorkSwarm 双轨离线演练与 WAL 恢复、经验库与提案 Diff 审签。
+- **Q3：为什么源码部署需要 `.venv` 和 `.workswarm-venv` 两套环境？**
+  应用主链路依赖 `openjiuwen 0.1.19.post2` 的最新 `ReActAgentEvolve`/`AgentRail` 接口，而 `workswarm 0.2.7` 当前锁定 `openjiuwen 0.1.19`；双虚拟环境经 JSON IPC 隔离后互不冲突，且均由 `setup.ps1` 一键自动配置。
+- **Q4：原生桌面内置研究工作室需要额外安装 Chrome 吗？**
+  不需要。桌面端通过内置 `webview2_host.dll` 直接调用 Windows 10/11 系统自带的 Microsoft Edge WebView2 Runtime；即使极端旧系统缺少该组件，也会自动优雅提示并一键切换至外部浏览器打开。

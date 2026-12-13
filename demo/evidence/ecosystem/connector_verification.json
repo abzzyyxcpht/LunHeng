@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "asset": "academic-citation-connector",
+  "kind": "connector",
+  "verified_at_utc": "2026-12-13T03:04:32.386134+00:00",
+  "external_network_calls": 0,
+  "checks": {
+    "crossref_match": "metadata_match",
+    "crossref_mismatch_fields": [
+      "year"
+    ],
+    "anti_ssrf_blocked": true,
+    "arxiv_atom_match": "metadata_match",
+    "batch_summary": {
+      "total": 4,
+      "matched": 2,
+      "mismatched": 0,
+      "invalid_or_not_found": 2
+    },
+    "epistemic_honesty_preserved": true,
+    "openjiuwen_tools_exported": [
+      "verify_doi_metadata",
+      "verify_arxiv_metadata"
+    ]
+  }
+}

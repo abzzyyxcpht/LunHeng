@@ -1,0 +1,14 @@
+{
+  "name": "academic-citation-connector",
+  "version": "1.0.0",
+  "kind": "connector",
+  "ecosystem": "openJiuwen Agentic Hub",
+  "sdk_dependency": "openjiuwen>=0.1.19",
+  "entry_point": "academic_citation_connector:AcademicCitationConnector",
+  "license": "Apache-2.0",
+  "author": "不爱吃冻梨队 (LunHeng)",
+  "repository": "https://github.com/abzzyyxcpht/LunHeng",
+  "tags": ["Connector", "Crossref", "arXiv", "DOI", "citation-verification", "openJiuwen"],
+  "providers": ["crossref", "arxiv", "openalex"],
+  "description": "Zero-UI standardized openJiuwen Connector for Crossref DOI, arXiv Atom, and OpenAlex citation metadata verification with strict anti-SSRF normalization, zero-redirect bounded transport, SHA-256 metadata digests, field-level diffing, epistemic boundary enforcement, and 1-line openjiuwen LocalFunction export."
+}
