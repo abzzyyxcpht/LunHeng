@@ -2,7 +2,7 @@
 
 ## 1. 项目简介
 
-本说明对应 `LunHeng` 决赛发布版本，个人公开源码仓库为 https://github.com/abzzyyxcpht/LunHeng（Apache-2.0，包含双轨内核、Flagship Studio v2、Windows 原生内置 WebView2 研究工作室、5 类 Agentic Hub 资产与 Docker 配置）。
+本说明对应 `LunHeng` 决赛发布版本，个人公开源码仓库为 https://github.com/abzzyyxcpht/LunHeng（Apache-2.0，包含双轨内核、Flagship Studio v3、Windows 原生内置 WebView2 研究工作室、**6 类全满贯 Agentic Hub 资产**与 Docker 配置）。
 
 ---
 
@@ -62,9 +62,9 @@ docker compose up --build
 
 仓库内置 8 篇开放许可真实论文工程（`demo/prototype/data/real_sources/`）与一键实稿快启入口，推荐按以下 5 步体验（全程 0 密钥、约 3 分钟）：
 
-1. **一键实稿快启与双向定位**：打开首页点击 **「⚡ QASPER 实稿冲突」**（自动载入 `dev/2105-03011/mutated.zip` 并运行预审）；点击交互式五角色筛选条、开启 **「📌 仅看涉证段落」**，点击任意工单定位至 `lh_audit_probe.tex` 原文行号与表格单元格，并可点击 **「📝 导出证据批注稿 (.md)」**。
-2. **修订关闭闭环与作者报告**：点击首页 **「载入 QASPER 修复稿」**（或手动上传 `dev/2105-03011/repaired.zip`），填写修订说明并复审，确认目标探针工单自动由未决转为已解决，预览并导出 HTML / Markdown 作者报告与审计包。
-3. **零密钥 `VerbatimEvidenceRail` 实时攻防沙盒**：点击左侧 **「openJiuwen 生态」**（或左下角运行态徽章），依次点击「引文篡改幻觉攻击」「越权结案攻击」「危险工具 `shell_exec` 越狱攻击」，现场观察真实 `openjiuwen.core.single_agent.rail.AgentRail` 拦截报告与生命周期轨迹，并核验 7 项核心 SDK、5 类 Hub 资产与 2 组上游 PR。
+1. **90 秒交互式评委导览与一键实稿快启**：打开首页后可点击右上角 **「🎯 评委导览」** 跟随 5 步检查清单体验，或直接点击 **「⚡ QASPER 实稿冲突」**（自动载入 `dev/2105-03011/mutated.zip` 并运行预审）；使用五角色筛选条、开启 **「📌 仅看涉证段落」**，点击任意工单直达 `lh_audit_probe.tex` 原文行号与单元格，并点击 **「✉️ 审稿回复信」** 一键生成带 `[E#]` 可点击锚点的中文/英文/LaTeX 逐点回复草稿。
+2. **修订关闭闭环与作者报告**：点击首页 **「载入 QASPER 修复稿」**（或手动上传 `dev/2105-03011/repaired.zip`），填写修订说明并复审，确认目标探针工单自动由未决转为已解决，查看回复信中的修订前后 Diff 并导出 HTML / Markdown 作者报告与审计包。
+3. **零密钥护栏攻防、抗 SSRF 连接器沙盒与 12 步实测轨迹回放**：点击左侧 **「openJiuwen 生态」**，依次体验 `VerbatimEvidenceRail` 实时攻防沙盒（引文篡改/越权结案/工具越狱）、`AcademicCitationConnector` 抗 SSRF/DOI/arXiv 实时核验沙盒、12 步真实 `deepseek-v4.1-flash` ReAct 轨迹交互回放器，并核验 7 项核心 SDK、**6 类全满贯 Hub 资产**与 2 组已签 CLA 的上游 PR。
 4. **CASIMIR 限定词调查与 WorkSwarm 双轨蜂群**：点击 **「CASIMIR 限定词」** 载入真实未修改论文 `holdout/2403-00241/original.zip`，点击工单上的自主调查按钮体验本地证据定位；随后切换 **「作者复核任务」** 启动双轨蜂群离线演练，查看 SVG 拓扑动态点亮、逐字闸门拦截与一票否决分歧对照卡，手动填写作者意见后点击恢复，验证 WAL **0 重复调用**续跑。
 5. **经验自演进与离线 CLI 报告**：进入 **「模型与演进」** 新增审稿经验并生成 `LLMCallOperator` 提示词 Diff 提案（支持审签批准与回滚）；也可对导出的审计 JSON 执行离线报告命令：
    ```powershell
@@ -82,7 +82,8 @@ docker compose up --build
 | `POST /api/import-document` / `POST /api/review` / `POST /api/recheck` | 导入多格式源稿、运行确定性预审与修订复核 |
 | `POST /api/agent/investigate` | 触发 `ReActAgentEvolve` + `VerbatimEvidenceRail` 证据调查 |
 | `POST /api/agentic-workflow/start` / `respond` | 启动 WorkSwarm 双轨蜂群及从 `human()` WAL 人工关口恢复 |
-| `GET /api/ecosystem-telemetry` / `POST /api/rail-sandbox` | 查询 7 项 SDK + 5 类 Hub 资产状态，零密钥运行实时护栏攻防 |
+| `GET /api/ecosystem-telemetry` / `POST /api/rail-sandbox` / `POST /api/connector-sandbox` | 查询 7 项 SDK + **6 类全满贯 Hub 资产**状态，零密钥运行实时护栏攻防与连接器抗 SSRF 沙盒 |
+| `POST /api/rebuttal-draft` / `GET /api/benchmark-telemetry` | 生成中文/英文/LaTeX 带 `[E#]` 锚点审稿回复信；查询 8 篇开放语料/30 分钟长稳/12 步实测回放遥测 |
 
 ---
 

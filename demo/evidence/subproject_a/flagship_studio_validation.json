@@ -33,7 +33,7 @@
       "name": "swarm_arena_dual_track",
       "overflow": -10,
       "barBottom": 52,
-      "headingTop": 111,
+      "headingTop": 110,
       "clipped": false
     },
     {
@@ -48,7 +48,7 @@
       "name": "ecosystem_hub_and_live_rail_sandbox",
       "overflow": -10,
       "barBottom": 52,
-      "headingTop": 201,
+      "headingTop": 205,
       "clipped": false
     },
     {
@@ -91,6 +91,8 @@
     "05b_swarm_arena_resumed.png",
     "05c_ecosystem_hub_sandbox.png",
     "05d_ecosystem_assets_prs.png",
+    "05e_rebuttal_studio.png",
+    "05f_benchmark_replay.png",
     "06_settings_evolution_light.png",
     "07_settings_dark.png",
     "08_home_dark.png",

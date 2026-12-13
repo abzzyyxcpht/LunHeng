@@ -21,13 +21,14 @@
 - `computed_facts.py` 生成带 `facts_hash` 的只读事实表，后续任意模型或 Agent 仅可引用，不得篡改。
 
 ### 2.3 轨道 B：openJiuwen `ReActAgentEvolve` 自主调查员与 `VerbatimEvidenceRail`
-- `prototype/jiuwen_investigator.py` 实例化原生 `openjiuwen.core.single_agent.ReActAgentEvolve`，通过 `ability_manager.add_ability` 挂载 6 个 `LocalFunction` 工具：
+- `prototype/jiuwen_investigator.py` 实例化原生 `openjiuwen.core.single_agent.ReActAgentEvolve`，通过 `ability_manager.add_ability` 挂载 **7 个原生 `LocalFunction` 工具**：
   1. `inspect_manuscript_span`（按段落 ID 及上下文窗口精读原文与源码行号）
   2. `compute_verified_facts`（触发只读事实表复算）
   3. `run_deterministic_check`（定向调用指定确定性规则角色）
   4. `search_counterevidence`（在当前稿件段落中检索候选反证上下文）
   5. `query_audit_experience`（检索本机可审签经验库）
   6. `propose_verbatim_patch`（强制先通过逐字匹配校验再生成可复制 Diff 补丁）
+  7. `verify_citation_metadata`（直接复用自 `academic-citation-connector` 的只读抗 SSRF 引文元信息核验工具，强制区分元信息匹配与全文支持）
 - `prototype/jiuwen_rails.py` 继承原生 `AgentRail`：入口强制校验工具白名单与调用步数（`max_tool_calls=8`），出口自动脱敏凭据回显并按原段落逐字核验全部引文，未绑定项隔离至 `rejected_citations`（`span_unbound`），对预设越权措辞生成告警。
 
 ### 2.4 双轨 WorkSwarm 协同蜂群（一票否决与 WAL 零重复恢复）
@@ -42,9 +43,9 @@
 ### 2.5 可审签经验记忆与 `LLMCallOperator` 自演进
 - `prototype/audit_experience.py` 在本地 SQLite WAL 维护跨稿件经验库与待审提示词 Diff 提案；仅在作者显式点击批准后，由 `openjiuwen.core.operator.LLMCallOperator.set_parameter("system_prompt", ...)` 应用到后续稿件调查，撤回后立即停止注入，绝不影响既有规则工单。
 
-### 2.6 原生桌面内置 WebView2 工作室与 Flagship Studio v2
+### 2.6 原生桌面内置 WebView2 工作室与 Flagship Studio v3
 - **应用内原生嵌入**：自研 125 KB C++17 零依赖原生宿主 `webview2_host.dll` 直接承载 Windows Edge WebView2，解决 Python COM 回调的 GIL 崩溃隐患；在原生桌面端 `论衡.exe` 内按 `Ctrl+Shift+S` / `F6` 即可 0ms 保态切换至完整研究工作室，与原生视图共享本地数据库、支持一键载入当前桌面稿件与明暗主题联动。
-- **Flagship Studio v2 交互矩阵**：Porcelain Ink / Obsidian Atelier 双主题（WCAG AA ≥ 4.5:1）、一键实稿快启、交互式五角色筛选条、智能原稿阅读器（仅看涉证段落 + 行内双向徽章 + 导出证据批注稿 `.md`）、悬浮 ReAct 抽屉、WorkSwarm 动态 SVG 拓扑、五维核查雷达 + 2 跳聚焦证据图谱，以及零密钥 `VerbatimEvidenceRail` 实时攻防沙盒（`POST /api/rail-sandbox`）。
+- **Flagship Studio v3 交互矩阵**：Porcelain Ink / Obsidian Atelier 双主题（WCAG AA ≥ 4.5:1）、一键实稿快启、交互式五角色筛选条、智能原稿阅读器（仅看涉证段落 + 行内双向徽章 + 导出证据批注稿 `.md`）、**逐点审稿回复信工坊**（`rebuttal_composer.py` + `rebuttal_studio.js`，支持中文学术 / English / LaTeX 模板、前后 Diff 与 `[E#]` 原稿锚点跳转）、**90 秒交互式评委导览**、悬浮 ReAct 抽屉、WorkSwarm 动态 SVG 拓扑、五维核查雷达 + 2 跳聚焦证据图谱，以及集成零密钥 `VerbatimEvidenceRail` 攻防沙盒、`AcademicCitationConnector` 抗 SSRF 沙盒与 **12 步实测 `deepseek-v4.1-flash` ReAct 轨迹交互回放器**的生态中心。
 
 ## 3. 真实开放论文语料评测与历史联网端到端实测
 
@@ -68,10 +69,10 @@
 | 验证维度 | 实测结果与可核验路径 |
 | --- | --- |
 | 后端、桌面、生态与发布回归 | {{CHECK_RESULT}} 入口位于 `demo/prototype/tests/` 与 `demo/tools/tests/` |
-| Flagship Studio 浏览器端到端验收 | 本机 Chrome 实测 QASPER/CASIMIR 导入、本地调查、双主题与 320–1440px 零溢出、真实 WorkSwarm 离线演练、WAL 恢复与 5 类生态资产展示，详见 `demo/evidence/subproject_a/flagship_studio_validation.json` |
+| Flagship Studio 浏览器端到端验收 | 本机 Chrome 实测 QASPER/CASIMIR 导入、本地调查、审稿回复信工坊、90 秒评委导览、双主题与 320–1440px 零溢出、真实 WorkSwarm 离线演练、WAL 恢复、抗 SSRF 连接器沙盒、12 步轨迹回放器与 **6/6 全满贯生态资产**展示，详见 `demo/evidence/subproject_a/flagship_studio_validation.json` |
 | 原生桌面内置 WebView2 验证 | 在主环境 `.venv` 与 `LunHeng-Portable` 嵌入式运行时均验证通过应用内 0ms 切换、明暗主题同步与弹窗 Z-order 治理（截图存于 `demo/evidence/subproject_a/09_desktop_embedded_light.png` / `10_desktop_embedded_dark.png`） |
 | 30 分钟持续稳定性 | {{SOAK_RESULT}}（两位自动化评委隔离配置轮流体验） |
-| 5 类 Agentic Hub 生态资产 | 全部提供零密钥离线自检脚本、JSON 回执与待上传 ZIP，见 `demo/ecosystem/` 与 `demo/evidence/ecosystem/` |
+| 6 类全满贯 Agentic Hub 生态资产 | 完整覆盖 Skill / Plugin / SwarmSkill / Connector / Expert / Expert Team 六大类别，全部提供零密钥离线自检脚本、JSON 回执与待上传 ZIP，见 `demo/ecosystem/` 与 `demo/evidence/ecosystem/` |
 | 正式演示视频 | {{VIDEO_RESULT}} |
 
 ## 5. 已知限制与后续演进方向

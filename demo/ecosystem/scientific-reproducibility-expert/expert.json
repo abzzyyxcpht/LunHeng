@@ -1,0 +1,27 @@
+{
+  "name": "scientific-reproducibility-expert",
+  "version": "1.0.0",
+  "kind": "expert",
+  "ecosystem": "openJiuwen Agentic Hub",
+  "sdk_dependency": "openjiuwen>=0.1.19",
+  "entry_point": "reproducibility_expert:build_openjiuwen_expert_tools",
+  "profile_entry_point": "reproducibility_expert:get_expert_profile",
+  "license": "Apache-2.0",
+  "author": "不爱吃冻梨队 (LunHeng)",
+  "repository": "https://github.com/abzzyyxcpht/LunHeng",
+  "tags": [
+    "Expert",
+    "reproducibility",
+    "statistics",
+    "confusion-matrix",
+    "split-conservation",
+    "qualifier-guard",
+    "openJiuwen"
+  ],
+  "exported_tools": [
+    "recompute_confusion_metrics",
+    "verify_split_conservation",
+    "detect_subset_qualifiers"
+  ],
+  "description": "Zero-UI openJiuwen Expert asset for scientific reproducibility and statistical verification: exact rational confusion-matrix metric recomputation with half-ULP rounding-interval auditing, dataset split conservation and overlap checking, qualifier-aware subset disambiguation (preventing CASIMIR-style large/small test false-positive conflicts), and native openjiuwen LocalFunction tool export."
+}

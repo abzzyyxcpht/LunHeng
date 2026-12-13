@@ -206,8 +206,8 @@ def build_ecosystem_telemetry(
         },
         {
             'id': 'react_agent',
-            'name': 'ReActAgentEvolve + 6 LocalFunction',
-            'role': '自主证据调查员（原文精读、事实复算、BM25反证、经验召回、逐字补丁）',
+            'name': 'ReActAgentEvolve + 7 LocalFunction',
+            'role': '自主证据调查员（原文精读、事实复算、BM25反证、经验召回、逐字补丁、DOI/arXiv引文核验）',
             'version': oj_ver or 'not-installed',
             'active': bool(oj_ver),
             'source': 'demo/prototype/jiuwen_investigator.py',
@@ -259,6 +259,7 @@ def build_ecosystem_telemetry(
     plugin_v = _safe_read_json(ev_eco / 'plugin_verification.json')
     swarm_v = _safe_read_json(ev_eco / 'swarmskill_verification.json')
     conn_v = _safe_read_json(ev_eco / 'connector_verification.json')
+    expert_v = _safe_read_json(ev_eco / 'expert_verification.json')
     team_v = _safe_read_json(ev_eco / 'expert_team_verification.json')
 
     hub_assets = [
@@ -310,6 +311,17 @@ def build_ecosystem_telemetry(
             'snippet': 'connector = AcademicCitationConnector()\nfor tool in connector.as_openjiuwen_tools(): agent.ability_manager.add_ability(tool)',
         },
         {
+            'id': 'scientific-reproducibility-expert',
+            'kind': 'Expert',
+            'name': '科研可复现性审查专家（单领域 Expert）',
+            'path': 'demo/ecosystem/scientific-reproducibility-expert/',
+            'domains': ['实证研究', '医学统计', '机器学习论文', '数据审计'],
+            'verified': bool(expert_v and expert_v.get('ok')),
+            'summary': '零 UI 独立领域专家：有理数精确混淆矩阵复算、训练/测试样本守恒检查与成对子集限定词消歧（解决 CASIMIR 误报），原生导出 3 个 openJiuwen LocalFunction。',
+            'evidence': '混淆矩阵精确复算 / 样本泄漏检测 / CASIMIR 子集消歧 / 3 个 LocalFunction 离线全绿' if expert_v else '待运行离线自检',
+            'snippet': 'from reproducibility_expert import build_openjiuwen_expert_tools, get_expert_profile\nfor t in build_openjiuwen_expert_tools(): agent.ability_manager.add_ability(t)',
+        },
+        {
             'id': 'research-audit-expert-team',
             'kind': 'Expert Team',
             'name': '科研双轨证据预审专家团',
@@ -324,6 +336,8 @@ def build_ecosystem_telemetry(
 
     live_e2e = _safe_read_json(EVIDENCE_ROOT / 'subproject_a' / 'live_deepseek_e2e.json')
     exp_snap = experience_store.snapshot() if experience_store is not None else {'experiences': [], 'proposals': [], 'active_version': 0}
+
+    from .connector_probe import CONNECTOR_SANDBOX_PRESETS
 
     return {
         'repository': REPO_URL,
@@ -340,6 +354,7 @@ def build_ecosystem_telemetry(
         'upstream_contributions': list(UPSTREAM_CONTRIBUTIONS),
         'live_e2e': live_e2e,
         'sandbox_presets': list(RAIL_SANDBOX_PRESETS),
+        'connector_sandbox_presets': list(CONNECTOR_SANDBOX_PRESETS),
     }
 
 

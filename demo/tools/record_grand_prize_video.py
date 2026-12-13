@@ -38,7 +38,7 @@ SCENES = [
     ('限定词调查', '第二份材料是公开论文 CASIMIR 原始工程。三千七百三十三和一千零六十二分别描述两个测试子集。这里运行本地调查，作者可以在原句中核对限定词；模型建议不会自动关闭工单。'),
     ('多角色交接', '这里启动离线演练。候选发言来自测试角色，框架实际执行证据检查和状态写入。运行停在作者关口。填写意见，恢复同一次运行，保留原有分歧。'),
     ('经验审签', '为这次子集混淆记录一条审稿经验。系统展示待审签的变更文本。作者决定是否采用，已批准的经验也可以回滚。'),
-    ('继续工作', '再看 openJiuwen 生态与护栏中心：七项核心能力与五类跨领域资产实时可见，沙盒现场拦截幻觉引文与越权调用。切换深色主题并用命令面板随时回到工作现场。'),
+    ('继续工作', '再看 openJiuwen 生态与护栏中心：七项核心能力与六类全满贯跨领域资产实时可见，护栏与连接器沙盒现场拦截幻觉与越权调用。切换深色主题并用命令面板随时回到工作现场。'),
 ]
 CAPTIONS = [
     'QASPER 开放源稿的受控副本  ·  数值探针由团队加入',
@@ -432,7 +432,7 @@ def record(base: Path):
             'revision_fixture': 'QASPER mutated.zip → repaired.zip (team-injected numeric probe)',
             'inspection_fixture': 'CASIMIR original.zip, unmodified',
             'source_file_hashes': {name:hashlib.sha256((ROOT/'prototype'/name).read_bytes()).hexdigest()
-                for name in ['server.py','ecosystem_telemetry.py','web/index.html','web/investigator.js','web/swarm_arena.js','web/experience_studio.js','web/studio_innovations.js','web/ecosystem_hub.js']},
+                for name in ['server.py','ecosystem_telemetry.py','rebuttal_composer.py','connector_probe.py','benchmark_panel.py','web/index.html','web/investigator.js','web/swarm_arena.js','web/experience_studio.js','web/studio_innovations.js','web/ecosystem_hub.js','web/rebuttal_studio.js','web/benchmark_view.js']},
             'manual_author_reply': 'PG1-P63，核对 large test 3,733 对与 small test 1,062 对；保留待核实项',
             'provider_calls': 0, 'role_output': 'offline test roles (mock_mode=true)',
             'api_actions': actions,

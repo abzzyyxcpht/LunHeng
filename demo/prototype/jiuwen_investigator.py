@@ -15,6 +15,7 @@ from uuid import uuid4
 
 from .audit_experience import AuditExperienceStore, build_evolved_prompt_via_operator
 from .computed_facts import compute_facts
+from .connector_probe import build_investigator_citation_tool
 from .counterevidence import tokenize
 from .engine import ROLE_NAMES, audit_role
 from .jiuwen_rails import VerbatimEvidenceRail, check_authority_boundary, verify_verbatim_citation
@@ -29,6 +30,7 @@ TOOL_NAMES = (
     'search_counterevidence',
     'query_audit_experience',
     'propose_verbatim_patch',
+    'verify_citation_metadata',
 )
 
 BASE_INVESTIGATOR_PROMPT = (
@@ -39,8 +41,9 @@ BASE_INVESTIGATOR_PROMPT = (
     '2. 不得口算统计指标：凡涉及准确率、样本交集、样本量，必须先调用 compute_verified_facts 或 run_deterministic_check。\n'
     '3. 引用原稿任何句子时，必须先调用 inspect_manuscript_span 读取原文，并原样复制连续子串（至少 6 字），不得改写、翻译或拼接。\n'
     '4. 如需给出具体改稿建议，必须调用 propose_verbatim_patch，由程序先验证目标片段逐字存在于原稿。\n'
-    '5. 你无权关闭确定性规则工单，也不得给出录用、拒稿或学术不端定性。\n'
-    '6. 完成工具调查后，请输出一个简洁 JSON 对象（可用或不用代码块），包含：\n'
+    '5. 核查 DOI / arXiv 引文元信息时须调用 verify_citation_metadata，且须明确区分元信息匹配与全文内容支持。\n'
+    '6. 你无权关闭确定性规则工单，也不得给出录用、拒稿或学术不端定性。\n'
+    '7. 完成工具调查后，请输出一个简洁 JSON 对象（可用或不用代码块），包含：\n'
     '   {"answer": "简洁清晰的中文调查结论与下一步建议", '
     '"citations": [{"paragraph_id": "段落ID", "quote": "原文精确逐字子串"}]}'
 )
@@ -85,7 +88,7 @@ def build_investigator_tools(
     provenance: dict | None = None,
     experience_store: AuditExperienceStore | None = None,
 ):
-    """Create the 6 native openjiuwen.core.foundation.tool.LocalFunction tools."""
+    """Create the 7 native openjiuwen.core.foundation.tool.LocalFunction tools."""
     from openjiuwen.core.foundation.tool import LocalFunction, ToolCard
 
     paragraphs = _paragraphs_list(doc)
@@ -213,6 +216,7 @@ def build_investigator_tools(
     for name, desc, schema, fn in specs:
         card = ToolCard(id=name, name=name, description=desc, input_params=schema)
         tools.append(LocalFunction(card=card, func=fn))
+    tools.append(build_investigator_citation_tool(doc))
     return tools, collector
 
 

@@ -65,7 +65,7 @@
 ## 4. 双轨 Agent 编排与执行机制
 
 ### 4.1 自主证据调查员（`prototype/jiuwen_investigator.py`）
-- 基于 `ReActAgentEvolve`、`ReActAgentConfig` 与 `ContextEngineConfig` 注册 6 个 `LocalFunction`：`inspect_manuscript_span`、`compute_verified_facts`、`run_deterministic_check`、`search_counterevidence`、`query_audit_experience`、`propose_verbatim_patch`。
+- 基于 `ReActAgentEvolve`、`ReActAgentConfig` 与 `ContextEngineConfig` 注册 **7 个原生 `LocalFunction`**：`inspect_manuscript_span`、`compute_verified_facts`、`run_deterministic_check`、`search_counterevidence`、`query_audit_experience`、`propose_verbatim_patch` 及直接接入自 `academic-citation-connector` 的第 7 工具 `verify_citation_metadata`（只读离线元信息核验与抗 SSRF 护栏）。
 - 默认纯本机运行；仅在作者对当前任务显式勾选外发同意后，才向选定端点发送本次问题、检索证据与所选经验。工作区切稿时基于会话版本隔离迟到响应。
 
 ### 4.2 框架级护栏 `VerbatimEvidenceRail`（`prototype/jiuwen_rails.py`）
@@ -97,7 +97,8 @@
 | **自主调查 REST** | `POST /api/agent/investigate` | 触发 `ReActAgentEvolve` + `VerbatimEvidenceRail` 深度调查与逐字 Diff 生成 |
 | **双轨蜂群 REST** | `POST /api/agentic-workflow/start`、`POST /api/agentic-workflow/respond`、`GET /api/agentic-workflow/status` | 启动 WorkSwarm 双轨蜂群、WAL 人工关口恢复与分歧/预算查询 |
 | **记忆与自演进 REST** | `GET/POST/DELETE /api/experiences`、`POST /api/evolution/propose`、`POST /api/evolution/approve`、`POST /api/evolution/rollback` | 经验库 CRUD、`LLMCallOperator` 提示词 Diff 提案生成、批准与回滚 |
-| **生态与护栏沙盒 REST** | `GET /api/ecosystem-telemetry`、`POST /api/rail-sandbox`、`GET /api/health` | 实时探测 7 项 SDK + 5 类 Hub 资产状态，零密钥驱动真实 `AgentRail` 攻防测试 |
+| **审稿回复信与实测回放 REST** | `POST /api/rebuttal-draft`、`GET /api/benchmark-telemetry` | 确定性逐点审稿回复信生成（中/英/LaTeX + `[E#]` 锚点 + Diff）与真实 12 步轨迹/语料/长稳遥测 |
+| **生态与护栏沙盒 REST** | `GET /api/ecosystem-telemetry`、`POST /api/rail-sandbox`、`POST /api/connector-sandbox`、`GET /api/health` | 实时探测 7 项 SDK + **6 类全满贯 Hub 资产**状态，零密钥驱动真实 `AgentRail` 攻防与连接器抗 SSRF 沙盒 |
 | **桌面原生嵌入桥** | `webview2_host.dll`（`wv2_create/navigate/resize/eval_js/set_visible/destroy`）+ `window.lunhengEmbedded` | 零 GIL 冲突原生 WebView2 嵌入、视图直跳、桌面稿件热加载与主题同步 |
 | **标准 MCP 工具服务** | `prototype/mcp_server.py`（FastMCP stdio / Native MCP） | 向外部 IDE/Agent 暴露确定性核查、事实复算与 `academic-citation-connector` 工具 |
 
@@ -113,17 +114,21 @@ LunHeng/
     │   ├── jiuwen_rails.py           # 继承原生 AgentRail 的 VerbatimEvidenceRail 护栏
     │   ├── audit_experience.py       # SQLite WAL 经验记忆库 + LLMCallOperator 自演进
     │   ├── llm_bridge.py             # openjiuwen.core.foundation.llm 多协议安全模型桥
-    │   ├── ecosystem_telemetry.py    # 7 项 SDK / 5 类 Hub 资产遥测 + 零密钥护栏沙盒引擎
+    │   ├── rebuttal_composer.py      # 逐点审稿回复信确定性编排（中/英/LaTeX + [E#] 锚点 + Diff）
+    │   ├── connector_probe.py        # academic-citation-connector 核心桥接、第 7 工具与抗 SSRF 沙盒
+    │   ├── benchmark_panel.py        # 8 篇语料/30 分钟长稳/12 步实测轨迹回放只读遥测聚合
+    │   ├── ecosystem_telemetry.py    # 7 项 SDK / 6 类全满贯 Hub 资产遥测 + 零密钥护栏沙盒引擎
     │   ├── swarmflow/                # WorkSwarm SwarmFlow 双轨协同蜂群工作流定义
     │   ├── native/webview2_host.cpp  # 125KB 零依赖 C++17 Edge WebView2 原生 COM 宿主
     │   ├── desktop_*.py              # Windows 原生工作台与内置研究工作室无缝切换层
-    │   ├── web/                      # Flagship Studio v2（瓷墨/曜石双主题、雷达/图谱/拓扑/沙盒）
+    │   ├── web/                      # Flagship Studio v3（瓷墨/曜石双主题、回复信工坊、评委导览、轨迹回放）
     │   └── tests/                    # 后端、桌面、生态 API 与模型桥自动化回归套件
-    ├── ecosystem/                    # 5 类零 UI Agentic Hub 可复用资产（含 SKILL.md 与自检脚本）
+    ├── ecosystem/                    # 6 类全满贯零 UI Agentic Hub 可复用资产（含 SKILL.md 与自检脚本）
     │   ├── research-source-audit/            # Skill
     │   ├── verbatim-evidence-rail-plugin/    # Plugin
     │   ├── evidence-gated-review-swarm/      # SwarmSkill
     │   ├── academic-citation-connector/      # Connector
+    │   ├── scientific-reproducibility-expert/ # Expert（单领域专家）
     │   └── research-audit-expert-team/       # Expert Team
     ├── evidence/                     # 开放论文评测、历史联网实测、30 分钟长稳与 5 项资产自检回执
     ├── tools/                        # 1080P 录屏、18 页 PPTX 构建、视觉回归与提交包组装校验器

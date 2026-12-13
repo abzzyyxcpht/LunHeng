@@ -185,6 +185,9 @@ class Handler(BaseHTTPRequestHandler):
         if route == '/api/fixtures':
             from prototype.ecosystem_telemetry import list_fixtures
             return self.send_payload(200, {'fixtures': list_fixtures()})
+        if route == '/api/benchmark-telemetry':
+            from prototype.benchmark_panel import build_benchmark_telemetry
+            return self.send_payload(200, build_benchmark_telemetry())
         if route == '/api/ecosystem-telemetry':
             from prototype.ecosystem_telemetry import build_ecosystem_telemetry
             from prototype.jiuwen_swarm import _python as ws_python
@@ -304,7 +307,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/load-fixture','/api/rail-sandbox'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
@@ -312,7 +315,7 @@ class Handler(BaseHTTPRequestHandler):
             limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
             if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -494,6 +497,18 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/rail-sandbox':
                 from prototype.ecosystem_telemetry import run_rail_sandbox_probe
                 return self.send_payload(200, run_rail_sandbox_probe(data))
+            if route == '/api/connector-sandbox':
+                from prototype.connector_probe import run_connector_sandbox
+                return self.send_payload(200, run_connector_sandbox(data))
+            if route == '/api/rebuttal-draft':
+                from prototype.rebuttal_composer import compose_rebuttal_letter
+                return self.send_payload(200, compose_rebuttal_letter(
+                    data.get('review') if isinstance(data.get('review'), dict) else {},
+                    data.get('document'),
+                    revision=data.get('revision'),
+                    author_note=data.get('author_note', ''),
+                    style=data.get('style', 'academic_zh'),
+                ))
             if route == '/api/archive-search':
                 from prototype.archive_search import search_archives
                 if not self.server.archive_search_lock.acquire(blocking=False):

@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "asset": "scientific-reproducibility-expert",
+  "kind": "expert",
+  "verified_at_utc": "2026-12-13T04:15:53.166874+00:00",
+  "external_network_calls": 0,
+  "checks": {
+    "confusion_matrix_match": {
+      "status": "match",
+      "accuracy_exact": "9/10",
+      "f1_exact": "17/19"
+    },
+    "confusion_matrix_mismatch_detected": [
+      "accuracy",
+      "f1"
+    ],
+    "split_conservation_pass": true,
+    "split_missing_detected": 20,
+    "split_excess_detected": 25,
+    "split_explicit_leak_detected": true,
+    "casimir_qualifier_disambiguation": {
+      "pair": [
+        "large",
+        "small"
+      ],
+      "associated_numbers": {
+        "large": [
+          3733
+        ],
+        "small": [
+          1062
+        ]
+      },
+      "suppress_naive_count_conflict": true
+    },
+    "other_paired_qualifiers_count": 6,
+    "plain_text_false_suppression_avoided": true,
+    "openjiuwen_tools_exported": [
+      "recompute_confusion_metrics",
+      "verify_split_conservation",
+      "detect_subset_qualifiers"
+    ],
+    "openjiuwen_live_invoke_passed": true
+  }
+}

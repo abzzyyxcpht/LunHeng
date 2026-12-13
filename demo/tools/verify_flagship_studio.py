@@ -174,8 +174,31 @@ def main():
                 page.wait_for_selector('#ecosystem-body .eco-sdk-card', timeout=15000)
                 page.wait_for_selector('#rail-sb-result .rail-verdict.is-intercepted', timeout=15000)
                 assert page.locator('#ecosystem-body .eco-sdk-card').count() == 7
-                assert page.locator('#ecosystem-body .eco-asset-card').count() == 5
+                assert page.locator('#ecosystem-body .eco-asset-card').count() == 6
                 assert page.locator('#ecosystem-body .eco-pr-card').count() == 2
+                # Verify live AcademicCitationConnector Anti-SSRF sandbox & Benchmark Replay player!
+                page.wait_for_selector('#conn-sb-presets [data-conn-preset="ssrf_attack_blocked"]', timeout=10000)
+                page.click('#conn-sb-presets [data-conn-preset="ssrf_attack_blocked"]')
+                page.wait_for_function("document.querySelector('#conn-sb-result')?.textContent?.includes('ANTI-SSRF')", timeout=10000)
+                page.wait_for_selector('#benchmark-replay-mount.bm-root .bm-panel', timeout=15000)
+                page.locator('#benchmark-replay-mount').scroll_into_view_if_needed()
+                page.wait_for_timeout(200)
+                page.screenshot(path=str(OUT_DIR / '05f_benchmark_replay.png'))
+                page.evaluate("window.scrollTo(0, 0)")
+                # Verify 90-second Judge Guided Tour & Rebuttal Letter Studio!
+                if page.locator('#open-judge-tour').count():
+                    page.click('#open-judge-tour')
+                    page.wait_for_selector('#judge-tour-card:not([hidden])', timeout=5000)
+                    page.keyboard.press('Escape')
+                page.click('.sidebar [data-tab="review"]')
+                page.wait_for_selector('#open-rebuttal-studio', timeout=10000)
+                page.click('#open-rebuttal-studio')
+                page.wait_for_selector('#rebuttal-studio-modal.is-open', timeout=10000)
+                page.wait_for_timeout(300)
+                page.screenshot(path=str(OUT_DIR / '05e_rebuttal_studio.png'))
+                page.keyboard.press('Escape')
+                page.click('.sidebar [data-tab="ecosystem"]')
+                page.wait_for_selector('#ecosystem-body .eco-sdk-card', timeout=10000)
                 m_eco = check_layout(page, 'ecosystem-1440-light', expect_heading='#ecosystem-tab .heading h1')
                 page.evaluate("window.scrollTo(0, 0)")
                 page.evaluate("() => { const t = document.getElementById('toast'); if (t) t.hidden = true; }")

@@ -157,6 +157,7 @@ def build(base: Path):
         'investigator':'03-ReAct自主调查与逐字护栏.png','swarm':'04-WorkSwarm双轨协同蜂群.png',
         'experience':'05-多协议引擎与自演进工作室.png','ecosystem':'05b-openJiuwen生态与护栏沙盒.png','search':'06-曜石深色主题收尾.png',
         'desk_light':'desktop-embedded-light.png','desk_dark':'desktop-embedded-dark.png',
+        'rebuttal_studio':'rebuttal-studio.png','benchmark_replay':'benchmark-replay.png',
         'source':'source.png','workspace':'workspace.png','resumed':'resume.png'}
     for name in image_files.values():
         if not (shots/name).is_file():
@@ -182,7 +183,7 @@ def build(base: Path):
             text(sl,sub,42,112,870,48,15,BODY)
             rect(sl,42,496,876,1,BORDER)
             text(sl,'论衡 LunHeng  ·  不爱吃冻梨队  ·  openJiuwen 智能体创新大赛',42,503,760,22,10,MUTED)
-            text(sl,f'{idx:02d} / 18',840,503,78,22,10,MUTED,True,align=3)
+            text(sl,f'{idx:02d} / 19',840,503,78,22,10,MUTED,True,align=3)
             note(sl,notes)
             return sl
 
@@ -296,6 +297,15 @@ def build(base: Path):
         text(s,'曜石深色联动 · 共享复审库与一键同步稿件',492,424,426,26,14.5,INK,True)
         text(s,'与桌面原生视图实时同步明暗主题与当前稿件，并保留外部浏览器弹出入口。',492,451,426,38,12.5,BODY)
 
+        s=page('交互创新 · 审稿回复信工坊与轨迹回放','打通最后一公里审稿回复，零密钥逐帧核验真机轨迹','确定性编排中/英/LaTeX 逐点审稿回复信并直达原稿锚点；内置 12 步实测 deepseek-v4.1-flash 轨迹交互回放器与 90 秒评委导览。',
+            '左侧为审稿回复信工坊实机截图（含 [E1]-[E9] 可点击锚点与诚实边界声明），右侧为 12 步实测 ReAct 轨迹回放器与 8 篇语料/30 分钟长稳记分卡。')
+        shot(s,'rebuttal_studio',42,168,426,246)
+        shot(s,'benchmark_replay',492,168,426,246)
+        text(s,'逐点审稿回复信工坊 · 中/英/LaTeX + [E#] 锚点',43,424,426,26,14.5,INK,True)
+        text(s,'0 模型调用确定性生成回复草稿、前后 Diff 与诚实标注，点击锚点直达源码行。',43,451,426,38,12.5,BODY)
+        text(s,'12 步真机轨迹交互回放 · 8 篇语料与长稳看板',492,424,426,26,14.5,INK,True)
+        text(s,'评委无需 API 密钥即可逐帧回放 CASIMIR 联网实测轨迹、护栏审计与 WAL 闭环。',492,451,426,38,12.5,BODY)
+
         s=page('验证 · 开放语料','把受控探针与原始论文结果分开记录','开发集与冻结集各含四份开放源稿；每项受控验证以原始工程、注入版和修复版比较。',
             '数据来源 demo/evidence/real_sources/dev_v2_final.json、holdout_final.json。历史冻结结果只有四个样本，不构成普适准确率。')
         metrics(s,[(f"{dev['papers']} + {frozen['papers']}",'论文工程','开发组和冻结组分开统计。'),
@@ -317,16 +327,17 @@ def build(base: Path):
         rect(s,42,440,876,42,JADE_SOFT,rounded=True)
         text(s,'实测溯源：demo/evidence/subproject_a/live_deepseek_e2e.json  ·  ecosystem/swarmskill_verification.json（法务跨领域 7→0 恢复）',56,451,848,22,12,JADE,True)
 
-        s=page('生态贡献 · 5 类 Hub 资产与 2 项上游 PR','5 类零 UI 跨领域资产 · 2 组上游开源 Bug Fix','生态中心内置零密钥 VerbatimEvidenceRail 实时攻防沙盒，现场验证引文拦截与权限边界。',
-            '五类资产目录位于 demo/ecosystem/（含独立离线自检与标准待上传 ZIP）。上游两项 PR 公开可查，当前为 open 评审状态。右侧为 1920x1080 实录的生态中心。')
-        item(s,43,168,368,'5 类零 UI 跨领域 Hub 资产','Skill（源稿审计）/ Plugin（逐字护栏）/ SwarmSkill（双轨蜂群）/ Connector（DOI·arXiv 核验）/ Expert Team（9 专家团）。')
-        for row,(n,title) in enumerate([(3729,'Pydantic v2 ConfigDict 迁移修复'),(3731,'DefaultLogger 可配 stderr 防污染 MCP')]):
-            y=278+row*76
-            item(s,43,y,368,'openJiuwen-ai/agent-core PR #'+str(n),title+'（公开评审中）')
-            link=text(s,'查看上游 PR #'+str(n)+' ↗',43,y+50,180,22,11.5,JADE,True)
+        s=page('生态贡献 · 6/6 全满贯 Hub 资产与 2 项上游 PR','6 类全满贯零 UI 资产 · 2 组 CLA 通过上游修复','覆盖 Skill / Plugin / SwarmSkill / Connector / Expert / Expert Team 全部六类资产，内置护栏与连接器抗 SSRF 实时沙盒。',
+            '六类资产目录位于 demo/ecosystem/（含独立离线自检与标准待上传 ZIP）。上游两项 PR 均已签署 CLA（license/cla: SUCCESS）并处于 Ready for review 正式待审状态。')
+        item(s,43,168,368,'6 类全满贯零 UI 跨领域资产','Skill · Plugin（逐字护栏）· SwarmSkill · Connector（已接入第 7 工具）· Expert（可复现性专家）· Expert Team。')
+        for row,(n,title) in enumerate([(3729,'Pydantic v2 迁移 · AI 零缺陷 · CLA 通过'),(3731,'Logger stderr 流 · 已修评审 · CLA 通过')]):
+            y=272+row*80
+            text(s,'openJiuwen-ai/agent-core PR #'+str(n),43,y,368,26,16,INK,True)
+            text(s,title,43,y+27,368,22,12.5,BODY)
+            link=text(s,'查看上游 PR #'+str(n)+' ↗',43,y+50,180,20,11.5,JADE,True)
             link.ActionSettings(1).Hyperlink.Address=f'https://github.com/openJiuwen-ai/agent-core/pull/{n}'
         shot(s,'ecosystem',426,166,492,296)
-        text(s,'标准上传包：demo/evidence/ecosystem/hub_packages/（5/5 已就绪）',43,450,378,28,11.5,MUTED)
+        text(s,'标准上传包：demo/evidence/ecosystem/hub_packages/（6/6 已就绪）',43,450,378,28,11.5,MUTED)
 
         s=page('验证 · 运行边界','评审现场能复查哪些工程记录','持续运行、功能回归与真实模型记录采用不同协议并分别留档。',
             '数据来源 demo/evidence/click-stability/after/soak-30min-final.json。此页为历史环境测量，无多用户并发、真实模型或无限时长保证。')
@@ -346,11 +357,11 @@ def build(base: Path):
             text(s,body,x+14,212,250,74,13,BODY)
         rect(s,42,314,876,112,JADE_SOFT,rounded=True)
         text(s,'参赛团队 · 不爱吃冻梨队（科研赛道）',58,326,420,26,16,JADE,True)
-        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、C++17 原生桌面内置 WebView2 工作室、Flagship Studio v2 双主题前端、5 类跨领域 Agentic Hub 生态资产与 2 组上游开源 PR 修复。坚持诚实可复现边界：不替代同行评审、不伪造指标、所有运行证据均可离线核验。',58,356,844,62,12.5,BODY)
+        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、C++17 原生桌面内置 WebView2 工作室、Flagship Studio v3（审稿回复信工坊/评委导览/轨迹回放）、6 类全满贯 Agentic Hub 生态资产与 2 组 CLA 通过的上游开源 PR 修复。坚持诚实可复现边界：不替代同行评审、不伪造指标、所有运行证据均可离线核验。',58,356,844,62,12.5,BODY)
         text(s,f'实机演示视频 {rec["seconds"]:.1f} 秒  ·  1080p H.264/AAC  ·  中文旁白与同步字幕',44,438,500,24,13.5,INK,True)
         link=text(s,'公开源码仓库：'+REPO_URL,44,464,840,24,13.5,JADE,True)
         link.ActionSettings(1).Hyperlink.Address=REPO_URL
-        assert doc.Slides.Count==18
+        assert doc.Slides.Count==19
         for i,slide in enumerate(doc.Slides,1):
             for shape in slide.Shapes:
                 if shape.HasTextFrame and shape.TextFrame.HasText:
@@ -365,7 +376,7 @@ def build(base: Path):
     finally:
         if doc is not None: doc.Close()
         ppt.Quit()
-    print(json.dumps({'slides':18,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
+    print(json.dumps({'slides':19,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
 
 
 if __name__=='__main__':

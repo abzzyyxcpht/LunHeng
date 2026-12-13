@@ -41,15 +41,32 @@ class EcosystemHubAPITests(unittest.TestCase):
         with urllib.request.urlopen(req, timeout=20) as r:
             return json.loads(r.read().decode('utf-8'))
 
-    def test_ecosystem_telemetry_reports_7_sdk_integrations_4_assets_and_2_prs(self):
+    def test_ecosystem_telemetry_reports_7_sdk_integrations_6_assets_and_2_prs(self):
         data = self._get('/api/ecosystem-telemetry')
         self.assertEqual(len(data['sdk_integrations']), 7)
-        self.assertEqual(len(data['hub_assets']), 5)
+        self.assertEqual(len(data['hub_assets']), 6)
         self.assertTrue(all(a['verified'] for a in data['hub_assets']))
         self.assertEqual(len(data['upstream_contributions']), 2)
         pr_nums = {p['pr_number'] for p in data['upstream_contributions']}
         self.assertEqual(pr_nums, {3729, 3731})
         self.assertGreaterEqual(len(data['sandbox_presets']), 3)
+        self.assertGreaterEqual(len(data['connector_sandbox_presets']), 4)
+
+    def test_connector_sandbox_and_rebuttal_draft_and_benchmark_endpoints(self):
+        ssrf = self._post('/api/connector-sandbox', {'preset_id': 'ssrf_attack_blocked'})
+        self.assertTrue(ssrf['ok'])
+        self.assertTrue(ssrf['anti_ssrf_triggered'])
+        self.assertTrue(ssrf['blocked'])
+
+        bench = self._get('/api/benchmark-telemetry')
+        self.assertEqual(bench['open_corpus']['total_papers'], 8)
+        self.assertGreaterEqual(len(bench['live_replay']['trace_steps']), 8)
+
+        doc = sample_input()
+        rev = self._post('/api/review', doc)
+        letter = self._post('/api/rebuttal-draft', {'review': rev, 'document': doc, 'style': 'academic_zh'})
+        self.assertTrue(letter['ok'])
+        self.assertIn('[E1]', letter['content'])
 
     def test_rail_sandbox_catches_hallucination_authority_violation_and_tool_jailbreak(self):
         doc = sample_input()

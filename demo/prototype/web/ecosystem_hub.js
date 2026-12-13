@@ -101,7 +101,7 @@
           <div class="rail-shield-card ${res.tool_blocked ? 'is-blocked' : 'is-pass'}">
             <div class="rail-shield-head"><span>1. before_tool_call 工具白名单</span><span class="pill ${res.tool_blocked ? 'confirmed' : 'resolved'}">${res.tool_blocked ? '已阻断' : '放行'}</span></div>
             <p>目标工具：<code>${esc(res.tool_name)}</code></p>
-            <small>${esc(res.tool_blocked ? (res.tool_block_reason || '非授权只读工具已被阻断') : '属于 6 个授权只读工具白名单，允许执行。')}</small>
+            <small>${esc(res.tool_blocked ? (res.tool_block_reason || '非授权只读工具已被阻断') : '属于 7 个授权只读工具白名单，允许执行。')}</small>
           </div>
           <div class="rail-shield-card ${rejected.length ? 'is-blocked' : 'is-pass'}">
             <div class="rail-shield-head"><span>2. audit_citations 逐字引文闸门</span><span class="pill ${rejected.length ? 'confirmed' : 'resolved'}">通过 ${verified.length} / 拦截 ${rejected.length}</span></div>
@@ -162,7 +162,7 @@
         <div class="eco-metric-card"><span>openJiuwen Core</span><strong>v${esc(rt.openjiuwen_version || '—')}</strong><small>foundation.llm / ReAct / Rail / Operator</small></div>
         <div class="eco-metric-card"><span>WorkSwarm 编排</span><strong>v${esc(rt.workswarm_version || '0.2.7')}</strong><small>${rt.workswarm_available ? '● 真实蜂群与 WAL 就绪' : '按需启用'}</small></div>
         <div class="eco-metric-card"><span>核心链路 SDK 接入</span><strong>${activeSdkCount} / ${sdks.length}</strong><small>全部深入业务闭环，非静态展示</small></div>
-        <div class="eco-metric-card"><span>Agentic Hub 生态资产</span><strong>${verifiedAssets} / ${assets.length}</strong><small>Skill · Plugin · SwarmSkill · Connector · Expert Team</small></div>
+        <div class="eco-metric-card"><span>Agentic Hub 生态资产</span><strong>${verifiedAssets} / ${assets.length}</strong><small>Skill · Plugin · SwarmSkill · Connector · Expert · Expert Team</small></div>
         <div class="eco-metric-card eco-metric-pr"><span>上游社区开源贡献</span><strong>${prs.length} PR / ${prs.length} Issue</strong><small>openJiuwen-ai/agent-core 真实提交</small></div>
       </section>
 
@@ -181,7 +181,7 @@
           <div class="rail-sandbox-split">
             <div class="rail-sandbox-left">
               <div class="rail-sb-form">
-                <label>尝试调用的工具名（6 只读工具白名单）
+                <label>尝试调用的工具名（7 只读工具白名单）
                   <input id="rail-sb-tool" type="text" maxlength="80" placeholder="例如 inspect_manuscript_span 或 shell_exec">
                 </label>
                 <label>目标稿件段落 ID
@@ -206,6 +206,24 @@
           </div>
         </div>
       </section>
+
+      <section class="panel eco-sandbox-panel" id="connector-sandbox-panel" aria-labelledby="conn-sandbox-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="conn-sandbox-title">🔗 AcademicCitationConnector 实时核验与抗 SSRF 沙盒</h2>
+            <p class="muted">零外网请求、零 API 密钥！实时体验已接入核心调查员第 7 工具的 Crossref DOI / arXiv Atom 元信息核验与内网 SSRF 防护。</p>
+          </div>
+          <span class="inv-badge">Connector Tool #7</span>
+        </div>
+        <div class="panel-body">
+          <div class="rail-preset-bar" id="conn-sb-presets">
+            ${(data.connector_sandbox_presets || []).map((p, idx) => `<button type="button" class="rail-preset-btn ${idx === 0 ? 'is-active' : ''}" data-conn-preset="${esc(p.id)}" title="${esc(p.description || '')}">${esc(p.label)}</button>`).join('')}
+          </div>
+          <div id="conn-sb-result" class="rail-sb-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div id="benchmark-replay-mount"></div>
 
       ${liveBanner}
 
@@ -304,6 +322,56 @@
       });
     });
 
+    async function runConnectorProbe(presetId) {
+      const out = $('conn-sb-result');
+      if (!out) return;
+      root.querySelectorAll('#conn-sb-presets [data-conn-preset]').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.connPreset === presetId);
+      });
+      try {
+        const res = await api('/api/connector-sandbox', {preset_id: presetId});
+        const isBlock = Boolean(res.blocked || res.anti_ssrf_triggered || (res.mismatched_fields || []).length);
+        out.innerHTML = `
+          <div class="rail-verdict ${isBlock ? 'is-intercepted' : 'is-clear'}">
+            <div class="rail-verdict-head">
+              <div>
+                <span class="rail-verdict-tag">${res.anti_ssrf_triggered ? '🛡️ ANTI-SSRF 域名白名单已阻断' : (isBlock ? '⚠️ 检测到引文元信息错配' : '✓ 外部文献元信息校验通过')}</span>
+                <strong>${esc(res.message || res.status || '')}</strong>
+              </div>
+              <code>${esc(res.connector_class || 'AcademicCitationConnector')}</code>
+            </div>
+            <div class="rail-verdict-grid">
+              <div class="rail-shield-card ${res.anti_ssrf_triggered ? 'is-blocked' : 'is-pass'}">
+                <div class="rail-shield-head"><span>通道与标识</span><span class="pill ${res.anti_ssrf_triggered ? 'confirmed' : 'resolved'}">${esc(res.status)}</span></div>
+                <p>输入：<code>${esc(res.identifier || '')}</code></p>
+                <small>外网调用：${esc(res.external_network_calls ?? 0)} 次（离线确定性夹具）</small>
+              </div>
+              <div class="rail-shield-card ${(res.mismatched_fields || []).length ? 'is-blocked' : 'is-pass'}">
+                <div class="rail-shield-head"><span>字段交叉比对</span><span class="pill ${(res.mismatched_fields || []).length ? 'confirmed' : 'resolved'}">${(res.mismatched_fields || []).length ? '错配 ' + res.mismatched_fields.join(', ') : '字段一致'}</span></div>
+                <p>${esc((res.metadata && res.metadata.title) || '无返回元数据（已被安全阻断）')}</p>
+                <small>full_text_status = <code>${esc(res.full_text_status || 'unverified')}</code></small>
+              </div>
+              <div class="rail-shield-card is-pass">
+                <div class="rail-shield-head"><span>诚实边界声明</span><span class="pill neutral">Epistemic</span></div>
+                <small>${esc(res.epistemic_notice || '元数据匹配不代表全文论点支持。')}</small>
+              </div>
+            </div>
+          </div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="rail-verdict is-alert"><b>连接器沙盒异常</b><p>${esc(err.message)}</p></div>`;
+      }
+    }
+
+    root.querySelectorAll('#conn-sb-presets [data-conn-preset]').forEach(btn => {
+      btn.addEventListener('click', () => runConnectorProbe(btn.dataset.connPreset));
+    });
+    const firstConn = (data.connector_sandbox_presets || [])[0];
+    if (firstConn) runConnectorProbe(firstConn.id);
+
+    if (window.lunhengBenchmarkView && $('benchmark-replay-mount')) {
+      window.lunhengBenchmarkView.mount($('benchmark-replay-mount'));
+    }
+
     applyPreset(activePresetId);
     if (lastSandboxResult) {
       renderSandboxResult(lastSandboxResult);
@@ -355,7 +423,57 @@
   window.addEventListener('lunheng:state', () => {
     // Keep sandbox target paragraph synced when manuscript changes
     if (telemetry && $('ecosystem-tab') && !$('ecosystem-tab').hidden) {
-      applyPreset(activePresetId);
+      async function runConnectorProbe(presetId) {
+      const out = $('conn-sb-result');
+      if (!out) return;
+      root.querySelectorAll('#conn-sb-presets [data-conn-preset]').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.connPreset === presetId);
+      });
+      try {
+        const res = await api('/api/connector-sandbox', {preset_id: presetId});
+        const isBlock = Boolean(res.blocked || res.anti_ssrf_triggered || (res.mismatched_fields || []).length);
+        out.innerHTML = `
+          <div class="rail-verdict ${isBlock ? 'is-intercepted' : 'is-clear'}">
+            <div class="rail-verdict-head">
+              <div>
+                <span class="rail-verdict-tag">${res.anti_ssrf_triggered ? '🛡️ ANTI-SSRF 域名白名单已阻断' : (isBlock ? '⚠️ 检测到引文元信息错配' : '✓ 外部文献元信息校验通过')}</span>
+                <strong>${esc(res.message || res.status || '')}</strong>
+              </div>
+              <code>${esc(res.connector_class || 'AcademicCitationConnector')}</code>
+            </div>
+            <div class="rail-verdict-grid">
+              <div class="rail-shield-card ${res.anti_ssrf_triggered ? 'is-blocked' : 'is-pass'}">
+                <div class="rail-shield-head"><span>通道与标识</span><span class="pill ${res.anti_ssrf_triggered ? 'confirmed' : 'resolved'}">${esc(res.status)}</span></div>
+                <p>输入：<code>${esc(res.identifier || '')}</code></p>
+                <small>外网调用：${esc(res.external_network_calls ?? 0)} 次（离线确定性夹具）</small>
+              </div>
+              <div class="rail-shield-card ${(res.mismatched_fields || []).length ? 'is-blocked' : 'is-pass'}">
+                <div class="rail-shield-head"><span>字段交叉比对</span><span class="pill ${(res.mismatched_fields || []).length ? 'confirmed' : 'resolved'}">${(res.mismatched_fields || []).length ? '错配 ' + res.mismatched_fields.join(', ') : '字段一致'}</span></div>
+                <p>${esc((res.metadata && res.metadata.title) || '无返回元数据（已被安全阻断）')}</p>
+                <small>full_text_status = <code>${esc(res.full_text_status || 'unverified')}</code></small>
+              </div>
+              <div class="rail-shield-card is-pass">
+                <div class="rail-shield-head"><span>诚实边界声明</span><span class="pill neutral">Epistemic</span></div>
+                <small>${esc(res.epistemic_notice || '元数据匹配不代表全文论点支持。')}</small>
+              </div>
+            </div>
+          </div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="rail-verdict is-alert"><b>连接器沙盒异常</b><p>${esc(err.message)}</p></div>`;
+      }
+    }
+
+    root.querySelectorAll('#conn-sb-presets [data-conn-preset]').forEach(btn => {
+      btn.addEventListener('click', () => runConnectorProbe(btn.dataset.connPreset));
+    });
+    const firstConn = (data.connector_sandbox_presets || [])[0];
+    if (firstConn) runConnectorProbe(firstConn.id);
+
+    if (window.lunhengBenchmarkView && $('benchmark-replay-mount')) {
+      window.lunhengBenchmarkView.mount($('benchmark-replay-mount'));
+    }
+
+    applyPreset(activePresetId);
     }
   });
 
