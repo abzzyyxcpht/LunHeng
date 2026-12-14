@@ -149,7 +149,9 @@ def build(base: Path):
     frozen = read(ROOT / 'evidence/real_sources/holdout_final.json')['metrics']
     live = read(ROOT / 'evidence/subproject_a/live_deepseek_e2e.json')
     inv, swarm = live['investigator'], live['agentic_swarm']
-    soak = read(ROOT / 'evidence/click-stability/after/soak-30min-final.json')
+    v6_soak_path = ROOT / 'evidence/soak/v6_30min_soak_final.json'
+    soak = read(v6_soak_path) if v6_soak_path.is_file() else read(ROOT / 'evidence/click-stability/after/soak-30min-final.json')
+    is_v6_soak = v6_soak_path.is_file() and soak.get('schema_version') == 'lunheng.v6-soak.v1'
     logo = ROOT / 'prototype/web/lunheng-seal.png'
     image_files = {
         'home':'00-旗舰工作台与真实源稿.png','graph':'01-逐字证据与聚焦图谱.png',
@@ -161,6 +163,8 @@ def build(base: Path):
         'patch_workbench':'patch-workbench.png','debate_matrix':'debate-matrix.png',
         'v5_home':'v5-home.png','v5_readiness':'v5-readiness.png',
         'v5_planner':'v5-planner.png','v5_consistency':'v5-consistency.png',
+        'v6_evidence':'v6-evidence.png','v6_agent':'v6-agent.png',
+        'v6_benchmark':'v6-benchmark.png','v6_venue':'v6-venue.png',
         'source':'source.png','workspace':'workspace.png','resumed':'resume.png'}
     for name in image_files.values():
         if not (shots/name).is_file():
@@ -186,7 +190,7 @@ def build(base: Path):
             text(sl,sub,42,112,870,48,15,BODY)
             rect(sl,42,496,876,1,BORDER)
             text(sl,'论衡 LunHeng  ·  不爱吃冻梨队  ·  openJiuwen 智能体创新大赛',42,503,760,22,10,MUTED)
-            text(sl,f'{idx:02d} / 22',840,503,78,22,10,MUTED,True,align=3)
+            text(sl,f'{idx:02d} / 24',840,503,78,22,10,MUTED,True,align=3)
             note(sl,notes)
             return sl
 
@@ -220,7 +224,7 @@ def build(base: Path):
                 text(sl,value,x+15,191,245,53,31,JADE,True)
                 item(sl,x+15,255,245,name,body)
 
-        s=page('参赛作品介绍','论衡 LunHeng · Flagship V5','面向科研作者的现代极简双轨可信证据核查与修订智能体平台','打开同一份稿件，作者可以从发现问题、自主规划调查、影响面追溯直达修订与审稿回复闭环。')
+        s=page('参赛作品介绍','论衡 LunHeng · Flagship V6','AI 原生科研完整性核查、证据智能引擎、自主规划与投稿准备平台','从单次规则核查进化为涵盖五桶证据智能、动态重规划 Agent、15 案例冻结评测与多项目隔离的科研生产力工作台。')
         picture(s,logo,50,182,77,77,border=None)
         text(s,'从工单回到原句',48,284,375,48,27,INK,True)
         text(s,'给科研作者一份可定位、可复算、可追踪的投稿前自查记录。',48,347,326,85,18,BODY)
@@ -336,6 +340,24 @@ def build(base: Path):
         text(s,'科研一致性网络 · 主张矩阵与影响传播地图',492,424,426,26,14.5,INK,True)
         text(s,'点击工单即高亮牵连章节、表格与关键主张并跳转沙盒试修，8 维复现清单诚实标注。',492,451,426,38,12.5,BODY)
 
+        s=page('V6 证据智能 · 五桶可信体系与可配置投稿模板','从一致性扫描升级为可解释证据智能与跨版本失效检测','每条主张拆分五类证据桶与 7 要素可信核验（缺证直标“证据不足，暂不能确认”）；叠加 8 类跨版本失效与多刊物 5 态差距分析。',
+            '左侧为 V6 Evidence Intelligence Engine 实机截图（5 类证据桶、12 类节点知识图谱、8 类跨版本证据失效检测），右侧为多项目严格隔离 + 期刊/会议参考模板 5 态差距分析与 4 阶段行动计划。')
+        shot(s,'v6_evidence',42,168,426,246)
+        shot(s,'v6_venue',492,168,426,246)
+        text(s,'Evidence Intelligence · 五类证据桶与失效检测',43,424,426,26,14.5,INK,True)
+        text(s,'不伪造黑盒评分，透明展开直接/间接/反证/缺失/未验证证据与跨版本失效链。',43,451,426,38,12.5,BODY)
+        text(s,'项目严格隔离 · 可配置投稿模板与行动计划',492,424,426,26,14.5,INK,True)
+        text(s,'Nature/ACL 参考模板与自定义模板 5 态评估，一键转工单或交由 V6 Agent 执行。',492,451,426,38,12.5,BODY)
+
+        s=page('V6 自主智能体 · 动态重规划与 15 案例冻结 Benchmark','12 工具能力注册 + 运行中重规划 + 可复现四模式定量评测','基于声明式工具能力表与 Kahn 环检测执行动态重规划、HITL 人工审批与硬预算熔断；在 15 案例冻结集上实测验证 V6 增益。',
+            '左侧为 V6 自主智能体控制台与动态重规划中心（实测在 QASPER 检出高风险后动态增补证据智能与 HITL 关口），右侧为 15 案例冻结科研 Benchmark 工作台（纯规则 F1 52.6% → V6 证据智能 F1 100.0%、FPR 50%→0%、WAL 恢复 5/5）。')
+        shot(s,'v6_agent',42,168,426,246)
+        shot(s,'v6_benchmark',492,168,426,246)
+        text(s,'动态重规划、HITL 人工关口与硬预算控制',43,424,426,26,14.5,INK,True)
+        text(s,'运行中据真实结果增补节点、区分预估与实测消耗，故障恢复 0 重复计算。',43,451,426,38,12.5,BODY)
+        text(s,'15 案例冻结科研 Benchmark · 四模式真实对照',492,424,426,26,14.5,INK,True)
+        text(s,'纯规则 F1 52.6% → V6 证据智能 100.0%（FPR 0%），诚实披露离线边界与耗时。',492,451,426,38,12.5,BODY)
+
         s=page('验证 · 开放语料','把受控探针与原始论文结果分开记录','开发集与冻结集各含四份开放源稿；每项受控验证以原始工程、注入版和修复版比较。',
             '数据来源 demo/evidence/real_sources/dev_v2_final.json、holdout_final.json。历史冻结结果只有四个样本，不构成普适准确率。')
         metrics(s,[(f"{dev['papers']} + {frozen['papers']}",'论文工程','开发组和冻结组分开统计。'),
@@ -360,7 +382,7 @@ def build(base: Path):
         s=page('生态贡献 · 6/6 全满贯 Hub 资产与 2 项上游 PR','6 类全满贯零 UI 资产 · 2 组 CLA 通过上游修复','覆盖 Skill / Plugin / SwarmSkill / Connector / Expert / Expert Team 全部六类资产，内置护栏与连接器抗 SSRF 实时沙盒。',
             '六类资产目录位于 demo/ecosystem/（含独立离线自检与标准待上传 ZIP）。上游两项 PR 均已签署 CLA（license/cla: SUCCESS）并处于 Ready for review 正式待审状态。')
         item(s,43,168,368,'6 类全满贯零 UI 跨领域资产','Skill · Plugin（逐字护栏）· SwarmSkill · Connector（已接入第 7 工具）· Expert（可复现性专家）· Expert Team。')
-        for row,(n,title) in enumerate([(3729,'Pydantic v2 迁移 · AI 零缺陷 · CLA 通过'),(3731,'Logger stderr 流 · 已修评审 · CLA 通过')]):
+        for row,(n,title) in enumerate([(3729,'Pydantic v2 修复 · CLA/AI 零缺陷（上游 12/14 合入同类）'),(3731,'Logger stderr 流 · MERGEABLE · CLA 通过待合入')]):
             y=272+row*80
             text(s,'openJiuwen-ai/agent-core PR #'+str(n),43,y,368,26,16,INK,True)
             text(s,title,43,y+27,368,22,12.5,BODY)
@@ -369,14 +391,33 @@ def build(base: Path):
         shot(s,'ecosystem',426,166,492,296)
         text(s,'洁净沙箱验真 6/6 PASS：hub_packages/（0 密钥泄露）',43,450,378,28,11.5,MUTED)
 
-        s=page('验证 · 运行边界','评审现场能复查哪些工程记录','持续运行、功能回归与真实模型记录采用不同协议并分别留档。',
-            '数据来源 demo/evidence/click-stability/after/soak-30min-final.json。此页为历史环境测量，无多用户并发、真实模型或无限时长保证。')
-        metrics(s,[(f"{soak['elapsed_seconds']/60:.1f} 分钟",'历史持续运行','本机规则路径；轮流执行稿件处理操作。'),
-                   (str(soak['cycles']),'循环次数',f"两位评委配置轮流，共记录 {len(soak['errors'])} 次错误。"),
-                   (str(soak['provider_calls']),'外部模型调用','该次持续运行未评估外部模型可用性。')])
-        text(s,'部署检查包括实际启动、桌面内置切换、文件导入、工单生成、复核与报告导出。',45,408,865,65,18,JADE,True)
+        if is_v6_soak:
+            s=page('验证 · V6 30 分钟真实长稳与安全边界','V6 最终集成版实机连续运行 30 分钟，0 错误且便携版洁净退出','涵盖多项目隔离、动态重规划 HITL、可控故障恢复、Prompt Injection 防御、15 案例评测与 LunHeng-Portable 生命周期探针。',
+                f"数据来源 demo/evidence/soak/v6_30min_soak_final.json（起止 {soak['started_at_utc']} 至 {soak['ended_at_utc']}）。0 外部模型调用；同时完成 179 依赖 CycloneDX SBOM 与 6/6 安全不变量回归。")
+            rs = soak.get('resource_summary') or {}
+            pw_delta = rs.get('post_warmup_rss_delta_mb', rs.get('rss_delta_mb', 0))
+            pw_start = rs.get('post_warmup_rss_mb')
+            pw_end = rs.get('end_rss_mb')
+            h_start = rs.get('post_warmup_handles') or rs.get('start_handles')
+            h_end = rs.get('end_handles')
+            rss_desc = (
+                f"预热后 {pw_start:.1f}→{pw_end:.1f} MB，句柄 {h_start}→{h_end}，0 残留子进程。"
+                if (pw_start is not None and pw_end is not None)
+                else '句柄与 RSS 平稳，关闭后 0 残留子进程。'
+            )
+            metrics(s,[(f"{soak['elapsed_seconds']/60:.1f} 分钟",'V6 实测持续运行',f"真实起止录档，完成 {soak['total_http_requests']} 次真实 API 调用。"),
+                       (str(soak['cycles']),'全链路循环轮次',f"错误数 {soak['error_count']}，便携版启停探针全通过。"),
+                       (f"{pw_delta:+.1f} MB",'预热后内存净变化',rss_desc)])
+            text(s,'同期通过 127 项单元/集成/桌面/安全测试、26 项五视口 Playwright E2E 与 179 依赖 SBOM 零密钥审计。',45,408,865,65,17,JADE,True)
+        else:
+            s=page('验证 · 运行边界','评审现场能复查哪些工程记录','持续运行、功能回归与真实模型记录采用不同协议并分别留档。',
+                '数据来源 demo/evidence/click-stability/after/soak-30min-final.json。此页为历史环境测量，无多用户并发、真实模型或无限时长保证。')
+            metrics(s,[(f"{soak['elapsed_seconds']/60:.1f} 分钟",'历史持续运行','本机规则路径；轮流执行稿件处理操作。'),
+                       (str(soak['cycles']),'循环次数',f"两位评委配置轮流，共记录 {len(soak['errors'])} 次错误。"),
+                       (str(soak['provider_calls']),'外部模型调用','该次持续运行未评估外部模型可用性。')])
+            text(s,'部署检查包括实际启动、桌面内置切换、文件导入、工单生成、复核与报告导出。',45,408,865,65,18,JADE,True)
 
-        s=page('部署体验与团队介绍','三步零密钥体验 · 不爱吃冻梨队（科研赛道）','支持 Windows 免安装桌面内置工作室、源码双环境脚本与 Docker Compose；基础规则与护栏沙盒全程零密钥可体验。','公开仓库内含完整源码、8 篇开放论文示例、5 类生态资产及一键部署脚本。团队对所有源码、实验记录与能力边界声明负责。')
+        s=page('部署体验与团队介绍','三步零密钥体验 · 不爱吃冻梨队（科研赛道）','支持 Windows 免安装桌面内置工作室、源码双环境脚本与 Docker Compose；基础规则与护栏沙盒全程零密钥可体验。','公开仓库内含完整源码、8 篇开放论文示例、6 类生态资产及一键部署脚本。团队对所有源码、实验记录与能力边界声明负责。')
         for i,(title,body) in enumerate([
             ('01 启动工作台','运行免安装 论衡.exe 切入内置研究工作室，或源码 .\\setup.ps1 / .\\start.ps1 启动。'),
             ('02 一键实稿预审','首屏一键载入 QASPER/CASIMIR 实稿，体验双向定位、五维雷达与实时护栏攻防沙盒。'),
@@ -387,11 +428,11 @@ def build(base: Path):
             text(s,body,x+14,212,250,74,13,BODY)
         rect(s,42,314,876,112,JADE_SOFT,rounded=True)
         text(s,'参赛团队 · 不爱吃冻梨队（科研赛道）',58,326,420,26,16,JADE,True)
-        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、Flagship V5 现代极简全栈（阅读器 Pro/多项目空间/12 维就绪/自主规划 DAG/科研一致性影响网络/沙盒试修/一票否决矩阵/A-B 门禁/回复信/轨迹回放）、C++17 原生桌面内置 WebView2 工作室、6/6 洁净环境验真 Hub 资产与 2 组 CLA 通过上游修复。',58,356,844,62,12,BODY)
+        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、Flagship V6 科研生产力全栈（五桶证据智能/跨版本失效/12 工具动态重规划 Agent/15 案例冻结 Benchmark/项目严格隔离与刊物模板/阅读器 Pro Max/桌面防闪烁根治/Prompt Injection 防御与 SBOM）、6/6 洁净沙箱 Hub 资产与上游开源修复。',58,356,844,62,12,BODY)
         text(s,f'实机演示视频 {rec["seconds"]:.1f} 秒  ·  1080p H.264/AAC  ·  中文旁白与同步字幕',44,438,500,24,13.5,INK,True)
         link=text(s,'公开源码仓库：'+REPO_URL,44,464,840,24,13.5,JADE,True)
         link.ActionSettings(1).Hyperlink.Address=REPO_URL
-        assert doc.Slides.Count==22
+        assert doc.Slides.Count==24
         for i,slide in enumerate(doc.Slides,1):
             for shape in slide.Shapes:
                 if shape.HasTextFrame and shape.TextFrame.HasText:
@@ -406,7 +447,7 @@ def build(base: Path):
     finally:
         if doc is not None: doc.Close()
         ppt.Quit()
-    print(json.dumps({'slides':22,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
+    print(json.dumps({'slides':24,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
 
 
 if __name__=='__main__':

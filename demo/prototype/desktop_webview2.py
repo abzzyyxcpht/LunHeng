@@ -134,11 +134,36 @@ class EmbeddedWebView2:
             raise RuntimeError('本机未检测到 Microsoft Edge WebView2 运行时。')
         self.user_data_dir.mkdir(parents=True, exist_ok=True)
         parent_hwnd = int(parent_widget.winfo_id())
+        self._apply_clip_children(parent_hwnd)
+        self._last_size: tuple[int, int] | None = None
         handle = self._lib.wv2_create(parent_hwnd, str(dll_path), str(self.user_data_dir), str(initial_url))
         if not handle:
             raise RuntimeError('创建内置 Edge WebView2 宿主实例失败。')
         self._handle = int(handle)
         self._schedule_poll()
+
+    @staticmethod
+    def _apply_clip_children(hwnd: int) -> None:
+        """Ensure the Tk host HWND clips child WebView2 regions to prevent Win32 WM_ERASEBKGND flicker."""
+        if not IS_WINDOWS or not hwnd:
+            return
+        try:
+            user32 = ctypes.windll.user32
+            GWL_STYLE = -16
+            WS_CLIPCHILDREN = 0x02000000
+            WS_CLIPSIBLINGS = 0x04000000
+            getter = getattr(user32, 'GetWindowLongPtrW', user32.GetWindowLongW)
+            setter = getattr(user32, 'SetWindowLongPtrW', user32.SetWindowLongW)
+            getter.argtypes = [c_void_p, c_int]
+            getter.restype = c_void_p
+            setter.argtypes = [c_void_p, c_int, c_void_p]
+            setter.restype = c_void_p
+            style = int(getter(c_void_p(hwnd), GWL_STYLE) or 0)
+            needed = WS_CLIPCHILDREN | WS_CLIPSIBLINGS
+            if (style & needed) != needed:
+                setter(c_void_p(hwnd), GWL_STYLE, c_void_p(style | needed))
+        except Exception:
+            pass
 
     @property
     def ready(self) -> bool:
@@ -183,9 +208,17 @@ class EmbeddedWebView2:
             return
         self._schedule_poll()
 
-    def sync_bounds(self) -> None:
-        if not self._destroyed and self._handle:
-            self._lib.wv2_resize(self._handle)
+    def sync_bounds(self, *, force: bool = False) -> None:
+        if self._destroyed or not self._handle:
+            return
+        try:
+            size = (int(self.parent.winfo_width()), int(self.parent.winfo_height()))
+        except Exception:
+            size = None
+        if not force and size is not None and size == self._last_size:
+            return
+        self._last_size = size
+        self._lib.wv2_resize(self._handle)
 
     def notify_window_moved(self) -> None:
         if not self._destroyed and self._handle:

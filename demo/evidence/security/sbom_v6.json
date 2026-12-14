@@ -1,0 +1,4038 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:9baa0805-fb35-5428-98fb-3d6dea48ed8e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-14T12:49:37.880571+00:00",
+    "tools": [
+      {
+        "vendor": "LunHeng",
+        "name": "generate_v6_sbom.py",
+        "version": "V6"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:github/abzzyyxcpht/LunHeng@V6",
+      "name": "LunHeng",
+      "version": "V6",
+      "description": "LunHeng (论衡) — Verifiable Scientific Review & Evidence-Gated Audit Agent",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "lunheng:schema",
+        "value": "lunheng.sbom.v6"
+      },
+      {
+        "name": "lunheng:python_version",
+        "value": "3.13.9"
+      },
+      {
+        "name": "lunheng:platform",
+        "value": "Windows-11-10.0.26200-SP0"
+      },
+      {
+        "name": "lunheng:component_count",
+        "value": "179"
+      },
+      {
+        "name": "lunheng:declared_license_count",
+        "value": "177"
+      },
+      {
+        "name": "lunheng:unknown_license_count",
+        "value": "2"
+      },
+      {
+        "name": "lunheng:license_policy",
+        "value": "metadata-only; absent marked UNKNOWN, never guessed"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/agentdescent@0.4.6",
+      "purl": "pkg:pypi/agentdescent@0.4.6",
+      "name": "agentdescent",
+      "version": "0.4.6",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Gradient descent, but the parameters are agents — a parallel, asynchronous framework for self-evolving agents (skills, prompts, harnesses)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiofile@3.12.3",
+      "purl": "pkg:pypi/aiofile@3.12.3",
+      "name": "aiofile",
+      "version": "3.12.3",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Asynchronous file operations."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiofiles@25.1.0",
+      "purl": "pkg:pypi/aiofiles@25.1.0",
+      "name": "aiofiles",
+      "version": "25.1.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "File support for asyncio."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "purl": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "declared_license": "PSF-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Happy Eyeballs for asyncio"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiohttp@3.14.5",
+      "purl": "pkg:pypi/aiohttp@3.14.5",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "declared_license": "Apache-2.0 AND MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Async http client/server framework (asyncio)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiosignal@1.4.0",
+      "purl": "pkg:pypi/aiosignal@1.4.0",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "declared_license": "Apache 2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "aiosignal: a list of registered asynchronous callbacks"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/alembic@1.20.0",
+      "purl": "pkg:pypi/alembic@1.20.0",
+      "name": "alembic",
+      "version": "1.20.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A database migration tool for SQLAlchemy."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.5",
+      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Document parameters, class attributes, return types, and variables inline, with Annotated."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Reusable constraint types to use with typing.Annotated"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anthropic@1.15.0",
+      "purl": "pkg:pypi/anthropic@1.15.0",
+      "name": "anthropic",
+      "version": "1.15.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "The official Python library for the anthropic API"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anyio@4.15.1",
+      "purl": "pkg:pypi/anyio@4.15.1",
+      "name": "anyio",
+      "version": "4.15.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "High-level concurrency and networking framework on top of asyncio or Trio"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "name": "attrs",
+      "version": "26.1.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Classes Without Boilerplate"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/authlib@1.9.1",
+      "purl": "pkg:pypi/authlib@1.9.1",
+      "name": "Authlib",
+      "version": "1.9.1",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "The ultimate Python library in building OAuth and OpenID Connect servers and clients."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/babel@2.18.0",
+      "purl": "pkg:pypi/babel@2.18.0",
+      "name": "babel",
+      "version": "2.18.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Internationalization utilities"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/beartype@0.23.1",
+      "purl": "pkg:pypi/beartype@0.23.1",
+      "name": "beartype",
+      "version": "0.23.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Unbearably fast near-real-time pure-Python runtime-static type-checker."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/beautifulsoup4@4.15.0",
+      "purl": "pkg:pypi/beautifulsoup4@4.15.0",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "declared_license": "MIT License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Screen-scraping library"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cacheout@0.17.0",
+      "purl": "pkg:pypi/cacheout@0.17.0",
+      "name": "cacheout",
+      "version": "0.17.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A caching library for Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cachetools@7.2.4",
+      "purl": "pkg:pypi/cachetools@7.2.4",
+      "name": "cachetools",
+      "version": "7.2.4",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Extensible memoizing collections and decorators"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/caio@0.12.9",
+      "purl": "pkg:pypi/caio@0.12.9",
+      "name": "caio",
+      "version": "0.12.9",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Asynchronous file IO for Linux MacOS or Windows."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2026.10.19",
+      "purl": "pkg:pypi/certifi@2026.10.19",
+      "name": "certifi",
+      "version": "2026.10.19",
+      "declared_license": "MPL-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python package for providing Mozilla's CA Bundle."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "version": "2.1.1",
+      "declared_license": "MIT-0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Foreign Function Interface for Python calling C code."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.2",
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/click@8.5.0",
+      "purl": "pkg:pypi/click@8.5.0",
+      "name": "click",
+      "version": "8.5.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Composable command line interface toolkit"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "name": "colorama",
+      "version": "0.4.6",
+      "declared_license": "BSD License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Cross-platform colored terminal text."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/contourpy@1.4.0",
+      "purl": "pkg:pypi/contourpy@1.4.0",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Python library for calculating contours of 2D quadrilateral grids"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/courlan@1.4.0",
+      "purl": "pkg:pypi/courlan@1.4.0",
+      "name": "courlan",
+      "version": "1.4.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Clean, filter and sample URLs to optimize data collection – includes spam, content type and language filters."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography@50.0.2",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "cryptography is a package which provides cryptographic recipes and primitives to Python developers."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cycler@0.12.1",
+      "purl": "pkg:pypi/cycler@0.12.1",
+      "name": "cycler",
+      "version": "0.12.1",
+      "declared_license": "BSD License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Composable style cycles"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cyclopts@5.2.0",
+      "purl": "pkg:pypi/cyclopts@5.2.0",
+      "name": "cyclopts",
+      "version": "5.2.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Intuitive, easy CLIs based on type hints."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/dashscope@1.27.8",
+      "purl": "pkg:pypi/dashscope@1.27.8",
+      "name": "dashscope",
+      "version": "1.27.8",
+      "declared_license": "Apache 2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "dashscope client sdk library"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/dateparser@1.4.3",
+      "purl": "pkg:pypi/dateparser@1.4.3",
+      "name": "dateparser",
+      "version": "1.4.3",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Date parsing library designed to parse dates from HTML pages"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/dnspython@2.9.0",
+      "purl": "pkg:pypi/dnspython@2.9.0",
+      "name": "dnspython",
+      "version": "2.9.0",
+      "declared_license": "ISC",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "DNS toolkit"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docstring-parser@0.18.0",
+      "purl": "pkg:pypi/docstring-parser@0.18.0",
+      "name": "docstring_parser",
+      "version": "0.18.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Parse Python docstrings in reST, Google and Numpydoc format"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docutils@0.23",
+      "purl": "pkg:pypi/docutils@0.23",
+      "name": "docutils",
+      "version": "0.23",
+      "declared_license": "Public Domain / BSD License / GNU General Public License (GPL)",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "Public Domain / BSD License / GNU General Public License (GPL)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Docutils -- Python Documentation Utilities"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docx2txt@0.9",
+      "purl": "pkg:pypi/docx2txt@0.9",
+      "name": "docx2txt",
+      "version": "0.9",
+      "declared_license": "UNKNOWN",
+      "license_source": "absent",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNKNOWN"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "absent"
+        }
+      ],
+      "description": "A pure python-based utility to extract text and images from docx files."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/email-validator@2.3.0",
+      "purl": "pkg:pypi/email-validator@2.3.0",
+      "name": "email-validator",
+      "version": "2.3.0",
+      "declared_license": "Unlicense",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Unlicense"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A robust email address syntax and deliverability validation library."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/et-xmlfile@2.0.0",
+      "purl": "pkg:pypi/et-xmlfile@2.0.0",
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "An implementation of lxml.xmlfile for the standard library"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/exceptiongroup@1.3.1",
+      "purl": "pkg:pypi/exceptiongroup@1.3.1",
+      "name": "exceptiongroup",
+      "version": "1.3.1",
+      "declared_license": "MIT License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Backport of PEP 654 (exception groups)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fastmcp@3.4.9",
+      "purl": "pkg:pypi/fastmcp@3.4.9",
+      "name": "fastmcp",
+      "version": "3.4.9",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The fast, Pythonic way to build MCP servers and clients."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fastmcp-slim@3.4.9",
+      "purl": "pkg:pypi/fastmcp-slim@3.4.9",
+      "name": "fastmcp-slim",
+      "version": "3.4.9",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The dependency-slim FastMCP package."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/filelock@4.2.4",
+      "purl": "pkg:pypi/filelock@4.2.4",
+      "name": "filelock",
+      "version": "4.2.4",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A platform independent file lock."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fonttools@4.67.0",
+      "purl": "pkg:pypi/fonttools@4.67.0",
+      "name": "fonttools",
+      "version": "4.67.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Tools to manipulate font files"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/frozenlist@1.8.0",
+      "purl": "pkg:pypi/frozenlist@1.8.0",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A list-like structure which implements collections.abc.MutableSequence"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fsspec@2026.9.0",
+      "purl": "pkg:pypi/fsspec@2026.9.0",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "File-system specification"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/gitcode-api@1.3.4",
+      "purl": "pkg:pypi/gitcode-api@1.3.4",
+      "name": "gitcode-api",
+      "version": "1.3.4",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Easy to use Python SDK for the GitCode REST API. Providing builtin CLI tool, and optional LLM integration (MCP, OpenAI tool, and openJiuwen tool) for agents. Community-maintained."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/greenlet@3.5.6",
+      "purl": "pkg:pypi/greenlet@3.5.6",
+      "name": "greenlet",
+      "version": "3.5.6",
+      "declared_license": "MIT AND PSF-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT AND PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Lightweight in-process concurrent programming"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/griffelib@2.4.0",
+      "purl": "pkg:pypi/griffelib@2.4.0",
+      "name": "griffelib",
+      "version": "2.4.0",
+      "declared_license": "ISC",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/grpcio@1.84.0",
+      "purl": "pkg:pypi/grpcio@1.84.0",
+      "name": "grpcio",
+      "version": "1.84.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "HTTP/2-based RPC framework"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "name": "h11",
+      "version": "0.16.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/hf-xet@1.7.0",
+      "purl": "pkg:pypi/hf-xet@1.7.0",
+      "name": "hf-xet",
+      "version": "1.7.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Fast transfer of large files with the Hugging Face Hub."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/htmldate@1.11.0",
+      "purl": "pkg:pypi/htmldate@1.11.0",
+      "name": "htmldate",
+      "version": "1.11.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Fast and robust extraction of original and updated publication dates from URLs and web pages."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A minimal low-level HTTP client."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpcore2@2.15.1",
+      "purl": "pkg:pypi/httpcore2@2.15.1",
+      "name": "httpcore2",
+      "version": "2.15.1",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A minimal low-level HTTP client."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx@0.28.1",
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "name": "httpx",
+      "version": "0.28.1",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "The next generation HTTP client."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx-sse@0.4.3",
+      "purl": "pkg:pypi/httpx-sse@0.4.3",
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Consume Server-Sent Event (SSE) messages with HTTPX."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx2@2.15.1",
+      "purl": "pkg:pypi/httpx2@2.15.1",
+      "name": "httpx2",
+      "version": "2.15.1",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The next generation HTTP client."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/huggingface-hub@2.2.0",
+      "purl": "pkg:pypi/huggingface-hub@2.2.0",
+      "name": "huggingface_hub",
+      "version": "2.2.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Client library to download and publish models, datasets and other repos on the huggingface.co hub"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/id@1.6.1",
+      "purl": "pkg:pypi/id@1.6.1",
+      "name": "id",
+      "version": "1.6.1",
+      "declared_license": "Apache Software License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "A tool for generating OIDC identities"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.20",
+      "purl": "pkg:pypi/idna@3.20",
+      "name": "idna",
+      "version": "3.20",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Internationalized Domain Names in Applications (IDNA)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/imageio-ffmpeg@0.6.0",
+      "purl": "pkg:pypi/imageio-ffmpeg@0.6.0",
+      "name": "imageio-ffmpeg",
+      "version": "0.6.0",
+      "declared_license": "BSD-2-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "FFMPEG wrapper for Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "brain-dead simple config-ini parsing"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jaraco-classes@3.4.0",
+      "purl": "pkg:pypi/jaraco-classes@3.4.0",
+      "name": "jaraco.classes",
+      "version": "3.4.0",
+      "declared_license": "MIT License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Utility functions for Python class constructs"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jaraco-context@6.1.2",
+      "purl": "pkg:pypi/jaraco-context@6.1.2",
+      "name": "jaraco.context",
+      "version": "6.1.2",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Useful decorators and context managers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jaraco-functools@4.6.0",
+      "purl": "pkg:pypi/jaraco-functools@4.6.0",
+      "name": "jaraco.functools",
+      "version": "4.6.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Functools like those found in stdlib"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jiter@0.17.0",
+      "purl": "pkg:pypi/jiter@0.17.0",
+      "name": "jiter",
+      "version": "0.17.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Fast iterable JSON parser."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/joserfc@1.7.7",
+      "purl": "pkg:pypi/joserfc@1.7.7",
+      "name": "joserfc",
+      "version": "1.7.7",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/json-repair@0.64.1",
+      "purl": "pkg:pypi/json-repair@0.64.1",
+      "name": "json_repair",
+      "version": "0.64.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A package to repair broken json strings"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonref@1.1.0",
+      "purl": "pkg:pypi/jsonref@1.1.0",
+      "name": "jsonref",
+      "version": "1.1.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "jsonref is a library for automatic dereferencing of JSON Reference objects for Python."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "An implementation of JSON Schema validation for Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-path@0.5.0",
+      "purl": "pkg:pypi/jsonschema-path@0.5.0",
+      "name": "jsonschema-path",
+      "version": "0.5.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "JSONSchema Spec with object-oriented paths"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The JSON Schema meta-schemas and vocabularies, exposed as a Registry"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/justext@3.0.2",
+      "purl": "pkg:pypi/justext@3.0.2",
+      "name": "jusText",
+      "version": "3.0.2",
+      "declared_license": "The BSD 2-Clause License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "The BSD 2-Clause License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Heuristic based boilerplate removal tool"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/keyring@25.7.0",
+      "purl": "pkg:pypi/keyring@25.7.0",
+      "name": "keyring",
+      "version": "25.7.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Store and access your passwords safely."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/kiwisolver@1.5.1",
+      "purl": "pkg:pypi/kiwisolver@1.5.1",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "declared_license": "BSD License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "A fast implementation of the Cassowary constraint solver"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/loguru@0.7.3",
+      "purl": "pkg:pypi/loguru@0.7.3",
+      "name": "loguru",
+      "version": "0.7.3",
+      "declared_license": "MIT License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Python logging made (stupidly) simple"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/lxml@6.1.3",
+      "purl": "pkg:pypi/lxml@6.1.3",
+      "name": "lxml",
+      "version": "6.1.3",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/lxml-html-clean@0.4.5",
+      "purl": "pkg:pypi/lxml-html-clean@0.4.5",
+      "name": "lxml_html_clean",
+      "version": "0.4.5",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "HTML cleaner from lxml project"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mako@1.4.3",
+      "purl": "pkg:pypi/mako@1.4.3",
+      "name": "Mako",
+      "version": "1.4.3",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A super-fast templating language that borrows the best ideas from the existing templating languages."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/markdown-it-py@4.2.0",
+      "purl": "pkg:pypi/markdown-it-py@4.2.0",
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "declared_license": "MIT License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Python port of markdown-it. Markdown parsing, done right!"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Safely add untrusted strings to HTML/XML markup."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/matplotlib@3.11.2",
+      "purl": "pkg:pypi/matplotlib@3.11.2",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "declared_license": "Python Software Foundation License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "Python Software Foundation License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Python plotting package"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mcp@1.30.0",
+      "purl": "pkg:pypi/mcp@1.30.0",
+      "name": "mcp",
+      "version": "1.30.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Model Context Protocol SDK"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mdurl@0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "declared_license": "MIT License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Markdown URL utilities"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mermaid-py@0.8.4",
+      "purl": "pkg:pypi/mermaid-py@0.8.4",
+      "name": "mermaid-py",
+      "version": "0.8.4",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Python Interface for the Popular mermaid-js Library, Simplified for Diagram Creation."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/more-itertools@11.2.1",
+      "purl": "pkg:pypi/more-itertools@11.2.1",
+      "name": "more-itertools",
+      "version": "11.2.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "More routines for operating on iterables, beyond itertools"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/multidict@7.1.0",
+      "purl": "pkg:pypi/multidict@7.1.0",
+      "name": "multidict",
+      "version": "7.1.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "multidict implementation"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/nh3@0.3.7",
+      "purl": "pkg:pypi/nh3@0.3.7",
+      "name": "nh3",
+      "version": "0.3.7",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python binding to Ammonia HTML sanitizer Rust crate"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.5.4",
+      "purl": "pkg:pypi/numpy@2.5.4",
+      "name": "numpy",
+      "version": "2.5.4",
+      "declared_license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Fundamental package for array computing in Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/oauthlib@4.0.0",
+      "purl": "pkg:pypi/oauthlib@4.0.0",
+      "name": "oauthlib",
+      "version": "4.0.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A generic, spec-compliant, thorough implementation of the OAuth request-signing logic"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/openai@3.35.1",
+      "purl": "pkg:pypi/openai@3.35.1",
+      "name": "openai",
+      "version": "3.35.1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The official Python library for the openai API"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/openapi-pydantic@0.6.0",
+      "purl": "pkg:pypi/openapi-pydantic@0.6.0",
+      "name": "openapi-pydantic",
+      "version": "0.6.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Modern, type-safe OpenAPI schemas in Python using Pydantic 1.8+ and 2.x"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/openjiuwen@0.1.19.post2",
+      "purl": "pkg:pypi/openjiuwen@0.1.19.post2",
+      "name": "openjiuwen",
+      "version": "0.1.19.post2",
+      "declared_license": "UNKNOWN",
+      "license_source": "absent",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNKNOWN"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "absent"
+        }
+      ],
+      "description": "openJiuwen agent-core is a feature-rich AI agent SDK for developing, running, tuning, and improving your AI agents."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/openpyxl@3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A Python library to read/write Excel 2010 xlsx/xlsm files"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.45.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "name": "opentelemetry-api",
+      "version": "1.45.1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "OpenTelemetry Python API"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-sdk@1.45.1",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.45.1",
+      "name": "opentelemetry-sdk",
+      "version": "1.45.1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "OpenTelemetry Python SDK"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-semantic-conventions@0.66b1",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b1",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "OpenTelemetry Semantic Conventions"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/orjson@3.13.0",
+      "purl": "pkg:pypi/orjson@3.13.0",
+      "name": "orjson",
+      "version": "3.13.0",
+      "declared_license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.3",
+      "purl": "pkg:pypi/packaging@26.3",
+      "name": "packaging",
+      "version": "26.3",
+      "declared_license": "Apache-2.0 OR BSD-2-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Core utilities for Python packages"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pandas@3.0.6",
+      "purl": "pkg:pypi/pandas@3.0.6",
+      "name": "pandas",
+      "version": "3.0.6",
+      "declared_license": "BSD License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Powerful data structures for data analysis, time series, and statistics"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pathable@0.6.0",
+      "purl": "pkg:pypi/pathable@0.6.0",
+      "name": "pathable",
+      "version": "0.6.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Object-oriented paths"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pdfminer-six@20260107",
+      "purl": "pkg:pypi/pdfminer-six@20260107",
+      "name": "pdfminer.six",
+      "version": "20260107",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "PDF parser and analyzer"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pdfplumber@0.11.10",
+      "purl": "pkg:pypi/pdfplumber@0.11.10",
+      "name": "pdfplumber",
+      "version": "0.11.10",
+      "declared_license": "MIT License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Plumb a PDF for detailed information about each char, rectangle, and line."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "name": "pillow",
+      "version": "13.0.0",
+      "declared_license": "MIT-CMU",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Python Imaging Library (fork)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip@25.2",
+      "purl": "pkg:pypi/pip@25.2",
+      "name": "pip",
+      "version": "25.2",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The PyPA recommended tool for installing Python packages."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/platformdirs@4.13.5",
+      "purl": "pkg:pypi/platformdirs@4.13.5",
+      "name": "platformdirs",
+      "version": "4.13.5",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/playwright@1.64.0",
+      "purl": "pkg:pypi/playwright@1.64.0",
+      "name": "playwright",
+      "version": "1.64.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A high-level API to automate web browsers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "plugin and hook calling mechanisms for python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/portalocker@4.4.1",
+      "purl": "pkg:pypi/portalocker@4.4.1",
+      "name": "portalocker",
+      "version": "4.4.1",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Cross-platform file locking, with Redis, PID-file and bounded-semaphore locks"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/progress@1.6.1",
+      "purl": "pkg:pypi/progress@1.6.1",
+      "name": "progress",
+      "version": "1.6.1",
+      "declared_license": "ISC",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Easy to use progress bars"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/propcache@0.5.4",
+      "purl": "pkg:pypi/propcache@0.5.4",
+      "name": "propcache",
+      "version": "0.5.4",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Accelerated property cache"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/protobuf@7.36.2",
+      "purl": "pkg:pypi/protobuf@7.36.2",
+      "name": "protobuf",
+      "version": "7.36.2",
+      "declared_license": "3-Clause BSD License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "3-Clause BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/py-key-value-aio@0.4.6",
+      "purl": "pkg:pypi/py-key-value-aio@0.4.6",
+      "name": "py-key-value-aio",
+      "version": "0.4.6",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Async Key-Value Store - A pluggable interface for KV Stores"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.11",
+      "purl": "pkg:pypi/pycparser@3.11",
+      "name": "pycparser",
+      "version": "3.11",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "C parser in Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycryptodome@4.1.0",
+      "purl": "pkg:pypi/pycryptodome@4.1.0",
+      "name": "pycryptodome",
+      "version": "4.1.0",
+      "declared_license": "BSD-2-Clause AND Unlicense AND MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause AND Unlicense AND MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Cryptographic library for Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.14.1",
+      "purl": "pkg:pypi/pydantic@2.14.1",
+      "name": "pydantic",
+      "version": "2.14.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Data validation using Python type hints"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.1",
+      "purl": "pkg:pypi/pydantic-core@2.50.1",
+      "name": "pydantic_core",
+      "version": "2.50.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Core functionality for Pydantic validation and serialization"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-settings@2.16.0",
+      "purl": "pkg:pypi/pydantic-settings@2.16.0",
+      "name": "pydantic-settings",
+      "version": "2.16.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Settings management using Pydantic"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyee@14.0.0",
+      "purl": "pkg:pypi/pyee@14.0.0",
+      "name": "pyee",
+      "version": "14.0.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A rough port of Node.js's EventEmitter to Python with a few tricks of its own"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "declared_license": "BSD-2-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Pygments is a syntax highlighting package written in Python."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "JSON Web Token implementation in Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pymilvus@2.6.9",
+      "purl": "pkg:pypi/pymilvus@2.6.9",
+      "name": "pymilvus",
+      "version": "2.6.9",
+      "declared_license": "Apache Software License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "Python Sdk for Milvus"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyoxigraph@0.5.12",
+      "purl": "pkg:pypi/pyoxigraph@0.5.12",
+      "name": "pyoxigraph",
+      "version": "0.5.12",
+      "declared_license": "MIT OR Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python bindings of Oxigraph, a SPARQL database and RDF toolkit"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "pyparsing - Classes and methods to define and execute parsing grammars"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdf@6.21.1",
+      "purl": "pkg:pypi/pypdf@6.21.1",
+      "name": "pypdf",
+      "version": "6.21.1",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdfium2@5.14.0",
+      "purl": "pkg:pypi/pypdfium2@5.14.0",
+      "name": "pypdfium2",
+      "version": "5.14.0",
+      "declared_license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause, Apache-2.0, dependency licenses"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python bindings to PDFium"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyperclip@1.11.0",
+      "purl": "pkg:pypi/pyperclip@1.11.0",
+      "name": "pyperclip",
+      "version": "1.11.0",
+      "declared_license": "BSD",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A cross-platform clipboard module for Python. (Only handles plain text for now.)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pysbd@0.3.4",
+      "purl": "pkg:pypi/pysbd@0.3.4",
+      "name": "pysbd",
+      "version": "0.3.4",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "pysbd (Python Sentence Boundary Disambiguation) is a rule-based sentence boundary detection that works out-of-the-box across many languages."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "purl": "pkg:pypi/pytest@9.1.1",
+      "name": "pytest",
+      "version": "9.1.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "pytest: simple powerful testing with Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "declared_license": "Dual License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Dual License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Extensions to the standard Python datetime module"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-docx@1.2.0",
+      "purl": "pkg:pypi/python-docx@1.2.0",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Create, read, and update Microsoft Word .docx files."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Read key-value pairs from a .env file and set them as environment variables"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-multipart@0.0.32",
+      "purl": "pkg:pypi/python-multipart@0.0.32",
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A streaming multipart parser for Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytz@2026.5",
+      "purl": "pkg:pypi/pytz@2026.5",
+      "name": "pytz",
+      "version": "2026.5",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "World timezone definitions, modern and historical"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pywin32@312",
+      "purl": "pkg:pypi/pywin32@312",
+      "name": "pywin32",
+      "version": "312",
+      "declared_license": "PSF",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python for Windows Extensions"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A (partial) reimplementation of pywin32 using ctypes/cffi"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "YAML parser and emitter for Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/readme-renderer@46.0",
+      "purl": "pkg:pypi/readme-renderer@46.0",
+      "name": "readme_renderer",
+      "version": "46.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "readme_renderer is a library for rendering readme descriptions for Warehouse"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/referencing@0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "name": "referencing",
+      "version": "0.37.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "JSON Referencing + Python"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/regex@2026.9.29",
+      "purl": "pkg:pypi/regex@2026.9.29",
+      "name": "regex",
+      "version": "2026.9.29",
+      "declared_license": "Apache-2.0 AND CNRI-Python",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND CNRI-Python"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Alternative regular expression module, to replace re."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/reportlab@4.5.1",
+      "purl": "pkg:pypi/reportlab@4.5.1",
+      "name": "reportlab",
+      "version": "4.5.1",
+      "declared_license": "BSD License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ],
+      "description": "The Reportlab Toolkit"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "name": "requests",
+      "version": "2.34.2",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python HTTP for Humans."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests-toolbelt@1.0.0",
+      "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "declared_license": "Apache 2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A utility belt for advanced users of python-requests"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rfc3986@2.0.0",
+      "purl": "pkg:pypi/rfc3986@2.0.0",
+      "name": "rfc3986",
+      "version": "2.0.0",
+      "declared_license": "Apache 2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Validating URI References per RFC 3986"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rich@15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0",
+      "name": "rich",
+      "version": "15.0.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rich-rst@2.2.0",
+      "purl": "pkg:pypi/rich-rst@2.2.0",
+      "name": "rich-rst",
+      "version": "2.2.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A beautiful reStructuredText renderer for rich"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rpds-py@2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Python bindings to Rust's persistent data structures (rpds)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/safetensors@0.8.0",
+      "purl": "pkg:pypi/safetensors@0.8.0",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "declared_license": "Apache Software License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/setuptools@84.2.0",
+      "purl": "pkg:pypi/setuptools@84.2.0",
+      "name": "setuptools",
+      "version": "84.2.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Most extensible Python build backend with support for C/C++ extension modules"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/shellingham@1.5.4",
+      "purl": "pkg:pypi/shellingham@1.5.4",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "declared_license": "ISC License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Tool to Detect Surrounding Shell"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "name": "six",
+      "version": "1.17.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Python 2 and 3 compatibility utilities"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sniffio@1.3.1",
+      "purl": "pkg:pypi/sniffio@1.3.1",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Sniff out which async library your code is running under"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/soupsieve@3.0.3",
+      "purl": "pkg:pypi/soupsieve@3.0.3",
+      "name": "soupsieve",
+      "version": "3.0.3",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "A modern CSS selector implementation for Beautiful Soup."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sqlalchemy@2.1.5",
+      "purl": "pkg:pypi/sqlalchemy@2.1.5",
+      "name": "SQLAlchemy",
+      "version": "2.1.5",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Database Abstraction Library"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sqlmodel@0.0.48",
+      "purl": "pkg:pypi/sqlmodel@0.0.48",
+      "name": "sqlmodel",
+      "version": "0.0.48",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "SQLModel, SQL databases in Python, designed for simplicity, compatibility, and robustness."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sse-starlette@3.5.0",
+      "purl": "pkg:pypi/sse-starlette@3.5.0",
+      "name": "sse-starlette",
+      "version": "3.5.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "SSE plugin for Starlette"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/starlette@1.9.0",
+      "purl": "pkg:pypi/starlette@1.9.0",
+      "name": "starlette",
+      "version": "1.9.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The little ASGI library that shines."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/static-ffmpeg@3.0",
+      "purl": "pkg:pypi/static-ffmpeg@3.0",
+      "name": "static_ffmpeg",
+      "version": "3.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Cross platform ffmpeg to work on various systems."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tenacity@9.2.1",
+      "purl": "pkg:pypi/tenacity@9.2.1",
+      "name": "tenacity",
+      "version": "9.2.1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Retry code until it succeeds"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tiktoken@0.14.0",
+      "purl": "pkg:pypi/tiktoken@0.14.0",
+      "name": "tiktoken",
+      "version": "0.14.0",
+      "declared_license": "MIT License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "tiktoken is a fast BPE tokeniser for use with OpenAI's models"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tld@0.13.2",
+      "purl": "pkg:pypi/tld@0.13.2",
+      "name": "tld",
+      "version": "0.13.2",
+      "declared_license": "MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Extract the top-level domain (TLD) from the URL given."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tokenizers@0.23.3",
+      "purl": "pkg:pypi/tokenizers@0.23.3",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "declared_license": "Apache Software License",
+      "license_source": "Classifier",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache Software License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "Classifier"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tqdm@4.70.1",
+      "purl": "pkg:pypi/tqdm@4.70.1",
+      "name": "tqdm",
+      "version": "4.70.1",
+      "declared_license": "MPL-2.0 AND MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0 AND MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Fast, Extensible Progress Meter"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/trafilatura@2.3.1",
+      "purl": "pkg:pypi/trafilatura@2.3.1",
+      "name": "trafilatura",
+      "version": "2.3.1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Python & Command-line tool to gather text and metadata on the Web: Crawling, scraping, extraction, output as CSV, JSON, HTML, MD, TXT, XML."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/transformers@5.20.2",
+      "purl": "pkg:pypi/transformers@5.20.2",
+      "name": "transformers",
+      "version": "5.20.2",
+      "declared_license": "Apache 2.0 License",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0 License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/truststore@0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "name": "truststore",
+      "version": "0.10.5",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Verify certificates using native system trust stores"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/twine@7.0.0",
+      "purl": "pkg:pypi/twine@7.0.0",
+      "name": "twine",
+      "version": "7.0.0",
+      "declared_license": "Apache-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Collection of utilities for publishing packages on PyPI"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typer@0.27.3",
+      "purl": "pkg:pypi/typer@0.27.3",
+      "name": "typer",
+      "version": "0.27.3",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Typer, build great CLIs. Easy to code. Based on Python type hints."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "declared_license": "PSF-2.0",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Backported and Experimental Type Hints for Python 3.9+"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.4",
+      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Runtime typing introspection tools"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tzdata@2026.5",
+      "purl": "pkg:pypi/tzdata@2026.5",
+      "name": "tzdata",
+      "version": "2026.5",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Provider of IANA time zone data"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tzlocal@5.4.4",
+      "purl": "pkg:pypi/tzlocal@5.4.4",
+      "name": "tzlocal",
+      "version": "5.4.4",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "tzinfo object for the local timezone"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uncalled-for@0.4.1",
+      "purl": "pkg:pypi/uncalled-for@0.4.1",
+      "name": "uncalled-for",
+      "version": "0.4.1",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "Async dependency injection for Python functions"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "declared_license": "MIT",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "HTTP library with thread-safe connection pooling, file post, and more."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.54.0",
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "The lightning-fast ASGI server."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/watchfiles@1.3.0",
+      "purl": "pkg:pypi/watchfiles@1.3.0",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "declared_license": "MIT",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Simple, modern and high performance file watching and code reload in python."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/websocket-client@1.9.2",
+      "purl": "pkg:pypi/websocket-client@1.9.2",
+      "name": "websocket-client",
+      "version": "1.9.2",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "WebSocket client for Python with low level API options"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/websockets@17.3",
+      "purl": "pkg:pypi/websockets@17.3",
+      "name": "websockets",
+      "version": "17.3",
+      "declared_license": "BSD-3-Clause",
+      "license_source": "License-Expression",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License-Expression"
+        }
+      ],
+      "description": "An implementation of the WebSocket Protocol (RFC 6455 & 7692)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/win32-setctime@1.2.0",
+      "purl": "pkg:pypi/win32-setctime@1.2.0",
+      "name": "win32_setctime",
+      "version": "1.2.0",
+      "declared_license": "MIT license",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT license"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "A small Python utility to set file creation time on Windows"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/yarl@1.25.1",
+      "purl": "pkg:pypi/yarl@1.25.1",
+      "name": "yarl",
+      "version": "1.25.1",
+      "declared_license": "Apache-2.0",
+      "license_source": "License",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lunheng:license_source",
+          "value": "License"
+        }
+      ],
+      "description": "Yet another URL library"
+    }
+  ],
+  "license_summary": {
+    "total_components": 179,
+    "declared_count": 177,
+    "unknown_count": 2,
+    "unknown_packages": [
+      "docx2txt",
+      "openjiuwen"
+    ],
+    "by_license_source": {
+      "Classifier": 17,
+      "License": 64,
+      "License-Expression": 96,
+      "absent": 2
+    },
+    "by_license": {
+      "MIT": 66,
+      "Apache-2.0": 31,
+      "BSD-3-Clause": 25,
+      "MIT License": 8,
+      "BSD License": 5,
+      "Apache 2.0": 4,
+      "Apache Software License": 4,
+      "ISC": 3,
+      "BSD-2-Clause": 2,
+      "MIT OR Apache-2.0": 2,
+      "PSF-2.0": 2,
+      "UNKNOWN": 2,
+      "3-Clause BSD License": 1,
+      "Apache 2.0 License": 1,
+      "Apache-2.0 AND CNRI-Python": 1,
+      "Apache-2.0 AND MIT": 1,
+      "Apache-2.0 OR BSD-2-Clause": 1,
+      "Apache-2.0 OR BSD-3-Clause": 1,
+      "BSD": 1,
+      "BSD-2-Clause AND Unlicense AND MIT": 1,
+      "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0": 1,
+      "BSD-3-Clause, Apache-2.0, dependency licenses": 1,
+      "Dual License": 1,
+      "ISC License": 1,
+      "MIT AND PSF-2.0": 1,
+      "MIT license": 1,
+      "MIT-0": 1,
+      "MIT-CMU": 1,
+      "MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later": 1,
+      "MPL-2.0": 1,
+      "MPL-2.0 AND (Apache-2.0 OR MIT)": 1,
+      "MPL-2.0 AND MIT": 1,
+      "PSF": 1,
+      "Public Domain / BSD License / GNU General Public License (GPL)": 1,
+      "Python Software Foundation License": 1,
+      "The BSD 2-Clause License": 1,
+      "Unlicense": 1
+    }
+  }
+}

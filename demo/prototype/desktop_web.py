@@ -92,6 +92,8 @@ class DesktopStudio:
         self._pending_tab: str | None = None
         self._external_opened = False
         self._toolbar_key = None
+        self._toolbar_visual_key = None
+        self._tab_styles: dict[str, str] = {}
 
     def _profile_dir(self) -> Path:
         from .desktop_settings_store import data_folder
@@ -129,21 +131,82 @@ class DesktopStudio:
         self._rebuild_toolbar()
         self._render_placeholder('正在准备内置研究工作室…', '本机回环引擎启动后将直接嵌入此工作区，随时可与原生视图切换。')
 
+    def _ensure_tab_styles(self) -> None:
+        """Pre-register reusable ttk styles for toolbar tabs so tab clicks never destroy widgets."""
+        if self.toolbar is None or not self.toolbar.winfo_exists():
+            return
+        style = ttk.Style(self.toolbar)
+        for is_on in (False, True):
+            kind = 'nav_active' if is_on else 'quiet'
+            font = self.app.fonts(9, bold=is_on)
+            bg = ui.NAV_ACTIVE if is_on else ui.CARD
+            fg = ui.INK
+            hover = ui.NAV_ACTIVE
+            border = bg
+            sname = f'LhStudioTab{"Active" if is_on else "Quiet"}{bg[1:]}{font}.TButton'
+            style.configure(
+                sname,
+                background=bg,
+                foreground=fg,
+                font=font,
+                borderwidth=1,
+                bordercolor=border,
+                lightcolor=bg,
+                darkcolor=bg,
+                focuscolor=fg,
+                relief='flat',
+                padding=(8, 4) if getattr(self.app.root, 'compact_ui', False) else (10, 6),
+                anchor='center',
+            )
+            style.map(
+                sname,
+                background=[('pressed', hover), ('active', hover)],
+                bordercolor=[('focus', fg), ('active', border)],
+                lightcolor=[('active', hover)],
+                darkcolor=[('active', hover)],
+                foreground=[('disabled', ui.MUTED)],
+            )
+            self._tab_styles[kind] = sname
+
+    def _update_toolbar_state(self) -> None:
+        """Update active tab styling and session button visibility in-place (zero widget teardown/flicker)."""
+        if self.toolbar is None or not self.toolbar.winfo_exists():
+            return
+        self._ensure_tab_styles()
+        for tab_key, btn in self.tab_buttons.items():
+            if not btn.winfo_exists():
+                continue
+            target_style = self._tab_styles.get('nav_active' if self.active_tab == tab_key else 'quiet')
+            if target_style and str(btn.cget('style')) != target_style:
+                btn.configure(style=target_style)
+        if self.sync_btn is not None and self.sync_btn.winfo_exists():
+            has_session = bool(getattr(self.app, 'session', None))
+            packed = self.sync_btn.winfo_manager() == 'pack'
+            if has_session and not packed:
+                popout = getattr(self, '_popout_btn', None)
+                if popout is not None and popout.winfo_exists():
+                    self.sync_btn.pack(side='left', padx=(0, 4), before=popout)
+                else:
+                    self.sync_btn.pack(side='left', padx=(0, 4))
+            elif not has_session and packed:
+                self.sync_btn.pack_forget()
+
     def _rebuild_toolbar(self, force: bool = False) -> None:
         if self.toolbar is None or not self.toolbar.winfo_exists():
             return
-        key = (
-            self.active_tab,
+        visual_key = (
             getattr(self.app, 'theme', 'light'),
-            bool(getattr(self.app, 'session', None)),
             self.app.settings.get('font_size', 11),
-            bool(self.webview and self.webview.ready),
-            bool(self.url),
-            bool(self._embed_error),
+            bool(getattr(self.app.root, 'compact_ui', False)),
         )
-        if not force and key == self._toolbar_key:
+        # V6 root-cause fix: when theme/font haven't changed and toolbar widgets already exist,
+        # update active tab styles & sync button visibility IN PLACE instead of destroying widgets!
+        if not force and visual_key == self._toolbar_visual_key and self.tab_buttons:
+            self._update_toolbar_state()
+            self._toolbar_key = (self.active_tab, *visual_key, bool(getattr(self.app, 'session', None)))
             return
-        self._toolbar_key = key
+        self._toolbar_visual_key = visual_key
+        self._toolbar_key = (self.active_tab, *visual_key, bool(getattr(self.app, 'session', None)))
         for child in self.toolbar.winfo_children():
             child.destroy()
         self.tab_buttons.clear()
@@ -155,6 +218,7 @@ class DesktopStudio:
         if self.viewport is not None and self.viewport.winfo_exists():
             self.viewport.configure(bg=ui.PAPER)
 
+        self._ensure_tab_styles()
         left = tk.Frame(self.toolbar, bg=ui.CARD, bd=0)
         left.pack(side='left', padx=(12, 8), pady=5)
         for text, fn, name in (
@@ -168,13 +232,14 @@ class DesktopStudio:
         tabs.pack(side='left', padx=4, pady=5)
         for key, title in STUDIO_TABS:
             is_on = self.active_tab == key
-            btn = ui.button(
+            btn = ttk.Button(
                 tabs,
-                title,
-                lambda k=key: self.select_tab(k),
-                self.app.fonts(9, bold=is_on),
-                kind='nav_active' if is_on else 'quiet',
                 name='studio_tab_' + key,
+                text=title,
+                command=lambda k=key: self.select_tab(k),
+                style=self._tab_styles['nav_active' if is_on else 'quiet'],
+                takefocus=False,
+                cursor='hand2',
                 width=0,
             )
             btn.pack(side='left', padx=2)
@@ -200,9 +265,7 @@ class DesktopStudio:
             name='studio_sync_session',
             width=0,
         )
-        if getattr(self.app, 'session', None):
-            self.sync_btn.pack(side='left', padx=(0, 4))
-        ui.button(
+        self._popout_btn = ui.button(
             right,
             '浏览器 ↗',
             self.open_browser,
@@ -210,7 +273,10 @@ class DesktopStudio:
             kind='secondary',
             name='studio_popout',
             width=0,
-        ).pack(side='left')
+        )
+        if getattr(self.app, 'session', None):
+            self.sync_btn.pack(side='left', padx=(0, 4))
+        self._popout_btn.pack(side='left')
         self.status_badge = None
 
     def _render_placeholder(self, heading: str, detail: str, *, show_actions: bool = False) -> None:

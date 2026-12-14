@@ -23,6 +23,10 @@
       "clipped": false
     },
     {
+      "name": "v6_evidence_intelligence_and_graph",
+      "ok": true
+    },
+    {
       "name": "overview_svg_rings_radar_and_v5_readiness",
       "overflow": -10,
       "barBottom": 50,
@@ -30,7 +34,15 @@
       "clipped": false
     },
     {
+      "name": "v6_project_context_and_venue_gap_plan",
+      "ok": true
+    },
+    {
       "name": "v5_autonomous_task_planner_live",
+      "ok": true
+    },
+    {
+      "name": "v6_agent_control_dynamic_replan_live",
       "ok": true
     },
     {
@@ -53,6 +65,10 @@
       "ok": true
     },
     {
+      "name": "v6_live_15_case_benchmark_workbench",
+      "ok": true
+    },
+    {
       "name": "v4_patch_workbench_sandbox_recheck",
       "ok": true
     },
@@ -60,7 +76,7 @@
       "name": "ecosystem_hub_and_live_rail_sandbox",
       "overflow": -10,
       "barBottom": 50,
-      "headingTop": 201,
+      "headingTop": 202,
       "clipped": false
     },
     {
@@ -142,6 +158,10 @@
     "05l_v5_task_planner.png",
     "05m_v5_consistency_network.png",
     "06_settings_evolution_light.png",
+    "06a_v6_evidence_intel.png",
+    "06b_v6_agent_control.png",
+    "06c_v6_benchmark_workbench.png",
+    "06d_v6_venue_plan_workspace.png",
     "07_settings_dark.png",
     "08_home_dark.png",
     "09_desktop_embedded_light.png",

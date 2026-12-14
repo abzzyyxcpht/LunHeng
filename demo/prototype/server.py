@@ -195,6 +195,74 @@ class Handler(BaseHTTPRequestHandler):
             if task is None:
                 return self.send_payload(404, {'error': '任务不存在'})
             return self.send_payload(200, task)
+        if route == '/api/v6/tools':
+            from prototype.tool_registry import get_default_registry
+            return self.send_payload(200, get_default_registry().export_manifest())
+        if route == '/api/v6/agent/runs':
+            from prototype.agent_orchestrator_v6 import list_v6_tasks
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [None])[0] or None
+            st = (qs.get('status') or [None])[0] or None
+            limit = int((qs.get('limit') or ['40'])[0])
+            return self.send_payload(200, {'runs': list_v6_tasks(project_id=pid, status=st, limit=limit, db_path=self.server.task_store.path)})
+        if route.startswith('/api/v6/agent/runs/') and '/' not in route.removeprefix('/api/v6/agent/runs/'):
+            from prototype.agent_orchestrator_v6 import get_v6_task
+            run_id = route.removeprefix('/api/v6/agent/runs/')
+            run = get_v6_task(run_id, db_path=self.server.task_store.path)
+            if run is None:
+                return self.send_payload(404, {'error': '任务运行记录不存在'})
+            return self.send_payload(200, run)
+        if route == '/api/v6/benchmark/cases':
+            from prototype.v6_benchmark_suite import list_frozen_case_summaries
+            return self.send_payload(200, list_frozen_case_summaries())
+        if route == '/api/v6/benchmark/history':
+            qs = parse_qs(urlsplit(self.path).query)
+            limit = int((qs.get('limit') or ['30'])[0])
+            return self.send_payload(200, {'runs': self.server.v6_benchmark_store.list_runs(limit=limit)})
+        if route == '/api/v6/venue-templates':
+            from prototype.venue_templates import list_templates
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [None])[0] or None
+            return self.send_payload(200, {'templates': list_templates(project_id=pid, db_path=self.server.project_store.path)})
+        if route == '/api/v6/project-context':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            if not pid:
+                snap = self.server.project_store.snapshot()
+                pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+            if not pid:
+                return self.send_payload(400, {'error': '缺少 project_id 参数'})
+            overview = self.server.project_context_store.get_project_overview(
+                pid, session_store=self.server.session_store, task_db_path=self.server.task_store.path
+            )
+            return self.send_payload(200, overview)
+        if route == '/api/v6/project-timeline':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            if not pid:
+                snap = self.server.project_store.snapshot()
+                pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+            module_filter = (qs.get('module') or [None])[0] or None
+            actor_filter = (qs.get('actor') or [None])[0] or None
+            event_type = (qs.get('event_type') or [None])[0] or None
+            since = (qs.get('since') or [None])[0] or None
+            limit = int((qs.get('limit') or ['80'])[0])
+            events = self.server.project_context_store.list_timeline_events(
+                pid, module=module_filter, actor=actor_filter, event_type=event_type, since=since, limit=limit
+            )
+            return self.send_payload(200, {'project_id': pid, 'events': events})
+        if route == '/api/v6/annotations':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            if not pid:
+                snap = self.server.project_store.snapshot()
+                pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+            mkey = (qs.get('manuscript_key') or [None])[0] or None
+            items = self.server.project_context_store.list_annotations(pid, manuscript_key=mkey)
+            return self.send_payload(200, {'project_id': pid, 'annotations': items})
+        if route == '/api/v6/security-audit':
+            from prototype.security_audit import run_security_self_check
+            return self.send_payload(200, run_security_self_check())
         if route == '/api/fixtures':
             from prototype.ecosystem_telemetry import list_fixtures
             return self.send_payload(200, {'fixtures': list_fixtures()})
@@ -298,6 +366,30 @@ class Handler(BaseHTTPRequestHandler):
             if not deleted:
                 return self.send_payload(404, {'error': '经验条目不存在'})
             return self.send_payload(200, {'id': exp_id, 'deleted': True, **self.server.experience_store.snapshot()})
+        if route == '/api/v6/annotations':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            ann_id = (qs.get('annotation_id') or [''])[0]
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+            except (TypeError, ValueError):
+                length = 0
+            if 0 < length <= 65536:
+                try:
+                    body = json.loads(self.rfile.read(length))
+                    if isinstance(body, dict):
+                        pid = pid or str(body.get('project_id') or '')
+                        ann_id = ann_id or str(body.get('annotation_id') or '')
+                except Exception:
+                    pass
+            elif length > 65536:
+                self._discard_body()
+            if not pid or not ann_id:
+                return self.send_payload(400, {'error': '删除批注需提供 project_id 与 annotation_id'})
+            deleted = self.server.project_context_store.delete_annotation(pid, ann_id)
+            if not deleted:
+                return self.send_payload(404, {'error': '批注不存在或不属于当前项目'})
+            return self.send_payload(200, {'deleted': True, 'project_id': pid, 'annotation_id': ann_id})
         if route.startswith('/api/projects/') and '/' not in route.removeprefix('/api/projects/'):
             pid = route.removeprefix('/api/projects/')
             if not pid:
@@ -328,15 +420,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
             length = int(self.headers.get('Content-Length', '0'))
             limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
-            if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence'):
+            if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence','/api/v6/evidence-invalidation'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -644,6 +736,157 @@ class Handler(BaseHTTPRequestHandler):
                 rev = data.get('review') if isinstance(data.get('review'), dict) else None
                 revision = data.get('revision') if isinstance(data.get('revision'), dict) else None
                 return self.send_payload(200, analyze_consistency_network(doc, rev, revision=revision))
+            if route == '/api/v6/evidence-intelligence':
+                from prototype.evidence_engine import analyze_evidence_intelligence
+                doc = data.get('document')
+                if not isinstance(doc, dict):
+                    raise ValueError('证据智能引擎请求必须提供 document 对象')
+                return self.send_payload(200, analyze_evidence_intelligence(
+                    doc,
+                    data.get('review') if isinstance(data.get('review'), dict) else None,
+                    revision=data.get('revision') if isinstance(data.get('revision'), dict) else None,
+                    previous_document=data.get('previous_document') if isinstance(data.get('previous_document'), dict) else None,
+                    previous_review=data.get('previous_review') if isinstance(data.get('previous_review'), dict) else None,
+                    rebuttal=data.get('rebuttal'),
+                ))
+            if route == '/api/v6/evidence-invalidation':
+                from prototype.evidence_engine import detect_evidence_invalidation, run_qasper_invalidation_demo
+                if data.get('mode') == 'qasper_demo':
+                    return self.send_payload(200, run_qasper_invalidation_demo())
+                prev_doc = data.get('previous_document')
+                curr_doc = data.get('current_document')
+                if not isinstance(prev_doc, dict) or not isinstance(curr_doc, dict):
+                    raise ValueError('跨版本证据失效检测需提供 previous_document 与 current_document，或指定 mode=qasper_demo')
+                return self.send_payload(200, detect_evidence_invalidation(
+                    prev_doc,
+                    data.get('previous_review') if isinstance(data.get('previous_review'), dict) else None,
+                    curr_doc,
+                    current_review=data.get('current_review') if isinstance(data.get('current_review'), dict) else None,
+                    rebuttal=data.get('rebuttal'),
+                ))
+            if route == '/api/v6/agent/runs':
+                from prototype.agent_orchestrator_v6 import create_and_run_v6_task
+                doc = data.get('document')
+                if not isinstance(doc, dict):
+                    raise ValueError('启动 V6 Agent 任务必须提供 document 对象')
+                return self.send_payload(200, create_and_run_v6_task(
+                    doc,
+                    data.get('goal', ''),
+                    project_id=str(data.get('project_id') or ''),
+                    budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+                    allow_model=bool(data.get('allow_model', False)),
+                    pause_after_step=data.get('pause_after_step'),
+                    idempotency_key=data.get('idempotency_key'),
+                    force_new=bool(data.get('force_new', False)),
+                    db_path=self.server.task_store.path,
+                    inject_failure_step=data.get('inject_failure_step'),
+                    venue_target=str(data.get('venue_target') or ''),
+                    baseline_document=data.get('baseline_document') if isinstance(data.get('baseline_document'), dict) else None,
+                    extra_tools=data.get('extra_tools') if isinstance(data.get('extra_tools'), list) else None,
+                    experience_store=self.server.experience_store,
+                ))
+            if route == '/api/v6/agent/runs/resume':
+                from prototype.agent_orchestrator_v6 import resume_v6_task
+                return self.send_payload(200, resume_v6_task(
+                    str(data.get('run_id') or ''),
+                    data.get('document') if isinstance(data.get('document'), dict) else {},
+                    decision=data.get('decision'),
+                    checkpoint_id=data.get('checkpoint_id'),
+                    author_note=str(data.get('author_note') or ''),
+                    db_path=self.server.task_store.path,
+                    budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+                    pause_after_step=data.get('pause_after_step'),
+                    experience_store=self.server.experience_store,
+                    inject_failure_step=data.get('inject_failure_step'),
+                ))
+            if route == '/api/v6/agent/runs/replan':
+                from prototype.agent_orchestrator_v6 import replan_v6_task
+                return self.send_payload(200, replan_v6_task(
+                    str(data.get('run_id') or ''),
+                    data.get('document') if isinstance(data.get('document'), dict) else {},
+                    new_goal=str(data.get('new_goal') or ''),
+                    extra_tools=data.get('extra_tools') if isinstance(data.get('extra_tools'), list) else None,
+                    db_path=self.server.task_store.path,
+                    allow_model=data.get('allow_model') if isinstance(data.get('allow_model'), bool) else None,
+                    budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+                    experience_store=self.server.experience_store,
+                ))
+            if route == '/api/v6/agent/runs/cancel':
+                from prototype.agent_orchestrator_v6 import cancel_v6_task
+                return self.send_payload(200, cancel_v6_task(
+                    str(data.get('run_id') or ''),
+                    reason=str(data.get('reason') or ''),
+                    db_path=self.server.task_store.path,
+                ))
+            if route == '/api/v6/benchmark/run':
+                from prototype.v6_benchmark_suite import run_v6_benchmark
+                return self.send_payload(200, run_v6_benchmark(
+                    modes=data.get('modes') if isinstance(data.get('modes'), list) else None,
+                    case_ids=data.get('case_ids') if isinstance(data.get('case_ids'), list) else None,
+                    repeats=int(data.get('repeats', 1)),
+                    store=self.server.v6_benchmark_store,
+                    save=bool(data.get('save', True)),
+                    label=data.get('label'),
+                ))
+            if route == '/api/v6/benchmark/compare':
+                from prototype.v6_benchmark_suite import compare_benchmark_run_ids
+                return self.send_payload(200, compare_benchmark_run_ids(
+                    self.server.v6_benchmark_store,
+                    str(data.get('run_id_a') or ''),
+                    str(data.get('run_id_b') or ''),
+                ))
+            if route == '/api/v6/venue-templates':
+                from prototype.venue_templates import create_custom_template
+                tpl_kwargs = {k: v for k, v in data.items() if k != 'db_path'}
+                created = create_custom_template(db_path=self.server.project_store.path, **tpl_kwargs)
+                return self.send_payload(200, {'template': created})
+            if route == '/api/v6/venue-gap-analysis':
+                from prototype.venue_templates import evaluate_venue_gap_analysis
+                doc = data.get('document') or data.get('input')
+                if not isinstance(doc, dict):
+                    raise ValueError('投稿差距分析必须提供 document 对象')
+                return self.send_payload(200, evaluate_venue_gap_analysis(
+                    doc,
+                    data.get('review') if isinstance(data.get('review'), dict) else None,
+                    template_id=str(data.get('template_id') or 'generic_preprint_v1'),
+                    custom_template=data.get('custom_template') if isinstance(data.get('custom_template'), dict) else None,
+                    project_id=str(data.get('project_id') or '') or None,
+                    db_path=self.server.project_store.path,
+                ))
+            if route == '/api/v6/project-timeline':
+                pid = str(data.get('project_id') or '')
+                if not pid:
+                    snap = self.server.project_store.snapshot()
+                    pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+                ev = self.server.project_context_store.record_timeline_event(
+                    pid,
+                    str(data.get('event_type') or 'note'),
+                    str(data.get('module') or 'workspace'),
+                    str(data.get('actor') or 'author'),
+                    str(data.get('title') or ''),
+                    detail=data.get('detail') if isinstance(data.get('detail'), dict) else None,
+                    session_id=str(data.get('session_id') or ''),
+                    manuscript_title=str(data.get('manuscript_title') or ''),
+                )
+                return self.send_payload(200, {'event': ev})
+            if route == '/api/v6/annotations':
+                pid = str(data.get('project_id') or '')
+                if not pid:
+                    snap = self.server.project_store.snapshot()
+                    pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+                ann = self.server.project_context_store.add_annotation(
+                    pid,
+                    str(data.get('paragraph_id') or ''),
+                    str(data.get('note_text') or ''),
+                    manuscript_key=str(data.get('manuscript_key') or ''),
+                    quote_text=str(data.get('quote_text') or ''),
+                    tag=str(data.get('tag') or 'general'),
+                )
+                return self.send_payload(200, {'annotation': ann})
+            if route == '/api/v6/prompt-injection-scan':
+                from prototype.security_audit import scan_prompt_injection
+                target = data.get('document') if 'document' in data else (data.get('text') if 'text' in data else data)
+                return self.send_payload(200, scan_prompt_injection(target))
             if route == '/api/archive-search':
                 from prototype.archive_search import search_archives
                 if not self.server.archive_search_lock.acquire(blocking=False):
@@ -832,9 +1075,13 @@ def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.
     server.agentic_swarm_runner = AgenticSwarmRunner(storage_root=server.session_store.path.parent / 'workswarm_agentic')
     server.experience_store = AuditExperienceStore(server.session_store.path.parent / 'experience.sqlite3')
     from prototype.projects_store import ProjectWorkspaceStore
+    from prototype.project_timeline import ProjectContextStore
     from prototype.task_planner import ResearchTaskStore
+    from prototype.v6_benchmark_suite import BenchmarkHistoryStore
     server.project_store = ProjectWorkspaceStore(server.session_store.path.parent / 'projects.sqlite3')
+    server.project_context_store = ProjectContextStore(server.session_store.path.parent / 'projects.sqlite3')
     server.task_store = ResearchTaskStore(server.session_store.path.parent / 'agent_tasks.sqlite3')
+    server.v6_benchmark_store = BenchmarkHistoryStore(server.session_store.path.parent / 'v6_benchmarks.sqlite3')
     server.local_model_config_path = server.session_store.path.parent / 'model_config.json'
     return server
 

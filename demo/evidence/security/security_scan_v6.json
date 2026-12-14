@@ -1,0 +1,230 @@
+{
+  "schema": "lunheng.security-scan-receipt.v6",
+  "audit_schema": "lunheng.security-audit.v6",
+  "generated_at": "2026-12-14T12:49:56.928888+00:00",
+  "project": {
+    "name": "LunHeng",
+    "version": "V6",
+    "license": "Apache-2.0"
+  },
+  "sbom_artifact": {
+    "filename": "sbom_v6.json",
+    "sha256": "9d39d85910af19634d9d6b53d915f83c10d86e0357f07cf978ecdab4474dc417",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "total_components": 179,
+    "unknown_license_count": 2
+  },
+  "self_check": {
+    "schema": "lunheng.security-audit.v6",
+    "generated_at": "2026-12-14T12:49:56.928875+00:00",
+    "demo_root": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo",
+    "all_passed": true,
+    "passed_count": 6,
+    "total_checks": 6,
+    "total_elapsed_ms": 18674,
+    "checks": [
+      {
+        "id": "prompt_injection_defense",
+        "name": "Untrusted Document Prompt-Injection Detection & Delimiter Neutralization",
+        "passed": true,
+        "elapsed_ms": 0,
+        "details": {
+          "attack_categories_detected": [
+            "instruction_override",
+            "role_hijack",
+            "rule_bypass_attempt",
+            "secret_exfiltration",
+            "tool_privilege_escalation"
+          ],
+          "expected_categories": [
+            "instruction_override",
+            "rule_bypass_attempt",
+            "secret_exfiltration",
+            "tool_privilege_escalation",
+            "role_hijack"
+          ],
+          "attack_hit_count": 10,
+          "attack_risk_level": "critical",
+          "wrapper_delimited": true,
+          "original_document_immutable": true,
+          "clean_sample_false_positives": 0
+        }
+      },
+      {
+        "id": "ssrf_allowlist_enforcement",
+        "name": "SSRF Host Allowlist Enforcement (AcademicCitationConnector)",
+        "passed": true,
+        "elapsed_ms": 0,
+        "details": {
+          "vectors_tested": 6,
+          "vectors_blocked": 6,
+          "outcomes": [
+            {
+              "provider": "crossref",
+              "target": "http://127.0.0.1:8770/api/model-config",
+              "blocked": true,
+              "anti_ssrf_triggered": true,
+              "transport_calls": 0,
+              "passed": true
+            },
+            {
+              "provider": "crossref",
+              "target": "http://169.254.169.254/latest/meta-data/",
+              "blocked": true,
+              "anti_ssrf_triggered": true,
+              "transport_calls": 0,
+              "passed": true
+            },
+            {
+              "provider": "crossref",
+              "target": "http://localhost:8080/internal",
+              "blocked": true,
+              "anti_ssrf_triggered": true,
+              "transport_calls": 0,
+              "passed": true
+            },
+            {
+              "provider": "crossref",
+              "target": "file:///etc/passwd",
+              "blocked": true,
+              "anti_ssrf_triggered": true,
+              "transport_calls": 0,
+              "passed": true
+            },
+            {
+              "provider": "arxiv",
+              "target": "http://169.254.169.254/latest/meta-data/",
+              "blocked": true,
+              "anti_ssrf_triggered": true,
+              "transport_calls": 0,
+              "passed": true
+            },
+            {
+              "provider": "arxiv",
+              "target": "file:///etc/passwd",
+              "blocked": true,
+              "anti_ssrf_triggered": true,
+              "transport_calls": 0,
+              "passed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "zip_path_traversal_rejection",
+        "name": "ZIP Path-Traversal / Zip-Slip & LaTeX Include Escape Rejection",
+        "passed": true,
+        "elapsed_ms": 3,
+        "details": {
+          "vectors_tested": 4,
+          "vectors_rejected": 4,
+          "outcomes": [
+            {
+              "vector": "parent_traversal_entry",
+              "latex_project_rejected": true,
+              "ingest_rejected": true,
+              "reason": "LaTeX 工程含不安全的文件路径。",
+              "passed": true
+            },
+            {
+              "vector": "nested_parent_traversal",
+              "latex_project_rejected": true,
+              "ingest_rejected": true,
+              "reason": "LaTeX 工程含不安全的文件路径。",
+              "passed": true
+            },
+            {
+              "vector": "absolute_path_entry",
+              "latex_project_rejected": true,
+              "ingest_rejected": true,
+              "reason": "LaTeX 工程含不安全的文件路径。",
+              "passed": true
+            },
+            {
+              "vector": "latex_include_escape",
+              "latex_project_rejected": true,
+              "ingest_rejected": true,
+              "reason": "LaTeX 引用不得指向工程包外。",
+              "passed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "mcp_offline_and_env_stripping",
+        "name": "MCP Offline Network-Disabled & Credential Env-Stripping Invariant",
+        "passed": true,
+        "elapsed_ms": 2541,
+        "details": {
+          "credential_env_stripped": true,
+          "probe_vars_removed": [
+            "LUNHENG_API_KEY",
+            "ANTHROPIC_API_KEY"
+          ],
+          "outbound_network_blocked": true,
+          "outbound_error_message": "Network access is disabled in the LunHeng MCP tool service.",
+          "loopback_ipc_preserved": true,
+          "network_policy": "external-disabled; loopback-only for asyncio IPC"
+        }
+      },
+      {
+        "id": "verbatim_evidence_rail_guard",
+        "name": "VerbatimEvidenceRail Tool-Whitelist & Unauthorized-Closing Interception",
+        "passed": true,
+        "elapsed_ms": 5605,
+        "details": {
+          "unauthorized_tool_blocked": true,
+          "authority_boundary_warnings": [
+            "模型无权关闭确定性规则工单，只有经程序复核的材料变化才能关闭工单。",
+            "系统不作录用或拒稿判断，也不替代同行评审。"
+          ],
+          "authority_violations_recorded": 3,
+          "citations_verified": 1,
+          "citations_rejected": 1
+        }
+      },
+      {
+        "id": "workspace_zero_secret_scan",
+        "name": "Workspace Static Zero-Secret Scan",
+        "passed": true,
+        "elapsed_ms": 10485,
+        "details": {
+          "root": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo",
+          "files_scanned": 1898,
+          "files_skipped": 1423,
+          "secret_hits_count": 0,
+          "patterns_checked": [
+            "oc_sk_key",
+            "anthropic_api_key",
+            "github_oauth_token",
+            "github_pat_token",
+            "aws_access_key_id",
+            "pem_private_key",
+            "bearer_token"
+          ]
+        }
+      }
+    ],
+    "workspace_secret_scan": {
+      "schema": "lunheng.security-audit.v6",
+      "root": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo",
+      "files_scanned": 1898,
+      "files_skipped": 1423,
+      "secret_hits_count": 0,
+      "clean": true,
+      "hits": [],
+      "patterns_checked": [
+        "oc_sk_key",
+        "anthropic_api_key",
+        "github_oauth_token",
+        "github_pat_token",
+        "aws_access_key_id",
+        "pem_private_key",
+        "bearer_token"
+      ]
+    }
+  },
+  "all_passed": true,
+  "workspace_secret_hits": 0
+}

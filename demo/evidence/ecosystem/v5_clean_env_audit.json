@@ -1,6 +1,6 @@
 {
   "schema_version": "lunheng.v5.clean-env-audit.v1",
-  "audited_at_utc": "2026-12-14T05:36:00.702135+00:00",
+  "audited_at_utc": "2026-12-14T12:50:50.453172+00:00",
   "all_passed": true,
   "assets_expected": 6,
   "assets_verified": 6,
@@ -14,7 +14,7 @@
   ],
   "hub_packages_dir": "evidence/ecosystem/hub_packages",
   "unexpected_zips": [],
-  "total_elapsed_ms": 40098.94,
+  "total_elapsed_ms": 52808.13,
   "assets": [
     {
       "asset_id": "research-source-audit",
@@ -69,7 +69,7 @@
           "survives_invalid_input": true
         }
       },
-      "elapsed_ms": 14580.39,
+      "elapsed_ms": 12419.25,
       "passed": true,
       "errors": []
     },
@@ -114,7 +114,7 @@
         "provider_calls": 0,
         "inherits_openjiuwen_agent_rail": true
       },
-      "elapsed_ms": 4780.47,
+      "elapsed_ms": 6303.57,
       "passed": true,
       "errors": []
     },
@@ -161,7 +161,7 @@
         "verified_findings": 1,
         "disputed_findings_preserved": 1
       },
-      "elapsed_ms": 8724.41,
+      "elapsed_ms": 11525.64,
       "passed": true,
       "errors": []
     },
@@ -205,7 +205,7 @@
         "kind": "connector",
         "external_network_calls": 0
       },
-      "elapsed_ms": 6019.52,
+      "elapsed_ms": 12314.45,
       "passed": true,
       "errors": []
     },
@@ -249,7 +249,7 @@
         "kind": "expert",
         "external_network_calls": 0
       },
-      "elapsed_ms": 5758.55,
+      "elapsed_ms": 9935.82,
       "passed": true,
       "errors": []
     },
@@ -297,7 +297,7 @@
         "one_vote_veto_enforced": true,
         "llm_cannot_close_deterministic": true
       },
-      "elapsed_ms": 234.75,
+      "elapsed_ms": 308.36,
       "passed": true,
       "errors": []
     }

@@ -360,9 +360,13 @@ class Desktop:
         if sys.platform != 'win32':
             yield
             return
+        # V6 root-cause fix: avoid sending WM_SETREDRAW(FALSE) + RDW_ERASE over a live
+        # WebView2 child HWND, which triggers synchronous Win32 WM_ERASEBKGND window flash.
+        studio_active = self.view == 'studio' or bool(getattr(getattr(self, 'studio', None), '_shown', False))
         depth = getattr(self, '_redraw_depth', 0)
         hwnd = self.root.winfo_id()
-        if depth == 0:
+        use_lock = depth == 0 and not studio_active
+        if use_lock:
             SendMessageW(hwnd, 0x000B, 0, 0)
         self._redraw_depth = depth + 1
         try:
@@ -371,8 +375,10 @@ class Desktop:
             self._redraw_depth -= 1
             if self._redraw_depth == 0:
                 self.root.update_idletasks()
-                SendMessageW(hwnd, 0x000B, 1, 0)
-                RedrawWindow(hwnd, None, None, 0x0001 | 0x0004 | 0x0080 | 0x0100)
+                if use_lock:
+                    SendMessageW(hwnd, 0x000B, 1, 0)
+                    # Native Tk views (without WebView2 visible) flush atomically in one frame.
+                    RedrawWindow(hwnd, None, None, 0x0001 | 0x0004 | 0x0080 | 0x0100)
 
     def btn(self, parent, text, fn, kind="secondary", name=None, **pack):
         w = button(parent, text, fn, self.fonts(10), kind=kind, name=name)

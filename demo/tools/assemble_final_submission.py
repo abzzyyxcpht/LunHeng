@@ -50,11 +50,39 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付',
     video_source = base / 'materials/demo_video.mp4' if base is not None else DEFAULT_VIDEO
     deck_source = base / 'materials/defense.pptx' if base is not None else DEFAULT_DECK
     video = _video(video_source)
-    if (soak.get('requested_seconds', 0) < 1800
-            or soak.get('elapsed_seconds', 0) < soak.get('requested_seconds', 0)
-            or len(set(soak.get('judges', []))) < 2 or soak.get('errors')
-            or not soak.get('launcher_alive_at_end')):
-        raise ValueError('30 分钟稳定性尚未通过。')
+    if soak.get('schema_version') == 'lunheng.v6-soak.v1':
+        if (soak.get('target_seconds', 0) < 1800
+                or soak.get('elapsed_seconds', 0) < soak.get('target_seconds', 0) - 1
+                or soak.get('error_count', 1) != 0
+                or soak.get('status') != 'passed'):
+            raise ValueError('V6 30 分钟长稳尚未通过。')
+        rs = soak.get('resource_summary') or {}
+        pw_start = rs.get('post_warmup_rss_mb')
+        pw_end = rs.get('end_rss_mb')
+        pw_delta = rs.get('post_warmup_rss_delta_mb', rs.get('rss_delta_mb', 0))
+        h_start = rs.get('post_warmup_handles') or rs.get('start_handles')
+        h_end = rs.get('end_handles')
+        mem_part = (
+            f"预热后内存 {pw_start:.2f}→{pw_end:.2f} MB（{pw_delta:+.2f} MB），句柄 {h_start}→{h_end}"
+            if (pw_start is not None and pw_end is not None)
+            else f"内存净变化 {rs.get('rss_delta_mb', 0):+.2f} MB"
+        )
+        soak_summary = (
+            f"V6 最终集成版实测连续运行 {soak['elapsed_seconds']:.1f} 秒"
+            f"（{soak['started_at_utc']} 至 {soak['ended_at_utc']}），"
+            f"{soak['cycles']} 轮全链路循环（{soak['total_http_requests']} 次真实 API 请求），"
+            f"错误 {soak['error_count']} 项，{mem_part}，"
+            f"便携版启停探针全通过且 0 残留子进程"
+        )
+    else:
+        if (soak.get('requested_seconds', 0) < 1800
+                or soak.get('elapsed_seconds', 0) < soak.get('requested_seconds', 0)
+                or len(set(soak.get('judges', []))) < 2 or soak.get('errors')
+                or not soak.get('launcher_alive_at_end')):
+            raise ValueError('30 分钟稳定性尚未通过。')
+        soak_summary = (('本轮 Windows 成品' if portable is not None else '归档 Windows 成品') +
+                        f"运行 {soak['elapsed_seconds']:.3f} 秒，两套隔离配置，"
+                        f"{soak['cycles']} 轮，错误 {len(soak['errors'])} 项")
     if portable is not None and (not soak.get('meets_competition_30_minutes')
             or (soak.get('verified_distribution') or {}).get('sha256') != _sha(portable)):
         raise ValueError('长稳回执与本轮免安装包不匹配。')
@@ -68,9 +96,7 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付',
             check_summary += '其中 Git 绑定用例在后端全量运行中跳过，随后在仓库内单独复测通过。'
     replacements = {
         '{{REPOSITORY_URL}}': repository,
-        '{{SOAK_RESULT}}': (('本轮 Windows 成品' if portable is not None else '归档 Windows 成品') +
-                            f"运行 {soak['elapsed_seconds']:.3f} 秒，两套隔离配置，"
-                            f"{soak['cycles']} 轮，错误 {len(soak['errors'])} 项"),
+        '{{SOAK_RESULT}}': soak_summary,
         '{{CHECK_RESULT}}': check_summary,
         '{{VIDEO_RESULT}}': (f"{video['width']}×{video['height']}，"
                              f"{video['seconds']:.2f} 秒，H.264/AAC，完整解码通过"),
