@@ -159,6 +159,8 @@ def build(base: Path):
         'desk_light':'desktop-embedded-light.png','desk_dark':'desktop-embedded-dark.png',
         'rebuttal_studio':'rebuttal-studio.png','benchmark_replay':'benchmark-replay.png',
         'patch_workbench':'patch-workbench.png','debate_matrix':'debate-matrix.png',
+        'v5_home':'v5-home.png','v5_readiness':'v5-readiness.png',
+        'v5_planner':'v5-planner.png','v5_consistency':'v5-consistency.png',
         'source':'source.png','workspace':'workspace.png','resumed':'resume.png'}
     for name in image_files.values():
         if not (shots/name).is_file():
@@ -184,7 +186,7 @@ def build(base: Path):
             text(sl,sub,42,112,870,48,15,BODY)
             rect(sl,42,496,876,1,BORDER)
             text(sl,'论衡 LunHeng  ·  不爱吃冻梨队  ·  openJiuwen 智能体创新大赛',42,503,760,22,10,MUTED)
-            text(sl,f'{idx:02d} / 20',840,503,78,22,10,MUTED,True,align=3)
+            text(sl,f'{idx:02d} / 22',840,503,78,22,10,MUTED,True,align=3)
             note(sl,notes)
             return sl
 
@@ -218,7 +220,7 @@ def build(base: Path):
                 text(sl,value,x+15,191,245,53,31,JADE,True)
                 item(sl,x+15,255,245,name,body)
 
-        s=page('参赛作品介绍','论衡 LunHeng','科研作者投稿前的证据核查与修订工作台','打开同一份稿件，作者可以从发现问题直接走到原文、修订材料和复核记录。')
+        s=page('参赛作品介绍','论衡 LunHeng · Flagship V5','面向科研作者的现代极简双轨可信证据核查与修订智能体平台','打开同一份稿件，作者可以从发现问题、自主规划调查、影响面追溯直达修订与审稿回复闭环。')
         picture(s,logo,50,182,77,77,border=None)
         text(s,'从工单回到原句',48,284,375,48,27,INK,True)
         text(s,'给科研作者一份可定位、可复算、可追踪的投稿前自查记录。',48,347,326,85,18,BODY)
@@ -316,6 +318,24 @@ def build(base: Path):
         text(s,'一票否决反事实证明 · 4 厂商路由与 A/B 门禁',492,424,426,26,14.5,INK,True)
         text(s,'量化对比多数决风险与 4×N 投票矩阵，并由离线 4 项 A/B 门禁护航安全演进。',492,451,426,38,12.5,BODY)
 
+        s=page('V5 跃迁 · 现代极简视觉与 12 维投稿就绪','重塑现代冷灰中性色系统，升级多项目空间与确定性投稿体检','彻底淘汰泛黄旧纸感，达成 WCAG AA 5.12:1/6.76:1 现代界面与阅读器 Pro；叠加 SQLite 多项目空间与 12 维投稿就绪中心。',
+            '左侧为 V5 现代极简工作台实机截图（同步改造 Windows 原生桌面调色板与单色 SVG 图标），右侧为 12 维投稿就绪中心（无虚假综合分，每项直跳原文证据并开放 CLI readiness 子命令）。')
+        shot(s,'v5_home',42,168,426,246)
+        shot(s,'v5_readiness',492,168,426,246)
+        text(s,'现代极简界面与阅读器 Pro · 五视口零溢出',43,424,426,26,14.5,INK,True)
+        text(s,'支持章节大纲 TOC、全文实时检索与逐字复制，通过 22 项多视口明暗视觉验收。',43,451,426,38,12.5,BODY)
+        text(s,'多项目工作空间与 12 维确定性投稿就绪中心',492,424,426,26,14.5,INK,True)
+        text(s,'覆盖样本量/统计/伦理/数据声明等 12 维核验，绝不捏造无依据综合分，CLI 同源。',492,451,426,38,12.5,BODY)
+
+        s=page('V5 智能体 · 自主任务规划 DAG 与科研一致性网络','从单步工具调用升级为可恢复 DAG 规划与零虚构影响传播图','自然语言目标动态编排 8 类真实核查工具 DAG 并以 SQLite WAL 支持 0 重复续跑；构建工单→表格/主张→章节可追溯影响地图。',
+            '左侧为 V5 自主科研任务规划 DAG 与持久化恢复中心（并集成 Ctrl+K 中英文自然语言命令路由），右侧为 V5 科研一致性网络（零虚构连线影响传播 SVG、主张矩阵、图表体检与 8 维可复现性清单）。')
+        shot(s,'v5_planner',42,168,426,246)
+        shot(s,'v5_consistency',492,168,426,246)
+        text(s,'自主科研任务规划 DAG · WAL 暂停 0 重复续跑',43,424,426,26,14.5,INK,True)
+        text(s,'按目标动态编排 8 工具依赖图，逐步落盘检查点，支持 Ctrl+K 自然语言直达执行。',43,451,426,38,12.5,BODY)
+        text(s,'科研一致性网络 · 主张矩阵与影响传播地图',492,424,426,26,14.5,INK,True)
+        text(s,'点击工单即高亮牵连章节、表格与关键主张并跳转沙盒试修，8 维复现清单诚实标注。',492,451,426,38,12.5,BODY)
+
         s=page('验证 · 开放语料','把受控探针与原始论文结果分开记录','开发集与冻结集各含四份开放源稿；每项受控验证以原始工程、注入版和修复版比较。',
             '数据来源 demo/evidence/real_sources/dev_v2_final.json、holdout_final.json。历史冻结结果只有四个样本，不构成普适准确率。')
         metrics(s,[(f"{dev['papers']} + {frozen['papers']}",'论文工程','开发组和冻结组分开统计。'),
@@ -347,7 +367,7 @@ def build(base: Path):
             link=text(s,'查看上游 PR #'+str(n)+' ↗',43,y+50,180,20,11.5,JADE,True)
             link.ActionSettings(1).Hyperlink.Address=f'https://github.com/openJiuwen-ai/agent-core/pull/{n}'
         shot(s,'ecosystem',426,166,492,296)
-        text(s,'标准上传包：demo/evidence/ecosystem/hub_packages/（6/6 已就绪）',43,450,378,28,11.5,MUTED)
+        text(s,'洁净沙箱验真 6/6 PASS：hub_packages/（0 密钥泄露）',43,450,378,28,11.5,MUTED)
 
         s=page('验证 · 运行边界','评审现场能复查哪些工程记录','持续运行、功能回归与真实模型记录采用不同协议并分别留档。',
             '数据来源 demo/evidence/click-stability/after/soak-30min-final.json。此页为历史环境测量，无多用户并发、真实模型或无限时长保证。')
@@ -367,11 +387,11 @@ def build(base: Path):
             text(s,body,x+14,212,250,74,13,BODY)
         rect(s,42,314,876,112,JADE_SOFT,rounded=True)
         text(s,'参赛团队 · 不爱吃冻梨队（科研赛道）',58,326,420,26,16,JADE,True)
-        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、C++17 原生桌面内置 WebView2 工作室、Flagship Studio v4（沙盒试修/一票否决矩阵/A-B 演进门禁/版本对比/回复信/轨迹回放）、6 类全满贯 Hub 资产与 2 组 CLA 通过上游修复。坚持诚实可复现边界：所有证据均可离线核验。',58,356,844,62,12.5,BODY)
+        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、Flagship V5 现代极简全栈（阅读器 Pro/多项目空间/12 维就绪/自主规划 DAG/科研一致性影响网络/沙盒试修/一票否决矩阵/A-B 门禁/回复信/轨迹回放）、C++17 原生桌面内置 WebView2 工作室、6/6 洁净环境验真 Hub 资产与 2 组 CLA 通过上游修复。',58,356,844,62,12,BODY)
         text(s,f'实机演示视频 {rec["seconds"]:.1f} 秒  ·  1080p H.264/AAC  ·  中文旁白与同步字幕',44,438,500,24,13.5,INK,True)
         link=text(s,'公开源码仓库：'+REPO_URL,44,464,840,24,13.5,JADE,True)
         link.ActionSettings(1).Hyperlink.Address=REPO_URL
-        assert doc.Slides.Count==20
+        assert doc.Slides.Count==22
         for i,slide in enumerate(doc.Slides,1):
             for shape in slide.Shapes:
                 if shape.HasTextFrame and shape.TextFrame.HasText:
@@ -386,7 +406,7 @@ def build(base: Path):
     finally:
         if doc is not None: doc.Close()
         ppt.Quit()
-    print(json.dumps({'slides':20,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
+    print(json.dumps({'slides':22,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
 
 
 if __name__=='__main__':

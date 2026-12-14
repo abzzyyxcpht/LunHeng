@@ -12,7 +12,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -182,6 +182,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_payload(400, {'error': str(error)})
         if route == '/api/experience':
             return self.send_payload(200, self.server.experience_store.snapshot())
+        if route == '/api/projects':
+            qs = parse_qs(urlsplit(self.path).query)
+            active_id = (qs.get('active') or [None])[0]
+            include_archived = (qs.get('include_archived') or ['1'])[0] not in ('0', 'false', 'False')
+            return self.send_payload(200, self.server.project_store.snapshot(active_project_id=active_id, include_archived=include_archived))
+        if route == '/api/agent/tasks':
+            return self.send_payload(200, {'tasks': self.server.task_store.list_tasks(limit=30)})
+        if route.startswith('/api/agent/tasks/') and '/' not in route.removeprefix('/api/agent/tasks/'):
+            task_id = route.removeprefix('/api/agent/tasks/')
+            task = self.server.task_store.get_task(task_id)
+            if task is None:
+                return self.send_payload(404, {'error': '任务不存在'})
+            return self.send_payload(200, task)
         if route == '/api/fixtures':
             from prototype.ecosystem_telemetry import list_fixtures
             return self.send_payload(200, {'fixtures': list_fixtures()})
@@ -285,6 +298,14 @@ class Handler(BaseHTTPRequestHandler):
             if not deleted:
                 return self.send_payload(404, {'error': '经验条目不存在'})
             return self.send_payload(200, {'id': exp_id, 'deleted': True, **self.server.experience_store.snapshot()})
+        if route.startswith('/api/projects/') and '/' not in route.removeprefix('/api/projects/'):
+            pid = route.removeprefix('/api/projects/')
+            if not pid:
+                return self.send_payload(400, {'error': '项目编号无效'})
+            deleted = self.server.project_store.delete_project(pid)
+            if not deleted:
+                return self.send_payload(404, {'error': '科研项目不存在'})
+            return self.send_payload(200, {'id': pid, 'deleted': True, **self.server.project_store.snapshot()})
         if not route.startswith('/api/sessions/') or '/' in route.removeprefix('/api/sessions/'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
@@ -307,7 +328,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
@@ -315,7 +336,7 @@ class Handler(BaseHTTPRequestHandler):
             limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
             if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -530,6 +551,99 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/sessions/compare':
                 from prototype.version_compare import compare_sessions_request
                 return self.send_payload(200, compare_sessions_request(self.server.session_store, data))
+            if route == '/api/projects':
+                project = self.server.project_store.create_project(
+                    data.get('name', ''),
+                    venue_target=data.get('venue_target', ''),
+                    tags=data.get('tags'),
+                    notes=data.get('notes', ''),
+                    pinned=bool(data.get('pinned', False)),
+                )
+                return self.send_payload(200, {'project': project, **self.server.project_store.snapshot(active_project_id=project['id'])})
+            if route == '/api/projects/update':
+                pid = data.get('project_id', '')
+                patch = {k: v for k, v in data.items() if k != 'project_id'}
+                project = self.server.project_store.update_project(pid, **patch)
+                return self.send_payload(200, {'project': project, **self.server.project_store.snapshot(active_project_id=project['id'])})
+            if route == '/api/projects/link':
+                pid = data.get('project_id', '')
+                link = self.server.project_store.link_session(
+                    pid,
+                    data.get('session_id', ''),
+                    manuscript_title=data.get('manuscript_title', ''),
+                    role_label=data.get('role_label', 'primary'),
+                )
+                return self.send_payload(200, {'link': link, **self.server.project_store.snapshot(active_project_id=pid)})
+            if route == '/api/projects/unlink':
+                pid = data.get('project_id', '')
+                unlinked = self.server.project_store.unlink_session(pid, data.get('session_id', ''))
+                return self.send_payload(200, {'unlinked': unlinked, **self.server.project_store.snapshot(active_project_id=pid)})
+            if route == '/api/projects/checklist':
+                action = str(data.get('action') or '').strip().lower()
+                if action == 'add':
+                    pid = data.get('project_id', '')
+                    item = self.server.project_store.add_checklist_item(
+                        pid,
+                        data.get('title', ''),
+                        category=data.get('category', 'general'),
+                        due_date=data.get('due_date', ''),
+                    )
+                    return self.send_payload(200, {'item': item, **self.server.project_store.snapshot(active_project_id=pid)})
+                if action == 'toggle':
+                    item = self.server.project_store.toggle_checklist_item(data.get('item_id', ''), completed=data.get('completed'))
+                    return self.send_payload(200, {'item': item, **self.server.project_store.snapshot(active_project_id=item['project_id'])})
+                if action == 'delete':
+                    deleted = self.server.project_store.delete_checklist_item(data.get('item_id', ''))
+                    return self.send_payload(200, {'deleted': deleted, **self.server.project_store.snapshot()})
+                raise ValueError('清单操作仅支持 add、toggle 或 delete。')
+            if route == '/api/submission-readiness':
+                from prototype.submission_readiness import evaluate_submission_readiness
+                doc = data.get('document') or data.get('input')
+                return self.send_payload(200, evaluate_submission_readiness(doc, data.get('review'), revision=data.get('revision')))
+            if route == '/api/agent/plan':
+                from prototype.task_planner import plan_research_task
+                return self.send_payload(200, plan_research_task(
+                    data.get('goal', ''),
+                    data.get('document'),
+                    allow_model=bool(data.get('allow_model', False)),
+                ))
+            if route == '/api/agent/plan-execute':
+                from prototype.task_planner import execute_research_task
+                return self.send_payload(200, execute_research_task(
+                    self.server.task_store,
+                    data.get('goal', ''),
+                    data.get('document'),
+                    allow_model=bool(data.get('allow_model', False)),
+                    pause_after_step=data.get('pause_after_step'),
+                    experience_store=self.server.experience_store,
+                ))
+            if route == '/api/agent/tasks/resume':
+                from prototype.task_planner import resume_research_task
+                return self.send_payload(200, resume_research_task(
+                    self.server.task_store,
+                    data.get('task_id', ''),
+                    data.get('document'),
+                    retry_failed=bool(data.get('retry_failed', True)),
+                    pause_after_step=data.get('pause_after_step'),
+                    experience_store=self.server.experience_store,
+                ))
+            if route == '/api/agent/tasks/cancel':
+                from prototype.task_planner import cancel_research_task
+                return self.send_payload(200, cancel_research_task(
+                    self.server.task_store,
+                    data.get('task_id', ''),
+                ))
+            if route == '/api/agent/command-route':
+                from prototype.task_planner import route_natural_command
+                return self.send_payload(200, route_natural_command(data.get('query', '')))
+            if route == '/api/consistency-network':
+                from prototype.consistency_network import analyze_consistency_network
+                doc = data.get('document')
+                if not isinstance(doc, dict):
+                    raise ValueError('科研一致性网络请求必须提供 document 对象')
+                rev = data.get('review') if isinstance(data.get('review'), dict) else None
+                revision = data.get('revision') if isinstance(data.get('revision'), dict) else None
+                return self.send_payload(200, analyze_consistency_network(doc, rev, revision=revision))
             if route == '/api/archive-search':
                 from prototype.archive_search import search_archives
                 if not self.server.archive_search_lock.acquire(blocking=False):
@@ -717,6 +831,10 @@ def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.
     server.workflow_service=WorkflowService(server.session_store.path.parent/'workswarm')
     server.agentic_swarm_runner = AgenticSwarmRunner(storage_root=server.session_store.path.parent / 'workswarm_agentic')
     server.experience_store = AuditExperienceStore(server.session_store.path.parent / 'experience.sqlite3')
+    from prototype.projects_store import ProjectWorkspaceStore
+    from prototype.task_planner import ResearchTaskStore
+    server.project_store = ProjectWorkspaceStore(server.session_store.path.parent / 'projects.sqlite3')
+    server.task_store = ResearchTaskStore(server.session_store.path.parent / 'agent_tasks.sqlite3')
     server.local_model_config_path = server.session_store.path.parent / 'model_config.json'
     return server
 

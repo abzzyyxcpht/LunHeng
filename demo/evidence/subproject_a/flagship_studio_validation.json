@@ -3,7 +3,7 @@
     {
       "name": "home_light_1440",
       "overflow": -10,
-      "barBottom": 52,
+      "barBottom": 50,
       "headingTop": null,
       "clipped": false
     },
@@ -16,24 +16,28 @@
       "ok": true
     },
     {
-      "name": "graph_unclipped_and_hover",
+      "name": "graph_unclipped_hover_and_v5_consistency",
       "overflow": -10,
-      "barBottom": 52,
-      "headingTop": 106,
+      "barBottom": 50,
+      "headingTop": 102,
       "clipped": false
     },
     {
-      "name": "overview_svg_rings_and_radar",
+      "name": "overview_svg_rings_radar_and_v5_readiness",
       "overflow": -10,
-      "barBottom": 52,
-      "headingTop": 106,
+      "barBottom": 50,
+      "headingTop": 102,
       "clipped": false
+    },
+    {
+      "name": "v5_autonomous_task_planner_live",
+      "ok": true
     },
     {
       "name": "swarm_arena_dual_track",
       "overflow": -10,
-      "barBottom": 52,
-      "headingTop": 109,
+      "barBottom": 50,
+      "headingTop": 102,
       "clipped": false
     },
     {
@@ -55,15 +59,15 @@
     {
       "name": "ecosystem_hub_and_live_rail_sandbox",
       "overflow": -10,
-      "barBottom": 52,
-      "headingTop": 205,
+      "barBottom": 50,
+      "headingTop": 201,
       "clipped": false
     },
     {
       "name": "settings_evolution_light",
       "overflow": -10,
-      "barBottom": 52,
-      "headingTop": 200,
+      "barBottom": 50,
+      "headingTop": 196,
       "clipped": false
     },
     {
@@ -79,9 +83,30 @@
       "ok": true
     },
     {
+      "name": "viewport_1920x1080",
+      "overflow": -10,
+      "barBottom": 50,
+      "headingTop": null,
+      "clipped": false
+    },
+    {
+      "name": "viewport_1440x900",
+      "overflow": -10,
+      "barBottom": 50,
+      "headingTop": null,
+      "clipped": false
+    },
+    {
       "name": "viewport_1280x800",
       "overflow": -10,
-      "barBottom": 52,
+      "barBottom": 50,
+      "headingTop": null,
+      "clipped": false
+    },
+    {
+      "name": "viewport_1024x768",
+      "overflow": -10,
+      "barBottom": 50,
       "headingTop": null,
       "clipped": false
     },
@@ -113,6 +138,9 @@
     "05h_debate_matrix.png",
     "05i_evolution_ab_gate.png",
     "05j_version_compare.png",
+    "05k_v5_readiness_center.png",
+    "05l_v5_task_planner.png",
+    "05m_v5_consistency_network.png",
     "06_settings_evolution_light.png",
     "07_settings_dark.png",
     "08_home_dark.png",

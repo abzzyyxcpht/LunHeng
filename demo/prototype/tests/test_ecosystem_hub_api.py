@@ -98,6 +98,41 @@ class EcosystemHubAPITests(unittest.TestCase):
         self.assertEqual(cmp_res['metrics']['confirmed_delta'], -1)
         self.assertEqual(cmp_res['new_findings'], [])
 
+    def test_v5_projects_readiness_planner_and_consistency_network_endpoints(self):
+        # 1. Multi-Project SQLite Workspace CRUD + checklist
+        snap0 = self._get('/api/projects')
+        self.assertGreaterEqual(len(snap0['projects']), 1)
+        created = self._post('/api/projects', {'name': 'NeurIPS 2026 投稿', 'venue_target': 'NeurIPS', 'tags': ['NLP', 'V5']})
+        pid = created['project']['id']
+        chk = self._post('/api/projects/checklist', {'action': 'add', 'project_id': pid, 'title': '补齐伦理声明'})
+        self.assertEqual(chk['item']['project_id'], pid)
+
+        # 2. 12-Dimension Pre-Submission Readiness + Consistency Network on QASPER mutated
+        qasper = self._post('/api/load-fixture', {'fixture_id': 'qasper_mutated'})['document']
+        rev = self._post('/api/review', qasper)
+        ready = self._post('/api/submission-readiness', {'document': qasper, 'review': rev})
+        self.assertEqual(ready['summary']['checked_total'], 12)
+        net = self._post('/api/consistency-network', {'document': qasper, 'review': rev})
+        self.assertEqual(net['schema_version'], 'lunheng.consistency-network.v1')
+        self.assertGreaterEqual(len(net['sections']), 3)
+        self.assertGreaterEqual(len(net['claim_matrix']), 5)
+
+        # 3. Autonomous Research Task Planner: Pause after step 1 -> Resume -> Completed!
+        paused = self._post('/api/agent/plan-execute', {
+            'goal': '全面核查统计样本量一致性、投稿前合规就绪与审稿回复信',
+            'document': qasper,
+            'pause_after_step': 1,
+        })
+        self.assertEqual(paused['status'], 'paused')
+        resumed = self._post('/api/agent/tasks/resume', {'task_id': paused['task_id'], 'document': qasper})
+        self.assertEqual(resumed['status'], 'completed')
+        tasks_list = self._get('/api/agent/tasks')
+        self.assertTrue(any(t['task_id'] == paused['task_id'] for t in tasks_list['tasks']))
+
+        # 4. Natural-Language Agent Command Router
+        routed = self._post('/api/agent/command-route', {'query': '生成审稿回复信'})
+        self.assertTrue(routed['matched'])
+
     def test_rail_sandbox_catches_hallucination_authority_violation_and_tool_jailbreak(self):
         doc = sample_input()
         p0 = doc['manuscript']['paragraphs'][0]

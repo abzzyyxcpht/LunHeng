@@ -274,6 +274,8 @@ def build_parser():
     target.add_argument('--html', type=Path, help='保存可离线阅读和打印的 HTML 报告')
     target.add_argument('--markdown', type=Path, help='保存 Markdown 报告')
     report.add_argument('--force', action='store_true', help='允许覆盖已有报告')
+    ready = commands.add_parser('readiness', help='执行 12 维投稿前合规就绪检查与科研一致性网络分析（纯离线确定性）')
+    _inputs(ready)
     return parser
 
 
@@ -316,6 +318,23 @@ def main(argv=None):
         if not options.no_git:
             provenance['repository'] = git_binding(paths)
         extractions = []
+        if options.command == 'readiness':
+            from .consistency_network import analyze_consistency_network
+            from .submission_readiness import evaluate_submission_readiness
+            result = review(document)
+            readiness = evaluate_submission_readiness(document, result)
+            network = analyze_consistency_network(document, result)
+            bundle = {'readiness': readiness, 'consistency_network': network}
+            s = readiness['summary']
+            print(f"论衡 V5 投稿就绪检查：{readiness['manuscript_title']} · 通过 {s['pass_count']}/{s['checked_total']} · 待修订 {s['attention_count']} · 未检出声明 {s['missing_declaration_count']}")
+            print(f"科研一致性网络：{len(network['sections'])} 个章节 · {len(network['claim_matrix'])} 条主张 · {len(network['impact_network']['nodes'])} 节点 / {len(network['impact_network']['edges'])} 边")
+            if options.json:
+                _write(options.json, json.dumps(bundle, ensure_ascii=False, indent=2), options.force, 'V5 投稿就绪与一致性网络 JSON')
+                print(f'已写出 V5 报告 JSON：{options.json}')
+            if options.markdown:
+                _write(options.markdown, readiness['markdown_checklist'], options.force, '投稿就绪清单 Markdown')
+                print(f'已写出 投稿就绪清单：{options.markdown}')
+            return EXIT_CONFIRMED if result['summary']['confirmed'] else EXIT_CLEAN
         if options.command == 'check':
             result, reviews = review(document), None
             text = format_review(result, provenance)

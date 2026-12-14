@@ -1,0 +1,305 @@
+{
+  "schema_version": "lunheng.v5.clean-env-audit.v1",
+  "audited_at_utc": "2026-12-14T05:36:00.702135+00:00",
+  "all_passed": true,
+  "assets_expected": 6,
+  "assets_verified": 6,
+  "secrets_found_total": 0,
+  "disallowed_entries_total": 0,
+  "secret_patterns_checked": [
+    "oc_sk_",
+    "gho_",
+    "ghp_",
+    "sk-ant-"
+  ],
+  "hub_packages_dir": "evidence/ecosystem/hub_packages",
+  "unexpected_zips": [],
+  "total_elapsed_ms": 40098.94,
+  "assets": [
+    {
+      "asset_id": "research-source-audit",
+      "asset_type": "Skill",
+      "zip_name": "research-source-audit.zip",
+      "zip_size_bytes": 98994,
+      "zip_sha256": "485b9c78dc46ee8bc0f8a91def1df2e8a2a7575d0072e7016b6ddacfca456c05",
+      "crc_ok": true,
+      "bad_member": null,
+      "entry_count": 10,
+      "required_files": {
+        "SKILL.md": true,
+        "icon.png": true,
+        "LICENSE": true,
+        "scripts/verify_asset.py": true,
+        "icon_png_magic_ok": true,
+        "skill_md_non_empty": true,
+        "license_non_empty": true
+      },
+      "unsafe_paths": [],
+      "disallowed_entries": [],
+      "secret_hits": [],
+      "python_env": ".venv",
+      "verify_script": "scripts/verify_asset.py",
+      "clean_extract_command": [
+        ".venv/python",
+        "-B",
+        "-X",
+        "utf8",
+        "<TEMP_EXTRACT>/scripts/verify_asset.py",
+        "--repo",
+        "<DEMO_ROOT>",
+        "--output",
+        "<TEMP_OUT>/research-source-audit_verification.json"
+      ],
+      "exit_code": 0,
+      "verification_signal": "cli.verified=True, fastmcp.matches_direct=True, native_mcp.matches_direct=True, provider_calls=0",
+      "verified_payload_summary": {
+        "schema": "lunheng.asset-verification.v1",
+        "provider_calls": 0,
+        "cli": {
+          "defect_exit_code": 1,
+          "closed": 1,
+          "verified": true
+        },
+        "fastmcp": {
+          "matches_direct": true,
+          "survives_invalid_input": true
+        },
+        "native_mcp": {
+          "matches_direct": true,
+          "survives_invalid_input": true
+        }
+      },
+      "elapsed_ms": 14580.39,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "asset_id": "verbatim-evidence-rail-plugin",
+      "asset_type": "Plugin",
+      "zip_name": "verbatim-evidence-rail-plugin.zip",
+      "zip_size_bytes": 99711,
+      "zip_sha256": "2c681d96c23cad0cc5f3fadd291d5d08ea25d6266c66ba166790b8f3cb68bd25",
+      "crc_ok": true,
+      "bad_member": null,
+      "entry_count": 8,
+      "required_files": {
+        "SKILL.md": true,
+        "icon.png": true,
+        "LICENSE": true,
+        "scripts/verify_plugin.py": true,
+        "icon_png_magic_ok": true,
+        "skill_md_non_empty": true,
+        "license_non_empty": true
+      },
+      "unsafe_paths": [],
+      "disallowed_entries": [],
+      "secret_hits": [],
+      "python_env": ".venv",
+      "verify_script": "scripts/verify_plugin.py",
+      "clean_extract_command": [
+        ".venv/python",
+        "-B",
+        "-X",
+        "utf8",
+        "<TEMP_EXTRACT>/scripts/verify_plugin.py",
+        "--output",
+        "<TEMP_OUT>/verbatim-evidence-rail-plugin_verification.json"
+      ],
+      "exit_code": 0,
+      "verification_signal": "ok=True",
+      "verified_payload_summary": {
+        "ok": true,
+        "schema": "openjiuwen.plugin-verification.v1",
+        "plugin": "verbatim-evidence-rail-plugin",
+        "provider_calls": 0,
+        "inherits_openjiuwen_agent_rail": true
+      },
+      "elapsed_ms": 4780.47,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "asset_id": "evidence-gated-review-swarm",
+      "asset_type": "SwarmSkill",
+      "zip_name": "evidence-gated-review-swarm.zip",
+      "zip_size_bytes": 99140,
+      "zip_sha256": "0558c203423ba3042b863c5b7ec11370b087b6a52e3cd6063c93d6c240474ea3",
+      "crc_ok": true,
+      "bad_member": null,
+      "entry_count": 6,
+      "required_files": {
+        "SKILL.md": true,
+        "icon.png": true,
+        "LICENSE": true,
+        "scripts/verify_swarmskill.py": true,
+        "icon_png_magic_ok": true,
+        "skill_md_non_empty": true,
+        "license_non_empty": true
+      },
+      "unsafe_paths": [],
+      "disallowed_entries": [],
+      "secret_hits": [],
+      "python_env": ".workswarm-venv",
+      "verify_script": "scripts/verify_swarmskill.py",
+      "clean_extract_command": [
+        ".workswarm-venv/python",
+        "-B",
+        "-X",
+        "utf8",
+        "<TEMP_EXTRACT>/scripts/verify_swarmskill.py",
+        "--output",
+        "<TEMP_OUT>/evidence-gated-review-swarm_verification.json"
+      ],
+      "exit_code": 0,
+      "verification_signal": "ok=True",
+      "verified_payload_summary": {
+        "ok": true,
+        "schema": "openjiuwen.swarmskill-verification.v1",
+        "swarmskill": "evidence-gated-review-swarm",
+        "phase1_llm_calls": 7,
+        "wal_resume_llm_calls": 0,
+        "verified_findings": 1,
+        "disputed_findings_preserved": 1
+      },
+      "elapsed_ms": 8724.41,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "asset_id": "academic-citation-connector",
+      "asset_type": "Connector",
+      "zip_name": "academic-citation-connector.zip",
+      "zip_size_bytes": 100213,
+      "zip_sha256": "3569b0c7f29ce757b3a5baaffec24c65f86a0a1a2fde9b684938ed27d11d8a05",
+      "crc_ok": true,
+      "bad_member": null,
+      "entry_count": 8,
+      "required_files": {
+        "SKILL.md": true,
+        "icon.png": true,
+        "LICENSE": true,
+        "scripts/verify_connector.py": true,
+        "icon_png_magic_ok": true,
+        "skill_md_non_empty": true,
+        "license_non_empty": true
+      },
+      "unsafe_paths": [],
+      "disallowed_entries": [],
+      "secret_hits": [],
+      "python_env": ".venv",
+      "verify_script": "scripts/verify_connector.py",
+      "clean_extract_command": [
+        ".venv/python",
+        "-B",
+        "-X",
+        "utf8",
+        "<TEMP_EXTRACT>/scripts/verify_connector.py",
+        "--output",
+        "<TEMP_OUT>/academic-citation-connector_verification.json"
+      ],
+      "exit_code": 0,
+      "verification_signal": "ok=True",
+      "verified_payload_summary": {
+        "ok": true,
+        "asset": "academic-citation-connector",
+        "kind": "connector",
+        "external_network_calls": 0
+      },
+      "elapsed_ms": 6019.52,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "asset_id": "scientific-reproducibility-expert",
+      "asset_type": "Expert",
+      "zip_name": "scientific-reproducibility-expert.zip",
+      "zip_size_bytes": 106928,
+      "zip_sha256": "bf3cff5f7769687f5686bf815755e6ec7d5ee9278cefed39d9dca9abf8b076d0",
+      "crc_ok": true,
+      "bad_member": null,
+      "entry_count": 8,
+      "required_files": {
+        "SKILL.md": true,
+        "icon.png": true,
+        "LICENSE": true,
+        "scripts/verify_expert.py": true,
+        "icon_png_magic_ok": true,
+        "skill_md_non_empty": true,
+        "license_non_empty": true
+      },
+      "unsafe_paths": [],
+      "disallowed_entries": [],
+      "secret_hits": [],
+      "python_env": ".venv",
+      "verify_script": "scripts/verify_expert.py",
+      "clean_extract_command": [
+        ".venv/python",
+        "-B",
+        "-X",
+        "utf8",
+        "<TEMP_EXTRACT>/scripts/verify_expert.py",
+        "--output",
+        "<TEMP_OUT>/scientific-reproducibility-expert_verification.json"
+      ],
+      "exit_code": 0,
+      "verification_signal": "ok=True",
+      "verified_payload_summary": {
+        "ok": true,
+        "asset": "scientific-reproducibility-expert",
+        "kind": "expert",
+        "external_network_calls": 0
+      },
+      "elapsed_ms": 5758.55,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "asset_id": "research-audit-expert-team",
+      "asset_type": "Expert Team",
+      "zip_name": "research-audit-expert-team.zip",
+      "zip_size_bytes": 94874,
+      "zip_sha256": "9c4c0b195380797555209f899022811c20360e0331780b42b5fb307175208fe6",
+      "crc_ok": true,
+      "bad_member": null,
+      "entry_count": 6,
+      "required_files": {
+        "SKILL.md": true,
+        "icon.png": true,
+        "LICENSE": true,
+        "scripts/verify_expert_team.py": true,
+        "icon_png_magic_ok": true,
+        "skill_md_non_empty": true,
+        "license_non_empty": true
+      },
+      "unsafe_paths": [],
+      "disallowed_entries": [],
+      "secret_hits": [],
+      "python_env": ".venv",
+      "verify_script": "scripts/verify_expert_team.py",
+      "clean_extract_command": [
+        ".venv/python",
+        "-B",
+        "-X",
+        "utf8",
+        "<TEMP_EXTRACT>/scripts/verify_expert_team.py",
+        "--output",
+        "<TEMP_OUT>/research-audit-expert-team_verification.json"
+      ],
+      "exit_code": 0,
+      "verification_signal": "ok=True",
+      "verified_payload_summary": {
+        "ok": true,
+        "schema": "openjiuwen.expert-team-verification.v1",
+        "expert_team": "research-audit-expert-team",
+        "track_a_specialists": 5,
+        "track_b_specialists": 4,
+        "verbatim_gate_required": true,
+        "one_vote_veto_enforced": true,
+        "llm_cannot_close_deterministic": true
+      },
+      "elapsed_ms": 234.75,
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

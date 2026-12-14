@@ -9,11 +9,11 @@ from tkinter import ttk
 
 
 THEMES = {
-    # Page, surface, text, secondary text, divider, accent, navigation, selection.
-    "light": ("#f6f8fa", "#ffffff", "#18262e", "#52636c", "#d8dfe3", "#116b68", "#edf2f4", "#dbe9e9"),
-    # Existing saved preferences use this key for the softer background.
-    "paper": ("#eef2f5", "#f8fafb", "#192930", "#4e6068", "#cdd8dd", "#116b68", "#e3e9ed", "#cddfdf"),
-    "dark": ("#171e23", "#1f292f", "#eff4f5", "#b3c1c8", "#3c4850", "#8ed5ce", "#192329", "#30494a"),
+    # V5 Modern Minimalism: pure neutral canvas, crisp white cards, deep graphite ink, restrained jade brand accent.
+    "light": ("#f7f8fa", "#ffffff", "#0f172a", "#475569", "#e2e8f0", "#0d6b5f", "#f1f5f9", "#e6f4f1"),
+    # Legacy preference key retained for backward compatibility, mapped to cool modern neutral slate (zero yellow/parchment).
+    "paper": ("#f1f5f9", "#ffffff", "#0f172a", "#475569", "#cbd5e1", "#0d6b5f", "#e9eff5", "#e0f2ef"),
+    "dark": ("#090d12", "#10151c", "#f1f5f9", "#94a3b8", "#232e3c", "#5cd6c2", "#0d131a", "#13312e"),
 }
 
 def palette(theme):
@@ -21,10 +21,10 @@ def palette(theme):
     PAPER,CARD,INK,MUTED,RULE,RED,SIDEBAR,NAV_ACTIVE = THEMES.get(theme, THEMES["light"])
     ACCENT = RED
     dark = theme == "dark"
-    ON_ACCENT, ACCENT_HOVER = ("#132a29", "#a6e0db") if dark else ("#ffffff", "#0d5655")
-    STATUS = {"confirmed": ("已确认", "#ffa9a6" if dark else "#a33238", "#472e34" if dark else "#fbeef0"),
-              "unverified": ("待核实", "#eac283" if dark else "#7d5415", "#40382b" if dark else "#fbf2e2"),
-              "resolved": ("已解决", "#9dd4b7" if dark else "#34664c", "#273b32" if dark else "#e8f2ed")}
+    ON_ACCENT, ACCENT_HOVER = ("#062520", "#7de4d3") if dark else ("#ffffff", "#095248")
+    STATUS = {"confirmed": ("已确认", "#ff94a4" if dark else "#b4263b", "#3d1d26" if dark else "#fcecef"),
+              "unverified": ("待核实", "#f5c962" if dark else "#854d0e", "#241f16" if dark else "#f8f6f0"),
+              "resolved": ("已解决", "#6ee7a0" if dark else "#1b6543", "#153324" if dark else "#e6f4ec")}
 
 
 palette("light")
