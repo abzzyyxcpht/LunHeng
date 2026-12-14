@@ -62,10 +62,10 @@ docker compose up --build
 
 仓库内置 8 篇开放许可真实论文工程（`demo/prototype/data/real_sources/`）与一键实稿快启入口，推荐按以下 5 步体验（全程 0 密钥、约 3 分钟）：
 
-1. **90 秒交互式评委导览与一键实稿快启**：打开首页后可点击右上角 **「🎯 评委导览」** 跟随 5 步检查清单体验，或直接点击 **「⚡ QASPER 实稿冲突」**（自动载入 `dev/2105-03011/mutated.zip` 并运行预审）；使用五角色筛选条、开启 **「📌 仅看涉证段落」**，点击任意工单直达 `lh_audit_probe.tex` 原文行号与单元格，并点击 **「✉️ 审稿回复信」** 一键生成带 `[E#]` 可点击锚点的中文/英文/LaTeX 逐点回复草稿。
-2. **修订关闭闭环与作者报告**：点击首页 **「载入 QASPER 修复稿」**（或手动上传 `dev/2105-03011/repaired.zip`），填写修订说明并复审，确认目标探针工单自动由未决转为已解决，查看回复信中的修订前后 Diff 并导出 HTML / Markdown 作者报告与审计包。
-3. **零密钥护栏攻防、抗 SSRF 连接器沙盒与 12 步实测轨迹回放**：点击左侧 **「openJiuwen 生态」**，依次体验 `VerbatimEvidenceRail` 实时攻防沙盒（引文篡改/越权结案/工具越狱）、`AcademicCitationConnector` 抗 SSRF/DOI/arXiv 实时核验沙盒、12 步真实 `deepseek-v4.1-flash` ReAct 轨迹交互回放器，并核验 7 项核心 SDK、**6 类全满贯 Hub 资产**与 2 组已签 CLA 的上游 PR。
-4. **CASIMIR 限定词调查与 WorkSwarm 双轨蜂群**：点击 **「CASIMIR 限定词」** 载入真实未修改论文 `holdout/2403-00241/original.zip`，点击工单上的自主调查按钮体验本地证据定位；随后切换 **「作者复核任务」** 启动双轨蜂群离线演练，查看 SVG 拓扑动态点亮、逐字闸门拦截与一票否决分歧对照卡，手动填写作者意见后点击恢复，验证 WAL **0 重复调用**续跑。
+1. **90 秒交互式评委导览、一键实稿快启与沙盒试修**：打开首页后可点击右上角 **「🎯 评委导览」** 跟随 5 步检查清单体验，或直接点击 **「⚡ QASPER 实稿冲突」**；点击 **「✏️ 沙盒试修」** 在内存中即时试改冲突数值并运行确定性复算、导出标准 `.patch`，点击 **「✉️ 审稿回复信」** 一键生成带 `[E#]` 可点击锚点的中文/英文/LaTeX 逐点回复草稿。
+2. **修订关闭闭环、跨版本对比与作者报告**：点击首页 **「载入 QASPER 修复稿」** 提交复核，确认目标探针工单关闭；进入 **「复审记录」** 点击 **「⚡ 一键对比 QASPER 实稿初稿 vs 修复稿」**，直观核验冲突收敛、零回归与 `lh_audit_probe.tex` 源文件 SHA-256 变更并导出版本演进审计单。
+3. **零密钥护栏攻防、抗 SSRF 连接器沙盒与 12 步实测轨迹回放**：点击左侧 **「openJiuwen 生态」**，依次体验 `VerbatimEvidenceRail` 实时攻防沙盒、`AcademicCitationConnector` 抗 SSRF/DOI/arXiv 实时核验沙盒、12 步真实 `deepseek-v4.1-flash` ReAct 轨迹交互回放器，并核验 7 项核心 SDK、**6 类全满贯 Hub 资产**与 2 组已签 CLA 的上游 PR。
+4. **WorkSwarm 反事实辩论矩阵、异构多厂商路由与自演进 A/B 回归门禁**：在 **「作者复核任务」** 启动双轨蜂群并体验 WAL 恢复后，查看下方 **「多数决 vs 一票否决反事实矩阵」**、4×N 交叉投票热力图与 4 厂商异构角色路由配置；在 **「显示设置」** 体验 **「🧪 自演进策略 A/B 回归门禁沙盒」**（一键对比合规提案 `RECOMMEND_APPROVE` 与越权退化提案 `BLOCK_REGRESSION`）。
 5. **经验自演进与离线 CLI 报告**：进入 **「模型与演进」** 新增审稿经验并生成 `LLMCallOperator` 提示词 Diff 提案（支持审签批准与回滚）；也可对导出的审计 JSON 执行离线报告命令：
    ```powershell
    .\.venv\Scripts\python.exe -m prototype.cli report audit.json --html author-report.html
@@ -84,6 +84,8 @@ docker compose up --build
 | `POST /api/agentic-workflow/start` / `respond` | 启动 WorkSwarm 双轨蜂群及从 `human()` WAL 人工关口恢复 |
 | `GET /api/ecosystem-telemetry` / `POST /api/rail-sandbox` / `POST /api/connector-sandbox` | 查询 7 项 SDK + **6 类全满贯 Hub 资产**状态，零密钥运行实时护栏攻防与连接器抗 SSRF 沙盒 |
 | `POST /api/rebuttal-draft` / `GET /api/benchmark-telemetry` | 生成中文/英文/LaTeX 带 `[E#]` 锚点审稿回复信；查询 8 篇开放语料/30 分钟长稳/12 步实测回放遥测 |
+| `POST /api/sandbox-patch-recheck` / `POST /api/swarm-debate-matrix` | 内存沙盒试修即时复算并生成 `.patch`；计算多数决 vs 一票否决反事实矩阵与 4×N 投票热力数据 |
+| `POST /api/evolution/ab-evaluate` / `POST /api/sessions/compare` | 运行 4 项离线自演进 A/B 回归门禁（`RECOMMEND_APPROVE` / `BLOCK_REGRESSION`）；跨版本冲突与 SHA-256 演进对比 |
 
 ---
 

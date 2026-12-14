@@ -72,7 +72,7 @@
 | 1 | `openJiuwen-ai/agent-core` | [#3728](https://github.com/openJiuwen-ai/agent-core/issues/3728) | [PR #3729](https://github.com/openJiuwen-ai/agent-core/pull/3729) | **Pydantic v2 `ConfigDict` 迁移修复**：`ConnectorPoolConfig`（`connector_pool.py:101`）与 `SessionConfig`（`http_client.py:128`）仍使用已废弃的 Pydantic v1 内部 `class Config`，每次导入 `openjiuwen.core.foundation.llm` 均触发 `PydanticDeprecatedSince20` 告警且将在 Pydantic v3 失效。迁移至 `model_config = ConfigDict(...)` 并补充 `frozen=True` / `extra="forbid"` / `arbitrary_types_allowed=True` 单元测试，通过 warnings-as-errors 校验。 |
 | 2 | `openJiuwen-ai/agent-core` | [#3730](https://github.com/openJiuwen-ai/agent-core/issues/3730) | [PR #3731](https://github.com/openJiuwen-ai/agent-core/pull/3731) | **修复 `DefaultLogger` 硬编码 `sys.stdout` 破坏 stdio MCP / JSON-IPC 协议流**：`default_impl.py:385` 硬编码 `logging.StreamHandler(stream=sys.stdout)`，导致任何基于 stdio 的 FastMCP 服务或 CLI JSON-IPC 子进程在导入 `openjiuwen` 时污染 `stdout` 并破坏 JSON-RPC 帧。新增 `_resolve_console_stream()` 支持 `console_stream="stderr"`、`output=["stderr"]` 及 `OPENJIUWEN_LOG_STREAM=stderr`（默认保持 `stdout` 100% 向后兼容）并补充完整单元测试。 |
 
-> 核对状态：2 组 Issue 与 PR 均公开可查，**均已完成官方 CLA 签署（`license/cla: SUCCESS`）并处于 `Ready for review` 正式待审状态**（其中 PR `#3729` 已通过官方 AI Review `openjiuwen-collaboration-bot` 零缺陷检查，PR `#3731` 已同步响应机器人评审意见补充 `LogConfig` 配置白名单支持）；可通过上述 GitHub 链接实时跟踪。
+> 核对状态：2 组 Issue 与 PR 均公开可查，**均已完成官方 CLA 签署（`license/cla: SUCCESS`）并处于 `Ready for review` 正式待审状态**；在官方 `openjiuwen-collaboration-bot` 自动门禁中，两项 PR 均通过全部 7 项代码质量与合规检查（静态检查 ✅、禁用词扫描 ✅、防投毒检查 ✅、开源合规 ✅、ruff codecheck ✅、Issue 关联 ✅、PR Size ✅），其中 PR `#3729` AI Review 零缺陷通过，PR `#3731` 已响应机器人全部 3 项评审意见补充 `LogConfig` 配置白名单并通过上游 130 项日志单元测试（提交 `29a8cfd`）。可通过上述 GitHub 链接实时跟踪合并进展。
 
 ### 2.3 开发者快速复用与一键离线验真示例
 

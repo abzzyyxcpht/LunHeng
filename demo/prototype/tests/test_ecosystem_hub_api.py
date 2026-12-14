@@ -68,6 +68,36 @@ class EcosystemHubAPITests(unittest.TestCase):
         self.assertTrue(letter['ok'])
         self.assertIn('[E1]', letter['content'])
 
+    def test_v4_sandbox_patch_debate_matrix_evolution_ab_and_version_compare_endpoints(self):
+        # 1. Sandbox What-If Patch Recheck on real QASPER mutated fixture
+        qasper = self._post('/api/load-fixture', {'fixture_id': 'qasper_mutated'})['document']
+        target_p = next(p for p in qasper['manuscript']['paragraphs'] if '92.4%' in p.get('text', ''))
+        patch_res = self._post('/api/sandbox-patch-recheck', {
+            'document': qasper,
+            'edits': [{'target_type': 'paragraph', 'paragraph_id': target_p['id'], 'target_quote': '92.4%', 'replacement_text': '91.4%'}],
+        })
+        self.assertTrue(patch_res['sandbox_only'])
+        self.assertEqual(patch_res['counts_after']['confirmed'], 0)
+        self.assertIn('ledger.table_conflict.accuracy.test.auditprobe', [f['id'] for f in patch_res['closed_findings']])
+
+        # 2. Swarm Debate Matrix (Majority Vote vs One-Vote Veto proof)
+        debate = self._post('/api/swarm-debate-matrix', {})
+        self.assertEqual(debate['schema_version'], 'lunheng.debate-matrix.v1')
+        self.assertGreaterEqual(debate['counterfactual_summary']['dissents_preserved_by_lunheng'], 1)
+        self.assertGreaterEqual(len(debate['heterogeneous_routing']['presets']), 4)
+
+        # 3. Self-Evolution A/B Regression Gate (approve good, block toxic)
+        good_ab = self._post('/api/evolution/ab-evaluate', {'preset_id': 'safe_qualifier'})
+        self.assertEqual(good_ab['verdict'], 'RECOMMEND_APPROVE')
+        bad_ab = self._post('/api/evolution/ab-evaluate', {'preset_id': 'unsafe_regression'})
+        self.assertEqual(bad_ab['verdict'], 'BLOCK_REGRESSION')
+
+        # 4. Cross-Version QASPER Audit Comparator
+        cmp_res = self._post('/api/sessions/compare', {'mode': 'qasper_demo'})
+        self.assertGreaterEqual(len(cmp_res['resolved_findings']), 1)
+        self.assertEqual(cmp_res['metrics']['confirmed_delta'], -1)
+        self.assertEqual(cmp_res['new_findings'], [])
+
     def test_rail_sandbox_catches_hallucination_authority_violation_and_tool_jailbreak(self):
         doc = sample_input()
         p0 = doc['manuscript']['paragraphs'][0]

@@ -40,12 +40,12 @@
   - **Phase 5 (`human()` WAL 暂停与恢复)**：写入 `journal.json` 与 `journal.json.wal`；作者补充说明及修订材料后恢复运行，原生重放已完成盲审与质询（**0 次重复模型调用**）；`BudgetLedger` 按返回用量记账并自动熔断超额质询；
   - **Phase 6（定向复核）**：仅对受修订影响的确定性规则重新计算并签发新版本审计链。
 
-### 2.5 可审签经验记忆与 `LLMCallOperator` 自演进
-- `prototype/audit_experience.py` 在本地 SQLite WAL 维护跨稿件经验库与待审提示词 Diff 提案；仅在作者显式点击批准后，由 `openjiuwen.core.operator.LLMCallOperator.set_parameter("system_prompt", ...)` 应用到后续稿件调查，撤回后立即停止注入，绝不影响既有规则工单。
+### 2.5 可审签经验记忆、`LLMCallOperator` 自演进与离线 A/B 回归门禁
+- `prototype/audit_experience.py` 在本地 SQLite WAL 维护跨稿件经验库与待审提示词 Diff 提案；`prototype/evolution_arena.py` 在作者批准前提供 **4 项离线确定性 A/B 回归门禁**（CASIMIR 限定词消歧增益、QASPER 真实表文冲突防漏报、数据泄漏防漏报、`VerbatimEvidenceRail` 安全红线及提案越权文本扫描），自动以 `BLOCK_REGRESSION` 拦截宽松退化或越权注入提案并签发 SHA-256 门禁回执；通过门禁且经作者显式批准后，由 `openjiuwen.core.operator.LLMCallOperator.set_parameter("system_prompt", ...)` 注入后续调查，撤回后立即回滚。
 
-### 2.6 原生桌面内置 WebView2 工作室与 Flagship Studio v3
-- **应用内原生嵌入**：自研 125 KB C++17 零依赖原生宿主 `webview2_host.dll` 直接承载 Windows Edge WebView2，解决 Python COM 回调的 GIL 崩溃隐患；在原生桌面端 `论衡.exe` 内按 `Ctrl+Shift+S` / `F6` 即可 0ms 保态切换至完整研究工作室，与原生视图共享本地数据库、支持一键载入当前桌面稿件与明暗主题联动。
-- **Flagship Studio v3 交互矩阵**：Porcelain Ink / Obsidian Atelier 双主题（WCAG AA ≥ 4.5:1）、一键实稿快启、交互式五角色筛选条、智能原稿阅读器（仅看涉证段落 + 行内双向徽章 + 导出证据批注稿 `.md`）、**逐点审稿回复信工坊**（`rebuttal_composer.py` + `rebuttal_studio.js`，支持中文学术 / English / LaTeX 模板、前后 Diff 与 `[E#]` 原稿锚点跳转）、**90 秒交互式评委导览**、悬浮 ReAct 抽屉、WorkSwarm 动态 SVG 拓扑、五维核查雷达 + 2 跳聚焦证据图谱，以及集成零密钥 `VerbatimEvidenceRail` 攻防沙盒、`AcademicCitationConnector` 抗 SSRF 沙盒与 **12 步实测 `deepseek-v4.1-flash` ReAct 轨迹交互回放器**的生态中心。
+### 2.6 原生桌面内置 WebView2 工作室与 Flagship Studio v4
+- **应用内原生嵌入**：自研 125 KB C++17 零依赖原生宿主 `webview2_host.dll` 直接承载 Windows Edge WebView2，解决 Python COM 回调的 GIL 崩溃隐患；在原生桌面端 `论衡.exe` 内按 `Ctrl+Shift+S` / `F6` 即可 0ms 保态切换至完整研究工作室，与原生视图共享本地数据库、支持一键载入当前桌面稿件、快捷打开审稿回复信工坊与明暗主题联动。
+- **Flagship Studio v4 交互矩阵**：Porcelain Ink / Obsidian Atelier 双主题（WCAG AA ≥ 4.5:1）、一键实稿快启、交互式五角色筛选条、智能原稿阅读器、**原稿内存沙盒试修复算与统一 `.patch` 导出**（`patch_workbench.py` + `patch_studio.js`）、**逐点审稿回复信工坊**（`rebuttal_composer.py` + `rebuttal_studio.js`）、**多数决 vs 一票否决反事实矩阵 + 4×N 投票热力图 + 4 厂商异构角色路由**（`debate_matrix.py` + `debate_visualizer.js`）、**跨版本演进对比工作台**（`version_compare.py` + `version_compare.js`）、**90 秒交互式评委导览**、悬浮 ReAct 抽屉、WorkSwarm 动态 SVG 拓扑、五维核查雷达 + 2 跳聚焦证据图谱，以及集成 `VerbatimEvidenceRail` 攻防沙盒、`AcademicCitationConnector` 抗 SSRF 沙盒与 **12 步实测轨迹交互回放器**的生态中心。
 
 ## 3. 真实开放论文语料评测与历史联网端到端实测
 

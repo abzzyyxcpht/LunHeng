@@ -432,7 +432,7 @@ def record(base: Path):
             'revision_fixture': 'QASPER mutated.zip → repaired.zip (team-injected numeric probe)',
             'inspection_fixture': 'CASIMIR original.zip, unmodified',
             'source_file_hashes': {name:hashlib.sha256((ROOT/'prototype'/name).read_bytes()).hexdigest()
-                for name in ['server.py','ecosystem_telemetry.py','rebuttal_composer.py','connector_probe.py','benchmark_panel.py','web/index.html','web/investigator.js','web/swarm_arena.js','web/experience_studio.js','web/studio_innovations.js','web/ecosystem_hub.js','web/rebuttal_studio.js','web/benchmark_view.js']},
+                for name in ['server.py','ecosystem_telemetry.py','rebuttal_composer.py','connector_probe.py','benchmark_panel.py','patch_workbench.py','debate_matrix.py','evolution_arena.py','version_compare.py','web/index.html','web/investigator.js','web/swarm_arena.js','web/experience_studio.js','web/studio_innovations.js','web/ecosystem_hub.js','web/rebuttal_studio.js','web/benchmark_view.js','web/patch_studio.js','web/debate_visualizer.js','web/evolution_arena.js','web/version_compare.js']},
             'manual_author_reply': 'PG1-P63，核对 large test 3,733 对与 small test 1,062 对；保留待核实项',
             'provider_calls': 0, 'role_output': 'offline test roles (mock_mode=true)',
             'api_actions': actions,

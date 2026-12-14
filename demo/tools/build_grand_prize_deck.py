@@ -158,6 +158,7 @@ def build(base: Path):
         'experience':'05-多协议引擎与自演进工作室.png','ecosystem':'05b-openJiuwen生态与护栏沙盒.png','search':'06-曜石深色主题收尾.png',
         'desk_light':'desktop-embedded-light.png','desk_dark':'desktop-embedded-dark.png',
         'rebuttal_studio':'rebuttal-studio.png','benchmark_replay':'benchmark-replay.png',
+        'patch_workbench':'patch-workbench.png','debate_matrix':'debate-matrix.png',
         'source':'source.png','workspace':'workspace.png','resumed':'resume.png'}
     for name in image_files.values():
         if not (shots/name).is_file():
@@ -183,7 +184,7 @@ def build(base: Path):
             text(sl,sub,42,112,870,48,15,BODY)
             rect(sl,42,496,876,1,BORDER)
             text(sl,'论衡 LunHeng  ·  不爱吃冻梨队  ·  openJiuwen 智能体创新大赛',42,503,760,22,10,MUTED)
-            text(sl,f'{idx:02d} / 19',840,503,78,22,10,MUTED,True,align=3)
+            text(sl,f'{idx:02d} / 20',840,503,78,22,10,MUTED,True,align=3)
             note(sl,notes)
             return sl
 
@@ -306,6 +307,15 @@ def build(base: Path):
         text(s,'12 步真机轨迹交互回放 · 8 篇语料与长稳看板',492,424,426,26,14.5,INK,True)
         text(s,'评委无需 API 密钥即可逐帧回放 CASIMIR 联网实测轨迹、护栏审计与 WAL 闭环。',492,451,426,38,12.5,BODY)
 
+        s=page('v4 深度创新 · 沙盒试修、一票否决与 A/B 门禁','从单向查错跃升为可验证试修、反事实证明与门禁演进','新增内存沙盒试修复算与 .patch 导出、多数决 vs 一票否决反事实矩阵 + 4 厂商异构路由、4 项自演进 A/B 回归门禁及跨版本演进对比。',
+            '左图为原稿内存沙盒试修与即时确定性复算（1→0 冲突消除，0 回归，不自动关闭正式工单），右图为多数决 vs 一票否决反事实对照矩阵与 4 厂商异构角色路由；另有 A/B 演进门禁与跨版本对比。')
+        shot(s,'patch_workbench',42,168,426,246)
+        shot(s,'debate_matrix',492,168,426,246)
+        text(s,'内存沙盒试修复算 · 一键导出 git .patch',43,424,426,26,14.5,INK,True)
+        text(s,'不修改原稿即时复算冲突消除与回归差值，联动跨版本 SHA-256 演进对比单。',43,451,426,38,12.5,BODY)
+        text(s,'一票否决反事实证明 · 4 厂商路由与 A/B 门禁',492,424,426,26,14.5,INK,True)
+        text(s,'量化对比多数决风险与 4×N 投票矩阵，并由离线 4 项 A/B 门禁护航安全演进。',492,451,426,38,12.5,BODY)
+
         s=page('验证 · 开放语料','把受控探针与原始论文结果分开记录','开发集与冻结集各含四份开放源稿；每项受控验证以原始工程、注入版和修复版比较。',
             '数据来源 demo/evidence/real_sources/dev_v2_final.json、holdout_final.json。历史冻结结果只有四个样本，不构成普适准确率。')
         metrics(s,[(f"{dev['papers']} + {frozen['papers']}",'论文工程','开发组和冻结组分开统计。'),
@@ -357,11 +367,11 @@ def build(base: Path):
             text(s,body,x+14,212,250,74,13,BODY)
         rect(s,42,314,876,112,JADE_SOFT,rounded=True)
         text(s,'参赛团队 · 不爱吃冻梨队（科研赛道）',58,326,420,26,16,JADE,True)
-        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、C++17 原生桌面内置 WebView2 工作室、Flagship Studio v3（审稿回复信工坊/评委导览/轨迹回放）、6 类全满贯 Agentic Hub 生态资产与 2 组 CLA 通过的上游开源 PR 修复。坚持诚实可复现边界：不替代同行评审、不伪造指标、所有运行证据均可离线核验。',58,356,844,62,12.5,BODY)
+        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、C++17 原生桌面内置 WebView2 工作室、Flagship Studio v4（沙盒试修/一票否决矩阵/A-B 演进门禁/版本对比/回复信/轨迹回放）、6 类全满贯 Hub 资产与 2 组 CLA 通过上游修复。坚持诚实可复现边界：所有证据均可离线核验。',58,356,844,62,12.5,BODY)
         text(s,f'实机演示视频 {rec["seconds"]:.1f} 秒  ·  1080p H.264/AAC  ·  中文旁白与同步字幕',44,438,500,24,13.5,INK,True)
         link=text(s,'公开源码仓库：'+REPO_URL,44,464,840,24,13.5,JADE,True)
         link.ActionSettings(1).Hyperlink.Address=REPO_URL
-        assert doc.Slides.Count==19
+        assert doc.Slides.Count==20
         for i,slide in enumerate(doc.Slides,1):
             for shape in slide.Shapes:
                 if shape.HasTextFrame and shape.TextFrame.HasText:
@@ -376,7 +386,7 @@ def build(base: Path):
     finally:
         if doc is not None: doc.Close()
         ppt.Quit()
-    print(json.dumps({'slides':19,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
+    print(json.dumps({'slides':20,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
 
 
 if __name__=='__main__':

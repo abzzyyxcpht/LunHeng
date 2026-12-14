@@ -97,6 +97,7 @@
 | **自主调查 REST** | `POST /api/agent/investigate` | 触发 `ReActAgentEvolve` + `VerbatimEvidenceRail` 深度调查与逐字 Diff 生成 |
 | **双轨蜂群 REST** | `POST /api/agentic-workflow/start`、`POST /api/agentic-workflow/respond`、`GET /api/agentic-workflow/status` | 启动 WorkSwarm 双轨蜂群、WAL 人工关口恢复与分歧/预算查询 |
 | **记忆与自演进 REST** | `GET/POST/DELETE /api/experiences`、`POST /api/evolution/propose`、`POST /api/evolution/approve`、`POST /api/evolution/rollback` | 经验库 CRUD、`LLMCallOperator` 提示词 Diff 提案生成、批准与回滚 |
+| **v4 试修/辩论/门禁/对比 REST** | `POST /api/sandbox-patch-recheck`、`POST /api/swarm-debate-matrix`、`POST /api/evolution/ab-evaluate`、`POST /api/sessions/compare` | 内存沙盒试修复算与 `.patch` 导出、多数决 vs 一票否决反事实矩阵、自演进 4 项 A/B 回归门禁、跨版本 SHA-256 演进对比 |
 | **审稿回复信与实测回放 REST** | `POST /api/rebuttal-draft`、`GET /api/benchmark-telemetry` | 确定性逐点审稿回复信生成（中/英/LaTeX + `[E#]` 锚点 + Diff）与真实 12 步轨迹/语料/长稳遥测 |
 | **生态与护栏沙盒 REST** | `GET /api/ecosystem-telemetry`、`POST /api/rail-sandbox`、`POST /api/connector-sandbox`、`GET /api/health` | 实时探测 7 项 SDK + **6 类全满贯 Hub 资产**状态，零密钥驱动真实 `AgentRail` 攻防与连接器抗 SSRF 沙盒 |
 | **桌面原生嵌入桥** | `webview2_host.dll`（`wv2_create/navigate/resize/eval_js/set_visible/destroy`）+ `window.lunhengEmbedded` | 零 GIL 冲突原生 WebView2 嵌入、视图直跳、桌面稿件热加载与主题同步 |
@@ -115,13 +116,17 @@ LunHeng/
     │   ├── audit_experience.py       # SQLite WAL 经验记忆库 + LLMCallOperator 自演进
     │   ├── llm_bridge.py             # openjiuwen.core.foundation.llm 多协议安全模型桥
     │   ├── rebuttal_composer.py      # 逐点审稿回复信确定性编排（中/英/LaTeX + [E#] 锚点 + Diff）
+    │   ├── patch_workbench.py        # 内存沙盒试修、确定性即时复算、回归检测与统一 .patch 生成
+    │   ├── debate_matrix.py          # 多数决 vs 一票否决反事实矩阵、4×N 投票分析与异构角色路由校验
+    │   ├── evolution_arena.py        # 4 项确定性自演进 A/B 回归门禁（含越权/宽松退化拦截与 SHA-256 回执）
+    │   ├── version_compare.py        # 跨会话/跨版本冲突收敛对比与源文件 SHA-256 变更审计单
     │   ├── connector_probe.py        # academic-citation-connector 核心桥接、第 7 工具与抗 SSRF 沙盒
     │   ├── benchmark_panel.py        # 8 篇语料/30 分钟长稳/12 步实测轨迹回放只读遥测聚合
     │   ├── ecosystem_telemetry.py    # 7 项 SDK / 6 类全满贯 Hub 资产遥测 + 零密钥护栏沙盒引擎
     │   ├── swarmflow/                # WorkSwarm SwarmFlow 双轨协同蜂群工作流定义
     │   ├── native/webview2_host.cpp  # 125KB 零依赖 C++17 Edge WebView2 原生 COM 宿主
     │   ├── desktop_*.py              # Windows 原生工作台与内置研究工作室无缝切换层
-    │   ├── web/                      # Flagship Studio v3（瓷墨/曜石双主题、回复信工坊、评委导览、轨迹回放）
+    │   ├── web/                      # Flagship Studio v4（沙盒试修、辩论矩阵、A/B 门禁、版本对比、回复信、评委导览）
     │   └── tests/                    # 后端、桌面、生态 API 与模型桥自动化回归套件
     ├── ecosystem/                    # 6 类全满贯零 UI Agentic Hub 可复用资产（含 SKILL.md 与自检脚本）
     │   ├── research-source-audit/            # Skill

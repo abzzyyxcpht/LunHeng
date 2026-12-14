@@ -307,7 +307,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
@@ -315,7 +315,7 @@ class Handler(BaseHTTPRequestHandler):
             limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
             if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -491,6 +491,12 @@ class Handler(BaseHTTPRequestHandler):
                     data.get('decision', ''),
                 )
                 return self.send_payload(200, {'proposal': prop, **self.server.experience_store.snapshot()})
+            if route == '/api/evolution/ab-evaluate':
+                from prototype.evolution_arena import run_evolution_ab_gate
+                return self.send_payload(
+                    200,
+                    run_evolution_ab_gate(data, experience_store=self.server.experience_store),
+                )
             if route == '/api/load-fixture':
                 from prototype.ecosystem_telemetry import load_built_in_fixture
                 return self.send_payload(200, load_built_in_fixture(data.get('fixture_id', '')))
@@ -509,6 +515,21 @@ class Handler(BaseHTTPRequestHandler):
                     author_note=data.get('author_note', ''),
                     style=data.get('style', 'academic_zh'),
                 ))
+            if route == '/api/sandbox-patch-recheck':
+                from prototype.patch_workbench import run_sandbox_patch_recheck
+                if not isinstance(data.get('document'), dict):
+                    raise ValueError('沙盒试修请求必须提供 document 对象')
+                return self.send_payload(200, run_sandbox_patch_recheck(
+                    data['document'],
+                    data.get('edits') if isinstance(data.get('edits'), list) else [],
+                    baseline_review=data.get('baseline_review'),
+                ))
+            if route == '/api/swarm-debate-matrix':
+                from prototype.debate_matrix import analyze_swarm_debate
+                return self.send_payload(200, analyze_swarm_debate(data))
+            if route == '/api/sessions/compare':
+                from prototype.version_compare import compare_sessions_request
+                return self.send_payload(200, compare_sessions_request(self.server.session_store, data))
             if route == '/api/archive-search':
                 from prototype.archive_search import search_archives
                 if not self.server.archive_search_lock.acquire(blocking=False):

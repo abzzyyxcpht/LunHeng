@@ -452,6 +452,17 @@
     openTab(tab) {
       if (window.lunhengApp?.showTab) window.lunhengApp.showTab(tab);
     },
+    openRebuttalStudio() {
+      if (window.lunhengApp?.showTab) window.lunhengApp.showTab('review');
+      if (window.lunhengRebuttalStudio?.open) window.lunhengRebuttalStudio.open();
+    },
+    openPatchWorkbench(findingId) {
+      if (window.lunhengApp?.showTab) window.lunhengApp.showTab('review');
+      if (window.lunhengPatchStudio?.open) window.lunhengPatchStudio.open(findingId);
+    },
+    openJudgeTour() {
+      if (window.lunhengJudgeTour?.open) window.lunhengJudgeTour.open();
+    },
   };
 
   /* ---------- Lifecycle Wiring ---------- */

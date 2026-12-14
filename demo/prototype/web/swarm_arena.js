@@ -146,6 +146,7 @@
 
   function renderRun(run) {
     currentRun = run;
+    if (run) window.dispatchEvent(new CustomEvent('lunheng:swarm-run', {detail: {run}}));
     const badge = $('swarm-arena-badge');
     const budgetEl = $('swarm-arena-budget');
     const body = $('swarm-arena-body');

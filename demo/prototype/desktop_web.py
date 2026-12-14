@@ -182,6 +182,15 @@ class DesktopStudio:
 
         right = tk.Frame(self.toolbar, bg=ui.CARD, bd=0)
         right.pack(side='right', padx=(6, 12), pady=5)
+        ui.button(
+            right,
+            '回复信',
+            self.open_rebuttal_studio,
+            self.app.fonts(9),
+            kind='quiet',
+            name='studio_rebuttal_btn',
+            width=0,
+        ).pack(side='left', padx=(0, 4))
         self.sync_btn = ui.button(
             right,
             '载入桌面稿件',
@@ -435,6 +444,12 @@ class DesktopStudio:
             )
         else:
             self._pending_tab = tab
+
+    def open_rebuttal_studio(self) -> None:
+        self.active_tab = 'review'
+        self._rebuild_toolbar()
+        if self.webview is not None and self.webview.ready:
+            self.webview.execute_script('window.lunhengEmbedded?.openRebuttalStudio();')
 
     def sync_desktop_session(self) -> None:
         sid = (self.app.session or {}).get('id') if getattr(self.app, 'session', None) else None

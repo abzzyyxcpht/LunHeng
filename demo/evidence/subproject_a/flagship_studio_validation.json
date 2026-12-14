@@ -33,7 +33,7 @@
       "name": "swarm_arena_dual_track",
       "overflow": -10,
       "barBottom": 52,
-      "headingTop": 110,
+      "headingTop": 109,
       "clipped": false
     },
     {
@@ -41,7 +41,15 @@
       "ok": true
     },
     {
+      "name": "v4_debate_matrix_and_heatmap",
+      "ok": true
+    },
+    {
       "name": "completed_fixture_reopened_from_persistent_run_after_reload",
+      "ok": true
+    },
+    {
+      "name": "v4_patch_workbench_sandbox_recheck",
       "ok": true
     },
     {
@@ -60,6 +68,14 @@
     },
     {
       "name": "explicit_approve_then_rollback",
+      "ok": true
+    },
+    {
+      "name": "v4_evolution_ab_regression_gate",
+      "ok": true
+    },
+    {
+      "name": "v4_version_compare_qasper_delta",
       "ok": true
     },
     {
@@ -93,6 +109,10 @@
     "05d_ecosystem_assets_prs.png",
     "05e_rebuttal_studio.png",
     "05f_benchmark_replay.png",
+    "05g_patch_workbench.png",
+    "05h_debate_matrix.png",
+    "05i_evolution_ab_gate.png",
+    "05j_version_compare.png",
     "06_settings_evolution_light.png",
     "07_settings_dark.png",
     "08_home_dark.png",
