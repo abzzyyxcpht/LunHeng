@@ -38,7 +38,7 @@ SCENES = [
     ('限定词调查', '第二份材料是公开论文 CASIMIR 原始工程。三千七百三十三和一千零六十二分别描述两个测试子集。这里运行本地调查，作者可以在原句中核对限定词；模型建议不会自动关闭工单。'),
     ('多角色交接', '这里启动离线演练。候选发言来自测试角色，框架实际执行证据检查和状态写入。运行停在作者关口。填写意见，恢复同一次运行，保留原有分歧。'),
     ('经验审签', '为这次子集混淆记录一条审稿经验。系统展示待审签的变更文本。作者决定是否采用，已批准的经验也可以回滚。'),
-    ('继续工作', '再看 openJiuwen 生态与护栏中心：七项核心能力与六类全满贯跨领域资产实时可见，护栏与连接器沙盒现场拦截幻觉与越权调用。切换深色主题并用命令面板随时回到工作现场。'),
+    ('继续工作', '再看 openJiuwen 生态、护栏与 V7 四标签基准安全中心：七项核心能力与六类 v2.0.0 跨领域资产实时可见，护栏沙盒与十八项安全不变量现场验证。切换深色主题并用命令面板随时回到工作现场。'),
 ]
 CAPTIONS = [
     'QASPER 开放源稿的受控副本  ·  数值探针由团队加入',
@@ -47,7 +47,7 @@ CAPTIONS = [
     'CASIMIR 原始工程  ·  本次为本地调查，未调用外部模型',
     'WorkSwarm 双轨拓扑与离线演练  ·  逐字闸门与 WAL 人工关口',
     '经验记忆 → 变更对照 → 作者审签',
-    'openJiuwen 生态护栏攻防沙盒  ·  曜石深色主题与命令检索',
+    'openJiuwen 生态护栏、V7 四标签基准与 18/18 安全审计  ·  曜石深色主题',
 ]
 
 
@@ -310,7 +310,7 @@ def record(base: Path):
                 page.locator('.sidebar [data-tab="workflow"]').click()
                 page.wait_for_selector('#swarm-arena-start-mock', timeout=15000)
                 page.locator('#swarm-arena-start-mock').click()
-                page.wait_for_selector('#swarm-arena-body .swarm-dispute-card', timeout=60000)
+                page.wait_for_selector('#swarm-arena-body .swarm-dispute-card', timeout=95000)
                 quarantine = page.locator('#swarm-arena-body .swarm-quarantine-box summary')
                 if quarantine.count():
                     quarantine.first.click()
@@ -432,7 +432,7 @@ def record(base: Path):
             'revision_fixture': 'QASPER mutated.zip → repaired.zip (team-injected numeric probe)',
             'inspection_fixture': 'CASIMIR original.zip, unmodified',
             'source_file_hashes': {name:hashlib.sha256((ROOT/'prototype'/name).read_bytes()).hexdigest()
-                for name in ['server.py','ecosystem_telemetry.py','rebuttal_composer.py','connector_probe.py','benchmark_panel.py','patch_workbench.py','debate_matrix.py','evolution_arena.py','version_compare.py','projects_store.py','submission_readiness.py','task_planner.py','consistency_network.py','evidence_engine.py','tool_registry.py','agent_orchestrator_v6.py','v6_benchmark_suite.py','venue_templates.py','project_timeline.py','security_audit.py','cli.py','desktop_app.py','desktop_web.py','desktop_webview2.py','desktop_widgets.py','web/index.html','web/v5_modern.css','web/v5_reader_pro.js','web/v5_projects_hub.js','web/v5_planner_studio.js','web/v5_consistency_view.js','web/v6_evidence_intel.js','web/v6_agent_control.js','web/v6_benchmark_workbench.js','web/v6_workspace_hub.js','web/v6_reader_max.js','web/investigator.js','web/swarm_arena.js','web/experience_studio.js','web/studio_innovations.js','web/ecosystem_hub.js','web/rebuttal_studio.js','web/benchmark_view.js','web/patch_studio.js','web/debate_visualizer.js','web/evolution_arena.js','web/version_compare.js']},
+                for name in ['server.py','ecosystem_telemetry.py','rebuttal_composer.py','connector_probe.py','benchmark_panel.py','patch_workbench.py','debate_matrix.py','evolution_arena.py','version_compare.py','projects_store.py','submission_readiness.py','task_planner.py','consistency_network.py','evidence_engine.py','tool_registry.py','agent_orchestrator_v6.py','v6_benchmark_suite.py','venue_templates.py','project_timeline.py','security_audit.py','multimodal_figure_engine.py','cross_paper_evidence.py','v7_planner_tools.py','v7_model_eval.py','deep_quality_engine.py','project_knowledge_space.py','v7_security_compliance.py','v7_api_bridge.py','cli.py','desktop_app.py','desktop_web.py','desktop_webview2.py','desktop_widgets.py','web/index.html','web/v5_modern.css','web/v5_reader_pro.js','web/v5_projects_hub.js','web/v5_planner_studio.js','web/v5_consistency_view.js','web/v6_evidence_intel.js','web/v6_agent_control.js','web/v6_benchmark_workbench.js','web/v6_workspace_hub.js','web/v6_reader_max.js','web/v7_flagship.css','web/v7_multimodal_reader.js','web/v7_knowledge_and_quality.js','web/v7_benchmark_dashboard.js','web/investigator.js','web/swarm_arena.js','web/experience_studio.js','web/studio_innovations.js','web/ecosystem_hub.js','web/rebuttal_studio.js','web/benchmark_view.js','web/patch_studio.js','web/debate_visualizer.js','web/evolution_arena.js','web/version_compare.js']},
             'manual_author_reply': 'PG1-P63，核对 large test 3,733 对与 small test 1,062 对；保留待核实项',
             'provider_calls': 0, 'role_output': 'offline test roles (mock_mode=true)',
             'api_actions': actions,

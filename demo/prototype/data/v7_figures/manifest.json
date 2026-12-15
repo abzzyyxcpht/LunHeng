@@ -1,0 +1,20 @@
+{
+  "schema": "lunheng.v7-figure-fixtures.v1",
+  "license": "Apache-2.0",
+  "generated_by": "programmatic matplotlib/PIL/SVG fixture generator (seed=2026)",
+  "files": [
+    "fig_bar_error_sig.png",
+    "fig_bar_overlapping_err.png",
+    "fig_heatmap_matrix.png",
+    "fig_large_blurry.png",
+    "fig_line_trends.png",
+    "fig_lowres_blurry.png",
+    "fig_malicious_security.svg",
+    "fig_microscopy_photo.png",
+    "fig_multipanel_ab.png",
+    "fig_scatter_corr.png",
+    "fig_vector_bar_chart.svg",
+    "fig_vector_line_chart.svg",
+    "fig_vector_multipanel.svg"
+  ]
+}

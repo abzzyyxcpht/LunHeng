@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'DEV-SHA256.json'
 FORMAT = 'lunheng.dev-snapshot.v1'
 TOP = {'README.md', 'LICENSE', 'THIRD_PARTY.md', 'quickstart.py', 'start.ps1', 'setup.ps1', 'requirements.txt'}
-TREES = ('prototype', 'tools', 'examples')
+TREES = ('prototype', 'tools', 'examples', 'ecosystem')
 DEMO_DOCS = {'docs/ecosystem-usage.md', 'docs/workswarm-integration.md'}
 REQUIRED = TOP | {'config/model.json', 'prototype/server.py', 'prototype/data/sample.json',
                   'prototype/web/index.html', 'tools/dev_snapshot.py'}
@@ -56,6 +56,8 @@ def allowed(name):
         return suffix in {'.py', '.ps1'}
     if parts[0] == 'examples':
         return suffix == '.docx' or suffix in DATA_TYPES - {'.py', '.js', '.css', '.html'}
+    if parts[0] == 'ecosystem':
+        return suffix in {'.py', '.json', '.md', '.txt', '.yaml', '.yml', '.toml'} or parts[-1] in {'LICENSE', 'NOTICE'}
     return parts[0] == 'prototype' and (suffix in DATA_TYPES or parts[-1] in {'LICENSE', 'NOTICE'})
 
 

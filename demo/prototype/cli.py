@@ -276,6 +276,18 @@ def build_parser():
     report.add_argument('--force', action='store_true', help='允许覆盖已有报告')
     ready = commands.add_parser('readiness', help='执行 12 维投稿前合规就绪检查与科研一致性网络分析（纯离线确定性）')
     _inputs(ready)
+    v7_fig = commands.add_parser('v7-figures', help='V7 多模态科研图表提取、结构识别与数值一致性核查（纯离线）')
+    v7_fig.add_argument('source', help='论文 ZIP / PDF / DOCX / 独立图表文件（PNG/JPG/TIFF/SVG）')
+    v7_fig.add_argument('--json', type=Path, help='写出多模态分析 JSON 报告')
+    v7_fig.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v7_cp = commands.add_parser('v7-cross-paper', help='V7 跨论文全文引文证据支持度与条件范围核验')
+    _inputs(v7_cp)
+    v7_cp.add_argument('--allow-network', action='store_true', help='显式允许访问白名单开放全文（默认纯离线）')
+    v7_dq = commands.add_parser('v7-deep-quality', help='V7 深层科研质量审查（结论强度、统计边界、8 维复现缺口）')
+    _inputs(v7_dq)
+    v7_sec = commands.add_parser('v7-security', help='执行 V7 12 项多模态与跨文献安全合规自检')
+    v7_sec.add_argument('--json', type=Path, help='写出安全自检 JSON 报告')
+    v7_sec.add_argument('--force', action='store_true', help='允许覆盖已有输出')
     return parser
 
 
@@ -312,12 +324,51 @@ def main(argv=None):
             if session.get('claim_extractions'):
                 print(f"模型数值摘录：已对照本版原文校验 {len(session['claim_extractions'])} 段。")
             return EXIT_CLEAN
+        if options.command == 'v7-security':
+            from .v7_security_compliance import run_v7_security_audit
+            sec = run_v7_security_audit()
+            print(f"论衡 V7 安全合规自检：{sec['passed_checks']}/{sec['total_checks']} 通过（all_passed={sec['all_passed']}）")
+            if options.json:
+                _write(options.json, json.dumps(sec, ensure_ascii=False, indent=2), options.force, 'V7 安全自检 JSON')
+                print(f'已写出 V7 安全报告：{options.json}')
+            return EXIT_CLEAN if sec['all_passed'] else EXIT_CONFIRMED
+        if options.command == 'v7-figures':
+            from .multimodal_figure_engine import analyze_manuscript_figures, extract_figures_from_source
+            src_path = Path(options.source)
+            extracted = extract_figures_from_source(src_path)
+            res = analyze_manuscript_figures({'manuscript': {'title': src_path.name, 'paragraphs': []}, 'experiment': {}}, figures=extracted.get('figures') or [])
+            figs = res.get('figures') or []
+            print(f"论衡 V7 多模态科研图表分析：{src_path.name} · 提取 {len(figs)} 幅图表")
+            for f in figs[:10]:
+                rec = f.get('recognition') or {}
+                print(f"  - {f.get('figure_id')} [{f.get('format')}] type={rec.get('chart_type')} status={rec.get('recognition_status')}")
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V7 多模态图表 JSON')
+                print(f'已写出 V7 图表报告：{options.json}')
+            return EXIT_CLEAN
         document, provenance = load_document(options.source, options)
         paths = [None if options.source == '-' else Path(options.source),
                  Path(options.csv) if options.csv else None]
         if not options.no_git:
             provenance['repository'] = git_binding(paths)
         extractions = []
+        if options.command == 'v7-cross-paper':
+            from .cross_paper_evidence import verify_cross_paper_citations
+            cp = verify_cross_paper_citations(document, allow_network=bool(options.allow_network))
+            print(f"论衡 V7 跨论文全文证据核验：提取 {cp['total_claims_extracted']} 条引文主张 · 核验 {cp['total_verifications']} 条 · 结论分布 {cp['verdict_summary']}")
+            if options.json:
+                _write(options.json, json.dumps(cp, ensure_ascii=False, indent=2), options.force, 'V7 跨论文核验 JSON')
+                print(f'已写出 V7 跨论文报告：{options.json}')
+            return EXIT_CONFIRMED if (cp.get('verdict_summary') or {}).get('contradicted', 0) > 0 else EXIT_CLEAN
+        if options.command == 'v7-deep-quality':
+            from .deep_quality_engine import run_deep_quality_audit
+            dq = run_deep_quality_audit(document, review=review(document))
+            cs_risks = (dq.get('claim_strength') or {}).get('risks') or []
+            print(f"论衡 V7 深层科研质量审查：{dq.get('manuscript_title')} · 结论强度风险 {len(cs_risks)} 项 · 自动改写={dq.get('auto_rewrite_applied')}")
+            if options.json:
+                _write(options.json, json.dumps(dq, ensure_ascii=False, indent=2), options.force, 'V7 深层质量 JSON')
+                print(f'已写出 V7 深层质量报告：{options.json}')
+            return EXIT_CONFIRMED if cs_risks else EXIT_CLEAN
         if options.command == 'readiness':
             from .consistency_network import analyze_consistency_network
             from .submission_readiness import evaluate_submission_readiness

@@ -31,8 +31,8 @@ from swarmflow import (
 
 META = {
     'name': 'evidence_gated_review_swarm',
-    'version': '1.0.0',
-    'description': '通用双轨逐字闸门与一票否决蜂群模板（适用科研论文、法务合同、财报审计与代码评审）',
+    'version': '2.0.0',
+    'description': '通用双轨逐字闸门与一票否决蜂群模板（v2.0.0 / LunHeng V7 兼容，适用科研论文、法务合同、财报审计与代码评审）',
     'phases': [
         {'title': 'deterministic_baseline', 'description': '确定性规则基线扫描'},
         {'title': 'blind_parallel_review', 'description': '多角色独立盲审'},

@@ -50,12 +50,13 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付',
     video_source = base / 'materials/demo_video.mp4' if base is not None else DEFAULT_VIDEO
     deck_source = base / 'materials/defense.pptx' if base is not None else DEFAULT_DECK
     video = _video(video_source)
-    if soak.get('schema_version') == 'lunheng.v6-soak.v1':
+    if soak.get('schema_version') in ('lunheng.v7-soak.v1', 'lunheng.v6-soak.v1'):
+        ver_label = 'V7' if soak.get('schema_version') == 'lunheng.v7-soak.v1' else 'V6'
         if (soak.get('target_seconds', 0) < 1800
                 or soak.get('elapsed_seconds', 0) < soak.get('target_seconds', 0) - 1
                 or soak.get('error_count', 1) != 0
                 or soak.get('status') != 'passed'):
-            raise ValueError('V6 30 分钟长稳尚未通过。')
+            raise ValueError(f'{ver_label} 30 分钟长稳尚未通过。')
         rs = soak.get('resource_summary') or {}
         pw_start = rs.get('post_warmup_rss_mb')
         pw_end = rs.get('end_rss_mb')
@@ -68,7 +69,7 @@ def assemble(repository, *, base=None, destination=ROOT.parent / '决赛交付',
             else f"内存净变化 {rs.get('rss_delta_mb', 0):+.2f} MB"
         )
         soak_summary = (
-            f"V6 最终集成版实测连续运行 {soak['elapsed_seconds']:.1f} 秒"
+            f"{ver_label} 最终集成版实测连续运行 {soak['elapsed_seconds']:.1f} 秒"
             f"（{soak['started_at_utc']} 至 {soak['ended_at_utc']}），"
             f"{soak['cycles']} 轮全链路循环（{soak['total_http_requests']} 次真实 API 请求），"
             f"错误 {soak['error_count']} 项，{mem_part}，"

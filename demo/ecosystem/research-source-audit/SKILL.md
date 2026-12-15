@@ -1,9 +1,10 @@
 ---
 name: research-source-audit
-description: 安全读取单文件或多文件 LaTeX 科研源稿，复算实验事实并核对正文、表格和逐行记录中的数值一致性。适用于投稿前证据核查、修订复核、CLI/CI 和 MCP 工具调用；不替代同行评审，不判断论文是否应录用。
+version: 2.0.0
+description: 安全读取单文件或多文件 LaTeX 科研源稿，复算实验事实并核对正文、表格和逐行记录中的数值一致性（v2.0.0 / LunHeng V7 兼容）。适用于投稿前证据核查、修订复核、CLI/CI 和 MCP 工具调用；不替代同行评审，不判断论文是否应录用。
 ---
 
-# Research Source Audit / 科研源稿证据核查
+# Research Source Audit v2.0.0 / 科研源稿证据核查（LunHeng V7 兼容）
 
 ## 何时使用
 
@@ -80,3 +81,4 @@ python <资产目录>/scripts/verify_asset.py --repo <公开仓库>/demo --outpu
 - AuditProbe 指标只描述真实工程副本中的合成探针，不是自然缺陷检出率。
 - 当前规则可能遗漏 `large test` / `small test` 等规模修饰；冻结语料中已保留一例疑似误报及工程复核说明。
 - 真实论文原版叫“未修改对照”，不叫“专家确认正确”。没有真实作者收益或独立专家质量结论。
+- **V7 单一职责与安全协同（v2.0.0）**：本 Skill 专注轨道 A 确定性 LaTeX/CSV 源稿证据核查，绝不吸纳多模态 OCR 或外部文献抓取逻辑；与 `verbatim-evidence-rail-plugin` v2.0.0 配合使用时，图像/OCR 读数（`image_estimated_value`）严禁覆盖或关闭本 Skill 产出的确定性工单。

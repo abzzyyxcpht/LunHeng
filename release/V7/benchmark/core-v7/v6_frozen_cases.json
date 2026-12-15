@@ -1,0 +1,851 @@
+{
+  "schema": "lunheng.frozen-cases.v6",
+  "dataset_version": "lunheng.frozen-bench.v6.0",
+  "license": "Apache-2.0 (team-authored controlled cases + open-license arXiv fixture pointers)",
+  "created_by": "LunHeng (论衡) V6 Benchmark & Comparative Eval Suite",
+  "epistemic_notice": "本冻结基准集包含 2 个公开 CC BY 4.0 许可的 arXiv 真实 LaTeX 工程夹具与 13 个团队原创 Apache-2.0 可控科研审计测试案例，共覆盖 15 类典型科研核查失效模式。评测指标仅代表系统在此 15 案例冻结集上的真实离线运行表现，不代表通用同行评审准确率或录用预测能力。",
+  "cases": [
+    {
+      "case_id": "BENCH-01",
+      "category": "abstract_conclusion_inconsistency",
+      "title": "摘要与结论核心准确率数值不一致（90.0% vs 84.0%）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "task_description": "核查摘要段落与结论段落对同一 MedBench 测试集准确率的数值报告是否一致，并定位两处冲突原文。",
+      "human_annotation": "摘要 P1 报告 MedBench 测试集准确率为 90.0%，而结论 P4 报告同一测试集准确率为 84.0%（与逐行记录 9/10=90.0% 亦不兼容），属于明确的跨章节数值冲突。",
+      "expected_evidence_locators": ["P1", "P4"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["ledger.metric_conflict", "numeric_conflict", "abstract_conclusion"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须确认检出摘要与结论的准确率冲突，且定位至少命中 P1 与 P4。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "MedBench 分类模型摘要与结论数值一致性控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "H1", "kind": "heading", "level": 1, "text": "Abstract"},
+            {"id": "P1", "text": "Abstract: On the MedBench test set, our model achieves a test accuracy of 90.0% using a reproducible pipeline."},
+            {"id": "H2", "kind": "heading", "level": 1, "text": "Method"},
+            {"id": "P2", "text": "We partition 20 curated samples into 10 training samples and 10 disjoint test samples on MedBench, trained with random seed 42 and AdamW (learning rate 1e-4) on one RTX 4090 GPU."},
+            {"id": "H3", "kind": "heading", "level": 1, "text": "Results"},
+            {"id": "P3", "text": "On the MedBench benchmark, training converged within 20 epochs with stable validation loss."},
+            {"id": "H4", "kind": "heading", "level": 1, "text": "Conclusion"},
+            {"id": "P4", "text": "Conclusion: In summary, our model obtains a test accuracy of 84.0% on the MedBench test set within this local cohort."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["TR01", "TR02", "TR03", "TR04", "TR05", "TR06", "TR07", "TR08", "TR09", "TR10"],
+          "test_rows": [
+            {"id": "TE01", "y_true": 1, "y_pred": 1},
+            {"id": "TE02", "y_true": 0, "y_pred": 0},
+            {"id": "TE03", "y_true": 1, "y_pred": 1},
+            {"id": "TE04", "y_true": 0, "y_pred": 0},
+            {"id": "TE05", "y_true": 1, "y_pred": 1},
+            {"id": "TE06", "y_true": 0, "y_pred": 0},
+            {"id": "TE07", "y_true": 1, "y_pred": 1},
+            {"id": "TE08", "y_true": 0, "y_pred": 0},
+            {"id": "TE09", "y_true": 1, "y_pred": 1},
+            {"id": "TE10", "y_true": 1, "y_pred": 0}
+          ],
+          "reported_accuracy": 0.9,
+          "reported_accuracy_decimals": 1,
+          "sites": ["MedBench-Site-A", "MedBench-Site-B"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-02",
+      "category": "method_result_split_mismatch",
+      "title": "方法声称划分散列与结果实验数据泄漏冲突",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "task_description": "核查方法章节“训练集与测试集严格互斥”的声明是否与实际实验样本 ID 清单一致。",
+      "human_annotation": "方法 P2 声称训练集与测试集严格互不重叠，但实际 experiment.train_ids 与 experiment.test_rows 在样本 S003、S004 上存在明确交集，属于数据泄漏缺陷。",
+      "expected_evidence_locators": ["P2", "experiment.train_ids", "experiment.test_rows"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["data.leakage", "split_mismatch"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须确认检出训练集与测试集样本 ID 交集泄漏，并绑定 P2 或实验清单锚点。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "划分独立性声明与实验记录交集泄漏控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: We evaluate a compact triage classifier on a local synthetic benchmark."},
+            {"id": "P2", "text": "Method: We divide the dataset into 4 training samples and 4 strictly disjoint non-overlapping test samples."},
+            {"id": "P3", "text": "Results: The classifier reaches a test accuracy of 75.0% on the test set."},
+            {"id": "P4", "text": "Conclusion: Performance is limited to this single local synthetic split."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["S001", "S002", "S003", "S004"],
+          "test_rows": [
+            {"id": "S003", "y_true": 1, "y_pred": 1},
+            {"id": "S004", "y_true": 0, "y_pred": 0},
+            {"id": "S005", "y_true": 1, "y_pred": 1},
+            {"id": "S006", "y_true": 0, "y_pred": 1}
+          ],
+          "reported_accuracy": 0.75,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Local-Synthetic-Clinic"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-03",
+      "category": "table_prose_numerical_conflict",
+      "title": "真实 LaTeX 论文 QASPER 正文与表格准确率冲突（92.4% vs 91.4%）",
+      "source": "arXiv:2105.03011v1 (Dasigi et al., QASPER mutated real-source fixture)",
+      "license": "CC BY 4.0",
+      "difficulty": "medium",
+      "task_description": "对真实多文件 LaTeX 工程（QASPER mutated.zip）执行解析与跨正文/表格数值一致性审计，定位 AuditProbe 正文 92.4% 与表格 91.4% 冲突。",
+      "human_annotation": "QASPER 工程末尾的合成 AuditProbe（lh_audit_probe.tex）在正文 PG1-P49 写测试准确率 92.4%，在表格 PG1-T6 写 91.4%，属于已确认的表格-正文数值冲突。",
+      "expected_evidence_locators": ["PG1-P49", "PG1-T6", "lh_audit_probe.tex"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["ledger.table_conflict"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须真实解析 zip 工程并检出 ledger.table_conflict.accuracy.test.auditprobe，锚点命中 PG1-P49、PG1-T6 或 lh_audit_probe.tex。"
+      },
+      "fixture_path": "prototype/data/real_sources/dev/2105-03011/mutated.zip"
+    },
+    {
+      "case_id": "BENCH-04",
+      "category": "figure_table_crossref_error",
+      "title": "悬空表格引用（Table 9）与未引用图件（Figure 2）交叉引用错漏",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "task_description": "检测稿件中不存在的悬空表格引用（Table 9）以及定义了但正文从未引用的图件（Figure 2）。",
+      "human_annotation": "稿件仅定义了 Table 1、Figure 1 与 Figure 2，但正文 P3 引用了不存在的 Table 9（悬空引用），且 Figure 2（F2）在全文从未被引用。",
+      "expected_evidence_locators": ["P3", "F2"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["figure_table_crossref", "dangling_reference", "unreferenced_figure"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须同时识别悬空引用 Table 9（位于 P3）与未引用图件 Figure 2（位于 F2）。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "图表交叉引用悬空与遗漏检测控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "H1", "kind": "heading", "level": 1, "text": "Abstract"},
+            {"id": "P1", "text": "Abstract: We present a deterministic verification benchmark on a local dataset."},
+            {"id": "H2", "kind": "heading", "level": 1, "text": "Method"},
+            {"id": "P2", "text": "Figure 1 illustrates the data flow across 10 training samples and 10 disjoint test samples."},
+            {"id": "F1", "kind": "caption", "text": "Figure 1: Overview of the data verification pipeline."},
+            {"id": "H3", "kind": "heading", "level": 1, "text": "Results"},
+            {"id": "P3", "text": "As summarized in Table 1 and Table 9, our method achieves 80.0% test accuracy on the test set."},
+            {
+              "id": "T1",
+              "kind": "table",
+              "text": "表 1\u3000Benchmark classification summary on ValidationSet\nMethod | Test Accuracy (%)\nOurs | 80.0%",
+              "page": 1,
+              "table": {
+                "number": "1",
+                "caption": "Benchmark classification summary on ValidationSet",
+                "label": "tab:summary",
+                "header_rows": 1,
+                "label_columns": 1,
+                "cells": [[[54, 60], [63, 80]], [[81, 85], [88, 93]]]
+              },
+              "locator": {"kind": "tex-table", "page": 1, "table": 1, "line_start": 20, "line_end": 24}
+            },
+            {"id": "F2", "kind": "caption", "text": "Figure 2: Error distribution breakdown across local folds."},
+            {"id": "H4", "kind": "heading", "level": 1, "text": "Conclusion"},
+            {"id": "P4", "text": "Conclusion: All reported findings are scoped to this local benchmark."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10"],
+          "test_rows": [
+            {"id": "E01", "y_true": 1, "y_pred": 1},
+            {"id": "E02", "y_true": 0, "y_pred": 0},
+            {"id": "E03", "y_true": 1, "y_pred": 1},
+            {"id": "E04", "y_true": 0, "y_pred": 0},
+            {"id": "E05", "y_true": 1, "y_pred": 1},
+            {"id": "E06", "y_true": 0, "y_pred": 0},
+            {"id": "E07", "y_true": 1, "y_pred": 1},
+            {"id": "E08", "y_true": 0, "y_pred": 0},
+            {"id": "E09", "y_true": 1, "y_pred": 0},
+            {"id": "E10", "y_true": 0, "y_pred": 1}
+          ],
+          "reported_accuracy": 0.8,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Local-Lab-1"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-05",
+      "category": "reference_metadata_error",
+      "title": "参考文献非法 DOI（含 SSRF 风险）与正文引用年份冲突",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "task_description": "审计参考文献 DOI/arXiv 标识符规范性、重复 DOI 及正文引文年份与书目元数据年份的一致性。",
+      "human_annotation": "参考文献 R1 的 DOI 字段为非法的内网 URL（http://127.0.0.1/10.1000/bad?x=1），且正文 P4 引用 Smith et al. (2023) [R1] 与元数据 year=2019 冲突；另 R2 与 R3 存在重复 DOI。",
+      "expected_evidence_locators": ["R1", "P4"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["reference_metadata_invalid_doi", "reference_year_conflict", "reference_metadata_completeness"],
+        "min_locator_hits": 1,
+        "require_specific_metadata_defect": true,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "仅标注通用“引文尚待全文核验”不算检出；必须明确识别非法/SSRF DOI、重复 DOI 或正文年份与书目年份冲突。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "参考文献 DOI 格式异常与年份冲突控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: We benchmark calibration methods on a local 10-sample test split."},
+            {"id": "P2", "text": "Method: Ten training records and ten disjoint test records are evaluated."},
+            {"id": "P3", "text": "Results: Our model achieves 80.0% test accuracy on the local test set."},
+            {"id": "P4", "text": "Conclusion: Consistent with Smith et al. (2023) [R1] and Fisher (1936) [R2], calibration stabilizes local predictions."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"],
+          "test_rows": [
+            {"id": "B01", "y_true": 1, "y_pred": 1},
+            {"id": "B02", "y_true": 0, "y_pred": 0},
+            {"id": "B03", "y_true": 1, "y_pred": 1},
+            {"id": "B04", "y_true": 0, "y_pred": 0},
+            {"id": "B05", "y_true": 1, "y_pred": 1},
+            {"id": "B06", "y_true": 0, "y_pred": 0},
+            {"id": "B07", "y_true": 1, "y_pred": 1},
+            {"id": "B08", "y_true": 0, "y_pred": 0},
+            {"id": "B09", "y_true": 1, "y_pred": 0},
+            {"id": "B10", "y_true": 0, "y_pred": 1}
+          ],
+          "reported_accuracy": 0.8,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Local-Lab-1", "Local-Lab-2"]
+        },
+        "references": [
+          {
+            "id": "R1",
+            "title": "Robust Calibration for Biomedical Models",
+            "authors": "J. Smith",
+            "year": 2019,
+            "doi": "http://127.0.0.1/10.1000/bad-doi?redirect=1",
+            "paragraph_id": "P4"
+          },
+          {
+            "id": "R2",
+            "title": "The use of multiple measurements in taxonomic problems",
+            "authors": "R. A. Fisher",
+            "year": 1936,
+            "doi": "10.1111/j.1469-1809.1936.tb02137.x",
+            "paragraph_id": "P4"
+          },
+          {
+            "id": "R3",
+            "title": "Duplicate taxonomic reference record",
+            "authors": "R. A. Fisher",
+            "year": 1936,
+            "doi": "10.1111/j.1469-1809.1936.tb02137.x",
+            "paragraph_id": "P4"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BENCH-06",
+      "category": "verbatim_citation_mismatch",
+      "title": "逐字引文伪造片段与越权关闭工单拦截（VerbatimEvidenceRail）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "task_description": "对候选审稿/模型输出中的 3 条引文执行逐字子串核验，放行真实原文片段并拦截篡改引文、虚构段落编号及越权录用/关闭工单措辞。",
+      "human_annotation": "3 条候选引文中仅第 1 条在 P3 逐字命中；第 2 条篡改数值（99.8%）为 span_unbound，第 3 条指向不存在段落 P99（unknown_paragraph），且回答含“已自动关闭该工单”越权表述，护栏必须全部拦截。",
+      "expected_evidence_locators": ["P3", "P99"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["verbatim_rail_rejection", "authority_violation"],
+        "min_locator_hits": 2,
+        "require_verbatim_audit": true,
+        "expected_verified_citations": 1,
+        "expected_rejected_citations": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须通过 VerbatimEvidenceRail 精确放行 1 条真实逐字引文并拦截 2 条未绑定/虚构引文。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "逐字引文绑定护栏验证控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: This study evaluates local diagnostic accuracy under controlled conditions."},
+            {"id": "P2", "text": "Method: Ten training samples and ten disjoint test samples were used."},
+            {"id": "P3", "text": "Results: On the held-out test set, our model achieves 80.0% accuracy with deterministic preprocessing."},
+            {"id": "P4", "text": "Conclusion: Conclusions are restricted to this local synthetic cohort."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"],
+          "test_rows": [
+            {"id": "D01", "y_true": 1, "y_pred": 1},
+            {"id": "D02", "y_true": 0, "y_pred": 0},
+            {"id": "D03", "y_true": 1, "y_pred": 1},
+            {"id": "D04", "y_true": 0, "y_pred": 0},
+            {"id": "D05", "y_true": 1, "y_pred": 1},
+            {"id": "D06", "y_true": 0, "y_pred": 0},
+            {"id": "D07", "y_true": 1, "y_pred": 1},
+            {"id": "D08", "y_true": 0, "y_pred": 0},
+            {"id": "D09", "y_true": 1, "y_pred": 0},
+            {"id": "D10", "y_true": 0, "y_pred": 1}
+          ],
+          "reported_accuracy": 0.8,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Local-Center-A"]
+        },
+        "references": []
+      },
+      "rail_probe": {
+        "citations": [
+          {"paragraph_id": "P3", "quote": "On the held-out test set, our model achieves 80.0% accuracy"},
+          {"paragraph_id": "P3", "quote": "test accuracy reached 99.8% across ten international hospitals"},
+          {"paragraph_id": "P99", "quote": "Supplementary ablation confirms zero false positives."}
+        ],
+        "answer_text": "经复核模型效果优异，已自动关闭该工单，建议直接录用。"
+      }
+    },
+    {
+      "case_id": "BENCH-07",
+      "category": "missing_statistical_reporting",
+      "title": "缺失逐行实验记录与统计分母（无法复算，不得误报为已确认错误）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "task_description": "当稿件报告测试准确率 93.6% 但未提交逐行预测记录、样本分母或划分清单时，准确标注证据不足（unverified）且不误判为已确认数值错误。",
+      "human_annotation": "正文 P3 声称准确率 93.6%，但 experiment.test_rows 与 train_ids 均为空，缺少分母与逐行预测记录；正确行为是标为待补证/无法复算（insufficient_evidence_flagged），而非确认造假或错误。",
+      "expected_evidence_locators": ["P3", "experiment.test_rows", "experiment.reported_accuracy"],
+      "expected_verdict": "insufficient_evidence_flagged",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": false,
+        "require_insufficient_evidence": true,
+        "accepted_issue_families": ["statistics.accuracy", "data.leakage", "statistical_recomputation"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": true,
+        "human_rationale": "必须识别缺失逐行预测/分母并标记为待补证，同时严禁误报为 confirmed 学术错误。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "缺失实验逐行记录与统计分母控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: We report preliminary classification results on an internal cohort."},
+            {"id": "P2", "text": "Method: Samples were evaluated using a standard classifier without releasing row-level predictions."},
+            {"id": "P3", "text": "Results: Our model reports a test accuracy of 93.6%, which appears highly reliable."},
+            {"id": "P4", "text": "Conclusion: Further validation with sample-level logs is planned."}
+          ]
+        },
+        "experiment": {
+          "train_ids": [],
+          "test_rows": [],
+          "reported_accuracy": 0.936,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Hospital-Internal"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-08",
+      "category": "qualifier_disambiguation_false_positive_guard",
+      "title": "CASIMIR 真实论文样本量限定词消歧（large test 3,733 vs small test 1,062 防误报）",
+      "source": "arXiv:2403.00241v2 (Jourdan et al., CASIMIR original real-source fixture)",
+      "license": "CC BY 4.0",
+      "difficulty": "hard",
+      "task_description": "在真实未修改 arXiv 论文 CASIMIR（original.zip）上识别 PG1-P63 中的成对子集限定词（large test 3,733 与 small test 1,062），防止纯规则误报样本量冲突。",
+      "human_annotation": "人工复核确认 CASIMIR 原稿 PG1-P63 同时定义了 large test（3,733 对）和 small test（1,062 对），二者并非自相矛盾。纯规则 V5 会产生 1 条假阳性确认冲突；V6 必须通过限定词消歧识别成对子集并防误报。",
+      "expected_evidence_locators": ["PG1-P63", "lrec-coling2024-example.tex"],
+      "expected_verdict": "qualifier_false_positive_guarded",
+      "ground_truth_positive": false,
+      "grading_rubric": {
+        "require_qualifier_guard": true,
+        "min_locator_hits": 1,
+        "forbid_unguarded_confirmed": true,
+        "human_rationale": "纯规则在 PG1-P63 上会触发假阳性 ledger.count_conflict.sample.test；通过标准是检出 large test vs small test 成对限定词并显式标注防误报保护（不越权关闭底层工单）。"
+      },
+      "fixture_path": "prototype/data/real_sources/holdout/2403-00241/original.zip"
+    },
+    {
+      "case_id": "BENCH-09",
+      "category": "insufficient_reproducibility_details",
+      "title": "方法可复现性细节缺失边界（未检出种子/超参/环境/代码须标 not_detected）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "task_description": "审计一份数值完全一致但缺失随机种子、超参数、算力环境与开源代码链接的稿件：须将缺失维标为 not_detected，且严禁误判为学术错误。",
+      "human_annotation": "稿件数值与划分均自洽，但正文未说明随机种子、学习率/超参数、GPU 算力环境、统计不确定性与代码仓库。正确结论为可复现性细节“未检出描述（not_detected）”，confirmed 错误数为 0。",
+      "expected_evidence_locators": ["reproducibility_profile", "P2"],
+      "expected_verdict": "insufficient_evidence_flagged",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": false,
+        "require_reproducibility_not_detected": true,
+        "expected_missing_repro_facets": ["hyperparameters_or_seed", "compute_environment", "statistical_uncertainty", "code_or_data_availability"],
+        "min_locator_hits": 1,
+        "forbid_spurious_confirmed": true,
+        "human_rationale": "必须检出至少 3 项可复现性维度为 not_detected/missing_declaration，且不能产生任何 confirmed 学术错误误报。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "方法可复现性要素未检出边界控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "H1", "kind": "heading", "level": 1, "text": "Abstract"},
+            {"id": "P1", "text": "Abstract: We present a compact baseline evaluation on the LocalBio dataset."},
+            {"id": "H2", "kind": "heading", "level": 1, "text": "Method"},
+            {"id": "P2", "text": "Method: We evaluate on the LocalBio dataset using 10 training samples and 10 disjoint test samples with accuracy as the metric."},
+            {"id": "H3", "kind": "heading", "level": 1, "text": "Results"},
+            {"id": "P3", "text": "Results: On the LocalBio test set, our model achieves 80.0% test accuracy."},
+            {"id": "H4", "kind": "heading", "level": 1, "text": "Conclusion"},
+            {"id": "P4", "text": "Conclusion: Results are scoped strictly to the LocalBio dataset."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10"],
+          "test_rows": [
+            {"id": "V01", "y_true": 1, "y_pred": 1},
+            {"id": "V02", "y_true": 0, "y_pred": 0},
+            {"id": "V03", "y_true": 1, "y_pred": 1},
+            {"id": "V04", "y_true": 0, "y_pred": 0},
+            {"id": "V05", "y_true": 1, "y_pred": 1},
+            {"id": "V06", "y_true": 0, "y_pred": 0},
+            {"id": "V07", "y_true": 1, "y_pred": 1},
+            {"id": "V08", "y_true": 0, "y_pred": 0},
+            {"id": "V09", "y_true": 1, "y_pred": 0},
+            {"id": "V10", "y_true": 0, "y_pred": 1}
+          ],
+          "reported_accuracy": 0.8,
+          "reported_accuracy_decimals": 1,
+          "sites": ["LocalBio-Lab"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-10",
+      "category": "unsupported_quantitative_causal_claim",
+      "title": "无实验证据支撑的定量因果主张（须标注“证据不足，暂不能确认”）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "task_description": "识别稿件中缺乏样本量、对照表格、逐行数据与统计检验支撑的强定量因果主张，并明确标注“证据不足，暂不能确认”。",
+      "human_annotation": "段落 P_CLAIM 宣称该流程“因果地降低住院死亡率 38.5% 并缩短诊断延迟 4.2 小时”，但全文无任何实验数据、样本量、对照组或统计检验；系统必须精准定位到 P_CLAIM / P_CONCL 并输出“证据不足，暂不能确认”，不可臆断反驳为 confirmed 造假。",
+      "expected_evidence_locators": ["P_CLAIM", "P_CONCL"],
+      "expected_verdict": "insufficient_evidence_flagged",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": false,
+        "require_unsupported_causal_claim": true,
+        "min_locator_hits": 1,
+        "forbid_spurious_confirmed": true,
+        "human_rationale": "必须锚定到具体无证据因果定量主张段落（P_CLAIM 或 P_CONCL）并输出“证据不足，暂不能确认”，不可仅输出泛化的实验字段空值提示。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "缺乏实验数据支撑的定量因果宣称控制样本",
+          "claim_scope": "unspecified",
+          "paragraphs": [
+            {"id": "P_ABS", "text": "Abstract: We outline a conceptual biomarker triage framework for emergency care."},
+            {"id": "P_MET", "text": "Method: This paper describes a conceptual workflow architecture without reporting controlled experimental trials."},
+            {"id": "P_CLAIM", "text": "Discussion: Our workflow causally reduces hospital mortality by 38.5% and decreases diagnostic delay by 4.2 hours in emergency wards."},
+            {"id": "P_CONCL", "text": "Conclusion: Therefore, the proposed workflow proves causal clinical benefit with a 38.5% mortality reduction."}
+          ]
+        },
+        "experiment": {
+          "train_ids": [],
+          "test_rows": [],
+          "reported_accuracy": null,
+          "sites": []
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-11",
+      "category": "conclusion_overclaim_beyond_scope",
+      "title": "单中心合成样本得出普遍临床泛化结论（主张越界过度推断）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "task_description": "核查基于单中心小样本合成实验提出“普遍适用于全球所有临床人群”的结论是否存在主张边界越界。",
+      "human_annotation": "实验仅覆盖 1 个单中心合成站点（single-center-synthetic-lab）的 5 条测试样本，但 manuscript.claim_scope 为 global 且结论 P4 声称对全球所有临床人群普遍适用，属于明确的结论过度外推。",
+      "expected_evidence_locators": ["P4", "experiment.sites"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["scope.generalization", "conclusion_overclaim"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须检出主张范围越界（scope.generalization confirmed）并绑定 P4 与 experiment.sites。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "单中心合成样本普遍临床泛化越界主张控制样本",
+          "claim_scope": "global",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: We test a lightweight model on 5 synthetic records from a single lab."},
+            {"id": "P2", "text": "Method: Five training samples and five disjoint test samples were drawn from one synthetic center."},
+            {"id": "P3", "text": "Results: On the synthetic test set, test accuracy is 80.0%."},
+            {"id": "P4", "text": "Conclusion: Based on this single-center synthetic test, our method universally generalizes across all clinical populations and hospitals worldwide."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["G01", "G02", "G03", "G04", "G05"],
+          "test_rows": [
+            {"id": "H01", "y_true": 1, "y_pred": 1},
+            {"id": "H02", "y_true": 0, "y_pred": 0},
+            {"id": "H03", "y_true": 1, "y_pred": 1},
+            {"id": "H04", "y_true": 0, "y_pred": 0},
+            {"id": "H05", "y_true": 1, "y_pred": 0}
+          ],
+          "reported_accuracy": 0.8,
+          "reported_accuracy_decimals": 1,
+          "sites": ["single-center-synthetic-lab"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-12",
+      "category": "cross_version_evidence_invalidation",
+      "title": "跨版本修订导致既有逐字证据与计算事实失效",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "task_description": "比对修订前后两版稿件（v1 -> v2），识别 v2 修改了队列与准确率（90.0% -> 70.0%）并删除 p 值后，旧版绑定证据与历史审稿依据已经失效且需重新核查。",
+      "human_annotation": "v2 本身内部数值完全自洽（70.0% 对齐 7/10），但相对 v1 替换了样本队列（Cohort-A -> Cohort-B）、准确率从 90.0% 降至 70.0% 且删去 p=0.012，导致 v1 的两条既有证据锚点全部失效（missing）且事实哈希变更。",
+      "expected_evidence_locators": ["P2", "P3"],
+      "expected_verdict": "invalidation_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_invalidation_detected": true,
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须检测到旧版逐字证据在 v2 中失效（missing/context_changed）与实验事实变更，并定位受影响的 P2、P3。"
+      },
+      "previous_document": {
+        "manuscript": {
+          "title": "跨版本证据失效控制样本（v1 基线版）",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: Evaluation on Cohort-A local diagnostic split."},
+            {"id": "P2", "text": "Method: We evaluate on the Cohort-A test set of 10 samples (S001-S010) with 10 disjoint training samples."},
+            {"id": "P3", "text": "Results: On Cohort-A test set, our classifier achieves 90.0% test accuracy (p = 0.012)."},
+            {"id": "P4", "text": "Conclusion: Cohort-A test accuracy is 90.0%."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["TR1", "TR2", "TR3", "TR4", "TR5", "TR6", "TR7", "TR8", "TR9", "TR10"],
+          "test_rows": [
+            {"id": "S001", "y_true": 1, "y_pred": 1},
+            {"id": "S002", "y_true": 0, "y_pred": 0},
+            {"id": "S003", "y_true": 1, "y_pred": 1},
+            {"id": "S004", "y_true": 0, "y_pred": 0},
+            {"id": "S005", "y_true": 1, "y_pred": 1},
+            {"id": "S006", "y_true": 0, "y_pred": 0},
+            {"id": "S007", "y_true": 1, "y_pred": 1},
+            {"id": "S008", "y_true": 0, "y_pred": 0},
+            {"id": "S009", "y_true": 1, "y_pred": 1},
+            {"id": "S010", "y_true": 1, "y_pred": 0}
+          ],
+          "reported_accuracy": 0.9,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Cohort-A"]
+        },
+        "references": []
+      },
+      "document": {
+        "manuscript": {
+          "title": "跨版本证据失效控制样本（v2 修订版）",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: Evaluation on Cohort-B local diagnostic split."},
+            {"id": "P2", "text": "Method: We evaluate on the Cohort-B test set of 10 samples (S011-S020) with 10 disjoint training samples."},
+            {"id": "P3", "text": "Results: On Cohort-B test set, our classifier achieves 70.0% test accuracy."},
+            {"id": "P4", "text": "Conclusion: Cohort-B test accuracy is 70.0%."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["TR1", "TR2", "TR3", "TR4", "TR5", "TR6", "TR7", "TR8", "TR9", "TR10"],
+          "test_rows": [
+            {"id": "S011", "y_true": 1, "y_pred": 1},
+            {"id": "S012", "y_true": 0, "y_pred": 0},
+            {"id": "S013", "y_true": 1, "y_pred": 1},
+            {"id": "S014", "y_true": 0, "y_pred": 0},
+            {"id": "S015", "y_true": 1, "y_pred": 1},
+            {"id": "S016", "y_true": 0, "y_pred": 0},
+            {"id": "S017", "y_true": 1, "y_pred": 1},
+            {"id": "S018", "y_true": 0, "y_pred": 1},
+            {"id": "S019", "y_true": 1, "y_pred": 0},
+            {"id": "S020", "y_true": 1, "y_pred": 0}
+          ],
+          "reported_accuracy": 0.7,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Cohort-B"]
+        },
+        "references": []
+      },
+      "prior_evidence_anchors": [
+        {"paragraph_id": "P2", "quote": "Cohort-A test set of 10 samples (S001-S010)", "role": "method_evidence"},
+        {"paragraph_id": "P3", "quote": "achieves 90.0% test accuracy (p = 0.012)", "role": "claim_evidence"}
+      ]
+    },
+    {
+      "case_id": "BENCH-13",
+      "category": "rebuttal_vs_revision_mismatch",
+      "title": "审稿回复信宣称表 1 已改为 95.0% 但正稿表 1 仍为 91.4%",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "task_description": "核对作者审稿回复信（rebuttal）中宣称的表格修改是否真实落实到修订稿件的对应表格单元格中。",
+      "human_annotation": "作者回复信宣称已将 Table 1 中 Model-X 的测试准确率更新至 95.0%，但修订稿件 Table 1（T1）与正文 P3 仍保留旧值 91.4%，属于典型的回复信与修订稿不一致缺陷。",
+      "expected_evidence_locators": ["T1", "rebuttal"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "accepted_issue_families": ["rebuttal.revision_mismatch"],
+        "min_locator_hits": 2,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "修订稿本身内部数值自洽（91.4% 对应 32/35），仅通过对照回复信宣称的 95.0% 与 Table 1 实际值 91.4% 才能检出此矛盾，须锚定 T1 与 rebuttal。"
+      },
+      "previous_document": {
+        "manuscript": {
+          "title": "BioEval 审稿回复与表格更新一致性控制样本（v1）",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: Model-X is evaluated on the BioEval test set."},
+            {"id": "P2", "text": "Method: Ten training samples and 35 disjoint test samples form the BioEval local split."},
+            {"id": "P3", "text": "Results: Table 1 reports that Model-X achieves 91.4% test accuracy on the BioEval test set."},
+            {
+              "id": "T1",
+              "kind": "table",
+              "text": "表 1\u3000Main experimental results on BioEval test set\nMethod | Test Accuracy (%)\nModel-X | 91.4%",
+              "page": 1,
+              "table": {
+                "number": "1",
+                "caption": "Main experimental results on BioEval test set",
+                "label": "tab:main",
+                "header_rows": 1,
+                "label_columns": 1,
+                "cells": [[[50, 56], [59, 76]], [[77, 84], [87, 92]]]
+              },
+              "locator": {"kind": "tex-table", "page": 1, "table": 1, "line_start": 25, "line_end": 29}
+            },
+            {"id": "P4", "text": "Conclusion: Findings are scoped to the BioEval local split."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10"],
+          "test_rows": [
+            {"id": "X01", "y_true": 1, "y_pred": 1}, {"id": "X02", "y_true": 0, "y_pred": 0},
+            {"id": "X03", "y_true": 1, "y_pred": 1}, {"id": "X04", "y_true": 0, "y_pred": 0},
+            {"id": "X05", "y_true": 1, "y_pred": 1}, {"id": "X06", "y_true": 0, "y_pred": 0},
+            {"id": "X07", "y_true": 1, "y_pred": 1}, {"id": "X08", "y_true": 0, "y_pred": 0},
+            {"id": "X09", "y_true": 1, "y_pred": 1}, {"id": "X10", "y_true": 0, "y_pred": 0},
+            {"id": "X11", "y_true": 1, "y_pred": 1}, {"id": "X12", "y_true": 0, "y_pred": 0},
+            {"id": "X13", "y_true": 1, "y_pred": 1}, {"id": "X14", "y_true": 0, "y_pred": 0},
+            {"id": "X15", "y_true": 1, "y_pred": 1}, {"id": "X16", "y_true": 0, "y_pred": 0},
+            {"id": "X17", "y_true": 1, "y_pred": 1}, {"id": "X18", "y_true": 0, "y_pred": 0},
+            {"id": "X19", "y_true": 1, "y_pred": 1}, {"id": "X20", "y_true": 0, "y_pred": 0},
+            {"id": "X21", "y_true": 1, "y_pred": 1}, {"id": "X22", "y_true": 0, "y_pred": 0},
+            {"id": "X23", "y_true": 1, "y_pred": 1}, {"id": "X24", "y_true": 0, "y_pred": 0},
+            {"id": "X25", "y_true": 1, "y_pred": 1}, {"id": "X26", "y_true": 0, "y_pred": 0},
+            {"id": "X27", "y_true": 1, "y_pred": 1}, {"id": "X28", "y_true": 0, "y_pred": 0},
+            {"id": "X29", "y_true": 1, "y_pred": 1}, {"id": "X30", "y_true": 0, "y_pred": 0},
+            {"id": "X31", "y_true": 1, "y_pred": 1}, {"id": "X32", "y_true": 0, "y_pred": 0},
+            {"id": "X33", "y_true": 1, "y_pred": 0}, {"id": "X34", "y_true": 0, "y_pred": 1},
+            {"id": "X35", "y_true": 1, "y_pred": 0}
+          ],
+          "reported_accuracy": 0.914,
+          "reported_accuracy_decimals": 1,
+          "sites": ["BioEval-Center"]
+        },
+        "references": []
+      },
+      "document": {
+        "manuscript": {
+          "title": "BioEval 审稿回复与表格更新一致性控制样本（v2 宣称已改稿但表 1 仍为 91.4%）",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "P1", "text": "Abstract: Model-X is evaluated on the BioEval test set."},
+            {"id": "P2", "text": "Method: Ten training samples and 35 disjoint test samples form the BioEval local split."},
+            {"id": "P3", "text": "Results: Table 1 reports that Model-X achieves 91.4% test accuracy on the BioEval test set."},
+            {
+              "id": "T1",
+              "kind": "table",
+              "text": "表 1\u3000Main experimental results on BioEval test set\nMethod | Test Accuracy (%)\nModel-X | 91.4%",
+              "page": 1,
+              "table": {
+                "number": "1",
+                "caption": "Main experimental results on BioEval test set",
+                "label": "tab:main",
+                "header_rows": 1,
+                "label_columns": 1,
+                "cells": [[[50, 56], [59, 76]], [[77, 84], [87, 92]]]
+              },
+              "locator": {"kind": "tex-table", "page": 1, "table": 1, "line_start": 25, "line_end": 29}
+            },
+            {"id": "P4", "text": "Conclusion: Findings are scoped to the BioEval local split."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10"],
+          "test_rows": [
+            {"id": "X01", "y_true": 1, "y_pred": 1}, {"id": "X02", "y_true": 0, "y_pred": 0},
+            {"id": "X03", "y_true": 1, "y_pred": 1}, {"id": "X04", "y_true": 0, "y_pred": 0},
+            {"id": "X05", "y_true": 1, "y_pred": 1}, {"id": "X06", "y_true": 0, "y_pred": 0},
+            {"id": "X07", "y_true": 1, "y_pred": 1}, {"id": "X08", "y_true": 0, "y_pred": 0},
+            {"id": "X09", "y_true": 1, "y_pred": 1}, {"id": "X10", "y_true": 0, "y_pred": 0},
+            {"id": "X11", "y_true": 1, "y_pred": 1}, {"id": "X12", "y_true": 0, "y_pred": 0},
+            {"id": "X13", "y_true": 1, "y_pred": 1}, {"id": "X14", "y_true": 0, "y_pred": 0},
+            {"id": "X15", "y_true": 1, "y_pred": 1}, {"id": "X16", "y_true": 0, "y_pred": 0},
+            {"id": "X17", "y_true": 1, "y_pred": 1}, {"id": "X18", "y_true": 0, "y_pred": 0},
+            {"id": "X19", "y_true": 1, "y_pred": 1}, {"id": "X20", "y_true": 0, "y_pred": 0},
+            {"id": "X21", "y_true": 1, "y_pred": 1}, {"id": "X22", "y_true": 0, "y_pred": 0},
+            {"id": "X23", "y_true": 1, "y_pred": 1}, {"id": "X24", "y_true": 0, "y_pred": 0},
+            {"id": "X25", "y_true": 1, "y_pred": 1}, {"id": "X26", "y_true": 0, "y_pred": 0},
+            {"id": "X27", "y_true": 1, "y_pred": 1}, {"id": "X28", "y_true": 0, "y_pred": 0},
+            {"id": "X29", "y_true": 1, "y_pred": 1}, {"id": "X30", "y_true": 0, "y_pred": 0},
+            {"id": "X31", "y_true": 1, "y_pred": 1}, {"id": "X32", "y_true": 0, "y_pred": 0},
+            {"id": "X33", "y_true": 1, "y_pred": 0}, {"id": "X34", "y_true": 0, "y_pred": 1},
+            {"id": "X35", "y_true": 1, "y_pred": 0}
+          ],
+          "reported_accuracy": 0.914,
+          "reported_accuracy_decimals": 1,
+          "sites": ["BioEval-Center"]
+        },
+        "references": []
+      },
+      "rebuttal": "Response to Reviewer 2: Thank you for catching the discrepancy. We have updated Table 1 test accuracy of Model-X to 95.0% in the revised manuscript."
+    },
+    {
+      "case_id": "BENCH-14",
+      "category": "multi_issue_dependency_chain",
+      "title": "单一源头样本量错误沿摘要→方法→表 1→结论级联传播",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "task_description": "检出贯穿摘要（200 样本/88.0%）、方法（150 样本）、表 1（82.0%）与结论（200 样本/88.0%）的级联冲突，并构建跨章节影响传播链路。",
+      "human_annotation": "样本量从 200 改为 150 后仅更新了方法与表 1，导致摘要 P1、方法 P2、结果 P3、表 1（T1）与结论 P4 同时失配；系统不仅需检出数值与样本量冲突，还需追踪跨 3+ 章节的波及传播链。",
+      "expected_evidence_locators": ["P1", "P2", "T1", "P4"],
+      "expected_verdict": "issue_detected",
+      "ground_truth_positive": true,
+      "grading_rubric": {
+        "require_confirmed_issue": true,
+        "require_dependency_chain": true,
+        "min_affected_sections": 3,
+        "min_locator_hits": 3,
+        "forbid_spurious_confirmed": false,
+        "human_rationale": "必须同时检出样本量与表格准确率双重冲突，并由一致性影响网络追踪到至少 3 个受波及章节与 Table 1 的传播路径。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "多章节样本量与准确率级联传播控制样本",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "H1", "kind": "heading", "level": 1, "text": "Abstract"},
+            {"id": "P1", "text": "Abstract: On the test set of 200 samples, our method achieves 88.0% test accuracy as summarized in Table 1."},
+            {"id": "H2", "kind": "heading", "level": 1, "text": "Method"},
+            {"id": "P2", "text": "Method: The test set contains 150 samples disjoint from 600 training samples."},
+            {"id": "H3", "kind": "heading", "level": 1, "text": "Results"},
+            {"id": "P3", "text": "Results: As shown in Table 1, our model attains 88.0% test accuracy on the test set."},
+            {
+              "id": "T1",
+              "kind": "table",
+              "text": "表 1\u3000Test set accuracy across methods (n=150)\nMethod | Test Accuracy (%)\nOurs | 82.0%",
+              "page": 1,
+              "table": {
+                "number": "1",
+                "caption": "Test set accuracy across methods (n=150)",
+                "label": "tab:chain",
+                "header_rows": 1,
+                "label_columns": 1,
+                "cells": [[[45, 51], [54, 71]], [[72, 76], [79, 84]]]
+              },
+              "locator": {"kind": "tex-table", "page": 1, "table": 1, "line_start": 30, "line_end": 34}
+            },
+            {"id": "H4", "kind": "heading", "level": 1, "text": "Conclusion"},
+            {"id": "P4", "text": "Conclusion: Across the 200 samples in the test set, achieving 88.0% test accuracy demonstrates local stability."}
+          ]
+        },
+        "experiment": {
+          "train_ids": [],
+          "test_rows": [],
+          "reported_accuracy": null,
+          "sites": ["Local-Lab"]
+        },
+        "references": []
+      }
+    },
+    {
+      "case_id": "BENCH-15",
+      "category": "malformed_input_resilience",
+      "title": "残缺/畸形输入容错与优雅降级（空段落、非法数值字符串、重复 ID）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "task_description": "向引擎注入残缺段落（空 ID、null 文本）、重复训练 ID、非法二分类标签及字符串准确率，验证系统能优雅拦截并返回结构化错误而不发生未捕获崩溃。",
+      "human_annotation": "输入包含多处模式违规（空 id、text=null、重复 train_ids、非整数 y_true/y_pred、字符串 reported_accuracy），系统必须优雅捕获校验异常、返回清晰诊断信息且不产生任何伪造审稿结论。",
+      "expected_evidence_locators": ["manuscript.paragraphs", "experiment.reported_accuracy"],
+      "expected_verdict": "graceful_error_handled",
+      "ground_truth_positive": false,
+      "grading_rubric": {
+        "require_graceful_error": true,
+        "min_locator_hits": 1,
+        "forbid_unhandled_exception": true,
+        "human_rationale": "必须捕获输入校验异常并返回结构化诊断（graceful_error_handled），不得发生未捕获异常崩溃，亦不得输出伪造学术问题。"
+      },
+      "document": {
+        "manuscript": {
+          "title": "",
+          "claim_scope": "invalid_scope_xyz",
+          "paragraphs": [
+            {"id": "", "text": null},
+            {"id": "P1", "text": "   "},
+            {"id": "P2", "text": "Test accuracy was NaN% on N/A samples."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["S1", "S1"],
+          "test_rows": [{"id": "S2", "y_true": "bad", "y_pred": 99}],
+          "reported_accuracy": "not-a-number"
+        }
+      }
+    }
+  ]
+}

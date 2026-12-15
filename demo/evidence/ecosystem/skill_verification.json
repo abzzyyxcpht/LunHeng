@@ -1,6 +1,6 @@
 {
   "schema": "lunheng.asset-verification.v1",
-  "verified_at_utc": "2026-12-11T14:57:31.046472+00:00",
+  "verified_at_utc": "2026-12-14T14:38:02.907334+00:00",
   "consumer": "fresh temporary directory; no desktop UI or model credential",
   "provider_calls": 0,
   "cli": {

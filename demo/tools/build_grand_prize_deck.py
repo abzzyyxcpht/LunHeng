@@ -149,9 +149,17 @@ def build(base: Path):
     frozen = read(ROOT / 'evidence/real_sources/holdout_final.json')['metrics']
     live = read(ROOT / 'evidence/subproject_a/live_deepseek_e2e.json')
     inv, swarm = live['investigator'], live['agentic_swarm']
+    v7_soak_path = ROOT / 'evidence/soak/v7_30min_soak_final.json'
     v6_soak_path = ROOT / 'evidence/soak/v6_30min_soak_final.json'
-    soak = read(v6_soak_path) if v6_soak_path.is_file() else read(ROOT / 'evidence/click-stability/after/soak-30min-final.json')
-    is_v6_soak = v6_soak_path.is_file() and soak.get('schema_version') == 'lunheng.v6-soak.v1'
+    if v7_soak_path.is_file():
+        soak = read(v7_soak_path)
+    elif v6_soak_path.is_file():
+        soak = read(v6_soak_path)
+    else:
+        soak = read(ROOT / 'evidence/click-stability/after/soak-30min-final.json')
+    soak_schema = soak.get('schema_version', '')
+    is_modern_soak = soak_schema in ('lunheng.v7-soak.v1', 'lunheng.v6-soak.v1')
+    soak_ver = 'V7' if soak_schema == 'lunheng.v7-soak.v1' else 'V6'
     logo = ROOT / 'prototype/web/lunheng-seal.png'
     image_files = {
         'home':'00-旗舰工作台与真实源稿.png','graph':'01-逐字证据与聚焦图谱.png',
@@ -165,6 +173,8 @@ def build(base: Path):
         'v5_planner':'v5-planner.png','v5_consistency':'v5-consistency.png',
         'v6_evidence':'v6-evidence.png','v6_agent':'v6-agent.png',
         'v6_benchmark':'v6-benchmark.png','v6_venue':'v6-venue.png',
+        'v7_figures':'v7-figures.png','v7_cross_paper':'v7-cross-paper.png',
+        'v7_quality_space':'v7-quality-space.png','v7_benchmark_sec':'v7-benchmark-sec.png',
         'source':'source.png','workspace':'workspace.png','resumed':'resume.png'}
     for name in image_files.values():
         if not (shots/name).is_file():
@@ -190,7 +200,7 @@ def build(base: Path):
             text(sl,sub,42,112,870,48,15,BODY)
             rect(sl,42,496,876,1,BORDER)
             text(sl,'论衡 LunHeng  ·  不爱吃冻梨队  ·  openJiuwen 智能体创新大赛',42,503,760,22,10,MUTED)
-            text(sl,f'{idx:02d} / 24',840,503,78,22,10,MUTED,True,align=3)
+            text(sl,f'{idx:02d} / 25',840,503,78,22,10,MUTED,True,align=3)
             note(sl,notes)
             return sl
 
@@ -224,10 +234,10 @@ def build(base: Path):
                 text(sl,value,x+15,191,245,53,31,JADE,True)
                 item(sl,x+15,255,245,name,body)
 
-        s=page('参赛作品介绍','论衡 LunHeng · Flagship V6','AI 原生科研完整性核查、证据智能引擎、自主规划与投稿准备平台','从单次规则核查进化为涵盖五桶证据智能、动态重规划 Agent、15 案例冻结评测与多项目隔离的科研生产力工作台。')
+        s=page('参赛作品介绍','论衡 LunHeng · Flagship V7','AI 原生多模态科研完整性核查、跨文献证据验证与投稿准备平台','从单模态文本核查进化为涵盖多模态科研图表智能、跨论文全文证据验证、16 工具动态重规划与 39 例冻结评测的旗舰科研智能体工作台。')
         picture(s,logo,50,182,77,77,border=None)
-        text(s,'从工单回到原句',48,284,375,48,27,INK,True)
-        text(s,'给科研作者一份可定位、可复算、可追踪的投稿前自查记录。',48,347,326,85,18,BODY)
+        text(s,'从工单回到多模态原证',48,284,375,48,25,INK,True)
+        text(s,'给科研作者一份可定位、可复算、可跨文献追溯的投稿前自查记录。',48,347,326,85,17,BODY)
         shot(s,'home',407,167,511,294)
 
         s=page('使用场景','数字不同，作者先核对它们在说什么','CASIMIR 原文报告两个测试子集。同一个规则可以提示复核，也可能把不同对象当成一个对象。','本例是未修改的公开论文工程。规则产生工单，引用所在句再核对限定词。')
@@ -239,12 +249,12 @@ def build(base: Path):
             text(s,desc,x+18,307,380,36,16,BODY)
         text(s,'复核线索：原文在同一句中分别给出 large 与 small 限定词。',46,395,850,54,20,JADE,True)
 
-        s=page('技术架构','哪一步产生事实，哪一步提出候选','同一份来源快照贯穿核查、作者处置、复核与报告。','确定性内核及会话记录在服务端；代理只能提交带来源的候选。Web、桌面、CLI 读取相应服务。')
+        s=page('技术架构','Flagship V7 双轨多模态可信科研架构','同一份来源快照贯穿确定性事实、多模态图表、跨论文证据、动态编排与作者审签。','确定性内核、多模态与跨文献引擎及项目知识空间运行于本地；16 工具动态重规划与 WorkSwarm 严格遵守逐字证据与作者审批边界。')
         for i,(head,body) in enumerate([
-            ('材料与快照','导入 Word、LaTeX、Markdown、文本 PDF 与实验 CSV，保留来源和定位信息。'),
-            ('规则与工具','规则内核复算数值与记录。openJiuwen 工具供调查员查原文、检索反证、复查规则。'),
-            ('作者与编排','WorkSwarm 保存运行阶段和作者关口。含模型的候选先检查逐字引文，再交作者判断。'),
-            ('版本与导出','复核比对工单和修订材料。快照、回答与证据进入审计包，并生成作者报告。')]):
+            ('多模态与隔离层','解析 Word/LaTeX/PDF/图表/SVG/CSV，叠加 18 项安全不变量、Prompt Injection 隔离与 SQLite 项目强隔离。'),
+            ('轨道 A 三大引擎','确定性事实复算 + 多模态图表误差带核验（不冒充原始数据）+ 跨论文 5 级许可/支持核验与去重。'),
+            ('轨道 B 智能编排','openJiuwen ReAct + 16 工具能力注册 + 运行中动态重规划 + WorkSwarm 一票否决 + HITL 人工关口。'),
+            ('质量评测与交付','深度质量审查、项目知识空间（403 作者独占门禁）、39 例三大冻结基准与 Windows 7.0.0 统一发行。')]):
             y=168+i*76
             rect(s,43,y,174,60,JADE_SOFT)
             text(s,head,56,y+12,146,36,16,JADE,True)
@@ -289,74 +299,79 @@ def build(base: Path):
             ('记录触发条件','作者描述何种文字模式容易造成混淆。'),
             ('阅读提案','先查看建议注入的内容和理由，再选择处置方式。'),
             ('保留历史','提案状态和作者决定存于本机。')])
-        s=screenshot_page('产品体验','检索结果能带作者回到工作现场','页面、当前工单、原句来源与本机保存记录按类型展示。不同设备的存储分别管理。',
-            '可使用 Ctrl+K 打开命令和搜索，方向键选择、Enter 跳转、Esc 返回。图中为本次录制。','search',[
-            ('继续处理','按稿名、规则号、证据片段找回工作对象。'),
-            ('原位阅读','双栏稿件工作区支持直接定位，窄屏顺序阅读。'),
-            ('桌面入口','原生 Windows 桌面端内置研究工作室，支持应用内随时切换。')])
-
-        s=page('原生桌面 · 内置研究工作室','应用窗口内随时切换，零跳转保态协作','通过 125 KB 零依赖原生 C++17 宿主（webview2_host.dll）直连 Windows Edge WebView2，实现桌面端 0ms 切换与明暗主题联动。',
-            '左右两图为 Windows 原生桌面端实机截取：左侧为 Porcelain Ink 浅色联动，右侧为 Obsidian Atelier 曜石深色联动；共享本地复审库并支持一键载入当前桌面稿件。')
+        s=page('原生桌面 · 内置研究工作室与 7.0.0 统一发行','应用窗口内 0ms 防闪烁直切，三套 Windows 7.0.0 同源发行','125 KB C++17 原生 WebView2 宿主 + 工具栏零重建防闪烁根治；同一 V7 源码树统一生成便携版、免安装 ZIP 与 NSIS 安装程序。',
+            '左右两图为 Windows 原生桌面端实机截取：左侧瓷墨浅色联动，右侧曜石深色联动；共享本地复审库，支持 Ctrl+Shift+S / F6 与 Ctrl+K 快捷检索。')
         shot(s,'desk_light',42,168,426,246)
         shot(s,'desk_dark',492,168,426,246)
-        text(s,'瓷墨浅色联动 · Ctrl+Shift+S / F6 应用内直切',43,424,426,26,14.5,INK,True)
-        text(s,'原生导航栏内驻留研究工作室，后台保活 0ms 切换，自动治理弹窗层级。',43,451,426,38,12.5,BODY)
-        text(s,'曜石深色联动 · 共享复审库与一键同步稿件',492,424,426,26,14.5,INK,True)
-        text(s,'与桌面原生视图实时同步明暗主题与当前稿件，并保留外部浏览器弹出入口。',492,451,426,38,12.5,BODY)
+        text(s,'瓷墨浅色联动 · Ctrl+Shift+S / F6 无闪烁直切',43,424,426,26,14.5,INK,True)
+        text(s,'WS_CLIPCHILDREN + 工具栏原地更新，首启按需加载降至 <1s。',43,451,426,38,12.5,BODY)
+        text(s,'曜石深色联动 · 三发行物统一 release-manifest',492,424,426,26,14.5,INK,True)
+        text(s,'便携版/ZIP/NSIS 共享一致源码树哈希，卸载自动保留用户数据。',492,451,426,38,12.5,BODY)
 
-        s=page('交互创新 · 审稿回复信工坊与轨迹回放','打通最后一公里审稿回复，零密钥逐帧核验真机轨迹','确定性编排中/英/LaTeX 逐点审稿回复信并直达原稿锚点；内置 12 步实测 deepseek-v4.1-flash 轨迹交互回放器与 90 秒评委导览。',
-            '左侧为审稿回复信工坊实机截图（含 [E1]-[E9] 可点击锚点与诚实边界声明），右侧为 12 步实测 ReAct 轨迹回放器与 8 篇语料/30 分钟长稳记分卡。')
+        s=page('交互与核查创新 · 审稿回复、沙盒试修与轨迹回放','打通最后一公里审稿回复、内存沙盒 .patch 试修与反事实证明','零模型确定性编排中/英/LaTeX 逐点审稿回复信；内存沙盒不改原稿即时复算回归差值，联动多数决 vs 一票否决反事实矩阵。',
+            '左图为审稿回复信工坊（含 [E1]-[E9] 锚点），右图为内存沙盒试修与 .patch 导出；另有 12 步实测轨迹回放与 4 项 A/B 自演进门禁。')
         shot(s,'rebuttal_studio',42,168,426,246)
-        shot(s,'benchmark_replay',492,168,426,246)
+        shot(s,'patch_workbench',492,168,426,246)
         text(s,'逐点审稿回复信工坊 · 中/英/LaTeX + [E#] 锚点',43,424,426,26,14.5,INK,True)
-        text(s,'0 模型调用确定性生成回复草稿、前后 Diff 与诚实标注，点击锚点直达源码行。',43,451,426,38,12.5,BODY)
-        text(s,'12 步真机轨迹交互回放 · 8 篇语料与长稳看板',492,424,426,26,14.5,INK,True)
-        text(s,'评委无需 API 密钥即可逐帧回放 CASIMIR 联网实测轨迹、护栏审计与 WAL 闭环。',492,451,426,38,12.5,BODY)
+        text(s,'0 模型调用确定性生成回复草稿与诚实边界，点击锚点直达源码行。',43,451,426,38,12.5,BODY)
+        text(s,'内存沙盒试修复算 · 导出 .patch + 一票否决矩阵',492,424,426,26,14.5,INK,True)
+        text(s,'即时复算冲突消除与回归差值，不自动关闭正式工单，由 A/B 门禁护航。',492,451,426,38,12.5,BODY)
 
-        s=page('v4 深度创新 · 沙盒试修、一票否决与 A/B 门禁','从单向查错跃升为可验证试修、反事实证明与门禁演进','新增内存沙盒试修复算与 .patch 导出、多数决 vs 一票否决反事实矩阵 + 4 厂商异构路由、4 项自演进 A/B 回归门禁及跨版本演进对比。',
-            '左图为原稿内存沙盒试修与即时确定性复算（1→0 冲突消除，0 回归，不自动关闭正式工单），右图为多数决 vs 一票否决反事实对照矩阵与 4 厂商异构角色路由；另有 A/B 演进门禁与跨版本对比。')
-        shot(s,'patch_workbench',42,168,426,246)
-        shot(s,'debate_matrix',492,168,426,246)
-        text(s,'内存沙盒试修复算 · 一键导出 git .patch',43,424,426,26,14.5,INK,True)
-        text(s,'不修改原稿即时复算冲突消除与回归差值，联动跨版本 SHA-256 演进对比单。',43,451,426,38,12.5,BODY)
-        text(s,'一票否决反事实证明 · 4 厂商路由与 A/B 门禁',492,424,426,26,14.5,INK,True)
-        text(s,'量化对比多数决风险与 4×N 投票矩阵，并由离线 4 项 A/B 门禁护航安全演进。',492,451,426,38,12.5,BODY)
-
-        s=page('V5 跃迁 · 现代极简视觉与 12 维投稿就绪','重塑现代冷灰中性色系统，升级多项目空间与确定性投稿体检','彻底淘汰泛黄旧纸感，达成 WCAG AA 5.12:1/6.76:1 现代界面与阅读器 Pro；叠加 SQLite 多项目空间与 12 维投稿就绪中心。',
-            '左侧为 V5 现代极简工作台实机截图（同步改造 Windows 原生桌面调色板与单色 SVG 图标），右侧为 12 维投稿就绪中心（无虚假综合分，每项直跳原文证据并开放 CLI readiness 子命令）。')
+        s=page('V5 现代底座 · 极简视觉、12 维投稿就绪与一致性网络','冷灰中性色设计系统 + 多项目空间 + 零虚构影响传播地图','淘汰泛黄旧纸感，达成现代极简界面与阅读器 Pro Max；结合 12 维投稿就绪（CLI 同源）与工单→表格/主张→章节传播网络。',
+            '左侧为现代极简工作台实机截图，右侧为科研一致性网络（零虚构连线影响传播 SVG、主张矩阵与 8 维可复现性清单）。')
         shot(s,'v5_home',42,168,426,246)
-        shot(s,'v5_readiness',492,168,426,246)
-        text(s,'现代极简界面与阅读器 Pro · 五视口零溢出',43,424,426,26,14.5,INK,True)
-        text(s,'支持章节大纲 TOC、全文实时检索与逐字复制，通过 22 项多视口明暗视觉验收。',43,451,426,38,12.5,BODY)
-        text(s,'多项目工作空间与 12 维确定性投稿就绪中心',492,424,426,26,14.5,INK,True)
-        text(s,'覆盖样本量/统计/伦理/数据声明等 12 维核验，绝不捏造无依据综合分，CLI 同源。',492,451,426,38,12.5,BODY)
-
-        s=page('V5 智能体 · 自主任务规划 DAG 与科研一致性网络','从单步工具调用升级为可恢复 DAG 规划与零虚构影响传播图','自然语言目标动态编排 8 类真实核查工具 DAG 并以 SQLite WAL 支持 0 重复续跑；构建工单→表格/主张→章节可追溯影响地图。',
-            '左侧为 V5 自主科研任务规划 DAG 与持久化恢复中心（并集成 Ctrl+K 中英文自然语言命令路由），右侧为 V5 科研一致性网络（零虚构连线影响传播 SVG、主张矩阵、图表体检与 8 维可复现性清单）。')
-        shot(s,'v5_planner',42,168,426,246)
         shot(s,'v5_consistency',492,168,426,246)
-        text(s,'自主科研任务规划 DAG · WAL 暂停 0 重复续跑',43,424,426,26,14.5,INK,True)
-        text(s,'按目标动态编排 8 工具依赖图，逐步落盘检查点，支持 Ctrl+K 自然语言直达执行。',43,451,426,38,12.5,BODY)
-        text(s,'科研一致性网络 · 主张矩阵与影响传播地图',492,424,426,26,14.5,INK,True)
-        text(s,'点击工单即高亮牵连章节、表格与关键主张并跳转沙盒试修，8 维复现清单诚实标注。',492,451,426,38,12.5,BODY)
+        text(s,'现代极简界面与阅读器 Pro Max · 五视口零溢出',43,424,426,26,14.5,INK,True)
+        text(s,'章节大纲 TOC、多关键词高亮、段落批注与选中文本 5 快捷浮条。',43,451,426,38,12.5,BODY)
+        text(s,'科研一致性网络 · 主张矩阵与 12 维投稿体检',492,424,426,26,14.5,INK,True)
+        text(s,'点击工单高亮受影响章节与表格，无虚假综合分，开放 CLI readiness。',492,451,426,38,12.5,BODY)
 
-        s=page('V6 证据智能 · 五桶可信体系与可配置投稿模板','从一致性扫描升级为可解释证据智能与跨版本失效检测','每条主张拆分五类证据桶与 7 要素可信核验（缺证直标“证据不足，暂不能确认”）；叠加 8 类跨版本失效与多刊物 5 态差距分析。',
-            '左侧为 V6 Evidence Intelligence Engine 实机截图（5 类证据桶、12 类节点知识图谱、8 类跨版本证据失效检测），右侧为多项目严格隔离 + 期刊/会议参考模板 5 态差距分析与 4 阶段行动计划。')
+        s=page('V6 证据智能 · 五类证据桶、跨版本失效与刊物模板','从一致性扫描升级为可解释证据智能与多刊物 5 态差距分析','每条主张拆分五类证据桶与 7 要素核验（缺证直标“证据不足，暂不能确认”）；叠加 8 类跨版本失效与项目隔离投稿行动计划。',
+            '左侧为 V6 Evidence Intelligence Engine（5 类证据桶、12 类图谱、8 类跨版本失效），右侧为严格隔离项目时间线与 Nature/ACL 参考模板 5 态差距分析。')
         shot(s,'v6_evidence',42,168,426,246)
         shot(s,'v6_venue',492,168,426,246)
-        text(s,'Evidence Intelligence · 五类证据桶与失效检测',43,424,426,26,14.5,INK,True)
-        text(s,'不伪造黑盒评分，透明展开直接/间接/反证/缺失/未验证证据与跨版本失效链。',43,451,426,38,12.5,BODY)
+        text(s,'Evidence Intelligence · 五类证据桶与 8 类失效',43,424,426,26,14.5,INK,True)
+        text(s,'透明展开直接/间接/反证/缺失/未验证证据，修订后自动识别失效链。',43,451,426,38,12.5,BODY)
         text(s,'项目严格隔离 · 可配置投稿模板与行动计划',492,424,426,26,14.5,INK,True)
-        text(s,'Nature/ACL 参考模板与自定义模板 5 态评估，一键转工单或交由 V6 Agent 执行。',492,451,426,38,12.5,BODY)
+        text(s,'Nature/ACL 参考模板与自定义模板 5 态评估，一键交由 Agent 执行。',492,451,426,38,12.5,BODY)
 
-        s=page('V6 自主智能体 · 动态重规划与 15 案例冻结 Benchmark','12 工具能力注册 + 运行中重规划 + 可复现四模式定量评测','基于声明式工具能力表与 Kahn 环检测执行动态重规划、HITL 人工审批与硬预算熔断；在 15 案例冻结集上实测验证 V6 增益。',
-            '左侧为 V6 自主智能体控制台与动态重规划中心（实测在 QASPER 检出高风险后动态增补证据智能与 HITL 关口），右侧为 15 案例冻结科研 Benchmark 工作台（纯规则 F1 52.6% → V6 证据智能 F1 100.0%、FPR 50%→0%、WAL 恢复 5/5）。')
-        shot(s,'v6_agent',42,168,426,246)
-        shot(s,'v6_benchmark',492,168,426,246)
-        text(s,'动态重规划、HITL 人工关口与硬预算控制',43,424,426,26,14.5,INK,True)
-        text(s,'运行中据真实结果增补节点、区分预估与实测消耗，故障恢复 0 重复计算。',43,451,426,38,12.5,BODY)
-        text(s,'15 案例冻结科研 Benchmark · 四模式真实对照',492,424,426,26,14.5,INK,True)
-        text(s,'纯规则 F1 52.6% → V6 证据智能 100.0%（FPR 0%），诚实披露离线边界与耗时。',492,451,426,38,12.5,BODY)
+        s=screenshot_page('V7 突破一 · 多模态科研图表智能','从文本走向图表：解析结构、误差带与图文一致性','支持 PDF/DOCX/LaTeX/SVG 图表提取与坐标估算，严禁估算值冒充原始数据，不可靠图像强制提示人工检查。',
+            '实机截取自 QASPER 多文件工程：实时识别 qasper_learning_curve.png 为折线图并解析坐标，对复杂 PDF 图诚实标注需人工检查；12 例多模态冻结集 12/12 PASS，均误差 0.193%。','v7_figures',[
+            ('多格式提取与安全','解析 PDF/LaTeX/PNG/SVG，静态拦截恶意 SVG/XXE 与像素炸弹。'),
+            ('数值来源严格分层','区分原始数据/像素估算/模型推断/人工确认，接入统一多模态图谱。'),
+            ('12 例冻结集实测','12/12 PASS，均误差 0.193%，50% 模糊/显微图诚实转人工复核。')])
+
+        s=screenshot_page('V7 突破二 · 跨论文全文证据验证','回答核心问题：被引文献是否真的支持这句话？','建立 5 级访问许可与 5 级支持判定，识别研究条件过度泛化，保留多文献正反分歧并去重同团队同数据集伪独立来源。',
+            '严格区分 metadata_only / abstract_only / open_fulltext / user_authorized_fulltext / restricted_paywalled，绝不将仅摘要或付费墙文献标记为全文验证；12 例跨论文冻结集 F1=1.00。','v7_cross_paper',[
+            ('5 级许可与支持判定','无全文或付费墙诚实标不可核验，零幻觉，SHA-256 WAL 缓存溯源。'),
+            ('条件匹配与分歧保留','检出适用范围扩大提示，同步展示支持/反对/条件依赖多篇文献。'),
+            ('伪独立来源去重','识别同团队与同数据集衍生论文，12 例跨论文基准 12/12（F1 1.00）。')])
+
+        s=screenshot_page('V7 突破三 · 深度科研质量与项目知识空间','因果外推预警不代改写，项目记忆硬性 403 作者独占','评估结论强度、因果外推、4 类统计可复算边界与 8 维复现缺口；构建跨稿件差异对比与严格 project_id 隔离知识空间。',
+            '实机截取自 Flagship V7 质量与知识空间面板：auto_rewrite_applied=False 严禁代作者自动改写；服务端强制 HTTP 403 阻止任何 Agent/模型写入 confirmed_fact。','v7_quality_space',[
+            ('深层科研质量审查','识别 6 类因果/样本外推风险，区分 SE/CI/p 复算与一致性检查。'),
+            ('严格项目隔离空间','跨项目读/写/删 0 泄漏（越权删返回 404），支持跨稿件 4 类差异。'),
+            ('403 作者独占门禁','模型仅可提交候选建议，唯有作者显式确认方可写入 confirmed_fact。')])
+
+        s=screenshot_page('V7 突破四 · 16 工具 15/15 修复与诚实多模型评测','根因修复 BENCH-10/12/13，三大冻结集 + 在线 402 如实披露','增量注册 4 项通用工具（共 16 工具，0 案例 ID 硬编码），规划 Agent 从 12/15 跃升至 15/15（WAL 5/5）；在线评测默认开启隐私门禁。',
+            '左图为 V7 四标签纯 SVG 基准与安全仪表盘实机截图。本机 DPAPI MiniMax 实测返回 HTTP 402 insufficient_balance_error，严格归类为 blocked_insufficient_balance，绝不伪造分数或 Token。','v7_benchmark_sec',[
+            ('15/15 泛化修复','v7_agent_planner F1 1.00 / FPR 0% / WAL 5/5，通过未见论文泛化回归。'),
+            ('三大冻结集 39 例','核心 15/15 + 多模态 12/12 + 跨论文 12/12（小样本不外推通用准确率）。'),
+            ('诚实 6 态在线门禁','隐私外传默认关闭；真实 402 余额不足如实阻塞，零虚构数据。')])
+
+        s=page('V7 工程封版 · 全量验收、安全纵深与统一发行','17 套回归 143/143 全绿，三发行物中文洁净路径全链路验真','本页全部验收结果均来自同一 V7.0.0 最终源码树与实机运行日志，拒绝沿用旧版构建或修改测试预期。',
+            '完整原始日志、SHA256SUMS.txt 与 CycloneDX 1.5 SBOM 均归档于 release/V7/；洁净环境实测捕获并根治了首启冷加载与 ecosystem/ 随包缺口。')
+        table(s,
+              ['V7 封版验收维度','实测覆盖与验证方式','量化结果与关键证据'],
+              [
+                  ['17 套全量回归','V7 + V6 + V5 + Desktop + CLI/MCP 单元测试与集成测试','143 / 143 PASS（0 FAIL、0 SKIP、95 子测试通过）'],
+                  ['三大科研闭环 + 五视口 UI','图表冲突 / 跨论文不支持 / 多 Agent HITL + 1920~390px','3 / 3 端到端闭环 PASS，5 视口 0 溢出，35 项 UI 全绿'],
+                  ['安全纵深与供应链 SBOM','V6 6 项 + V7 12 项对抗测试 + 全仓密钥扫描 + CycloneDX','18 / 18 PASS，0 密钥泄露，179 依赖 SBOM（未知诚实标注）'],
+                  ['Windows 7.0.0 统一发行','便携版(首启+重启读回) / ZIP 中文路径 / NSIS 静默装卸','4 / 4 洁净运行 PASS，源码树哈希一致，卸载保留用户数据'],
+              ],
+              [198,324,354],x=42,y=168,h=254,header_bg=JADE,font_size=11)
+        rect(s,42,438,876,44,JADE_SOFT,rounded=True)
+        text(s,'首启性能根治：修复 ecosystem_telemetry.py 急切导入 openjiuwen 瓶颈，新机首次加载实稿耗时由 >30s 降至 <1s。',56,450,848,22,12,JADE,True)
 
         s=page('验证 · 开放语料','把受控探针与原始论文结果分开记录','开发集与冻结集各含四份开放源稿；每项受控验证以原始工程、注入版和修复版比较。',
             '数据来源 demo/evidence/real_sources/dev_v2_final.json、holdout_final.json。历史冻结结果只有四个样本，不构成普适准确率。')
@@ -366,34 +381,34 @@ def build(base: Path):
         text(s,'探针检出率只衡量有标注的受控问题。',45,411,865,56,20,JADE,True)
 
         s=page('生态使用 · 7 项核心能力与前后对比','openJiuwen 深度融入核心主链路，实测增益可核验','集成 Foundation LLM、ReActAgentEvolve、AgentRail、ContextEngine、LLMCallOperator、Core Workflow 与 WorkSwarm 七大能力。',
-            '本页全部数据均来自可复现 JSON 实测回执（holdout_manual_review.json、live_deepseek_e2e.json、plugin_verification.json、swarmskill_verification.json），无未测估算。')
+            '本页全部数据均来自可复现 JSON 实测回执（v7_multi_model_eval.json、v7_multimodal_receipt.json、v7_cross_paper_receipt.json、live_deepseek_e2e.json）。')
         table(s,
-              ['核心场景与维度','接入生态能力前（纯规则 / 单轮提示）','深度集成 openJiuwen 后（实测结果）'],
+              ['核心场景与维度','接入生态能力前（纯规则 / 单轮提示）','深度集成 openJiuwen + V7 后（实测结果）'],
               [
-                  ['语境限定词歧义消解','纯规则将 CASIMIR 的 large/small 子集误判为单样本冲突，需手工翻查全文','ReActAgentEvolve 自主调用 6 工具（7 次/24 步），准确定位子集并生成 1 条逐字补丁'],
-                  ['引文幻觉与越权防线','普通单轮模型易编造不存在的引文、擅自“建议录用”或越界调工具','原生 AgentRail 100% 拦非白名单工具与越权告警；CASIMIR 实测引文逐字绑定 4/4'],
-                  ['多角色盲审与断点恢复','人工补证后需整轮重跑全部角色，浪费令牌且多数决易抹平关键反证','WorkSwarm verify() 保留一票否决分歧，human() WAL 恢复实现 0 次重复模型调用'],
-                  ['领域核查经验迭代','手工反复硬编码改写系统提示词，无法审计 diff，也难以安全回滚','LLMCallOperator 驱动作者审签 Diff 热更新与一键撤回，绝不回溯污染确定性工单'],
+                  ['15 例核心冻结集 + 恢复','纯规则 V5 基线：6/15，F1 52.6%，FPR 50.0%，无 WAL 恢复','16 工具动态规划 Agent：15/15，F1 100%，FPR 0%，WAL 恢复 5/5'],
+                  ['多模态图表与跨论文证据','纯文本/元数据检查无法发现图文数值冲突与条件泛化','多模态 12/12（误差 0.193%）+ 跨论文 12/12（F1 100%、去重 100%）'],
+                  ['引文幻觉与安全纵深','单轮模型易编造引文/越权结案，外部文档/SVG 存在注入风险','原生 AgentRail 绑定 4/4 + 18/18 安全不变量 + 1,498 段 0 误报'],
+                  ['多角色盲审与经验演进','人工补证需整轮重跑，多数决抹平反证，提示词难以回滚','WorkSwarm 一票否决 + WAL 0 重复恢复 + LLMCallOperator A/B 门禁'],
               ],
-              [172,318,386],x=42,y=168,h=258,header_bg=JADE,font_size=11)
+              [180,310,386],x=42,y=168,h=258,header_bg=JADE,font_size=11)
         rect(s,42,440,876,42,JADE_SOFT,rounded=True)
-        text(s,'实测溯源：demo/evidence/subproject_a/live_deepseek_e2e.json  ·  ecosystem/swarmskill_verification.json（法务跨领域 7→0 恢复）',56,451,848,22,12,JADE,True)
+        text(s,'实测溯源：v7_multi_model_eval.json · v7_multimodal_receipt.json · v7_cross_paper_receipt.json · live_deepseek_e2e.json',56,451,848,22,11.5,JADE,True)
 
-        s=page('生态贡献 · 6/6 全满贯 Hub 资产与 2 项上游 PR','6 类全满贯零 UI 资产 · 2 组 CLA 通过上游修复','覆盖 Skill / Plugin / SwarmSkill / Connector / Expert / Expert Team 全部六类资产，内置护栏与连接器抗 SSRF 实时沙盒。',
-            '六类资产目录位于 demo/ecosystem/（含独立离线自检与标准待上传 ZIP）。上游两项 PR 均已签署 CLA（license/cla: SUCCESS）并处于 Ready for review 正式待审状态。')
-        item(s,43,168,368,'6 类全满贯零 UI 跨领域资产','Skill · Plugin（逐字护栏）· SwarmSkill · Connector（已接入第 7 工具）· Expert（可复现性专家）· Expert Team。')
-        for row,(n,title) in enumerate([(3729,'Pydantic v2 修复 · CLA/AI 零缺陷（上游 12/14 合入同类）'),(3731,'Logger stderr 流 · MERGEABLE · CLA 通过待合入')]):
+        s=page('生态贡献 · 6/6 v2.0.0 Hub 资产与 2 项上游 PR','6 类全满贯 v2.0.0 零 UI 资产 · 上游 PR 实时状态诚实披露','覆盖 Skill / Plugin / SwarmSkill / Connector / Expert / Expert Team 全部六类资产，v2.0.0 洁净沙箱 6/6 PASS（待人工登录上传）。',
+            '六类 v2.0.0 资产目录位于 demo/ecosystem/（含权限/安全边界与标准待上传 ZIP，诚实标注 Pending Manual Upload）。上游 PR 状态截至 2026-12-15 实时核对。')
+        item(s,43,168,368,'6 类全满贯 v2.0.0 跨领域资产','Skill · Plugin · SwarmSkill · Connector（第 7 工具）· Expert · Expert Team，洁净沙箱 6/6 PASS（待人工上传）。')
+        for row,(n,title) in enumerate([(3731,'Logger stderr 流 · OPEN / MERGEABLE / CLA 通过待合入'),(3729,'Pydantic v2 修复 · CLA/AI 零缺陷（上游合入 #3753 致冲突）')]):
             y=272+row*80
             text(s,'openJiuwen-ai/agent-core PR #'+str(n),43,y,368,26,16,INK,True)
-            text(s,title,43,y+27,368,22,12.5,BODY)
+            text(s,title,43,y+27,368,22,12,BODY)
             link=text(s,'查看上游 PR #'+str(n)+' ↗',43,y+50,180,20,11.5,JADE,True)
             link.ActionSettings(1).Hyperlink.Address=f'https://github.com/openJiuwen-ai/agent-core/pull/{n}'
         shot(s,'ecosystem',426,166,492,296)
-        text(s,'洁净沙箱验真 6/6 PASS：hub_packages/（0 密钥泄露）',43,450,378,28,11.5,MUTED)
+        text(s,'洁净沙箱验真 6/6 PASS：hub_packages/（0 密钥 · Pending Manual Upload）',43,450,378,28,11,MUTED)
 
-        if is_v6_soak:
-            s=page('验证 · V6 30 分钟真实长稳与安全边界','V6 最终集成版实机连续运行 30 分钟，0 错误且便携版洁净退出','涵盖多项目隔离、动态重规划 HITL、可控故障恢复、Prompt Injection 防御、15 案例评测与 LunHeng-Portable 生命周期探针。',
-                f"数据来源 demo/evidence/soak/v6_30min_soak_final.json（起止 {soak['started_at_utc']} 至 {soak['ended_at_utc']}）。0 外部模型调用；同时完成 179 依赖 CycloneDX SBOM 与 6/6 安全不变量回归。")
+        if is_modern_soak:
+            s=page(f'验证 · {soak_ver} 30 分钟真实长稳实测',f'{soak_ver} 最终集成版实机连续运行 30 分钟，0 错误且便携版洁净退出','循环覆盖多项目隔离、V7 多模态图表、跨论文证据、深度质量、动态重规划 HITL、安全自检与 7.0.0 便携版探针。',
+                f"数据来源 demo/evidence/soak/{soak_ver.lower()}_30min_soak_final.json（起止 {soak['started_at_utc']} 至 {soak['ended_at_utc']}）。0 外部模型调用；同步完成 179 依赖 SBOM 与 18/18 安全自检。")
             rs = soak.get('resource_summary') or {}
             pw_delta = rs.get('post_warmup_rss_delta_mb', rs.get('rss_delta_mb', 0))
             pw_start = rs.get('post_warmup_rss_mb')
@@ -405,10 +420,10 @@ def build(base: Path):
                 if (pw_start is not None and pw_end is not None)
                 else '句柄与 RSS 平稳，关闭后 0 残留子进程。'
             )
-            metrics(s,[(f"{soak['elapsed_seconds']/60:.1f} 分钟",'V6 实测持续运行',f"真实起止录档，完成 {soak['total_http_requests']} 次真实 API 调用。"),
-                       (str(soak['cycles']),'全链路循环轮次',f"错误数 {soak['error_count']}，便携版启停探针全通过。"),
+            metrics(s,[(f"{soak['elapsed_seconds']/60:.1f} 分钟",f'{soak_ver} 实测持续运行',f"真实起止录档，完成 {soak['total_http_requests']} 次真实 API 调用。"),
+                       (str(soak['cycles']),'全链路循环轮次',f"错误数 {soak['error_count']}，7.0.0 便携版启停探针全通过。"),
                        (f"{pw_delta:+.1f} MB",'预热后内存净变化',rss_desc)])
-            text(s,'同期通过 127 项单元/集成/桌面/安全测试、26 项五视口 Playwright E2E 与 179 依赖 SBOM 零密钥审计。',45,408,865,65,17,JADE,True)
+            text(s,'同期通过 143/143 全量回归、3/3 科研闭环实测、18/18 安全审计与三套 Windows 7.0.0 洁净验收。',45,408,865,65,16.5,JADE,True)
         else:
             s=page('验证 · 运行边界','评审现场能复查哪些工程记录','持续运行、功能回归与真实模型记录采用不同协议并分别留档。',
                 '数据来源 demo/evidence/click-stability/after/soak-30min-final.json。此页为历史环境测量，无多用户并发、真实模型或无限时长保证。')
@@ -417,22 +432,22 @@ def build(base: Path):
                        (str(soak['provider_calls']),'外部模型调用','该次持续运行未评估外部模型可用性。')])
             text(s,'部署检查包括实际启动、桌面内置切换、文件导入、工单生成、复核与报告导出。',45,408,865,65,18,JADE,True)
 
-        s=page('部署体验与团队介绍','三步零密钥体验 · 不爱吃冻梨队（科研赛道）','支持 Windows 免安装桌面内置工作室、源码双环境脚本与 Docker Compose；基础规则与护栏沙盒全程零密钥可体验。','公开仓库内含完整源码、8 篇开放论文示例、6 类生态资产及一键部署脚本。团队对所有源码、实验记录与能力边界声明负责。')
+        s=page('部署体验与团队介绍','三步零密钥体验 · 不爱吃冻梨队（Flagship V7）','支持 Windows 7.0.0 便携版/免安装 ZIP/NSIS 安装程序、源码脚本与 Docker；全套多模态/跨文献/基准与护栏零密钥可体验。','公开仓库已同步 v7.0.0 完整源码、8 篇开放论文示例、6 类 v2.0.0 生态资产与一键脚本。团队对全部源码、实测记录与边界声明负责。')
         for i,(title,body) in enumerate([
-            ('01 启动工作台','运行免安装 论衡.exe 切入内置研究工作室，或源码 .\\setup.ps1 / .\\start.ps1 启动。'),
-            ('02 一键实稿预审','首屏一键载入 QASPER/CASIMIR 实稿，体验双向定位、五维雷达与实时护栏攻防沙盒。'),
-            ('03 复核与演进','载入修复稿验证工单关闭，体验 WorkSwarm WAL 恢复与可审签经验自演进。')]):
+            ('01 启动 7.0.0 工作台','运行 Windows 7.0.0 论衡.exe 直入防闪烁内置工作室，或源码 .\\setup.ps1 / .\\start.ps1。'),
+            ('02 多模态与跨文献核查','一键载入 QASPER/CASIMIR，体验图表误差带、跨论文 5 级验证、深度质量与 18/18 安全。'),
+            ('03 自主规划与生态沙盒','启动 16 工具动态重规划与 HITL 审批，现场复跑 39 例离线冻结基准与护栏攻防沙盒。')]):
             x=42+i*299
             rect(s,x,168,278,128,SUBTLE,rounded=True)
-            text(s,title,x+14,180,250,28,16,JADE,True)
-            text(s,body,x+14,212,250,74,13,BODY)
+            text(s,title,x+14,180,250,28,15.5,JADE,True)
+            text(s,body,x+14,212,250,74,12.5,BODY)
         rect(s,42,314,876,112,JADE_SOFT,rounded=True)
-        text(s,'参赛团队 · 不爱吃冻梨队（科研赛道）',58,326,420,26,16,JADE,True)
-        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、Flagship V6 科研生产力全栈（五桶证据智能/跨版本失效/12 工具动态重规划 Agent/15 案例冻结 Benchmark/项目严格隔离与刊物模板/阅读器 Pro Max/桌面防闪烁根治/Prompt Injection 防御与 SBOM）、6/6 洁净沙箱 Hub 资产与上游开源修复。',58,356,844,62,12,BODY)
-        text(s,f'实机演示视频 {rec["seconds"]:.1f} 秒  ·  1080p H.264/AAC  ·  中文旁白与同步字幕',44,438,500,24,13.5,INK,True)
-        link=text(s,'公开源码仓库：'+REPO_URL,44,464,840,24,13.5,JADE,True)
+        text(s,'参赛团队 · 不爱吃冻梨队（科研赛道 · Flagship V7 Final Release）',58,326,560,26,15.5,JADE,True)
+        text(s,'独立完成论衡确定性事实内核、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、Flagship V7 多模态科研图表智能、跨论文全文证据验证、16 工具 15/15 动态重规划 Agent、深度质量与项目科研知识空间、18/18 安全合规与 SBOM、Windows 7.0.0 统一发行、6 类 v2.0.0 Hub 资产与上游开源修复。',58,356,844,62,12,BODY)
+        text(s,f'实机演示视频 {rec["seconds"]:.1f} 秒  ·  1080p H.264/AAC  ·  中文旁白与同步字幕',44,438,520,24,13.5,INK,True)
+        link=text(s,'公开源码仓库：'+REPO_URL+'  (Tag: v7.0.0)',44,464,840,24,13.5,JADE,True)
         link.ActionSettings(1).Hyperlink.Address=REPO_URL
-        assert doc.Slides.Count==24
+        assert doc.Slides.Count==25, f'Expected 25 slides, got {doc.Slides.Count}'
         for i,slide in enumerate(doc.Slides,1):
             for shape in slide.Shapes:
                 if shape.HasTextFrame and shape.TextFrame.HasText:
@@ -447,7 +462,7 @@ def build(base: Path):
     finally:
         if doc is not None: doc.Close()
         ppt.Quit()
-    print(json.dumps({'slides':24,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
+    print(json.dumps({'slides':25,'source':'official_template.pptx','outputs':['defense.pptx','defense.pdf'],'overflow':overflow},ensure_ascii=False))
 
 
 if __name__=='__main__':

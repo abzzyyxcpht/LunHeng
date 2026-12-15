@@ -251,6 +251,30 @@ class Handler(BaseHTTPRequestHandler):
                 pid, module=module_filter, actor=actor_filter, event_type=event_type, since=since, limit=limit
             )
             return self.send_payload(200, {'project_id': pid, 'events': events})
+        if route == '/api/v7/project-space/memory':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            mem_id = (qs.get('memory_id') or [''])[0]
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+            except (TypeError, ValueError):
+                length = 0
+            if 0 < length <= 65536:
+                try:
+                    body = json.loads(self.rfile.read(length))
+                    if isinstance(body, dict):
+                        pid = pid or str(body.get('project_id') or '')
+                        mem_id = mem_id or str(body.get('memory_id') or '')
+                except Exception:
+                    pass
+            elif length > 65536:
+                self._discard_body()
+            if not pid or not mem_id:
+                return self.send_payload(400, {'error': '删除研究记忆需提供 project_id 与 memory_id'})
+            deleted = self.server.project_knowledge_store.delete_memory(pid, mem_id)
+            if not deleted:
+                return self.send_payload(404, {'error': '研究记忆条目不存在或不属于当前项目'})
+            return self.send_payload(200, {'deleted': True, 'project_id': pid, 'memory_id': mem_id})
         if route == '/api/v6/annotations':
             qs = parse_qs(urlsplit(self.path).query)
             pid = (qs.get('project_id') or [''])[0]
@@ -263,6 +287,24 @@ class Handler(BaseHTTPRequestHandler):
         if route == '/api/v6/security-audit':
             from prototype.security_audit import run_security_self_check
             return self.send_payload(200, run_security_self_check())
+        if route == '/api/v7/tools':
+            from prototype.tool_registry import get_default_registry
+            return self.send_payload(200, get_default_registry().export_manifest(include_v7=True))
+        if route == '/api/v7/security/audit':
+            from prototype.v7_security_compliance import run_v7_security_audit
+            return self.send_payload(200, run_v7_security_audit())
+        if route == '/api/v7/benchmark/suite':
+            from prototype.v7_api_bridge import handle_v7_benchmark_suite_info
+            return self.send_payload(200, handle_v7_benchmark_suite_info(self.server.v6_benchmark_store.path))
+        if route == '/api/v7/project-space':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            if not pid:
+                snap = self.server.project_store.snapshot()
+                pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+            if not pid:
+                return self.send_payload(400, {'error': '缺少 project_id 参数'})
+            return self.send_payload(200, self.server.project_knowledge_store.get_project_knowledge_overview(pid))
         if route == '/api/fixtures':
             from prototype.ecosystem_telemetry import list_fixtures
             return self.send_payload(200, {'fixtures': list_fixtures()})
@@ -366,6 +408,30 @@ class Handler(BaseHTTPRequestHandler):
             if not deleted:
                 return self.send_payload(404, {'error': '经验条目不存在'})
             return self.send_payload(200, {'id': exp_id, 'deleted': True, **self.server.experience_store.snapshot()})
+        if route == '/api/v7/project-space/memory':
+            qs = parse_qs(urlsplit(self.path).query)
+            pid = (qs.get('project_id') or [''])[0]
+            mem_id = (qs.get('memory_id') or [''])[0]
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+            except (TypeError, ValueError):
+                length = 0
+            if 0 < length <= 65536:
+                try:
+                    body = json.loads(self.rfile.read(length))
+                    if isinstance(body, dict):
+                        pid = pid or str(body.get('project_id') or '')
+                        mem_id = mem_id or str(body.get('memory_id') or '')
+                except Exception:
+                    pass
+            elif length > 65536:
+                self._discard_body()
+            if not pid or not mem_id:
+                return self.send_payload(400, {'error': '删除研究记忆需提供 project_id 与 memory_id'})
+            deleted = self.server.project_knowledge_store.delete_memory(pid, mem_id)
+            if not deleted:
+                return self.send_payload(404, {'error': '研究记忆条目不存在或不属于当前项目'})
+            return self.send_payload(200, {'deleted': True, 'project_id': pid, 'memory_id': mem_id})
         if route == '/api/v6/annotations':
             qs = parse_qs(urlsplit(self.path).query)
             pid = (qs.get('project_id') or [''])[0]
@@ -420,15 +486,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan','/api/v7/figures/analyze','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/cross-check','/api/v7/project-space/memory','/api/v7/benchmark/run'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
             length = int(self.headers.get('Content-Length', '0'))
-            limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
-            if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence','/api/v6/evidence-invalidation'):
+            limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope','/api/v7/figures/analyze') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
+            if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence','/api/v6/evidence-invalidation','/api/v7/project-space/cross-check'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/memory','/api/v7/benchmark/run'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -782,6 +848,10 @@ class Handler(BaseHTTPRequestHandler):
                     inject_failure_step=data.get('inject_failure_step'),
                     venue_target=str(data.get('venue_target') or ''),
                     baseline_document=data.get('baseline_document') if isinstance(data.get('baseline_document'), dict) else None,
+                    previous_document=data.get('previous_document') if isinstance(data.get('previous_document'), dict) else None,
+                    prior_anchors=data.get('prior_anchors') if isinstance(data.get('prior_anchors'), list) else None,
+                    rebuttal_text=str(data.get('rebuttal_text') or ''),
+                    reviewer_comments=data.get('reviewer_comments') if isinstance(data.get('reviewer_comments'), list) else None,
                     extra_tools=data.get('extra_tools') if isinstance(data.get('extra_tools'), list) else None,
                     experience_store=self.server.experience_store,
                 ))
@@ -887,6 +957,62 @@ class Handler(BaseHTTPRequestHandler):
                 from prototype.security_audit import scan_prompt_injection
                 target = data.get('document') if 'document' in data else (data.get('text') if 'text' in data else data)
                 return self.send_payload(200, scan_prompt_injection(target))
+            if route == '/api/v7/figures/analyze':
+                from prototype.v7_api_bridge import handle_v7_figures_analyze
+                return self.send_payload(200, handle_v7_figures_analyze(data))
+            if route == '/api/v7/cross-paper/verify':
+                from prototype.v7_api_bridge import handle_v7_cross_paper_verify
+                return self.send_payload(200, handle_v7_cross_paper_verify(data))
+            if route == '/api/v7/deep-quality':
+                from prototype.v7_api_bridge import handle_v7_deep_quality
+                return self.send_payload(200, handle_v7_deep_quality(data, project_db_path=self.server.project_store.path))
+            if route == '/api/v7/project-space/assets':
+                pid = str(data.get('project_id') or '')
+                if not pid:
+                    snap = self.server.project_store.snapshot()
+                    pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+                asset = self.server.project_knowledge_store.register_asset(
+                    pid,
+                    str(data.get('asset_type') or 'manuscript'),
+                    str(data.get('title') or ''),
+                    version_label=str(data.get('version_label') or 'v1'),
+                    source_uri=str(data.get('source_uri') or data.get('source_ref') or ''),
+                    metadata=data.get('metadata') if isinstance(data.get('metadata'), dict) else None,
+                    document=data.get('document') if isinstance(data.get('document'), dict) else (data.get('document_snapshot') if isinstance(data.get('document_snapshot'), dict) else None),
+                    parent_asset_id=str(data.get('parent_asset_id') or ''),
+                )
+                return self.send_payload(200, {'asset': asset})
+            if route == '/api/v7/project-space/cross-check':
+                pid = str(data.get('project_id') or '')
+                if not pid:
+                    snap = self.server.project_store.snapshot()
+                    pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+                manuscripts = data.get('manuscripts') if isinstance(data.get('manuscripts'), list) else None
+                return self.send_payload(200, self.server.project_knowledge_store.analyze_cross_manuscript_consistency(pid, manuscripts=manuscripts))
+            if route == '/api/v7/project-space/memory':
+                pid = str(data.get('project_id') or '')
+                if not pid:
+                    snap = self.server.project_store.snapshot()
+                    pid = snap.get('active_project_id') or (snap.get('projects') or [{}])[0].get('id', '')
+                try:
+                    entry = self.server.project_knowledge_store.add_memory(
+                        pid,
+                        str(data.get('memory_type') or 'hypothesis'),
+                        str(data.get('content') or ''),
+                        title=str(data.get('title') or ''),
+                        source_locator=str(data.get('source_locator') or ''),
+                        source_asset_id=str(data.get('source_asset_id') or ''),
+                        actor=str(data.get('actor') or 'author'),
+                        verification_status=(str(data.get('verification_status')) if data.get('verification_status') else None),
+                        downgrade_on_gate=bool(data.get('downgrade_on_gate', False)),
+                        metadata=data.get('metadata') if isinstance(data.get('metadata'), dict) else None,
+                    )
+                except PermissionError as exc:
+                    return self.send_payload(403, {'error': str(exc), 'gate': 'author_only_confirmed_fact'})
+                return self.send_payload(200, {'memory': entry})
+            if route == '/api/v7/benchmark/run':
+                from prototype.v7_api_bridge import handle_v7_benchmark_run
+                return self.send_payload(200, handle_v7_benchmark_run(data, benchmark_store=self.server.v6_benchmark_store))
             if route == '/api/archive-search':
                 from prototype.archive_search import search_archives
                 if not self.server.archive_search_lock.acquire(blocking=False):
@@ -1076,10 +1202,12 @@ def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.
     server.experience_store = AuditExperienceStore(server.session_store.path.parent / 'experience.sqlite3')
     from prototype.projects_store import ProjectWorkspaceStore
     from prototype.project_timeline import ProjectContextStore
+    from prototype.project_knowledge_space import ProjectKnowledgeSpaceStore
     from prototype.task_planner import ResearchTaskStore
     from prototype.v6_benchmark_suite import BenchmarkHistoryStore
     server.project_store = ProjectWorkspaceStore(server.session_store.path.parent / 'projects.sqlite3')
     server.project_context_store = ProjectContextStore(server.session_store.path.parent / 'projects.sqlite3')
+    server.project_knowledge_store = ProjectKnowledgeSpaceStore(server.session_store.path.parent / 'projects.sqlite3')
     server.task_store = ResearchTaskStore(server.session_store.path.parent / 'agent_tasks.sqlite3')
     server.v6_benchmark_store = BenchmarkHistoryStore(server.session_store.path.parent / 'v6_benchmarks.sqlite3')
     server.local_model_config_path = server.session_store.path.parent / 'model_config.json'

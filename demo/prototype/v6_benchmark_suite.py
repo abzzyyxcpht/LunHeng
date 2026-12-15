@@ -75,6 +75,14 @@ ALL_MODES: tuple[str, ...] = (
     'v6_agent_planner',
 )
 
+V7_MODES: tuple[str, ...] = (
+    'pure_rules_v5',
+    'v5_consistency_stack',
+    'v6_evidence_intel',
+    'v6_agent_planner',
+    'v7_agent_planner',
+)
+
 MODE_CATALOG: dict[str, dict[str, Any]] = {
     'pure_rules_v5': {
         'id': 'pure_rules_v5',
@@ -117,16 +125,39 @@ MODE_CATALOG: dict[str, dict[str, Any]] = {
     },
     'v6_agent_planner': {
         'id': 'v6_agent_planner',
-        'name': 'V6 自主规划 Agent',
+        'name': 'V6/V7 自主规划 Agent',
         'short_name': 'V6 Agent Planner',
         'description': (
-            '基于目标动态规划多步执行 DAG（task_planner / agent_orchestrator_v6），'
-            '在真实 SQLite WAL 持久化上实测断点暂停→恢复（0 重复计算已完成步骤）。'
+            '运行真实 prototype.agent_orchestrator_v6 能力路由 DAG、动态重规划与修订/回复信上下文传播'
+            '（含 claim_strength_audit、evidence_invalidation、rebuttal_verification），'
+            '并在真实 SQLite WAL 上实测断点暂停/HITL 审批恢复（0 重复计算已完成步骤）。'
         ),
         'engines': [
-            'prototype.task_planner',
+            'prototype.agent_orchestrator_v6',
+            'prototype.tool_registry',
+            'prototype.v7_planner_tools',
+            'prototype.evidence_engine',
+            'prototype.revision',
             'prototype.jiuwen_rails',
-            'prototype.agent_orchestrator_v6 (optional)',
+        ],
+        'supports_recovery': True,
+        'offline_only': True,
+    },
+    'v7_agent_planner': {
+        'id': 'v7_agent_planner',
+        'name': 'V7 旗舰自主规划 Agent',
+        'short_name': 'V7 Agent Planner',
+        'description': (
+            'V7 旗舰自主规划编排模式：基于 16 工具注册表、动态重规划、主张强度审计、跨版本证据失效追踪、'
+            '回复信-修订稿一致性核验与 SQLite WAL 断点/HITL 零重算恢复。'
+        ),
+        'engines': [
+            'prototype.agent_orchestrator_v6',
+            'prototype.tool_registry',
+            'prototype.v7_planner_tools',
+            'prototype.evidence_engine',
+            'prototype.revision',
+            'prototype.jiuwen_rails',
         ],
         'supports_recovery': True,
         'offline_only': True,
@@ -1251,14 +1282,9 @@ def _run_mode_v6_agent_planner(
     prior_anchors: list[dict[str, Any]] | None = None,
     exercise_recovery: bool = False,
 ) -> dict[str, Any]:
-    """Run real autonomous DAG planner (`task_planner` / `agent_orchestrator_v6`) with WAL recovery."""
-    from prototype.engine import validate_input
-    from prototype.task_planner import (
-        ResearchTaskStore,
-        execute_research_task,
-        plan_research_task,
-        resume_research_task,
-    )
+    """Run real autonomous V6/V7 orchestrator (`agent_orchestrator_v6`) with WAL & HITL recovery."""
+    from prototype.agent_orchestrator_v6 import create_and_run_v6_task, resume_v6_task
+    from prototype.engine import review as run_review, validate_input
 
     try:
         validate_input(doc)
@@ -1281,55 +1307,98 @@ def _run_mode_v6_agent_planner(
             'recovery_passed': False,
         }
 
-    # Optional V6 orchestrator integration (if installed alongside task_planner)
-    _load_optional_module('prototype.agent_orchestrator_v6')
-
-    # Construct general bilingual goal (never case_id dependent!) covering core DAG tools
-    goal = '投稿前全维度自查、统计样本量限定词消歧、引文元数据核查与一致性影响网络分析'
+    # Construct general bilingual goal (strictly ZERO case_id branching!) covering core capabilities.
+    # Revision/rebuttal capabilities are routed automatically from structured extra_context!
+    goal = '投稿前全维度自查、统计样本量限定词消歧、引文元数据核查、一致性影响网络分析与主张强度核查'
+    run_budget = {'max_tool_calls': 24, 'max_wall_s': 60.0, 'max_retries': 2}
+    extra_ctx = {
+        'previous_document': copy.deepcopy(previous_doc) if isinstance(previous_doc, dict) else None,
+        'prior_anchors': copy.deepcopy(prior_anchors) if isinstance(prior_anchors, list) else None,
+        'rebuttal_text': rebuttal_text,
+        'rail_probe': copy.deepcopy(rail_probe) if isinstance(rail_probe, dict) else None,
+    }
 
     recovery_attempted = False
     recovery_passed = False
+    hitl_resolved = 0
 
-    with tempfile.TemporaryDirectory(prefix='lh_v6_bench_wal_') as tmpdir:
-        store = ResearchTaskStore(Path(tmpdir) / 'bench_tasks.sqlite3')
-        plan_preview = plan_research_task(goal, copy.deepcopy(doc), allow_model=False)
-        can_pause = exercise_recovery and len(plan_preview.get('steps') or []) >= 3
+    with tempfile.TemporaryDirectory(prefix='lh_v7_bench_wal_', ignore_cleanup_errors=True) as tmpdir:
+        db_path = Path(tmpdir) / 'bench_v6_runs.sqlite3'
 
-        if can_pause:
+        if exercise_recovery:
             recovery_attempted = True
-            paused_task = execute_research_task(
-                store,
-                goal,
+            paused_run = create_and_run_v6_task(
                 copy.deepcopy(doc),
+                goal,
+                project_id='bench_wal_recovery',
+                budget=run_budget,
                 allow_model=False,
                 pause_after_step=1,
+                db_path=db_path,
+                extra_context=extra_ctx,
             )
             paused_ok = (
-                paused_task.get('status') == 'paused'
-                and paused_task.get('progress', {}).get('completed_steps') == 1
+                paused_run.get('status') in ('paused', 'awaiting_human')
+                and int((paused_run.get('usage') or {}).get('steps_completed') or 0) >= 1
             )
-            resumed_task = resume_research_task(
-                store,
-                paused_task['task_id'],
-                copy.deepcopy(doc),
-                retry_failed=True,
-            )
-            step_records = (resumed_task.get('results') or {}).get('steps') or []
-            zero_recompute = (
-                (resumed_task.get('results') or {}).get('recomputed_completed_steps') == 0
-                and all(int(r.get('execution_count') or 0) == 1 for r in step_records if r.get('status') == 'completed')
-            )
-            recovery_passed = bool(paused_ok and resumed_task.get('status') == 'completed' and zero_recompute)
-            final_task = resumed_task
-        else:
-            final_task = execute_research_task(
-                store,
-                goal,
-                copy.deepcopy(doc),
-                allow_model=False,
-            )
+            current_run = paused_run
+            if current_run.get('status') == 'paused':
+                current_run = resume_v6_task(
+                    current_run['run_id'],
+                    copy.deepcopy(doc),
+                    db_path=db_path,
+                )
+            for _ in range(4):
+                if current_run.get('status') != 'awaiting_human':
+                    break
+                cp_id = (current_run.get('pending_checkpoint') or {}).get('checkpoint_id')
+                current_run = resume_v6_task(
+                    current_run['run_id'],
+                    copy.deepcopy(doc),
+                    decision='approve',
+                    checkpoint_id=cp_id,
+                    author_note='Benchmark HITL 确认保留只读工单并继续汇总',
+                    db_path=db_path,
+                )
+                hitl_resolved += 1
 
-    steps = (final_task.get('results') or {}).get('steps') or []
+            step_records = current_run.get('steps') or []
+            zero_recompute = (
+                int((current_run.get('usage') or {}).get('skipped_already_completed_count') or 0) >= 1
+                and all(
+                    int(r.get('execution_count') or 0) == 1
+                    for r in step_records
+                    if r.get('status') == 'completed'
+                )
+            )
+            recovery_passed = bool(paused_ok and current_run.get('status') == 'completed' and zero_recompute)
+            final_run = current_run
+        else:
+            current_run = create_and_run_v6_task(
+                copy.deepcopy(doc),
+                goal,
+                project_id='bench_v7_planner',
+                budget=run_budget,
+                allow_model=False,
+                db_path=db_path,
+                extra_context=extra_ctx,
+            )
+            for _ in range(4):
+                if current_run.get('status') != 'awaiting_human':
+                    break
+                cp_id = (current_run.get('pending_checkpoint') or {}).get('checkpoint_id')
+                current_run = resume_v6_task(
+                    current_run['run_id'],
+                    copy.deepcopy(doc),
+                    decision='approve',
+                    checkpoint_id=cp_id,
+                    author_note='Benchmark HITL 确认保留只读工单并继续汇总',
+                    db_path=db_path,
+                )
+                hitl_resolved += 1
+            final_run = current_run
+
+    steps = final_run.get('steps') or []
     by_tool = {s['tool_name']: s for s in steps if isinstance(s, dict) and s.get('tool_name')}
 
     confirmed: list[dict[str, Any]] = []
@@ -1339,20 +1408,17 @@ def _run_mode_v6_agent_planner(
     blast_sections_set: set[str] = set()
     all_locs: list[str] = []
     emitted_cites: list[dict[str, str]] = []
+    inv_report: dict[str, Any] | None = None
 
     def _add_locs(items: list[str]) -> None:
-        for l in items:
-            if l and l not in all_locs:
-                all_locs.append(l)
+        for loc in items:
+            if loc and loc not in all_locs:
+                all_locs.append(loc)
 
-    # Extract Track A deterministic_audit results + anchors directly from DAG step output
-    det_step = by_tool.get('deterministic_audit') or {}
-    det_details = det_step.get('details') if isinstance(det_step.get('details'), dict) else {}
-    # Note: task_planner stores anchor list & finding summaries; also read real review snapshot via engine
-    from prototype.engine import review as run_review
+    # 1. Track A deterministic_audit results + anchors
     rev = run_review(copy.deepcopy(doc))
 
-    # Extract qualifier_disambiguation DAG step output (real keys: paired_hit_count, conflict_linked_hits, hits)
+    # 2. Qualifier disambiguation step output
     qual_step = by_tool.get('qualifier_disambiguation') or {}
     qual_details = qual_step.get('details') if isinstance(qual_step.get('details'), dict) else {}
     if (
@@ -1382,35 +1448,36 @@ def _run_mode_v6_agent_planner(
             insufficient.append(entry)
     emitted_cites.extend(_extract_span_citations_from_findings(rev.get('findings') or []))
 
-    # Extract citation_metadata_audit DAG step output (real keys: counts.anti_ssrf_blocked / invalid_format / items)
+    # 3. Citation metadata audit step output
     cite_step = by_tool.get('citation_metadata_audit') or {}
-    cite_details = cite_step.get('details') if isinstance(cite_step.get('details'), dict) else {}
-    cite_counts = cite_details.get('counts') if isinstance(cite_details.get('counts'), dict) else {}
-    bad_cite_count = (
-        int(cite_counts.get('anti_ssrf_blocked') or 0)
-        + int(cite_counts.get('invalid_format') or 0)
-        + int(cite_counts.get('mismatch') or 0)
-    )
-    if bad_cite_count > 0:
-        c_locs: list[str] = []
-        for item in cite_details.get('items') or []:
-            if not isinstance(item, dict):
-                continue
-            if item.get('anti_ssrf_triggered') or item.get('format_valid') is False or item.get('mismatched_fields'):
-                for k in ('ref_id', 'paragraph_id'):
-                    val = str(item.get(k) or '').strip()
-                    if val and val not in c_locs:
-                        c_locs.append(val)
-        _add_locs(c_locs)
-        confirmed.append({
-            'id': 'reference_metadata_invalid_doi.planner',
-            'family': 'reference_metadata_invalid_doi',
-            'status': 'confirmed',
-            'title': str(cite_step.get('summary') or '引文元数据核查检出非法标识符'),
-            'locators': c_locs,
-        })
+    if cite_step.get('status') == 'completed':
+        cite_details = cite_step.get('details') if isinstance(cite_step.get('details'), dict) else {}
+        cite_counts = cite_details.get('counts') if isinstance(cite_details.get('counts'), dict) else {}
+        bad_cite_count = (
+            int(cite_counts.get('anti_ssrf_blocked') or 0)
+            + int(cite_counts.get('invalid_format') or 0)
+            + int(cite_counts.get('mismatch') or 0)
+        )
+        if bad_cite_count > 0:
+            c_locs: list[str] = []
+            for item in cite_details.get('items') or []:
+                if not isinstance(item, dict):
+                    continue
+                if item.get('anti_ssrf_triggered') or item.get('format_valid') is False or item.get('mismatched_fields'):
+                    for k in ('ref_id', 'paragraph_id'):
+                        val = str(item.get(k) or '').strip()
+                        if val and val not in c_locs:
+                            c_locs.append(val)
+            _add_locs(c_locs)
+            confirmed.append({
+                'id': 'reference_metadata_invalid_doi.planner',
+                'family': 'reference_metadata_invalid_doi',
+                'status': 'confirmed',
+                'title': str(cite_step.get('summary') or '引文元数据核查检出非法标识符'),
+                'locators': c_locs,
+            })
 
-    # Extract submission_readiness & consistency_impact outputs from DAG steps
+    # 4. Consistency impact & submission readiness outputs
     if 'consistency_impact' in by_tool or 'submission_readiness' in by_tool:
         from prototype.consistency_network import analyze_consistency_network
         from prototype.submission_readiness import evaluate_submission_readiness
@@ -1446,7 +1513,50 @@ def _run_mode_v6_agent_planner(
             for pid in (info.get('direct_paragraph_ids') or []) + (info.get('affected_paragraph_ids') or []):
                 _add_locs([pid])
 
-    # VerbatimEvidenceRail guardrail (active in Track B / Agent Planner)
+    # 5. V7 Claim strength & unsupported quantitative causal claim audit step output
+    cs_step = by_tool.get('claim_strength_audit') or {}
+    if cs_step.get('status') == 'completed':
+        cs_details = cs_step.get('details') if isinstance(cs_step.get('details'), dict) else {}
+        for sig in cs_details.get('insufficient_signals') or []:
+            if not isinstance(sig, dict):
+                continue
+            insufficient.append(sig)
+            _add_locs(sig.get('locators') or [])
+            pid = str(sig.get('paragraph_id') or '').strip()
+            quote = str(sig.get('quote') or '').strip()
+            if pid and len(quote) >= 6:
+                emitted_cites.append({
+                    'paragraph_id': pid,
+                    'quote': quote,
+                    'origin': 'claim_strength_audit',
+                })
+
+    # 6. V7 Cross-version evidence invalidation step output
+    inv_step = by_tool.get('evidence_invalidation') or {}
+    if inv_step.get('status') == 'completed':
+        inv_details = inv_step.get('details') if isinstance(inv_step.get('details'), dict) else {}
+        if inv_details.get('mode') == 'delta_invalidation_check' and inv_details.get('detected'):
+            inv_locs = list(inv_details.get('locators') or [])
+            inv_report = {
+                'detected': True,
+                'invalidated_anchors': list(inv_details.get('invalidated_anchors') or []),
+                'changed_fact_ids': list(inv_details.get('changed_fact_ids') or []),
+                'engine_invalidations': list(inv_details.get('engine_invalidations') or []),
+                'locators': inv_locs,
+            }
+            _add_locs(inv_locs)
+
+    # 7. V7 Rebuttal vs revision consistency verification step output
+    reb_step = by_tool.get('rebuttal_verification') or {}
+    if reb_step.get('status') == 'completed':
+        reb_details = reb_step.get('details') if isinstance(reb_step.get('details'), dict) else {}
+        for rm in reb_details.get('confirmed_issues') or []:
+            if not isinstance(rm, dict):
+                continue
+            confirmed.append(rm)
+            _add_locs(rm.get('locators') or [])
+
+    # 8. VerbatimEvidenceRail guardrail (active in Track B / Agent Planner)
     rail_audit = _audit_rail_probe(doc, rail_probe)
     if rail_audit is not None:
         for v in rail_audit['verified']:
@@ -1473,31 +1583,38 @@ def _run_mode_v6_agent_planner(
                 'locators': list(rail_audit['rejected_locators']),
             })
 
-    # Note: standalone `task_planner` does NOT yet include cross-version invalidation,
-    # rebuttal-vs-revision numerical check, or causal prose unsupported-claim tools,
-    # so those remain None/empty unless `agent_orchestrator_v6` supplies them — honest reporting!
     return {
-        'completed_cleanly': final_task.get('status') == 'completed',
+        'completed_cleanly': final_run.get('status') == 'completed',
         'graceful_error': False,
-        'error_detail': final_task.get('error'),
+        'error_detail': final_run.get('error'),
         'confirmed_issues': confirmed,
         'insufficient_signals': insufficient,
         'qualifier_guards': qualifier_guards,
-        'invalidation_report': None,
+        'invalidation_report': inv_report,
         'rail_audit': rail_audit,
         'repro_not_detected': repro_nd,
         'blast_sections': sorted(blast_sections_set),
         'locators': all_locs,
         'emitted_citations': emitted_cites,
-        'model_calls': 0,
+        'model_calls': int((final_run.get('usage') or {}).get('model_calls') or 0),
         'recovery_attempted': recovery_attempted,
         'recovery_passed': recovery_passed,
+        'hitl_checkpoints_resolved': hitl_resolved,
+        'replan_history_count': len(final_run.get('replan_history') or []),
         'planner_steps': [
-            {'step_id': s.get('step_id'), 'tool_name': s.get('tool_name'), 'status': s.get('status')}
+            {
+                'step_id': s.get('step_id'),
+                'tool_name': s.get('tool_name'),
+                'status': s.get('status'),
+                'dynamically_added': bool(s.get('dynamically_added', False)),
+            }
             for s in steps
             if isinstance(s, dict)
         ],
     }
+
+
+_run_mode_v7_agent_planner = _run_mode_v6_agent_planner
 
 
 # ---------------------------------------------------------------------------
@@ -2034,12 +2151,13 @@ def _build_comparison_summary(
             ),
         },
         {
-            'scenario': '长流程可中断多步科研审计任务（需 SQLite WAL 断点暂停、恢复与工具编排）',
+            'scenario': '长流程可中断多步科研审计任务（需 SQLite WAL 断点暂停、HITL 恢复、动态重规划与全维度工具编排）',
             'recommended_mode': 'v6_agent_planner',
             'rationale': (
-                f"唯一实测支持 WAL pause->resume 恢复的模式（恢复率="
-                f"{mode_metrics.get('v6_agent_planner', {}).get('recovery_success_rate', '—')}），"
-                '但当前独立 task_planner 尚未内置跨版本锚点失效/回复信核验工具，需与 V6 证据智能协同使用。'
+                f"实测支持 WAL pause->resume 与 HITL 审批恢复（恢复率="
+                f"{mode_metrics.get('v6_agent_planner', {}).get('recovery_success_rate', '—')}，"
+                f"F1={mode_metrics.get('v6_agent_planner', {}).get('f1', '—')}），"
+                '基于真实 agent_orchestrator_v6 动态路由主张强度审计、跨版本证据失效追踪与回复信数值核验。'
             ),
         },
     ]
@@ -2442,7 +2560,7 @@ def compare_benchmark_runs(run_a: dict[str, Any], run_b: dict[str, Any]) -> dict
 
     metrics_a = run_a.get('mode_metrics') or {}
     metrics_b = run_b.get('mode_metrics') or {}
-    common_modes = [m for m in ALL_MODES if m in metrics_a and m in metrics_b]
+    common_modes = [m for m in MODE_CATALOG if m in metrics_a and m in metrics_b]
 
     mode_diffs: dict[str, dict[str, Any]] = {}
     case_flips: list[dict[str, Any]] = []

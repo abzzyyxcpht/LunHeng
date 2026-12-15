@@ -172,8 +172,9 @@ async def _verify() -> dict:
         assert b2.llm_calls == 0, f'WAL resume must replay cached votes with 0 duplicate LLM calls, got {b2.llm_calls}'
         assert final['human_decision']['decision'] == 'revise_section_7_1'
         return {
-            'schema': 'openjiuwen.swarmskill-verification.v1',
+            'schema': 'openjiuwen.swarmskill-verification.v2',
             'swarmskill': 'evidence-gated-review-swarm',
+            'version': '2.0.0',
             'verified_at_utc': datetime.now(timezone.utc).isoformat(),
             'domain_fixture': 'Enterprise Cloud MSA Legal Contract (cross-domain proof)',
             'phase1_llm_calls': b1.llm_calls,

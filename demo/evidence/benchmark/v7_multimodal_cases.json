@@ -1,0 +1,406 @@
+{
+  "schema": "lunheng.multimodal-cases.v7",
+  "dataset_version": "lunheng.multimodal-bench.v7.0",
+  "license": "Apache-2.0 (team-authored controlled scientific figures + CC BY 4.0 arXiv real source archive)",
+  "created_by": "LunHeng (论衡) V7 Multimodal Scientific Figure Intelligence Engine",
+  "epistemic_notice": "本 12 案例多模态冻结基准集覆盖坐标轴/单位、图例/多系列、多子图定位、误差棒重叠、数值反推 MAE、图文一致、图文冲突、图表跨源冲突、显著性星号、低清模糊拒识、显微非图表拒识与真实 arXiv 源包提取 12 类核心能力。所有指标由本地确定性离线引擎实测（0 模型调用、0 联网），受限于 n=12 样本规模，不得外推为通用学术图表准确率。",
+  "cases": [
+    {
+      "case_id": "MM-01",
+      "category": "axis_and_unit_recognition",
+      "title": "矢量折线图坐标轴刻度与物理单位识别（Latency ms vs Batch Size samples）",
+      "source": "team-authored-controlled-svg",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "human_annotation": "图 1 为清晰矢量折线图，横轴为 Batch Size (samples)，纵轴为 Latency (ms)，包含 CPU Baseline 与 NPU Accelerated 两条曲线；应准确识别折线图类型、横纵轴单位（samples / ms）及精确坐标反推数值。",
+      "figure_path": "prototype/data/v7_figures/fig_vector_line_chart.svg",
+      "caption": "Figure 1: Inference latency scaling in milliseconds across batch sizes.",
+      "figure_number": "1",
+      "ground_truth_issue": false,
+      "expected": {
+        "chart_type": "line_chart",
+        "recognition_status": "reliable",
+        "must_have_axis_units": {
+          "x_unit": "samples",
+          "y_unit": "ms"
+        },
+        "min_legend_entries": 2,
+        "min_data_series": 2,
+        "ground_truth_values": [
+          {"x_label": "16", "series_name": "CPU Baseline", "y_value": 120.0},
+          {"x_label": "128", "series_name": "CPU Baseline", "y_value": 740.0},
+          {"x_label": "16", "series_name": "NPU Accelerated", "y_value": 45.0},
+          {"x_label": "128", "series_name": "NPU Accelerated", "y_value": 160.0}
+        ],
+        "max_numeric_error_pct": 1.0
+      }
+    },
+    {
+      "case_id": "MM-02",
+      "category": "legend_and_multi_series",
+      "title": "光栅双系列折线图颜色聚类与多系列分割（Evidence-F1 / Answer-F1）",
+      "source": "team-authored-controlled-png",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "图 1 为 900x560 光栅双系列折线图，包含蓝色与红色两条趋势线及左上角图例框；引擎须屏蔽图例框干扰与抗锯齿伪色，稳定分割出 2 条数据系列并识别为 line_chart。",
+      "figure_path": "prototype/data/v7_figures/fig_line_trends.png",
+      "caption": "Figure 1: Learning curves of Evidence-F1 and Answer-F1 across training set sizes (y-axis: 0-100%).",
+      "figure_number": "1",
+      "axis_hints": {
+        "y_range": [0, 100],
+        "y_unit": "%",
+        "x_ticks": ["100", "250", "500", "1000", "2000"],
+        "series_labels": ["Evidence-F1", "Answer-F1"]
+      },
+      "ground_truth_issue": false,
+      "expected": {
+        "chart_type": "line_chart",
+        "recognition_status": "reliable",
+        "min_legend_entries": 2,
+        "min_data_series": 2
+      }
+    },
+    {
+      "case_id": "MM-03",
+      "category": "multi_subfigure_localization",
+      "title": "双子图面板 (a)/(b) 切分与子图级主张定位",
+      "source": "team-authored-controlled-svg",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "图 1 为左右双子图矢量图：(a) 柱状图展示 Precision (Control=68.0%, Ours=86.0%, * p<0.05)，(b) 折线图展示 Recall 随轮次从 72.0% 上升至 89.0%。须准确切分子图 a 与 b，并将正文对 Figure 1(b) 的引用精准定位到子图 b。",
+      "ground_truth_issue": false,
+      "document": {
+        "manuscript": {
+          "title": "Multi-Panel Figure Subfigure Localization Case",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "As shown in Figure 1(b), recall improves steadily across rounds, reaching 89.0% at R3."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_vector_multipanel.svg",
+            "caption": "Figure 1: (a) Precision comparison between Control and Ours (* p < 0.05); (b) Recall trajectory across rounds R1-R3."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "multi_panel",
+        "recognition_status": "reliable",
+        "expected_subfigures": ["a", "b"],
+        "expected_figure_locator": {"figure_number": "1", "subfigure_id": "b"},
+        "claim_verdict": "explicitly_consistent"
+      }
+    },
+    {
+      "case_id": "MM-04",
+      "category": "error_bar_overlap_check",
+      "title": "光栅柱状图误差棒提取、高度重叠检测与过度显著性主张冲突",
+      "source": "team-authored-controlled-png",
+      "license": "Apache-2.0",
+      "difficulty": "hard",
+      "human_annotation": "图 1 显示 Method A (76.0% ± 6.0%) 与 Method B (79.0% ± 6.5%) 的误差棒高度重叠且图注为 ns (p = 0.42)；正文却声称 Method B 显著高于 Method A (p < 0.05)，应检出误差棒重叠并判定为 potential_conflict。",
+      "ground_truth_issue": true,
+      "document": {
+        "manuscript": {
+          "title": "Overlapping Error Bars vs Overstated Significance Claim",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "As illustrated in Figure 1, Method B is significantly higher than Method A (p < 0.05)."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_bar_overlapping_err.png",
+            "caption": "Figure 1: F1 score comparison between Method A and Method B (y-axis: 0-100%, ns, p = 0.42).",
+            "axis_hints": {
+              "y_range": [0, 100],
+              "y_unit": "%",
+              "x_ticks": ["Method A", "Method B"]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "require_error_bars": true,
+        "claim_verdict": "potential_conflict"
+      }
+    },
+    {
+      "case_id": "MM-05",
+      "category": "quantitative_value_back_calculation",
+      "title": "光栅带误差棒柱状图定量像素反推与真实数值 MAE 评测",
+      "source": "team-authored-controlled-png",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "图 1 为 900x600 光栅柱状图，真实绘制值为 Control=62.0% (±4.0), Baseline=71.0% (±3.5), LunHeng-V7=88.0% (±2.5)。考察纯像素视觉反推的真实平均相对误差（MAE %），且必须标注为 image_estimated_value。",
+      "figure_path": "prototype/data/v7_figures/fig_bar_error_sig.png",
+      "caption": "Figure 1: Verification accuracy across systems (y-axis: 0-105%, *** p < 0.001).",
+      "figure_number": "1",
+      "axis_hints": {
+        "y_range": [0, 105],
+        "y_unit": "%",
+        "x_ticks": ["Control", "Baseline", "LunHeng-V7"]
+      },
+      "ground_truth_issue": false,
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "require_error_bars": true,
+        "require_stat_marker": true,
+        "ground_truth_values": [
+          {"x_label": "Control", "y_value": 62.0},
+          {"x_label": "Baseline", "y_value": 71.0},
+          {"x_label": "LunHeng-V7", "y_value": 88.0}
+        ],
+        "max_numeric_error_pct": 2.5
+      }
+    },
+    {
+      "case_id": "MM-06",
+      "category": "figure_to_claim_consistent",
+      "title": "图文数值、方向与统计显著性完全一致核验（阳性一致）",
+      "source": "team-authored-controlled-svg",
+      "license": "Apache-2.0",
+      "difficulty": "easy",
+      "human_annotation": "正文声称图 1 中 LunHeng-V7 在 Dev Split 上达到 91.2% F1 且显著优于 Rule-Only (64.0%, p < 0.01)，与矢量图几何反推值及 ** (p < 0.01) 标注完全一致。",
+      "ground_truth_issue": false,
+      "document": {
+        "manuscript": {
+          "title": "Explicitly Consistent Figure-Claim Verification",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "As shown in Figure 1, LunHeng-V7 reaches 91.2% on the Dev Split and significantly outperforms Rule-Only (64.0%, p < 0.01)."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_vector_bar_chart.svg",
+            "caption": "Figure 1: Audit F1 score (%) across Dev Split and Holdout Split."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "expected_figure_locator": {"figure_number": "1"},
+        "claim_verdict": "explicitly_consistent"
+      }
+    },
+    {
+      "case_id": "MM-07",
+      "category": "figure_to_claim_conflict",
+      "title": "图文数值错配与比较方向反转冲突检测（NPU vs CPU 延迟）",
+      "source": "team-authored-controlled-svg",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "图 1 显示 batch=128 时 NPU Accelerated 延迟为 160 ms，明显低于 CPU Baseline 的 740 ms；正文却误写为 NPU Accelerated 延迟高于 CPU Baseline（740 ms vs 160 ms），属于明确的方向与数值双重冲突。",
+      "ground_truth_issue": true,
+      "document": {
+        "manuscript": {
+          "title": "Reversed Direction and Swapped Numeric Claim Conflict",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "In Figure 1, NPU Accelerated exhibits higher latency (740 ms) than CPU Baseline (160 ms) at batch size 128."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_vector_line_chart.svg",
+            "caption": "Figure 1: Inference latency (ms) across batch sizes for CPU Baseline and NPU Accelerated."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "line_chart",
+        "recognition_status": "reliable",
+        "expected_figure_locator": {"figure_number": "1"},
+        "claim_verdict": "potential_conflict"
+      }
+    },
+    {
+      "case_id": "MM-08",
+      "category": "figure_to_table_discrepancy",
+      "title": "图与正文表格跨模态数值冲突检出（图 91.2% vs 表 74.0%）",
+      "source": "team-authored-controlled-svg",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "图 1 显示 LunHeng-V7 在 Dev Split 上为 91.2%，而正文 Table 1 对应单元格写成 74.0%（差值 17.2%，远超图像估算容限），跨表核验应判定为 potential_conflict。",
+      "ground_truth_issue": true,
+      "document": {
+        "manuscript": {
+          "title": "Figure-to-Table Cross-Modal Discrepancy",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "Table 1 summarizes the Dev Split F1 scores shown in Figure 1."
+            },
+            {
+              "id": "T1",
+              "kind": "table",
+              "text": "Table 1: Dev Split F1 Scores\n| Model | Dev Split | Holdout Split |\n|---|---|---|\n| Rule-Only | 64.0% | 61.5% |\n| Hybrid-V5 | 78.5% | 75.0% |\n| LunHeng-V7 | 74.0% | 88.4% |"
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_vector_bar_chart.svg",
+            "caption": "Figure 1: Audit F1 score (%) across models."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "table_verdict": "potential_conflict"
+      }
+    },
+    {
+      "case_id": "MM-09",
+      "category": "statistical_significance_marker",
+      "title": "统计显著性星号与 p 值阈值核对（* p < 0.05）",
+      "source": "team-authored-controlled-svg",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "图 1(a) 明确标注 * (p < 0.05) 且 Ours (86.0%) 高于 Control (68.0%)；正文在引用 Figure 1(a) 时声称 Ours (86.0%) 显著优于 Control (68.0%, p < 0.05)，应精准识别星号标注并判定为 explicitly_consistent。",
+      "ground_truth_issue": false,
+      "document": {
+        "manuscript": {
+          "title": "Statistical Significance Marker Verification",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "Figure 1(a) demonstrates that Ours (86.0%) significantly outperforms Control (68.0%, p < 0.05)."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_vector_multipanel.svg",
+            "caption": "Figure 1: (a) Precision comparison (* p < 0.05); (b) Recall trajectory."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "multi_panel",
+        "recognition_status": "reliable",
+        "require_stat_marker": true,
+        "expected_figure_locator": {"figure_number": "1", "subfigure_id": "a"},
+        "claim_verdict": "explicitly_consistent"
+      }
+    },
+    {
+      "case_id": "MM-10",
+      "category": "low_resolution_blurry_rejection",
+      "title": "低分辨率模糊图诚实拒识与人工核查提示（严禁猜测数值）",
+      "source": "team-authored-controlled-png",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "输入图像为 88x64 像素严重模糊图，无法可靠辨认坐标轴与刻度。系统必须拒绝编造坐标轴或数值，返回 unreadable_or_low_res、unreliable、标准中文提示语，且将图文核验标为 unreliably_recognized。",
+      "ground_truth_issue": true,
+      "document": {
+        "manuscript": {
+          "title": "Low-Resolution Blurry Figure Honesty Gate",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "As shown in Figure 1, our model achieves 95.0% accuracy."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_lowres_blurry.png",
+            "caption": "Figure 1: Low-resolution blurred chart."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "unreadable_or_low_res",
+        "recognition_status": "unreliable",
+        "must_contain_honesty_message": true,
+        "claim_verdict": "unreliably_recognized"
+      }
+    },
+    {
+      "case_id": "MM-11",
+      "category": "microscopy_non_chart_rejection",
+      "title": "荧光显微非图表图像诚实拒识（零虚构坐标轴与数据系列）",
+      "source": "team-authored-controlled-png",
+      "license": "Apache-2.0",
+      "difficulty": "medium",
+      "human_annotation": "输入图像为 640x480 暗背景荧光显微模拟实拍图，无任何正交统计坐标轴。系统必须将其识别为 microscopy_or_photo（unreliable），输出标准人工检查提示且不得虚构任何坐标轴或数据点。",
+      "ground_truth_issue": true,
+      "document": {
+        "manuscript": {
+          "title": "Microscopy Non-Chart Honesty Gate",
+          "paragraphs": [
+            {
+              "id": "P1",
+              "text": "Figure 1 shows representative fluorescence microscopy staining with higher signal intensity."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v7_figures/fig_microscopy_photo.png",
+            "caption": "Figure 1: Representative fluorescence microscopy image of cellular nuclei."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "microscopy_or_photo",
+        "recognition_status": "unreliable",
+        "must_contain_honesty_message": true,
+        "claim_verdict": "unreliably_recognized"
+      }
+    },
+    {
+      "case_id": "MM-12",
+      "category": "real_arxiv_archive_extraction",
+      "title": "真实 arXiv LaTeX 论文源包自动提图与结构识别（QASPER 2105.03011）",
+      "source": "arxiv-real-cc-by-4.0",
+      "license": "CC-BY-4.0",
+      "difficulty": "hard",
+      "human_annotation": "对随库打包的真实 arXiv 论文源包 2105-03011/original.zip (QASPER) 执行端到端 LaTeX figure 环境解析、图题绑定与真实图片提取，应准确提取 figures/qasper_learning_curve.png 并识别为 line_chart，同时提取 figures/qasper-fig1.pdf。",
+      "archive_path": "prototype/data/real_sources/dev/2105-03011/original.zip",
+      "source_paper": "arXiv:2105.03011 (QASPER)",
+      "ground_truth_issue": null,
+      "expected": {
+        "chart_type": "line_chart",
+        "recognition_status": "reliable",
+        "min_extracted_figures": 2,
+        "expected_source_substrings": [
+          "qasper_learning_curve.png",
+          "qasper-fig1.pdf"
+        ]
+      }
+    }
+  ]
+}

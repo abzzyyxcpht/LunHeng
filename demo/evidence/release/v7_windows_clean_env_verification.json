@@ -1,0 +1,152 @@
+{
+  "schema_version": "lunheng.v7-windows-clean-env-verification.v1",
+  "verified_at_utc": "2026-12-15T12:15:33.166230+00:00",
+  "platform": "win32",
+  "artifacts": {
+    "portable_exe": {
+      "path": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\LunHeng-Portable\\论衡.exe",
+      "exists": true,
+      "bytes": 76288,
+      "sha256": "37827c5e17158777752a3ce44ea195113a44eee20f0278362b06c38bcba498da",
+      "mtime_utc": "2026-12-15T11:12:46.917412+00:00"
+    },
+    "portable_zip": {
+      "path": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\论衡-Windows-x64-免安装.zip",
+      "exists": true,
+      "bytes": 208629088,
+      "sha256": "a7b0c2c92222df7495ba38117cf8b02ee0c218e3ff9a60b065198c36e23893fd",
+      "mtime_utc": "2026-12-15T12:09:45.435186+00:00"
+    },
+    "nsis_installer": {
+      "path": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\论衡安装程序.exe",
+      "exists": true,
+      "bytes": 187876084,
+      "sha256": "70fbbc20dc5e6e1e4d4cc3372df94c09dd311461cddfb126cb16b57a7da62db8",
+      "mtime_utc": "2026-12-15T12:10:42.491028+00:00"
+    }
+  },
+  "runs": [
+    {
+      "label": "portable_launch_1",
+      "app_dir": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\LunHeng-Portable",
+      "profile_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\论衡 V7 洁净环境 azukm69l\\便携版 用户数据",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_ms": 6678.2,
+      "checks": {
+        "manifest_v7_0_0": true,
+        "source_tree_sha256": "82e545cb194a70974a0b943d2fde94e59ab2b727a25898142e80e755aae8f9b9",
+        "launcher_sha256": "37827c5e17158777752a3ce44ea195113a44eee20f0278362b06c38bcba498da",
+        "port_ready": true,
+        "health_200": true,
+        "v7_tools_16": true,
+        "v7_security_12_of_12": true,
+        "qasper_load": true,
+        "v7_figures_qasper": true,
+        "v7_svg_vector_portable": true,
+        "v7_cross_paper": true,
+        "v7_deep_quality": true,
+        "project_create": true,
+        "author_only_gate_403": true,
+        "author_memory_saved": true,
+        "saved_project_id": "prj_8d0b638fd2b1",
+        "clean_exit_0": true
+      },
+      "stderr_tail": ""
+    },
+    {
+      "label": "portable_launch_2_restart",
+      "app_dir": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\LunHeng-Portable",
+      "profile_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\论衡 V7 洁净环境 azukm69l\\便携版 用户数据",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_ms": 5742.2,
+      "checks": {
+        "manifest_v7_0_0": true,
+        "source_tree_sha256": "82e545cb194a70974a0b943d2fde94e59ab2b727a25898142e80e755aae8f9b9",
+        "launcher_sha256": "37827c5e17158777752a3ce44ea195113a44eee20f0278362b06c38bcba498da",
+        "port_ready": true,
+        "health_200": true,
+        "v7_tools_16": true,
+        "v7_security_12_of_12": true,
+        "qasper_load": true,
+        "v7_figures_qasper": true,
+        "v7_svg_vector_portable": true,
+        "v7_cross_paper": true,
+        "v7_deep_quality": true,
+        "restart_persisted_memory_readback": true,
+        "project_create": true,
+        "author_only_gate_403": true,
+        "author_memory_saved": true,
+        "saved_project_id": "prj_fabd4728b5fe",
+        "clean_exit_0": true
+      },
+      "stderr_tail": ""
+    },
+    {
+      "label": "portable_zip_clean_chinese_path",
+      "app_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\论衡 V7 洁净环境 azukm69l\\免安装 ZIP 解压目录",
+      "profile_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\论衡 V7 洁净环境 azukm69l\\ZIP 用户数据",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_ms": 20714.1,
+      "checks": {
+        "manifest_v7_0_0": true,
+        "source_tree_sha256": "82e545cb194a70974a0b943d2fde94e59ab2b727a25898142e80e755aae8f9b9",
+        "launcher_sha256": "37827c5e17158777752a3ce44ea195113a44eee20f0278362b06c38bcba498da",
+        "port_ready": true,
+        "health_200": true,
+        "v7_tools_16": true,
+        "v7_security_12_of_12": true,
+        "qasper_load": true,
+        "v7_figures_qasper": true,
+        "v7_svg_vector_portable": true,
+        "v7_cross_paper": true,
+        "v7_deep_quality": true,
+        "project_create": true,
+        "author_only_gate_403": true,
+        "author_memory_saved": true,
+        "saved_project_id": "prj_e52e8535d64b",
+        "clean_exit_0": true
+      },
+      "stderr_tail": ""
+    },
+    {
+      "label": "nsis_installed_clean_chinese_path",
+      "app_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\论衡 V7 洁净环境 azukm69l\\安装目录 论衡 V7",
+      "profile_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\论衡 V7 洁净环境 azukm69l\\安装版 用户数据",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_ms": 19757.5,
+      "checks": {
+        "manifest_v7_0_0": true,
+        "source_tree_sha256": "82e545cb194a70974a0b943d2fde94e59ab2b727a25898142e80e755aae8f9b9",
+        "launcher_sha256": "37827c5e17158777752a3ce44ea195113a44eee20f0278362b06c38bcba498da",
+        "port_ready": true,
+        "health_200": true,
+        "v7_tools_16": true,
+        "v7_security_12_of_12": true,
+        "qasper_load": true,
+        "v7_figures_qasper": true,
+        "v7_svg_vector_portable": true,
+        "v7_cross_paper": true,
+        "v7_deep_quality": true,
+        "project_create": true,
+        "author_only_gate_403": true,
+        "author_memory_saved": true,
+        "saved_project_id": "prj_f50c262529d5",
+        "clean_exit_0": true
+      },
+      "stderr_tail": "",
+      "nsis_install_ok": true,
+      "nsis_uninstall_ok": true,
+      "user_data_preserved_after_uninstall": true
+    }
+  ],
+  "unified_manifest_consistency": {
+    "consistent": true,
+    "source_tree_sha256": "82e545cb194a70974a0b943d2fde94e59ab2b727a25898142e80e755aae8f9b9",
+    "launcher_sha256": "37827c5e17158777752a3ce44ea195113a44eee20f0278362b06c38bcba498da"
+  },
+  "all_passed": true
+}

@@ -219,6 +219,7 @@ def _evaluate_verification_payload(spec: AssetSpec, payload: dict[str, Any]) -> 
     summary: dict[str, Any] = {'ok': payload.get('ok')}
     for key in (
         'schema',
+        'version',
         'asset',
         'kind',
         'plugin',
@@ -436,11 +437,50 @@ def run_audit(demo_root: Path = DEMO_ROOT, packages_dir: Path = HUB_PACKAGES_DIR
     }
 
 
+def repack_hub_packages(
+    demo_root: Path = DEMO_ROOT,
+    packages_dir: Path = HUB_PACKAGES_DIR,
+) -> list[dict[str, Any]]:
+    """Deterministically pack all 6 `demo/ecosystem/<asset_id>/` directories into clean Hub ZIPs."""
+    eco_root = demo_root / 'ecosystem'
+    packages_dir.mkdir(parents=True, exist_ok=True)
+    packed: list[dict[str, Any]] = []
+    for spec in HUB_ASSETS:
+        src_dir = eco_root / spec.asset_id
+        if not src_dir.is_dir():
+            raise FileNotFoundError(f'Missing ecosystem asset directory: {src_dir}')
+        zip_path = packages_dir / spec.zip_name
+        files = sorted(
+            p for p in src_dir.rglob('*')
+            if p.is_file()
+            and not any(part.startswith('.') or part == '__pycache__' for part in p.relative_to(src_dir).parts)
+            and not _is_disallowed_entry(p.relative_to(src_dir).as_posix())
+        )
+        with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+            for file_path in files:
+                rel = file_path.relative_to(src_dir).as_posix()
+                info = zipfile.ZipInfo(rel, date_time=(2026, 12, 14, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                zf.writestr(info, file_path.read_bytes())
+        packed.append({
+            'asset_id': spec.asset_id,
+            'zip_name': spec.zip_name,
+            'entry_count': len(files),
+            'size_bytes': zip_path.stat().st_size,
+            'sha256': _sha256_file(zip_path),
+        })
+    return packed
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description='Audit all 6 LunHeng openJiuwen Hub ZIPs in isolated temp dirs.')
     parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT, help='Output JSON receipt path.')
+    parser.add_argument('--repack', action='store_true', help='Re-pack all 6 Hub ZIPs from demo/ecosystem/ before auditing.')
     parser.add_argument('--json', action='store_true', help='Print full JSON receipt to stdout.')
     args = parser.parse_args(argv)
+
+    if args.repack:
+        repack_hub_packages(DEMO_ROOT, HUB_PACKAGES_DIR)
 
     report = run_audit(DEMO_ROOT, HUB_PACKAGES_DIR)
     args.output.parent.mkdir(parents=True, exist_ok=True)

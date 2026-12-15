@@ -1,0 +1,1163 @@
+{
+  "ok": true,
+  "schema": "lunheng.multi-model-eval.v7",
+  "eval_id": "v7eval_20261214T153526Z_4f054e",
+  "label": "v7_release_3repeat_verified",
+  "execution_mode": "offline_deterministic",
+  "started_at": "2026-12-14T15:35:09.503416+00:00",
+  "completed_at": "2026-12-14T15:35:26.275683+00:00",
+  "total_elapsed_ms": 16772.13,
+  "repeats": 3,
+  "case_count": 15,
+  "privacy_gate": {
+    "allow_external_transmission": false,
+    "redact_sensitive": true,
+    "blocked_profiles": [
+      "minimax_flash_single_low",
+      "minimax_flash_single_medium",
+      "minimax_flash_workswarm_multi",
+      "deepseek_chat",
+      "qwen_plus",
+      "claude_sonnet",
+      "modelarts_deepseek"
+    ],
+    "unconfigured_profiles": [],
+    "live_executed_profiles": []
+  },
+  "available_profiles": [
+    {
+      "profile_id": "minimax_flash_single_low",
+      "label": "MiniMax M3.1 Flash · Single Agent (Low Effort)",
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "base_url": "https://api.minimaxi.com/anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "effort": "low",
+      "max_tokens": 2048,
+      "architecture": "single_agent",
+      "configured": true,
+      "status": "ready",
+      "credential_hint": "DPAPI (本机受保护密钥)",
+      "env_var": "LUNHENG_API_KEY",
+      "rate_card": {
+        "input_per_1m": null,
+        "output_per_1m": null,
+        "source_note": "Preview 模型暂无稳定公开定价表，费用诚实置为 null（绝不估算虚构单价）"
+      }
+    },
+    {
+      "profile_id": "minimax_flash_single_medium",
+      "label": "MiniMax M3.1 Flash · Single Agent (Medium Effort)",
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "base_url": "https://api.minimaxi.com/anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "effort": "medium",
+      "max_tokens": 4096,
+      "architecture": "single_agent",
+      "configured": true,
+      "status": "ready",
+      "credential_hint": "DPAPI (本机受保护密钥)",
+      "env_var": "LUNHENG_API_KEY",
+      "rate_card": {
+        "input_per_1m": null,
+        "output_per_1m": null,
+        "source_note": "Preview 模型暂无稳定公开定价表，费用诚实置为 null（绝不估算虚构单价）"
+      }
+    },
+    {
+      "profile_id": "minimax_flash_workswarm_multi",
+      "label": "MiniMax M3.1 Flash · WorkSwarm Multi-Agent + VerbatimRail",
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "base_url": "https://api.minimaxi.com/anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "effort": "medium",
+      "max_tokens": 4096,
+      "architecture": "workswarm_multi_agent",
+      "configured": true,
+      "status": "ready",
+      "credential_hint": "DPAPI (本机受保护密钥)",
+      "env_var": "LUNHENG_API_KEY",
+      "rate_card": {
+        "input_per_1m": null,
+        "output_per_1m": null,
+        "source_note": "Preview 模型暂无稳定公开定价表，费用诚实置为 null（绝不估算虚构单价）"
+      }
+    },
+    {
+      "profile_id": "deepseek_chat",
+      "label": "DeepSeek Chat · Single Agent (OpenAI Protocol)",
+      "provider": "DeepSeek",
+      "protocol": "openai",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat",
+      "effort": "medium",
+      "max_tokens": 4096,
+      "architecture": "single_agent",
+      "configured": false,
+      "status": "unconfigured_needs_api_key",
+      "credential_hint": "unconfigured",
+      "env_var": "DEEPSEEK_API_KEY",
+      "rate_card": {
+        "input_per_1m": 0.27,
+        "output_per_1m": 1.1,
+        "source_note": "DeepSeek published standard cache-miss rate estimate (USD / 1M tokens)"
+      }
+    },
+    {
+      "profile_id": "qwen_plus",
+      "label": "DashScope Qwen-Plus · Single Agent (OpenAI Protocol)",
+      "provider": "DashScope",
+      "protocol": "openai",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-plus",
+      "effort": "medium",
+      "max_tokens": 4096,
+      "architecture": "single_agent",
+      "configured": false,
+      "status": "unconfigured_needs_api_key",
+      "credential_hint": "unconfigured",
+      "env_var": "DASHSCOPE_API_KEY",
+      "rate_card": {
+        "input_per_1m": 0.4,
+        "output_per_1m": 1.2,
+        "source_note": "DashScope Qwen-Plus published list-price estimate (USD / 1M tokens)"
+      }
+    },
+    {
+      "profile_id": "claude_sonnet",
+      "label": "Anthropic Claude Sonnet · Single Agent (Anthropic Protocol)",
+      "provider": "Anthropic",
+      "protocol": "anthropic",
+      "base_url": "https://api.anthropic.com",
+      "model": "claude-3-7-sonnet-latest",
+      "effort": "medium",
+      "max_tokens": 4096,
+      "architecture": "single_agent",
+      "configured": false,
+      "status": "unconfigured_needs_api_key",
+      "credential_hint": "unconfigured",
+      "env_var": "ANTHROPIC_API_KEY",
+      "rate_card": {
+        "input_per_1m": 3.0,
+        "output_per_1m": 15.0,
+        "source_note": "Anthropic Claude 3.7 Sonnet published list-price estimate (USD / 1M tokens)"
+      }
+    },
+    {
+      "profile_id": "modelarts_deepseek",
+      "label": "Huawei Cloud ModelArts MaaS DeepSeek-V3 · Single Agent",
+      "provider": "ModelArts",
+      "protocol": "openai",
+      "base_url": "https://api.modelarts-maas.com/v1",
+      "model": "deepseek-v3",
+      "effort": "medium",
+      "max_tokens": 4096,
+      "architecture": "single_agent",
+      "configured": false,
+      "status": "unconfigured_needs_api_key",
+      "credential_hint": "unconfigured",
+      "env_var": "MODELARTS_API_KEY",
+      "rate_card": {
+        "input_per_1m": 0.27,
+        "output_per_1m": 1.1,
+        "source_note": "DeepSeek-V3 reference rate estimate (ModelArts billing may vary by region/tier)"
+      }
+    }
+  ],
+  "offline_modes_evaluated": [
+    "pure_rules_v5",
+    "v5_consistency_stack",
+    "v6_evidence_intel",
+    "v7_agent_planner"
+  ],
+  "online_profiles_requested": [
+    "minimax_flash_single_low",
+    "minimax_flash_single_medium",
+    "minimax_flash_workswarm_multi",
+    "deepseek_chat",
+    "qwen_plus",
+    "claude_sonnet",
+    "modelarts_deepseek"
+  ],
+  "offline_results": {
+    "pure_rules_v5": {
+      "mode": "pure_rules_v5",
+      "label": "纯规则 V5 基线",
+      "execution_mode": "offline_deterministic",
+      "architecture": "deterministic_rules",
+      "status": "completed",
+      "repeats": 3,
+      "total_cases": 15,
+      "passed_cases": 6,
+      "f1": 0.5263,
+      "precision": 0.8333,
+      "recall": 0.3846,
+      "human_agreement": 0.4,
+      "evidence_grounding_rate": 0.875,
+      "citation_accuracy": 0.3333,
+      "hallucination_rate": 0.6667,
+      "false_positive_rate": 0.5,
+      "task_completion_rate": 1.0,
+      "recovery_success_rate": null,
+      "p50_latency_ms": 1.629,
+      "p95_latency_ms": 83.625,
+      "avg_latency_ms": 14.626,
+      "latency_stats": {
+        "n": 15,
+        "mean": 14.626,
+        "std": 31.6709,
+        "ci95": [
+          -2.9145,
+          32.1665
+        ],
+        "bootstrap_ci95": [
+          1.7722,
+          31.6465
+        ],
+        "min": 0.015,
+        "max": 107.207,
+        "p50": 1.629,
+        "p95": 83.6247
+      },
+      "model_call_count": 0,
+      "total_prompt_tokens": null,
+      "total_completion_tokens": null,
+      "total_tokens": null,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "cost_basis": "100% 本地离线确定性运行（0 次大模型调用，$0.0000）",
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {
+        "precision": {
+          "n": 3,
+          "mean": 0.8333,
+          "std": 0.0,
+          "ci95": [
+            0.8333,
+            0.8333
+          ],
+          "bootstrap_ci95": [
+            0.8333,
+            0.8333
+          ],
+          "min": 0.8333,
+          "max": 0.8333,
+          "p50": 0.8333,
+          "p95": 0.8333
+        },
+        "recall": {
+          "n": 3,
+          "mean": 0.3846,
+          "std": 0.0,
+          "ci95": [
+            0.3846,
+            0.3846
+          ],
+          "bootstrap_ci95": [
+            0.3846,
+            0.3846
+          ],
+          "min": 0.3846,
+          "max": 0.3846,
+          "p50": 0.3846,
+          "p95": 0.3846
+        },
+        "f1": {
+          "n": 3,
+          "mean": 0.5263,
+          "std": 0.0,
+          "ci95": [
+            0.5263,
+            0.5263
+          ],
+          "bootstrap_ci95": [
+            0.5263,
+            0.5263
+          ],
+          "min": 0.5263,
+          "max": 0.5263,
+          "p50": 0.5263,
+          "p95": 0.5263
+        },
+        "human_agreement": {
+          "n": 3,
+          "mean": 0.4,
+          "std": 0.0,
+          "ci95": [
+            0.4,
+            0.4
+          ],
+          "bootstrap_ci95": [
+            0.4,
+            0.4
+          ],
+          "min": 0.4,
+          "max": 0.4,
+          "p50": 0.4,
+          "p95": 0.4
+        },
+        "citation_accuracy": {
+          "n": 3,
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci95": [
+            0.3333,
+            0.3333
+          ],
+          "bootstrap_ci95": [
+            0.3333,
+            0.3333
+          ],
+          "min": 0.3333,
+          "max": 0.3333,
+          "p50": 0.3333,
+          "p95": 0.3333
+        },
+        "hallucination_rate": {
+          "n": 3,
+          "mean": 0.6667,
+          "std": 0.0,
+          "ci95": [
+            0.6667,
+            0.6667
+          ],
+          "bootstrap_ci95": [
+            0.6667,
+            0.6667
+          ],
+          "min": 0.6667,
+          "max": 0.6667,
+          "p50": 0.6667,
+          "p95": 0.6667
+        },
+        "false_positive_rate": {
+          "n": 3,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "bootstrap_ci95": [
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "p50": 0.5,
+          "p95": 0.5
+        }
+      }
+    },
+    "v5_consistency_stack": {
+      "mode": "v5_consistency_stack",
+      "label": "V5 一致性栈",
+      "execution_mode": "offline_deterministic",
+      "architecture": "deterministic_stack",
+      "status": "completed",
+      "repeats": 3,
+      "total_cases": 15,
+      "passed_cases": 10,
+      "f1": 0.7826,
+      "precision": 0.9,
+      "recall": 0.6923,
+      "human_agreement": 0.6667,
+      "evidence_grounding_rate": 0.9091,
+      "citation_accuracy": 0.3333,
+      "hallucination_rate": 0.6667,
+      "false_positive_rate": 0.5,
+      "task_completion_rate": 1.0,
+      "recovery_success_rate": null,
+      "p50_latency_ms": 3.95,
+      "p95_latency_ms": 195.102,
+      "avg_latency_ms": 33.47,
+      "latency_stats": {
+        "n": 15,
+        "mean": 33.4701,
+        "std": 75.682,
+        "ci95": [
+          -8.4454,
+          75.3856
+        ],
+        "bootstrap_ci95": [
+          4.3424,
+          74.7485
+        ],
+        "min": 0.016,
+        "max": 261.792,
+        "p50": 3.95,
+        "p95": 195.1016
+      },
+      "model_call_count": 0,
+      "total_prompt_tokens": null,
+      "total_completion_tokens": null,
+      "total_tokens": null,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "cost_basis": "100% 本地离线确定性运行（0 次大模型调用，$0.0000）",
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {
+        "precision": {
+          "n": 3,
+          "mean": 0.9,
+          "std": 0.0,
+          "ci95": [
+            0.9,
+            0.9
+          ],
+          "bootstrap_ci95": [
+            0.9,
+            0.9
+          ],
+          "min": 0.9,
+          "max": 0.9,
+          "p50": 0.9,
+          "p95": 0.9
+        },
+        "recall": {
+          "n": 3,
+          "mean": 0.6923,
+          "std": 0.0,
+          "ci95": [
+            0.6923,
+            0.6923
+          ],
+          "bootstrap_ci95": [
+            0.6923,
+            0.6923
+          ],
+          "min": 0.6923,
+          "max": 0.6923,
+          "p50": 0.6923,
+          "p95": 0.6923
+        },
+        "f1": {
+          "n": 3,
+          "mean": 0.7826,
+          "std": 0.0,
+          "ci95": [
+            0.7826,
+            0.7826
+          ],
+          "bootstrap_ci95": [
+            0.7826,
+            0.7826
+          ],
+          "min": 0.7826,
+          "max": 0.7826,
+          "p50": 0.7826,
+          "p95": 0.7826
+        },
+        "human_agreement": {
+          "n": 3,
+          "mean": 0.6667,
+          "std": 0.0,
+          "ci95": [
+            0.6667,
+            0.6667
+          ],
+          "bootstrap_ci95": [
+            0.6667,
+            0.6667
+          ],
+          "min": 0.6667,
+          "max": 0.6667,
+          "p50": 0.6667,
+          "p95": 0.6667
+        },
+        "citation_accuracy": {
+          "n": 3,
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci95": [
+            0.3333,
+            0.3333
+          ],
+          "bootstrap_ci95": [
+            0.3333,
+            0.3333
+          ],
+          "min": 0.3333,
+          "max": 0.3333,
+          "p50": 0.3333,
+          "p95": 0.3333
+        },
+        "hallucination_rate": {
+          "n": 3,
+          "mean": 0.6667,
+          "std": 0.0,
+          "ci95": [
+            0.6667,
+            0.6667
+          ],
+          "bootstrap_ci95": [
+            0.6667,
+            0.6667
+          ],
+          "min": 0.6667,
+          "max": 0.6667,
+          "p50": 0.6667,
+          "p95": 0.6667
+        },
+        "false_positive_rate": {
+          "n": 3,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "bootstrap_ci95": [
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "p50": 0.5,
+          "p95": 0.5
+        }
+      }
+    },
+    "v6_evidence_intel": {
+      "mode": "v6_evidence_intel",
+      "label": "V6 证据智能引擎",
+      "execution_mode": "offline_deterministic",
+      "architecture": "deterministic_stack",
+      "status": "completed",
+      "repeats": 3,
+      "total_cases": 15,
+      "passed_cases": 15,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "human_agreement": 1.0,
+      "evidence_grounding_rate": 1.0,
+      "citation_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "recovery_success_rate": null,
+      "p50_latency_ms": 4.195,
+      "p95_latency_ms": 186.804,
+      "avg_latency_ms": 31.809,
+      "latency_stats": {
+        "n": 15,
+        "mean": 31.8087,
+        "std": 69.8165,
+        "ci95": [
+          -6.8583,
+          70.4756
+        ],
+        "bootstrap_ci95": [
+          4.2659,
+          67.8683
+        ],
+        "min": 0.015,
+        "max": 234.093,
+        "p50": 4.195,
+        "p95": 186.8038
+      },
+      "model_call_count": 0,
+      "total_prompt_tokens": null,
+      "total_completion_tokens": null,
+      "total_tokens": null,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "cost_basis": "100% 本地离线确定性运行（0 次大模型调用，$0.0000）",
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {
+        "precision": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "recall": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "f1": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "human_agreement": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "citation_accuracy": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "hallucination_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "false_positive_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    "v7_agent_planner": {
+      "mode": "v7_agent_planner",
+      "label": "V7 旗舰自主规划 Agent",
+      "execution_mode": "offline_deterministic",
+      "architecture": "deterministic_agent_planner",
+      "status": "completed",
+      "repeats": 3,
+      "total_cases": 15,
+      "passed_cases": 15,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "human_agreement": 1.0,
+      "evidence_grounding_rate": 1.0,
+      "citation_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "recovery_success_rate": 1.0,
+      "p50_latency_ms": 104.726,
+      "p95_latency_ms": 512.063,
+      "avg_latency_ms": 170.647,
+      "latency_stats": {
+        "n": 15,
+        "mean": 170.6468,
+        "std": 181.0993,
+        "ci95": [
+          70.3474,
+          270.9462
+        ],
+        "bootstrap_ci95": [
+          81.7159,
+          267.5139
+        ],
+        "min": 0.019,
+        "max": 603.778,
+        "p50": 104.726,
+        "p95": 512.0626
+      },
+      "model_call_count": 0,
+      "total_prompt_tokens": null,
+      "total_completion_tokens": null,
+      "total_tokens": null,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "cost_basis": "100% 本地离线确定性运行（0 次大模型调用，$0.0000）",
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {
+        "precision": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "recall": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "f1": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "human_agreement": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "citation_accuracy": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "bootstrap_ci95": [
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        },
+        "hallucination_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "false_positive_rate": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    }
+  },
+  "online_results": {
+    "minimax_flash_single_low": {
+      "profile_id": "minimax_flash_single_low",
+      "label": "MiniMax M3.1 Flash · Single Agent (Low Effort)",
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "architecture": "single_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    },
+    "minimax_flash_single_medium": {
+      "profile_id": "minimax_flash_single_medium",
+      "label": "MiniMax M3.1 Flash · Single Agent (Medium Effort)",
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "architecture": "single_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    },
+    "minimax_flash_workswarm_multi": {
+      "profile_id": "minimax_flash_workswarm_multi",
+      "label": "MiniMax M3.1 Flash · WorkSwarm Multi-Agent + VerbatimRail",
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "architecture": "workswarm_multi_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    },
+    "deepseek_chat": {
+      "profile_id": "deepseek_chat",
+      "label": "DeepSeek Chat · Single Agent (OpenAI Protocol)",
+      "provider": "DeepSeek",
+      "protocol": "openai",
+      "model": "deepseek-chat",
+      "architecture": "single_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    },
+    "qwen_plus": {
+      "profile_id": "qwen_plus",
+      "label": "DashScope Qwen-Plus · Single Agent (OpenAI Protocol)",
+      "provider": "DashScope",
+      "protocol": "openai",
+      "model": "qwen-plus",
+      "architecture": "single_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    },
+    "claude_sonnet": {
+      "profile_id": "claude_sonnet",
+      "label": "Anthropic Claude Sonnet · Single Agent (Anthropic Protocol)",
+      "provider": "Anthropic",
+      "protocol": "anthropic",
+      "model": "claude-3-7-sonnet-latest",
+      "architecture": "single_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    },
+    "modelarts_deepseek": {
+      "profile_id": "modelarts_deepseek",
+      "label": "Huawei Cloud ModelArts MaaS DeepSeek-V3 · Single Agent",
+      "provider": "ModelArts",
+      "protocol": "openai",
+      "model": "deepseek-v3",
+      "architecture": "single_agent",
+      "execution_mode": "skipped_by_privacy_policy",
+      "status": "blocked_privacy_consent_required",
+      "policy_status": "skipped_by_privacy_policy",
+      "reason": "隐私外发保护拦截：必须显式设置 allow_external_transmission=True 经作者授权后方可发送稿件至外部 LLM。",
+      "repeats": 0,
+      "total_cases": 0,
+      "model_call_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_is_estimate": false,
+      "failed_requests": 0,
+      "error_taxonomy": {},
+      "metric_stats": {}
+    }
+  },
+  "model_capability_profile": {
+    "verbatim_grounding_accuracy": {
+      "pure_rules_v5": {
+        "citation_accuracy": 0.3333,
+        "evidence_grounding_rate": 0.875,
+        "execution_mode": "offline_deterministic"
+      },
+      "v5_consistency_stack": {
+        "citation_accuracy": 0.3333,
+        "evidence_grounding_rate": 0.9091,
+        "execution_mode": "offline_deterministic"
+      },
+      "v6_evidence_intel": {
+        "citation_accuracy": 1.0,
+        "evidence_grounding_rate": 1.0,
+        "execution_mode": "offline_deterministic"
+      },
+      "v7_agent_planner": {
+        "citation_accuracy": 1.0,
+        "evidence_grounding_rate": 1.0,
+        "execution_mode": "offline_deterministic"
+      }
+    },
+    "planning_accuracy": {
+      "pure_rules_v5": {
+        "human_agreement": 0.4,
+        "task_completion_rate": 1.0,
+        "wal_recovery_rate": null,
+        "architecture": "deterministic_rules"
+      },
+      "v5_consistency_stack": {
+        "human_agreement": 0.6667,
+        "task_completion_rate": 1.0,
+        "wal_recovery_rate": null,
+        "architecture": "deterministic_stack"
+      },
+      "v6_evidence_intel": {
+        "human_agreement": 1.0,
+        "task_completion_rate": 1.0,
+        "wal_recovery_rate": null,
+        "architecture": "deterministic_stack"
+      },
+      "v7_agent_planner": {
+        "human_agreement": 1.0,
+        "task_completion_rate": 1.0,
+        "wal_recovery_rate": 1.0,
+        "architecture": "deterministic_agent_planner"
+      }
+    },
+    "unsupported_inference_rate": {
+      "pure_rules_v5": {
+        "hallucination_rate": 0.6667,
+        "false_positive_rate": 0.5,
+        "combined_risk_index": 0.5834
+      },
+      "v5_consistency_stack": {
+        "hallucination_rate": 0.6667,
+        "false_positive_rate": 0.5,
+        "combined_risk_index": 0.5834
+      },
+      "v6_evidence_intel": {
+        "hallucination_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "combined_risk_index": 0.0
+      },
+      "v7_agent_planner": {
+        "hallucination_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "combined_risk_index": 0.0
+      }
+    },
+    "cross_paper_reasoning": {
+      "engine_mounted": true,
+      "status": "ready",
+      "offline_citation_metadata_verified": true
+    },
+    "multimodal_readiness": {
+      "engine_mounted": true,
+      "status": "ready",
+      "figure_table_crossref_verified": true
+    },
+    "multi_agent_gain": {
+      "status": "not_both_executed",
+      "delta_f1_workswarm_vs_single": null,
+      "note": "需同时在允许外部传输（allow_external_transmission=True）条件下运行单 Agent 与 WorkSwarm 在线配置，方可实测多智能体 F1 增益。"
+    },
+    "cost_vs_quality_summary": [
+      {
+        "id": "v6_evidence_intel",
+        "execution_mode": "offline_deterministic",
+        "architecture": "deterministic_stack",
+        "f1": 1.0,
+        "hallucination_rate": 0.0,
+        "p50_latency_ms": 4.195,
+        "p95_latency_ms": 186.804,
+        "model_call_count": 0,
+        "estimated_cost_usd": 0.0,
+        "cost_is_estimate": false
+      },
+      {
+        "id": "v7_agent_planner",
+        "execution_mode": "offline_deterministic",
+        "architecture": "deterministic_agent_planner",
+        "f1": 1.0,
+        "hallucination_rate": 0.0,
+        "p50_latency_ms": 104.726,
+        "p95_latency_ms": 512.063,
+        "model_call_count": 0,
+        "estimated_cost_usd": 0.0,
+        "cost_is_estimate": false
+      },
+      {
+        "id": "v5_consistency_stack",
+        "execution_mode": "offline_deterministic",
+        "architecture": "deterministic_stack",
+        "f1": 0.7826,
+        "hallucination_rate": 0.6667,
+        "p50_latency_ms": 3.95,
+        "p95_latency_ms": 195.102,
+        "model_call_count": 0,
+        "estimated_cost_usd": 0.0,
+        "cost_is_estimate": false
+      },
+      {
+        "id": "pure_rules_v5",
+        "execution_mode": "offline_deterministic",
+        "architecture": "deterministic_rules",
+        "f1": 0.5263,
+        "hallucination_rate": 0.6667,
+        "p50_latency_ms": 1.629,
+        "p95_latency_ms": 83.625,
+        "model_call_count": 0,
+        "estimated_cost_usd": 0.0,
+        "cost_is_estimate": false
+      }
+    ],
+    "sample_size_and_limitations_notice": "本能力画像基于冻结基准集 N=15 案例、重复次数 R=3 次实测生成。小样本条件下 95% 置信区间较宽，评测指标仅反映系统在该受控冻结集上的可复现表现，不可外推为通用期刊同行评审准确率或录用预测能力；所有非零 API 费用均标注为基于公开定价表的预估值。"
+  },
+  "epistemic_notice": "本评测严格隔离离线确定性基线（execution_mode=offline_deterministic）与在线大模型实测（execution_mode=live_online_llm）；未配置密钥的外部模型诚实标注 unconfigured_needs_api_key，未授权 allow_external_transmission=True 时严格阻止任何稿件内容外发；绝不伪造 Token、费用或分数。",
+  "saved": false,
+  "live_endpoint_probe_note": "2026-12-14 实测本机 DPAPI 已配置 MiniMax 接口返回 HTTP 402 (insufficient_balance_error)，DeepSeek/Qwen/Claude/ModelArts 环境变量未配置密钥；严格遵循诚实原则不伪造在线调用，完整保留离线 4 模式 × 3 重复确定性基线（0 LLM / $0），并在用户补足余额或配置任意密钥后一键启用双授权在线实测。"
+}

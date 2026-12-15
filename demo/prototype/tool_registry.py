@@ -40,6 +40,29 @@ from prototype.task_planner import TOOL_CATALOG as V5_TOOL_CATALOG
 from prototype.task_planner import analyze_document_profile
 
 SCHEMA = 'lunheng.tool-registry.v6'
+SCHEMA_V7 = 'lunheng.tool-registry.v7'
+
+V6_TOOL_NAMES: tuple[str, ...] = (
+    'deterministic_audit',
+    'computed_facts',
+    'qualifier_disambiguation',
+    'citation_metadata_audit',
+    'submission_readiness',
+    'consistency_impact',
+    'evidence_intelligence',
+    'evidence_invalidation',
+    'venue_gap_analysis',
+    'rebuttal_preview',
+    'react_deep_investigation',
+    'human_confirmation_gate',
+)
+
+V7_TOOL_NAMES: tuple[str, ...] = (
+    'claim_strength_audit',
+    'rebuttal_verification',
+    'multimodal_figure_audit',
+    'cross_paper_verification',
+)
 
 VALID_TRACKS = ('A_deterministic', 'B_agent', 'human_gate')
 VALID_SIDE_EFFECTS = ('none', 'local_state_write', 'external_read', 'author_decision_required')
@@ -117,8 +140,8 @@ CAPABILITY_SIGNAL_MAP: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     'invalidation': re.compile(
-        r'(失效|过时|变更影响|修订追踪|修订失效|基线指纹|指纹比对|依赖失效|'
-        r'\b(?:invalidat\w*|stale(?:ness)?|fingerprint|delta\s+check|revision\s+impact)\b)',
+        r'(失效|过时|变更影响|修订追踪|修订失效|基线指纹|指纹比对|依赖失效|跨版本|版本对比|修订对比|'
+        r'\b(?:invalidat\w*|stale(?:ness)?|fingerprint|delta\s+check|revision\s+impact|cross[- ]?version)\b)',
         re.I,
     ),
     'venue_gap': re.compile(
@@ -129,6 +152,62 @@ CAPABILITY_SIGNAL_MAP: dict[str, re.Pattern[str]] = {
     'rebuttal': re.compile(
         r'(回复信|审稿回复|返修|逐点回复|补证信|审稿意见|'
         r'\b(?:rebuttal|response\s+letter|reviewer\s+response|point[- ]by[- ]point)\b)',
+        re.I,
+    ),
+    'claim_strength': re.compile(
+        r'(主张强度|主张核查|因果主张|因果宣称|过度推断|过度外推|无证据|证据不足|结论强度|结论核查|主张|'
+        r'\b(?:claim\s*strength|claims?|conclusions?|causal\s*(?:claim|overclaim)|overclaim|unsupported\s+claim)\b)',
+        re.I,
+    ),
+    'causal_overclaim': re.compile(
+        r'(因果(?:宣称|主张|外推|推断|越界)|无实验支撑|'
+        r'\b(?:causal(?:ly)?|causal\s+overclaim|unsubstantiated\s+causal)\b)',
+        re.I,
+    ),
+    'evidence_gap': re.compile(
+        r'(证据缺口|缺少实验|缺乏证据|补证需求|'
+        r'\b(?:evidence\s+gap|missing\s+evidence|unbacked\s+claim)\b)',
+        re.I,
+    ),
+    'insufficient_evidence': re.compile(
+        r'(证据不足|暂不能确认|待补证|'
+        r'\b(?:insufficient\s+evidence|cannot\s+confirm|unverified\s+claim)\b)',
+        re.I,
+    ),
+    'revision_verification': re.compile(
+        r'(核对回复|验证回复|回复信核验|改稿落实|修改落实|核对修改|回复一致性|'
+        r'\b(?:verify\s+rebuttal|rebuttal\s*(?:check|verif\w*|consistency|mismatch)|revision\s+verif\w*)\b)',
+        re.I,
+    ),
+    'table_cell_check': re.compile(
+        r'(单元格核对|表格落实|表\s*\d+\s*(?:更新|修改|数值)|'
+        r'\b(?:table\s+cell|cell\s+check|table\s*\d+\s*updat\w*)\b)',
+        re.I,
+    ),
+    'multimodal_figure': re.compile(
+        r'(多模态|配图|图件数值|柱状图|折线图|散点图|图像核查|视觉一致性|'
+        r'\b(?:multimodal|figure\s*(?:audit|ocr|chart|visual)|plot\s*check|visual\s+consistency)\b)',
+        re.I,
+    ),
+    'figure_audit': re.compile(
+        r'(图件核查|图表视觉|图像数据提取|\b(?:figure\s+audit|chart\s+audit)\b)',
+        re.I,
+    ),
+    'visual_consistency': re.compile(
+        r'(图文一致|视觉一致|\bvisual\s+consistency\b)',
+        re.I,
+    ),
+    'cross_paper': re.compile(
+        r'(跨论文|文献比对|前人结果|基线对照|引用核实|跨文献|'
+        r'\b(?:cross[- ]?paper|prior\s*art|literature\s*verif\w*|baseline\s*paper)\b)',
+        re.I,
+    ),
+    'citation_verification': re.compile(
+        r'(跨论文引文核验|原文核对|引文内容核实|\b(?:citation\s+verification|cross[- ]?paper\s+citation)\b)',
+        re.I,
+    ),
+    'prior_art_check': re.compile(
+        r'(前人工作对照|已有基线核验|\b(?:prior\s*art\s*check|prior\s+baseline)\b)',
         re.I,
     ),
     'investigation': re.compile(
@@ -173,6 +252,7 @@ class ToolCapability:
     produces: tuple[str, ...] = field(default_factory=tuple)
     depends_on_tools: tuple[str, ...] = field(default_factory=tuple)
     mcp_tool_names: tuple[str, ...] = field(default_factory=tuple)
+    version_tier: str = 'v6'
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
@@ -231,6 +311,7 @@ class ToolCapability:
             'mcp_mapped': bool(self.mcp_mapped),
             'mcp_tool_names': list(self.mcp_tool_names),
             'order': int(self.order),
+            'version_tier': self.version_tier,
         }
 
 
@@ -280,8 +361,15 @@ def _extract_context_state(context: dict[str, Any] | None) -> tuple[dict[str, An
         satisfied.add('has_tables')
     if bool(ctx.get('has_review')) or isinstance(ctx.get('review'), dict):
         satisfied.add('has_review')
-    if isinstance(ctx.get('baseline_document'), dict) or isinstance(ctx.get('baseline_review'), dict):
+    if (
+        isinstance(ctx.get('baseline_document'), dict)
+        or isinstance(ctx.get('previous_document'), dict)
+        or isinstance(ctx.get('baseline_review'), dict)
+    ):
         satisfied.add('has_baseline')
+    rebuttal_raw = ctx.get('rebuttal_text') if ctx.get('rebuttal_text') is not None else ctx.get('rebuttal')
+    if (isinstance(rebuttal_raw, str) and rebuttal_raw.strip()) or isinstance(rebuttal_raw, (list, dict)) and bool(rebuttal_raw) or bool(ctx.get('reviewer_comments')):
+        satisfied.add('has_rebuttal')
     if int(ctx.get('confirmed_findings') or 0) > 0:
         satisfied.add('has_confirmed_findings')
     # Offline fallback is always permitted when allow_model=False; when allow_model=True,
@@ -299,8 +387,20 @@ def _infer_goal_task_types(goal: str, context: dict[str, Any] | None = None) -> 
     ctx = context if isinstance(context, dict) else {}
     if ctx.get('venue_target') and 'venue_gap' not in inferred:
         inferred.append('venue_gap')
-    if (isinstance(ctx.get('baseline_document'), dict) or isinstance(ctx.get('baseline_review'), dict)) and 'invalidation' not in inferred:
+    if (
+        isinstance(ctx.get('baseline_document'), dict)
+        or isinstance(ctx.get('previous_document'), dict)
+        or isinstance(ctx.get('baseline_review'), dict)
+    ) and 'invalidation' not in inferred:
         inferred.append('invalidation')
+    rebuttal_raw = ctx.get('rebuttal_text') if ctx.get('rebuttal_text') is not None else ctx.get('rebuttal')
+    has_rebuttal_ctx = (
+        (isinstance(rebuttal_raw, str) and bool(rebuttal_raw.strip()))
+        or (isinstance(rebuttal_raw, (list, dict)) and bool(rebuttal_raw))
+        or bool(ctx.get('reviewer_comments'))
+    )
+    if has_rebuttal_ctx and 'revision_verification' not in inferred:
+        inferred.append('revision_verification')
     return inferred
 
 
@@ -670,6 +770,118 @@ def _build_default_capabilities() -> list[ToolCapability]:
             order=90,
             depends_on_tools=('deterministic_audit', 'evidence_intelligence'),
         ),
+        # ---------------------------------------------------------------------
+        # V7 General-Purpose Capability Extensions (Tools 13-16)
+        # ---------------------------------------------------------------------
+        ToolCapability(
+            name='claim_strength_audit',
+            title='V7 主张强度与无证据因果宣称审计',
+            description=(
+                '通用扫描稿件中缺乏逐行实验记录、对照表格、统计检验或文献支撑的定量因果主张及'
+                '观察性/概念性因果外推，严格按诚实边界标注「证据不足，暂不能确认」（绝不臆断造假）。'
+            ),
+            track='A_deterministic',
+            input_schema=_DOC_AND_REVIEW_INPUT_SCHEMA,
+            output_schema=_STEP_OUTPUT_SCHEMA,
+            preconditions=['has_manuscript'],
+            side_effects='none',
+            timeout_s=10.0,
+            idempotent=True,
+            parallel_safe=True,
+            retry_policy=dict(default_retry),
+            permission_level='read_only',
+            task_types=('claim_strength', 'causal_overclaim', 'evidence_gap', 'insufficient_evidence'),
+            openjiuwen_compatible=True,
+            mcp_mapped=False,
+            order=62,
+            produces=('has_claim_strength_audit',),
+            depends_on_tools=('deterministic_audit',),
+            version_tier='v7',
+        ),
+        ToolCapability(
+            name='multimodal_figure_audit',
+            title='V7 多模态图表与正文数值一致性审计',
+            description=(
+                '惰性对接 prototype.multimodal_figure_engine 对配图坐标轴、图例与正文数值执行'
+                '跨模态核对；未挂载可选引擎时诚实返回 unavailable（0 伪造结论）。'
+            ),
+            track='A_deterministic',
+            input_schema=_DOC_AND_REVIEW_INPUT_SCHEMA,
+            output_schema=_STEP_OUTPUT_SCHEMA,
+            preconditions=['has_manuscript'],
+            side_effects='none',
+            timeout_s=20.0,
+            idempotent=True,
+            parallel_safe=True,
+            retry_policy=dict(default_retry),
+            permission_level='read_only',
+            task_types=('multimodal_figure', 'figure_audit', 'visual_consistency'),
+            openjiuwen_compatible=True,
+            mcp_mapped=False,
+            order=66,
+            produces=('has_multimodal_figure_audit',),
+            depends_on_tools=('deterministic_audit',),
+            version_tier='v7',
+        ),
+        ToolCapability(
+            name='cross_paper_verification',
+            title='V7 跨论文引用证据与基线数据核验',
+            description=(
+                '惰性对接 prototype.cross_paper_evidence 对跨文献引用主张与基线数据执行核验；'
+                '未挂载可选引擎时诚实返回 unavailable（0 伪造结论）。'
+            ),
+            track='A_deterministic',
+            input_schema=_DOC_AND_REVIEW_INPUT_SCHEMA,
+            output_schema=_STEP_OUTPUT_SCHEMA,
+            preconditions=['has_manuscript'],
+            side_effects='none',
+            timeout_s=20.0,
+            idempotent=True,
+            parallel_safe=True,
+            retry_policy=dict(default_retry),
+            permission_level='read_only',
+            task_types=('cross_paper', 'citation_verification', 'prior_art_check'),
+            openjiuwen_compatible=True,
+            mcp_mapped=False,
+            order=67,
+            produces=('has_cross_paper_verification',),
+            depends_on_tools=('deterministic_audit',),
+            version_tier='v7',
+        ),
+        ToolCapability(
+            name='rebuttal_verification',
+            title='V7 审稿回复信与修订稿表格/数值一致性核验',
+            description=(
+                '解析作者审稿回复信中的表格数值更新、样本量修正、统计检验补充与章节改动宣称，'
+                '逐项对照修订稿实际表格单元格与正文段落，精准检出未落实或冲突项。'
+            ),
+            track='A_deterministic',
+            input_schema={
+                'type': 'object',
+                'required': ['document'],
+                'properties': {
+                    'document': DOCUMENT_SCHEMA,
+                    'rebuttal_text': {'type': ['string', 'null']},
+                    'reviewer_comments': {'type': ['array', 'string', 'null']},
+                    'previous_document': {'type': ['object', 'null']},
+                },
+            },
+            output_schema=_STEP_OUTPUT_SCHEMA,
+            preconditions=['has_manuscript', 'has_rebuttal'],
+            side_effects='none',
+            timeout_s=12.0,
+            idempotent=True,
+            parallel_safe=True,
+            retry_policy=dict(default_retry),
+            permission_level='read_only',
+            task_types=('rebuttal', 'revision_verification', 'table_cell_check'),
+            openjiuwen_compatible=True,
+            mcp_mapped=False,
+            order=69,
+            produces=('has_rebuttal_verification',),
+            depends_on_tools=('deterministic_audit',),
+            version_tier='v7',
+        ),
     ]
 
 
@@ -695,11 +907,14 @@ class ToolCapabilityRegistry:
             raise KeyError(f'未注册的工具能力：{name}')
         return cap
 
-    def list_tools(self) -> list[ToolCapability]:
-        return sorted(self._tools.values(), key=lambda c: (c.order, c.name))
+    def list_tools(self, *, include_v7: bool = True) -> list[ToolCapability]:
+        tools = self._tools.values()
+        if not include_v7:
+            tools = [c for c in tools if c.version_tier == 'v6']
+        return sorted(tools, key=lambda c: (c.order, c.name))
 
-    def names(self) -> list[str]:
-        return [c.name for c in self.list_tools()]
+    def names(self, *, include_v7: bool = True) -> list[str]:
+        return [c.name for c in self.list_tools(include_v7=include_v7)]
 
     def select_tools_for_goal(
         self,
@@ -742,12 +957,30 @@ class ToolCapabilityRegistry:
                     continue
                 if cap.track != 'A_deterministic':
                     continue
-                if cap.name in ('evidence_intelligence', 'evidence_invalidation', 'venue_gap_analysis', 'rebuttal_preview'):
+                if cap.name in (
+                    'evidence_intelligence',
+                    'evidence_invalidation',
+                    'venue_gap_analysis',
+                    'rebuttal_preview',
+                    'rebuttal_verification',
+                    'multimodal_figure_audit',
+                    'cross_paper_verification',
+                ):
                     continue
                 # Include optional tools automatically only when their document preconditions exist
                 doc_preconds = [p for p in cap.preconditions if p != 'has_review']
                 if all(p in available_preconditions for p in doc_preconds):
                     selected_names[cap.name] = ['comprehensive_adaptive']
+
+        # 3b. When goal asks for consistency / conclusions / claims checks, also include
+        #     `claim_strength_audit` so unsupported quantitative causal claims are never missed.
+        if (
+            'claim_strength_audit' in self._tools
+            and 'claim_strength_audit' not in selected_names
+            and ('consistency' in inferred_set or is_comprehensive)
+            and 'has_manuscript' in available_preconditions
+        ):
+            selected_names['claim_strength_audit'] = ['consistency_claim_strength']
 
         # 4. Explicit extra tools requested by caller (e.g., manual replan).
         for tool_name in explicit_extras:
@@ -919,17 +1152,25 @@ class ToolCapabilityRegistry:
             'errors': errors,
         }
 
-    def export_manifest(self) -> dict[str, Any]:
-        """Export full serializable capability catalog for UI drawer and HTTP APIs."""
-        tools = self.list_tools()
+    def export_manifest(self, *, include_v7: bool = False) -> dict[str, Any]:
+        """Export full serializable capability catalog for UI drawer and HTTP APIs.
+
+        Defaults to `include_v7=False` (12 canonical V6 tools) for strict V6 API/test
+        backward compatibility; pass `include_v7=True` or call `export_v7_manifest()`
+        to inspect all 16 V6+V7 registered capabilities.
+        """
+        all_tools = self.list_tools(include_v7=True)
+        tools = all_tools if include_v7 else self.list_tools(include_v7=False)
         track_counts = {
             track: sum(1 for c in tools if c.track == track)
             for track in VALID_TRACKS
         }
         all_task_types = sorted({t for c in tools for t in c.task_types})
         return {
-            'schema': SCHEMA,
+            'schema': SCHEMA_V7 if include_v7 else SCHEMA,
             'tool_count': len(tools),
+            'total_registered_tools': len(all_tools),
+            'v7_extensions_count': sum(1 for c in all_tools if c.version_tier == 'v7'),
             'tracks': track_counts,
             'mcp_mapped_count': sum(1 for c in tools if c.mcp_mapped),
             'openjiuwen_compatible_count': sum(1 for c in tools if c.openjiuwen_compatible),
@@ -967,5 +1208,10 @@ def validate_dag(
     return get_default_registry().validate_dag(steps, check_registered_tools=check_registered_tools)
 
 
-def export_manifest() -> dict[str, Any]:
-    return get_default_registry().export_manifest()
+def export_manifest(*, include_v7: bool = False) -> dict[str, Any]:
+    return get_default_registry().export_manifest(include_v7=include_v7)
+
+
+def export_v7_manifest() -> dict[str, Any]:
+    """Export the full 16-tool V7 capability manifest (12 V6 + 4 V7 extensions)."""
+    return get_default_registry().export_manifest(include_v7=True)

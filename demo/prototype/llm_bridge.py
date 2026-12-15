@@ -284,6 +284,8 @@ def _classify_exception(exc: Exception, elapsed_ms: int) -> ModelError:
         status = getattr(exc.response, 'status_code', None)
     if isinstance(exc, TimeoutError) or 'timeout' in text or status == 408:
         code, message = 'timeout', '模型请求超时；未自动重试，请自行决定是否再次提交。'
+    elif status == 402 or 'insufficient_balance' in text or 'insufficient balance' in text:
+        code, message = 'insufficient_balance', '模型账户余额不足（HTTP 402），属外部账户余额阻塞而非协议错误；请充值或切换模型服务。'
     elif status in (401, 403) or 'auth' in text or 'unauthorized' in text:
         code, message = 'authentication_failed', '模型鉴权失败，请检查本地密钥及模型访问权限。'
     elif status == 429 or 'rate' in text:

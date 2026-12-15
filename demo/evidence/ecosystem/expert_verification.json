@@ -2,7 +2,8 @@
   "ok": true,
   "asset": "scientific-reproducibility-expert",
   "kind": "expert",
-  "verified_at_utc": "2026-12-13T04:15:53.166874+00:00",
+  "version": "2.0.0",
+  "verified_at_utc": "2026-12-14T14:38:44.107827+00:00",
   "external_network_calls": 0,
   "checks": {
     "confusion_matrix_match": {
@@ -35,10 +36,18 @@
     },
     "other_paired_qualifiers_count": 6,
     "plain_text_false_suppression_avoided": true,
+    "reproducibility_8_facets_verified": 8,
+    "statistical_boundary_tiers_verified": [
+      "directly_recomputable",
+      "requires_raw_data",
+      "consistency_check_only",
+      "requires_biostatistician_review"
+    ],
     "openjiuwen_tools_exported": [
       "recompute_confusion_metrics",
       "verify_split_conservation",
-      "detect_subset_qualifiers"
+      "detect_subset_qualifiers",
+      "audit_reproducibility_8_facets"
     ],
     "openjiuwen_live_invoke_passed": true
   }

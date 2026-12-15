@@ -1,7 +1,8 @@
 {
-  "schema": "openjiuwen.swarmskill-verification.v1",
+  "schema": "openjiuwen.swarmskill-verification.v2",
   "swarmskill": "evidence-gated-review-swarm",
-  "verified_at_utc": "2026-12-11T14:59:23.155937+00:00",
+  "version": "2.0.0",
+  "verified_at_utc": "2026-12-14T14:38:24.563657+00:00",
   "domain_fixture": "Enterprise Cloud MSA Legal Contract (cross-domain proof)",
   "phase1_llm_calls": 7,
   "wal_resume_llm_calls": 0,

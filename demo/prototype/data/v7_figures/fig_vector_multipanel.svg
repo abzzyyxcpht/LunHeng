@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="430" viewBox="0 0 1040 430">
+  <rect x="0" y="0" width="1040" height="430" fill="#ffffff"/>
+  <g id="panel-a" data-panel="a">
+    <text x="80" y="52" font-size="16" font-weight="bold" fill="#111111">(a) Precision Comparison</text>
+    <line x1="90" y1="90" x2="90" y2="350" stroke="#111111" stroke-width="2"/>
+    <line x1="90" y1="350" x2="470" y2="350" stroke="#111111" stroke-width="2"/>
+    <text x="80" y="354.0" text-anchor="end" font-size="11" fill="#111111">0</text>
+    <text x="80" y="224.0" text-anchor="end" font-size="11" fill="#111111">50</text>
+    <text x="80" y="94.0" text-anchor="end" font-size="11" fill="#111111">100</text>
+    <text x="30" y="220" text-anchor="middle" font-size="13" fill="#111111" transform="rotate(-90 30 220)">Precision (%)</text>
+    <text x="190" y="374" text-anchor="middle" font-size="12" fill="#111111">Control</text>
+    <text x="360" y="374" text-anchor="middle" font-size="12" fill="#111111">Ours</text>
+    <rect x="155" y="173.20" width="70" height="176.80" fill="#64748b"/>
+    <rect x="325" y="126.40" width="70" height="223.60" fill="#2563eb"/>
+    <text x="275" y="108" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">* (p &lt; 0.05)</text>
+  </g>
+  <g id="panel-b" data-panel="b">
+    <text x="580" y="52" font-size="16" font-weight="bold" fill="#111111">(b) Recall Over Rounds</text>
+    <line x1="600" y1="90" x2="600" y2="350" stroke="#111111" stroke-width="2"/>
+    <line x1="600" y1="350" x2="980" y2="350" stroke="#111111" stroke-width="2"/>
+    <text x="590" y="354.0" text-anchor="end" font-size="11" fill="#111111">0</text>
+    <text x="590" y="224.0" text-anchor="end" font-size="11" fill="#111111">50</text>
+    <text x="590" y="94.0" text-anchor="end" font-size="11" fill="#111111">100</text>
+    <text x="540" y="220" text-anchor="middle" font-size="13" fill="#111111" transform="rotate(-90 540 220)">Recall (%)</text>
+    <text x="650" y="374" text-anchor="middle" font-size="12" fill="#111111">R1</text>
+    <text x="790" y="374" text-anchor="middle" font-size="12" fill="#111111">R2</text>
+    <text x="930" y="374" text-anchor="middle" font-size="12" fill="#111111">R3</text>
+    <polyline fill="none" stroke="#16a34a" stroke-width="3" points="650,162.8 790,139.4 930,118.6"/>
+  </g>
+</svg>

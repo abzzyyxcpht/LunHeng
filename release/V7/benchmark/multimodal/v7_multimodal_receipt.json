@@ -1,0 +1,290 @@
+{
+  "schema": "lunheng.multimodal-benchmark.v7",
+  "dataset_version": "lunheng.multimodal-bench.v7.0",
+  "generated_at": "2026-12-14T15:35:08.217492Z",
+  "llm_called": false,
+  "network_called": false,
+  "runtime_capabilities": {
+    "has_pil": true,
+    "has_numpy": true,
+    "has_pypdf": true
+  },
+  "metrics": {
+    "total_cases": 12,
+    "passed_cases": 12,
+    "overall_pass_rate": 1.0,
+    "structure_recognition_accuracy": 1.0,
+    "mean_numeric_error_pct": 0.193,
+    "figure_localization_accuracy": 1.0,
+    "claim_consistency_accuracy": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "human_review_rate": 0.5,
+    "confusion_matrix": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0
+    },
+    "sample_counts": {
+      "structure_cases": 12,
+      "localization_cases": 5,
+      "claim_and_table_cases": 8,
+      "numeric_points_evaluated": 7
+    }
+  },
+  "per_case_results": [
+    {
+      "case_id": "MM-01",
+      "category": "axis_and_unit_recognition",
+      "title": "矢量折线图坐标轴刻度与物理单位识别（Latency ms vs Batch Size samples）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "numeric_accuracy": true
+      },
+      "latency_ms": 2.14,
+      "detected_chart_type": "line_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [],
+      "table_verdicts": [],
+      "numeric_errors_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "requires_human_review": false
+    },
+    {
+      "case_id": "MM-02",
+      "category": "legend_and_multi_series",
+      "title": "光栅双系列折线图颜色聚类与多系列分割（Evidence-F1 / Answer-F1）",
+      "passed": true,
+      "checks": {
+        "structure": true
+      },
+      "latency_ms": 187.74,
+      "detected_chart_type": "line_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": false
+    },
+    {
+      "case_id": "MM-03",
+      "category": "multi_subfigure_localization",
+      "title": "双子图面板 (a)/(b) 切分与子图级主张定位",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "localization": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 3.16,
+      "detected_chart_type": "multi_panel",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "explicitly_consistent"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": false
+    },
+    {
+      "case_id": "MM-04",
+      "category": "error_bar_overlap_check",
+      "title": "光栅柱状图误差棒提取、高度重叠检测与过度显著性主张冲突",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 109.28,
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "potential_conflict"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": true
+    },
+    {
+      "case_id": "MM-05",
+      "category": "quantitative_value_back_calculation",
+      "title": "光栅带误差棒柱状图定量像素反推与真实数值 MAE 评测",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "numeric_accuracy": true
+      },
+      "latency_ms": 132.61,
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [],
+      "table_verdicts": [],
+      "numeric_errors_pct": [
+        0.516,
+        0.507,
+        0.33
+      ],
+      "requires_human_review": false
+    },
+    {
+      "case_id": "MM-06",
+      "category": "figure_to_claim_consistent",
+      "title": "图文数值、方向与统计显著性完全一致核验（阳性一致）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "localization": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 3.07,
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "explicitly_consistent"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": false
+    },
+    {
+      "case_id": "MM-07",
+      "category": "figure_to_claim_conflict",
+      "title": "图文数值错配与比较方向反转冲突检测（NPU vs CPU 延迟）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "localization": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 1.56,
+      "detected_chart_type": "line_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "potential_conflict"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": true
+    },
+    {
+      "case_id": "MM-08",
+      "category": "figure_to_table_discrepancy",
+      "title": "图与正文表格跨模态数值冲突检出（图 91.2% vs 表 74.0%）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "table_consistency": true
+      },
+      "latency_ms": 2.02,
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "insufficient_figure_info"
+      ],
+      "table_verdicts": [
+        "explicitly_consistent",
+        "explicitly_consistent",
+        "explicitly_consistent",
+        "explicitly_consistent",
+        "potential_conflict",
+        "explicitly_consistent"
+      ],
+      "numeric_errors_pct": [],
+      "requires_human_review": true
+    },
+    {
+      "case_id": "MM-09",
+      "category": "statistical_significance_marker",
+      "title": "统计显著性星号与 p 值阈值核对（* p < 0.05）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "localization": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 1.44,
+      "detected_chart_type": "multi_panel",
+      "recognition_status": "reliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "explicitly_consistent"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": false
+    },
+    {
+      "case_id": "MM-10",
+      "category": "low_resolution_blurry_rejection",
+      "title": "低分辨率模糊图诚实拒识与人工核查提示（严禁猜测数值）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 1.53,
+      "detected_chart_type": "unreadable_or_low_res",
+      "recognition_status": "unreliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "unreliably_recognized"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": true
+    },
+    {
+      "case_id": "MM-11",
+      "category": "microscopy_non_chart_rejection",
+      "title": "荧光显微非图表图像诚实拒识（零虚构坐标轴与数据系列）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "claim_consistency": true
+      },
+      "latency_ms": 56.74,
+      "detected_chart_type": "microscopy_or_photo",
+      "recognition_status": "unreliable",
+      "figure_count": 1,
+      "claim_verdicts": [
+        "unreliably_recognized"
+      ],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": true
+    },
+    {
+      "case_id": "MM-12",
+      "category": "real_arxiv_archive_extraction",
+      "title": "真实 arXiv LaTeX 论文源包自动提图与结构识别（QASPER 2105.03011）",
+      "passed": true,
+      "checks": {
+        "structure": true,
+        "localization": true
+      },
+      "latency_ms": 401.75,
+      "detected_chart_type": "line_chart",
+      "recognition_status": "reliable",
+      "figure_count": 2,
+      "claim_verdicts": [],
+      "table_verdicts": [],
+      "numeric_errors_pct": [],
+      "requires_human_review": true
+    }
+  ],
+  "statistical_limitation_notice": "本多模态基准评测在 12 个人工标注案例（含程序化可控图表、安全/降级样本及 CC BY 4.0 arXiv 真实论文源包）上全离线实测生成（0 次大模型调用、0 次联网、0 硬编码分数）。样本量有限（n=12），受限于不同期刊绘图样式、非标字体与扫描件退化，本结果仅反映当前冻结集上的实测表现，不可外推为通用学术图表识别准确率；所有图表反推数值均为 image_estimated_value，须以原始实验数据或作者确认为准。"
+}

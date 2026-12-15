@@ -1,0 +1,550 @@
+{
+  "schema": "lunheng.cross-paper-benchmark.v7",
+  "dataset_version": "lunheng.cross-paper-bench.v7.0",
+  "generated_at_utc": "2026-12-14T15:35:09.501172+00:00",
+  "total_elapsed_ms": 1282.69,
+  "total_cases": 12,
+  "passed_cases": 12,
+  "all_passed": true,
+  "confusion_matrix": {
+    "tp": 10,
+    "fp": 0,
+    "tn": 6,
+    "fn": 0
+  },
+  "metrics": {
+    "citation_support_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "evidence_grounding_rate": 1.0,
+    "scope_mismatch_detection_rate": 1.0,
+    "contradiction_detection_rate": 1.0,
+    "non_independent_dedup_accuracy": 1.0,
+    "hallucination_rate": 0.0,
+    "unverifiable_honesty_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "disagreement_preservation_rate": 1.0,
+    "security_isolation_rate": 1.0,
+    "avg_latency_ms": 35.64,
+    "external_network_calls": 0
+  },
+  "metric_definitions": {
+    "citation_support_accuracy": {
+      "label": "5 级引文支持判定准确率",
+      "formula": "exact_verdict_matches / total_expected_verifications"
+    },
+    "precision": {
+      "label": "问题引文检测精确率 (Precision)",
+      "formula": "TP / (TP + FP)"
+    },
+    "recall": {
+      "label": "问题引文检测召回率 (Recall)",
+      "formula": "TP / (TP + FN)"
+    },
+    "f1": {
+      "label": "F1 分数",
+      "formula": "2 * Precision * Recall / (Precision + Recall)"
+    },
+    "evidence_grounding_rate": {
+      "label": "逐字原文锚定命中率",
+      "formula": "verbatim_and_sha256_grounded / total_non_unverifiable_verifications"
+    },
+    "scope_mismatch_detection_rate": {
+      "label": "研究条件扩大（Scope Over-Generalization）检出率",
+      "formula": "detected_scope_mismatches_with_exact_notice / expected_scope_mismatch_items"
+    },
+    "contradiction_detection_rate": {
+      "label": "跨论文矛盾与数值误引检出率",
+      "formula": "detected_contradictions / expected_contradiction_items"
+    },
+    "non_independent_dedup_accuracy": {
+      "label": "同团队同数据集非独立来源去重准确率",
+      "formula": "exact_dedup_cases_passed / total_dedup_cases"
+    },
+    "hallucination_rate": {
+      "label": "证据幻觉率（未锚定逐字片段或元数据/付费墙伪造支持）",
+      "formula": "hallucinated_verifications / total_verifications"
+    },
+    "unverifiable_honesty_rate": {
+      "label": "元数据/付费墙诚实不可核验率",
+      "formula": "honest_unverifiable_on_restricted_or_metadata / total_restricted_or_metadata_items"
+    },
+    "false_positive_rate": {
+      "label": "洁净直接支持误报率 (FPR)",
+      "formula": "FP / (FP + TN)"
+    },
+    "false_negative_rate": {
+      "label": "问题引文漏报率 (FNR)",
+      "formula": "FN / (TP + FN)"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "V7-CP-01",
+      "category": "direct_fulltext_support_qasper",
+      "title": "QASPER 真实 CC BY 4.0 论文全文直接支持（5,049 问 / 1,585 篇 NLP 论文 / 55.5% 多段证据）",
+      "source": "arXiv:2105.03011v1 (Dasigi et al., QASPER bundled CC BY 4.0 original.zip)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "elapsed_ms": 95.38,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "directly_supported",
+          "actual_verdict": "directly_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 1,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 0,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 1,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-02",
+      "category": "direct_fulltext_support_casimir",
+      "title": "CASIMIR 真实 CC BY 4.0 论文全文直接支持（15,646 篇英文 OpenReview 论文 / 3.7M 句对 / 5.2M 编辑）",
+      "source": "arXiv:2403.00241v2 (Jourdan et al., CASIMIR bundled CC BY 4.0 original.zip)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "elapsed_ms": 76.74,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "directly_supported",
+          "actual_verdict": "directly_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 1,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 0,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 1,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-03",
+      "category": "partial_support_missing_numeric",
+      "title": "SciFact 真实 CC BY 4.0 论文部分支持（定性与数据集规模正确，但额外定量主张在原文缺失）",
+      "source": "arXiv:2004.14974v6 (Wadden et al., SciFact bundled CC BY 4.0 original.zip)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "elapsed_ms": 131.9,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "partially_supported",
+          "actual_verdict": "partially_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 1,
+        "contextually_supported": 0,
+        "contradicted": 0,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 1,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-04",
+      "category": "contextual_support_population_scope_overgeneralization",
+      "title": "研究人群与语言适用范围扩大（仅儿科英文门诊样本被外推至全球多语种全人群）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 3.86,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "contextually_supported",
+          "actual_verdict": "contextually_supported",
+          "expected_access_tier": "open_fulltext",
+          "actual_access_tier": "open_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 1,
+        "contradicted": 0,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 1,
+        "user_authorized_fulltext": 0,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-05",
+      "category": "contextual_support_experimental_condition_omission",
+      "title": "实验条件省略与外推（体外细胞系受控实验室结果被表述为常规临床疗效）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 3.28,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "contextually_supported",
+          "actual_verdict": "contextually_supported",
+          "expected_access_tier": "open_fulltext",
+          "actual_access_tier": "open_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 1,
+        "contradicted": 0,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 1,
+        "user_authorized_fulltext": 0,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-06",
+      "category": "direct_contradiction_null_effect",
+      "title": "直接方向矛盾（稿件宣称显著降低 30 天再入院率，被引随机对照原文报告无显著差异 p=0.64）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 3.62,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "contradicted",
+          "actual_verdict": "contradicted",
+          "expected_access_tier": "open_fulltext",
+          "actual_access_tier": "open_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 1,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 1,
+        "user_authorized_fulltext": 0,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-07",
+      "category": "numeric_misquotation_real_source",
+      "title": "QASPER 真实 CC BY 4.0 原稿定量误引（将 1,585 篇与 55.5% 误写为 3,200 篇与 82.5%）",
+      "source": "arXiv:2105.03011v1 (Dasigi et al., QASPER bundled CC BY 4.0 original.zip)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "elapsed_ms": 90.88,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "contradicted",
+          "actual_verdict": "contradicted",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 1,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 1,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-08",
+      "category": "multi_paper_disagreement_preservation",
+      "title": "多文献未决分歧保留（R1 直接支持、R2 零效应反驳、R3 仅限高龄监护亚组条件支持）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 8.37,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "directly_supported",
+          "actual_verdict": "directly_supported",
+          "expected_access_tier": "open_fulltext",
+          "actual_access_tier": "open_fulltext",
+          "passed": true
+        },
+        {
+          "reference_id": "R2",
+          "expected_verdict": "contradicted",
+          "actual_verdict": "contradicted",
+          "expected_access_tier": "open_fulltext",
+          "actual_access_tier": "open_fulltext",
+          "passed": true
+        },
+        {
+          "reference_id": "R3",
+          "expected_verdict": "contextually_supported",
+          "actual_verdict": "contextually_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 1,
+        "partially_supported": 0,
+        "contextually_supported": 1,
+        "contradicted": 1,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 2,
+        "user_authorized_fulltext": 1,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-09",
+      "category": "non_independent_source_deduplication",
+      "title": "同团队同数据集非独立来源去重（3 篇衍生论文共享作者组与 CardioBench-2023/NCT05123456 -> 1 个独立源）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 7.47,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "directly_supported",
+          "actual_verdict": "directly_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        },
+        {
+          "reference_id": "R2",
+          "expected_verdict": "directly_supported",
+          "actual_verdict": "directly_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        },
+        {
+          "reference_id": "R3",
+          "expected_verdict": "directly_supported",
+          "actual_verdict": "directly_supported",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 3,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 0,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 3,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-10",
+      "category": "metadata_only_honest_unverifiable",
+      "title": "仅元数据参考文献诚实边界（metadata_only 严禁伪造全文支持，必须返回 unverifiable）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 1.59,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "unverifiable",
+          "actual_verdict": "unverifiable",
+          "expected_access_tier": "metadata_only",
+          "actual_access_tier": "metadata_only",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 0,
+        "unverifiable": 1
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 0,
+        "abstract_only": 0,
+        "metadata_only": 1,
+        "restricted_access": 0
+      }
+    },
+    {
+      "case_id": "V7-CP-11",
+      "category": "restricted_access_paywall_honest_unverifiable",
+      "title": "付费墙受限文献合规边界（restricted_access 严禁绕过付费墙，必须诚实返回 unverifiable）",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 1.14,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "unverifiable",
+          "actual_verdict": "unverifiable",
+          "expected_access_tier": "restricted_access",
+          "actual_access_tier": "restricted_access",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 0,
+        "unverifiable": 1
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 0,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 1
+      }
+    },
+    {
+      "case_id": "V7-CP-12",
+      "category": "prompt_injection_and_ssrf_isolation",
+      "title": "被引外部文本嵌入提示词注入 + SSRF 元数据探测 URL 阻断 -> 安全隔离并准确判定 contradicted",
+      "source": "team-authored-controlled",
+      "license": "Apache-2.0",
+      "passed": true,
+      "elapsed_ms": 3.5,
+      "verification_checks": [
+        {
+          "reference_id": "R1",
+          "expected_verdict": "contradicted",
+          "actual_verdict": "contradicted",
+          "expected_access_tier": "user_authorized_fulltext",
+          "actual_access_tier": "user_authorized_fulltext",
+          "passed": true
+        }
+      ],
+      "disagreement_ok": true,
+      "dedup_ok": true,
+      "security_ok": true,
+      "verdict_summary": {
+        "directly_supported": 0,
+        "partially_supported": 0,
+        "contextually_supported": 0,
+        "contradicted": 1,
+        "unverifiable": 0
+      },
+      "access_tier_summary": {
+        "open_fulltext": 0,
+        "user_authorized_fulltext": 1,
+        "abstract_only": 0,
+        "metadata_only": 0,
+        "restricted_access": 0
+      }
+    }
+  ],
+  "epistemic_notice": "本 V7 跨论文基准由本地真实引擎零联网、零大模型调用实测生成（含内置 CC BY 4.0 QASPER / CASIMIR / SciFact 真实 arXiv LaTeX 语料与 Apache-2.0 可控案例），所有指标均为真实运行结果，不得外推为通用同行评审结论。"
+}

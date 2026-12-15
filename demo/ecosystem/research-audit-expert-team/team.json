@@ -1,8 +1,8 @@
 {
-  "schema": "openjiuwen.expert-team.v1",
+  "schema": "openjiuwen.expert-team.v2",
   "id": "research-audit-expert-team",
   "name": "科研双轨证据预审专家团 (LunHeng Expert Team)",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "license": "Apache-2.0",
   "repository": "https://github.com/abzzyyxcpht/LunHeng",
   "orchestration_engine": "openjiuwen.agent_teams.workflow.engine.swarmflow",
@@ -56,6 +56,12 @@
     "quarantine_unbound_reason_code": "span_unbound",
     "forbid_majority_override": true,
     "human_wal_pause_required": true,
+    "v7_security_boundaries": {
+      "ocr_untrusted_provenance": "image_estimated_value",
+      "external_literature_access_tiers": 5,
+      "paywall_bypass_forbidden": true,
+      "statistical_boundary_tiers": 4
+    },
     "single_model_caveat": "当 4 位语义专家共享同一底层模型端点时，必须向用户显式披露其并非 4 位独立人类审稿人，最终裁决权归作者本人。"
   }
 }

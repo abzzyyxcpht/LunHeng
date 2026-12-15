@@ -1,7 +1,8 @@
 {
-  "schema": "openjiuwen.expert-team-verification.v1",
+  "schema": "openjiuwen.expert-team-verification.v2",
   "expert_team": "research-audit-expert-team",
-  "verified_at_utc": "2026-12-11T14:56:09.780787+00:00",
+  "version": "2.0.0",
+  "verified_at_utc": "2026-12-14T14:38:44.843308+00:00",
   "track_a_specialists": 5,
   "track_b_specialists": 4,
   "verbatim_gate_required": true,

@@ -1,6 +1,6 @@
 {
   "schema_version": "lunheng.v5.clean-env-audit.v1",
-  "audited_at_utc": "2026-12-14T12:50:50.453172+00:00",
+  "audited_at_utc": "2026-12-14T14:37:16.364530+00:00",
   "all_passed": true,
   "assets_expected": 6,
   "assets_verified": 6,
@@ -14,14 +14,14 @@
   ],
   "hub_packages_dir": "evidence/ecosystem/hub_packages",
   "unexpected_zips": [],
-  "total_elapsed_ms": 52808.13,
+  "total_elapsed_ms": 62828.64,
   "assets": [
     {
       "asset_id": "research-source-audit",
       "asset_type": "Skill",
       "zip_name": "research-source-audit.zip",
-      "zip_size_bytes": 98994,
-      "zip_sha256": "485b9c78dc46ee8bc0f8a91def1df2e8a2a7575d0072e7016b6ddacfca456c05",
+      "zip_size_bytes": 99400,
+      "zip_sha256": "c5d6986201a508353b40b83260a4a166f042d150e0d4065745ef4ff5578645b3",
       "crc_ok": true,
       "bad_member": null,
       "entry_count": 10,
@@ -69,7 +69,7 @@
           "survives_invalid_input": true
         }
       },
-      "elapsed_ms": 12419.25,
+      "elapsed_ms": 18512.13,
       "passed": true,
       "errors": []
     },
@@ -77,8 +77,8 @@
       "asset_id": "verbatim-evidence-rail-plugin",
       "asset_type": "Plugin",
       "zip_name": "verbatim-evidence-rail-plugin.zip",
-      "zip_size_bytes": 99711,
-      "zip_sha256": "2c681d96c23cad0cc5f3fadd291d5d08ea25d6266c66ba166790b8f3cb68bd25",
+      "zip_size_bytes": 103563,
+      "zip_sha256": "1c5753c1841c3f6da8346577e88c86c23b7aefddcc00496f6386d4137147c5c2",
       "crc_ok": true,
       "bad_member": null,
       "entry_count": 8,
@@ -109,12 +109,13 @@
       "verification_signal": "ok=True",
       "verified_payload_summary": {
         "ok": true,
-        "schema": "openjiuwen.plugin-verification.v1",
+        "schema": "openjiuwen.plugin-verification.v2",
+        "version": "2.0.0",
         "plugin": "verbatim-evidence-rail-plugin",
         "provider_calls": 0,
         "inherits_openjiuwen_agent_rail": true
       },
-      "elapsed_ms": 6303.57,
+      "elapsed_ms": 9646.79,
       "passed": true,
       "errors": []
     },
@@ -122,8 +123,8 @@
       "asset_id": "evidence-gated-review-swarm",
       "asset_type": "SwarmSkill",
       "zip_name": "evidence-gated-review-swarm.zip",
-      "zip_size_bytes": 99140,
-      "zip_sha256": "0558c203423ba3042b863c5b7ec11370b087b6a52e3cd6063c93d6c240474ea3",
+      "zip_size_bytes": 99402,
+      "zip_sha256": "c81e3a4a280a58704336186b03b17ee5ec223ccf54fe29d84b8c5b654e4c4952",
       "crc_ok": true,
       "bad_member": null,
       "entry_count": 6,
@@ -154,14 +155,15 @@
       "verification_signal": "ok=True",
       "verified_payload_summary": {
         "ok": true,
-        "schema": "openjiuwen.swarmskill-verification.v1",
+        "schema": "openjiuwen.swarmskill-verification.v2",
+        "version": "2.0.0",
         "swarmskill": "evidence-gated-review-swarm",
         "phase1_llm_calls": 7,
         "wal_resume_llm_calls": 0,
         "verified_findings": 1,
         "disputed_findings_preserved": 1
       },
-      "elapsed_ms": 11525.64,
+      "elapsed_ms": 14620.77,
       "passed": true,
       "errors": []
     },
@@ -169,8 +171,8 @@
       "asset_id": "academic-citation-connector",
       "asset_type": "Connector",
       "zip_name": "academic-citation-connector.zip",
-      "zip_size_bytes": 100213,
-      "zip_sha256": "3569b0c7f29ce757b3a5baaffec24c65f86a0a1a2fde9b684938ed27d11d8a05",
+      "zip_size_bytes": 103543,
+      "zip_sha256": "038081d9ae370a2a311a4daf222d42fcd27bbc06537f7e13a1423873df13925e",
       "crc_ok": true,
       "bad_member": null,
       "entry_count": 8,
@@ -201,11 +203,12 @@
       "verification_signal": "ok=True",
       "verified_payload_summary": {
         "ok": true,
+        "version": "2.0.0",
         "asset": "academic-citation-connector",
         "kind": "connector",
         "external_network_calls": 0
       },
-      "elapsed_ms": 12314.45,
+      "elapsed_ms": 9969.7,
       "passed": true,
       "errors": []
     },
@@ -213,8 +216,8 @@
       "asset_id": "scientific-reproducibility-expert",
       "asset_type": "Expert",
       "zip_name": "scientific-reproducibility-expert.zip",
-      "zip_size_bytes": 106928,
-      "zip_sha256": "bf3cff5f7769687f5686bf815755e6ec7d5ee9278cefed39d9dca9abf8b076d0",
+      "zip_size_bytes": 111653,
+      "zip_sha256": "51a0cddcd8e4d7bc247ba676f4ed139d145bbdda3387089c74ff57e5b7a58a09",
       "crc_ok": true,
       "bad_member": null,
       "entry_count": 8,
@@ -245,11 +248,12 @@
       "verification_signal": "ok=True",
       "verified_payload_summary": {
         "ok": true,
+        "version": "2.0.0",
         "asset": "scientific-reproducibility-expert",
         "kind": "expert",
         "external_network_calls": 0
       },
-      "elapsed_ms": 9935.82,
+      "elapsed_ms": 9835.73,
       "passed": true,
       "errors": []
     },
@@ -257,8 +261,8 @@
       "asset_id": "research-audit-expert-team",
       "asset_type": "Expert Team",
       "zip_name": "research-audit-expert-team.zip",
-      "zip_size_bytes": 94874,
-      "zip_sha256": "9c4c0b195380797555209f899022811c20360e0331780b42b5fb307175208fe6",
+      "zip_size_bytes": 95264,
+      "zip_sha256": "2e8882fce0d326185c1a9ac786d9b3f5ed3dab99c1dedbb942e219019bc38e2b",
       "crc_ok": true,
       "bad_member": null,
       "entry_count": 6,
@@ -289,7 +293,8 @@
       "verification_signal": "ok=True",
       "verified_payload_summary": {
         "ok": true,
-        "schema": "openjiuwen.expert-team-verification.v1",
+        "schema": "openjiuwen.expert-team-verification.v2",
+        "version": "2.0.0",
         "expert_team": "research-audit-expert-team",
         "track_a_specialists": 5,
         "track_b_specialists": 4,
@@ -297,7 +302,7 @@
         "one_vote_veto_enforced": true,
         "llm_cannot_close_deterministic": true
       },
-      "elapsed_ms": 308.36,
+      "elapsed_ms": 234.64,
       "passed": true,
       "errors": []
     }

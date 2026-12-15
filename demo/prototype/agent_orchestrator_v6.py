@@ -41,6 +41,7 @@ import time
 from typing import Any
 from uuid import uuid4
 
+from prototype import consistency_network as _preload_consistency_network  # noqa: F401
 from prototype.engine import digest, review as run_deterministic_review, validate_input
 from prototype.task_planner import (
     DEFAULT_TASK_DB_PATH,
@@ -56,6 +57,14 @@ from prototype.tool_registry import (
     ToolCapability,
     ToolCapabilityRegistry,
     get_default_registry,
+)
+from prototype.v7_planner_tools import (
+    audit_claim_strength_and_evidence_gaps,
+    audit_cross_version_evidence_invalidation,
+    audit_rebuttal_revision_consistency,
+    has_unbacked_causal_claim_signal,
+    run_cross_paper_verification,
+    run_multimodal_figure_audit,
 )
 
 SCHEMA = 'lunheng.agent-orchestrator.v6'
@@ -779,14 +788,26 @@ def _exec_evidence_invalidation(document: dict[str, Any], ctx: dict[str, Any]) -
         'paragraph_hashes': anchored_para_hashes,
     }
 
-    baseline_doc = ctx.get('baseline_document') if isinstance(ctx.get('baseline_document'), dict) else None
+    baseline_doc = (
+        ctx.get('previous_document')
+        if isinstance(ctx.get('previous_document'), dict)
+        else (ctx.get('baseline_document') if isinstance(ctx.get('baseline_document'), dict) else None)
+    )
     prev_fp = ctx.get('invalidation_fingerprints') if isinstance(ctx.get('invalidation_fingerprints'), dict) else None
 
     stale_items: list[dict[str, Any]] = []
     mode = 'baseline_established'
+    cross_ver_report: dict[str, Any] | None = None
 
     if baseline_doc is not None:
         mode = 'delta_invalidation_check'
+        cross_ver_report = audit_cross_version_evidence_invalidation(
+            document,
+            previous_doc=baseline_doc,
+            prior_anchors=ctx.get('prior_anchors') if isinstance(ctx.get('prior_anchors'), list) else None,
+            current_review=rev,
+            rebuttal_text=ctx.get('rebuttal_text') if isinstance(ctx.get('rebuttal_text'), str) else None,
+        )
         base_paras = {
             str(p['id']): str(p.get('text') or '')
             for p in ((baseline_doc.get('manuscript') or {}).get('paragraphs') or [])
@@ -816,6 +837,9 @@ def _exec_evidence_invalidation(document: dict[str, Any], ctx: dict[str, Any]) -
                         'label': f"{dep['finding_id']} · 依赖段落变动 ({changed_pids[0]['reason']})",
                         'quote': str(para_by_id[changed_pids[0]['paragraph_id']].get('text') or '')[:140],
                     })
+        for c_anc in (cross_ver_report.get('anchors') or []):
+            if len(anchors) < 12:
+                anchors.append(c_anc)
     elif prev_fp is not None:
         mode = 'delta_invalidation_check'
         old_hashes = prev_fp.get('paragraph_hashes') if isinstance(prev_fp.get('paragraph_hashes'), dict) else {}
@@ -845,10 +869,24 @@ def _exec_evidence_invalidation(document: dict[str, Any], ctx: dict[str, Any]) -
     ctx['invalidation_fingerprints'] = current_fingerprints
     baseline_hash = digest(current_fingerprints)
 
+    inv_anchors = (cross_ver_report or {}).get('invalidated_anchors') or []
+    changed_fact_ids = (cross_ver_report or {}).get('changed_fact_ids') or []
+    engine_invs = (cross_ver_report or {}).get('engine_invalidations') or []
+    inv_locators = list((cross_ver_report or {}).get('locators') or [])
+    for item in stale_items:
+        for cp in item.get('changed_paragraphs') or []:
+            pid = str(cp.get('paragraph_id') or '').strip()
+            if pid and pid not in inv_locators:
+                inv_locators.append(pid)
+    inv_detected = bool(stale_items) or bool((cross_ver_report or {}).get('detected'))
+    total_invalidated = max(len(stale_items), int((cross_ver_report or {}).get('findings_count') or 0))
+
     if mode == 'delta_invalidation_check':
         summary = (
-            f"证据失效与依赖比对完成：对比基线识别出 {len(stale_items)} 条需重检工单"
-            f"（追踪 {len(anchored_para_hashes)} 个锚定段落 SHA-256 指纹，baseline={baseline_hash[:12]}）。"
+            f"证据失效与跨版本依赖比对完成：识别 {len(stale_items)} 条需重检工单、"
+            f"{len(inv_anchors)} 条失效旧版逐字锚点、{len(changed_fact_ids)} 项计算事实变更"
+            f"与 {len(engine_invs)} 条 evidence_engine 跨版本失效项"
+            f"（baseline={baseline_hash[:12]}）。"
         )
     else:
         summary = (
@@ -858,17 +896,26 @@ def _exec_evidence_invalidation(document: dict[str, Any], ctx: dict[str, Any]) -
         )
 
     return {
-        'findings_count': len(stale_items),
+        'findings_count': total_invalidated,
         'anchors': anchors,
         'summary': summary,
         'details': {
-            'source_module': 'prototype.evidence_invalidation' if ext is not None else 'prototype.agent_orchestrator_v6 (sha256-dependency-tracker)',
+            'source_module': (
+                'prototype.evidence_engine + prototype.revision'
+                if cross_ver_report is not None
+                else ('prototype.evidence_invalidation' if ext is not None else 'prototype.agent_orchestrator_v6 (sha256-dependency-tracker)')
+            ),
             'mode': mode,
+            'detected': inv_detected,
             'baseline_hash': baseline_hash,
             'tracked_finding_count': len(dependency_records),
             'tracked_paragraph_count': len(anchored_para_hashes),
             'stale_count': len(stale_items),
             'stale_items': stale_items[:15],
+            'invalidated_anchors': inv_anchors[:20],
+            'changed_fact_ids': changed_fact_ids[:20],
+            'engine_invalidations': engine_invs[:20],
+            'locators': inv_locators[:20],
             'fingerprints': {
                 'input_hash': current_fingerprints['input_hash'],
                 'facts_hash': current_fingerprints['facts_hash'],
@@ -984,6 +1031,58 @@ def _exec_venue_gap_analysis(
     }
 
 
+def _exec_claim_strength_audit(document: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    res = audit_claim_strength_and_evidence_gaps(document, review=ctx.get('review'))
+    ctx['claim_strength_audit'] = res['details']
+    return {
+        'findings_count': res['findings_count'],
+        'anchors': res['anchors'],
+        'summary': res['summary'],
+        'details': res['details'],
+    }
+
+
+def _exec_rebuttal_verification(document: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    prev_doc = (
+        ctx.get('previous_document')
+        if isinstance(ctx.get('previous_document'), dict)
+        else (ctx.get('baseline_document') if isinstance(ctx.get('baseline_document'), dict) else None)
+    )
+    res = audit_rebuttal_revision_consistency(
+        document,
+        rebuttal_text=ctx.get('rebuttal_text') or '',
+        reviewer_comments=ctx.get('reviewer_comments'),
+        previous_document=prev_doc,
+    )
+    ctx['rebuttal_verification'] = res['details']
+    return {
+        'findings_count': res['findings_count'],
+        'anchors': res['anchors'],
+        'summary': res['summary'],
+        'details': res['details'],
+    }
+
+
+def _exec_multimodal_figure_audit(document: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    res = run_multimodal_figure_audit(document, review=ctx.get('review'))
+    return {
+        'findings_count': res['findings_count'],
+        'anchors': res['anchors'],
+        'summary': res['summary'],
+        'details': res['details'],
+    }
+
+
+def _exec_cross_paper_verification(document: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    res = run_cross_paper_verification(document, review=ctx.get('review'))
+    return {
+        'findings_count': res['findings_count'],
+        'anchors': res['anchors'],
+        'summary': res['summary'],
+        'details': res['details'],
+    }
+
+
 def _dispatch_v6_tool(
     tool_name: str,
     document: dict[str, Any],
@@ -999,6 +1098,14 @@ def _dispatch_v6_tool(
         return _exec_evidence_invalidation(document, ctx)
     if tool_name == 'venue_gap_analysis':
         return _exec_venue_gap_analysis(document, ctx, goal=goal)
+    if tool_name == 'claim_strength_audit':
+        return _exec_claim_strength_audit(document, ctx)
+    if tool_name == 'rebuttal_verification':
+        return _exec_rebuttal_verification(document, ctx)
+    if tool_name == 'multimodal_figure_audit':
+        return _exec_multimodal_figure_audit(document, ctx)
+    if tool_name == 'cross_paper_verification':
+        return _exec_cross_paper_verification(document, ctx)
     # Reuse all 8 real V5 tool runners directly with zero duplicate code.
     return _dispatch_step_tool(
         tool_name,
@@ -1034,6 +1141,18 @@ def _check_step_preconditions(
         elif cond == 'has_review':
             if not isinstance(ctx.get('review'), dict):
                 missing.append(cond)
+        elif cond == 'has_baseline':
+            if not isinstance(ctx.get('previous_document'), dict) and not isinstance(ctx.get('baseline_document'), dict):
+                missing.append(cond)
+        elif cond == 'has_rebuttal':
+            reb = ctx.get('rebuttal_text')
+            has_reb = (
+                (isinstance(reb, str) and bool(reb.strip()))
+                or (isinstance(reb, (list, dict)) and bool(reb))
+                or bool(ctx.get('reviewer_comments'))
+            )
+            if not has_reb:
+                missing.append(cond)
         elif cond == 'author_consent_if_model':
             # Offline fallback is always allowed when allow_model=False; when allow_model=True
             # explicit consent was passed by the caller.
@@ -1056,6 +1175,10 @@ def _format_precondition_skip_reason(tool_name: str, missing: list[str], profile
             parts.append('上游确定性规则审查尚未生成 review 对象')
         elif cond == 'has_manuscript':
             parts.append('稿件正文段落为空')
+        elif cond == 'has_rebuttal':
+            parts.append('未提供审稿回复信或审稿意见答复文本')
+        elif cond == 'has_baseline':
+            parts.append('未提供历史基线版本稿件')
         else:
             parts.append(f'缺少前置条件 {cond}')
     return f"前置条件未满足，已安全跳过 `{tool_name}`（0 重试、0 崩溃）：{'；'.join(parts)}。"
@@ -1127,6 +1250,65 @@ def _should_inject_fault(
     return None
 
 
+def _merge_extra_context(
+    *,
+    venue_target: str = '',
+    baseline_document: dict[str, Any] | None = None,
+    previous_document: dict[str, Any] | None = None,
+    prior_anchors: list[dict[str, Any]] | None = None,
+    rebuttal_text: str | list[Any] | dict[str, Any] | None = None,
+    reviewer_comments: list[Any] | str | None = None,
+    rail_probe: dict[str, Any] | None = None,
+    extra_context: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Normalize optional revision/rebuttal/rail context from kwargs and extra_context."""
+    ec = extra_context if isinstance(extra_context, dict) else {}
+    resolved_venue = str(venue_target or ec.get('venue_target') or '')
+    prev_doc = (
+        previous_document
+        if isinstance(previous_document, dict)
+        else (
+            ec.get('previous_document')
+            if isinstance(ec.get('previous_document'), dict)
+            else (
+                baseline_document
+                if isinstance(baseline_document, dict)
+                else (ec.get('baseline_document') if isinstance(ec.get('baseline_document'), dict) else None)
+            )
+        )
+    )
+    anchors = (
+        prior_anchors
+        if isinstance(prior_anchors, list)
+        else (
+            ec.get('prior_anchors')
+            if isinstance(ec.get('prior_anchors'), list)
+            else (ec.get('prior_evidence_anchors') if isinstance(ec.get('prior_evidence_anchors'), list) else None)
+        )
+    )
+    reb = rebuttal_text if rebuttal_text is not None else (
+        ec.get('rebuttal_text') if ec.get('rebuttal_text') is not None else ec.get('rebuttal')
+    )
+    rev_comments = reviewer_comments if reviewer_comments is not None else ec.get('reviewer_comments')
+    probe = rail_probe if isinstance(rail_probe, dict) else (
+        ec.get('rail_probe') if isinstance(ec.get('rail_probe'), dict) else None
+    )
+
+    out: dict[str, Any] = {'venue_target': resolved_venue}
+    if prev_doc is not None:
+        out['previous_document'] = copy.deepcopy(prev_doc)
+        out['baseline_document'] = copy.deepcopy(prev_doc)
+    if anchors is not None:
+        out['prior_anchors'] = copy.deepcopy(anchors)
+    if reb is not None and (not isinstance(reb, str) or reb.strip()):
+        out['rebuttal_text'] = copy.deepcopy(reb)
+    if rev_comments is not None:
+        out['reviewer_comments'] = copy.deepcopy(rev_comments)
+    if probe is not None:
+        out['rail_probe'] = copy.deepcopy(probe)
+    return out
+
+
 def _build_initial_steps(
     registry: ToolCapabilityRegistry,
     goal: str,
@@ -1135,15 +1317,26 @@ def _build_initial_steps(
     allow_model: bool,
     venue_target: str = '',
     baseline_document: dict[str, Any] | None = None,
+    previous_document: dict[str, Any] | None = None,
+    prior_anchors: list[dict[str, Any]] | None = None,
+    rebuttal_text: str | list[Any] | dict[str, Any] | None = None,
+    reviewer_comments: list[Any] | str | None = None,
+    rail_probe: dict[str, Any] | None = None,
     extra_tools: list[str] | None = None,
 ) -> list[dict[str, Any]]:
+    prev_doc = previous_document if isinstance(previous_document, dict) else baseline_document
     selected = registry.select_tools_for_goal(
         goal,
         {
             'document': document,
             'allow_model': allow_model,
             'venue_target': venue_target,
-            'baseline_document': baseline_document,
+            'baseline_document': prev_doc,
+            'previous_document': prev_doc,
+            'prior_anchors': prior_anchors,
+            'rebuttal_text': rebuttal_text,
+            'reviewer_comments': reviewer_comments,
+            'rail_probe': rail_probe,
         },
         extra_tools=extra_tools,
     )
@@ -1218,11 +1411,26 @@ def _run_orchestrator_loop(
     hydrated_review = _hydrate_review(internal_ctx.get('review'), document)
     if hydrated_review is not None:
         ctx['review'] = hydrated_review
-    for key in ('computed_facts', 'evidence_intelligence', 'invalidation_fingerprints', 'venue_target'):
+    for key in (
+        'computed_facts',
+        'evidence_intelligence',
+        'invalidation_fingerprints',
+        'venue_target',
+        'claim_strength_audit',
+        'rebuttal_verification',
+        'prior_anchors',
+        'rebuttal_text',
+        'reviewer_comments',
+        'rail_probe',
+    ):
         if internal_ctx.get(key) is not None:
             ctx[key] = copy.deepcopy(internal_ctx[key])
-    if isinstance(internal_ctx.get('baseline_document'), dict):
+    if isinstance(internal_ctx.get('previous_document'), dict):
+        ctx['previous_document'] = copy.deepcopy(internal_ctx['previous_document'])
+        ctx['baseline_document'] = copy.deepcopy(internal_ctx['previous_document'])
+    elif isinstance(internal_ctx.get('baseline_document'), dict):
         ctx['baseline_document'] = copy.deepcopy(internal_ctx['baseline_document'])
+        ctx['previous_document'] = copy.deepcopy(internal_ctx['baseline_document'])
 
     def _log(event: str, **payload: Any) -> None:
         trace.append({'timestamp': _utc_now(), 'event': event, **payload})
@@ -1233,8 +1441,22 @@ def _run_orchestrator_loop(
             'computed_facts': ctx.get('computed_facts') if isinstance(ctx.get('computed_facts'), dict) else None,
             'evidence_intelligence': ctx.get('evidence_intelligence') if isinstance(ctx.get('evidence_intelligence'), dict) else None,
             'invalidation_fingerprints': ctx.get('invalidation_fingerprints') if isinstance(ctx.get('invalidation_fingerprints'), dict) else None,
+            'claim_strength_audit': ctx.get('claim_strength_audit') if isinstance(ctx.get('claim_strength_audit'), dict) else None,
+            'rebuttal_verification': ctx.get('rebuttal_verification') if isinstance(ctx.get('rebuttal_verification'), dict) else None,
             'venue_target': ctx.get('venue_target') or '',
         }
+        prev_doc = ctx.get('previous_document') if isinstance(ctx.get('previous_document'), dict) else ctx.get('baseline_document')
+        if isinstance(prev_doc, dict):
+            out['previous_document'] = prev_doc
+            out['baseline_document'] = prev_doc
+        if isinstance(ctx.get('prior_anchors'), list):
+            out['prior_anchors'] = ctx['prior_anchors']
+        if ctx.get('rebuttal_text') is not None:
+            out['rebuttal_text'] = ctx['rebuttal_text']
+        if ctx.get('reviewer_comments') is not None:
+            out['reviewer_comments'] = ctx['reviewer_comments']
+        if isinstance(ctx.get('rail_probe'), dict):
+            out['rail_probe'] = ctx['rail_probe']
         return out
 
     def _persist(status: str, *, pause_reason: str | None = None, err: str | None = None) -> dict[str, Any]:
@@ -1665,6 +1887,105 @@ def _run_orchestrator_loop(
                     )
                     _log('dynamic_replan', **replan_entry)
 
+            # V7 General Dynamic Replanning (zero case-ID rules):
+            # A. When deterministic_audit finds 0 confirmed issues on a manuscript containing
+            #    unbacked quantitative causal / observational-overclaim prose, splice `claim_strength_audit`.
+            existing_tools_now = {s['tool_name'] for s in steps}
+            v7_added_ids: list[str] = []
+            v7_added_tools: list[str] = []
+            v7_reasons: list[str] = []
+
+            if (
+                confirmed_count == 0
+                and 'claim_strength_audit' not in existing_tools_now
+                and registry.get('claim_strength_audit') is not None
+                and has_unbacked_causal_claim_signal(document)
+            ):
+                cs_cap = registry.require('claim_strength_audit')
+                cs_sid = _next_replan_step_id(steps, 'claim_str')
+                steps.append(
+                    _make_step_record(
+                        cs_sid,
+                        cs_cap,
+                        depends_on=[sid],
+                        reason='动态重规划触发：确定性基线未检出已确认数值冲突，但正文存在无实验/表格支撑的定量因果宣称，自动增补主张强度审计。',
+                        dynamically_added=True,
+                    )
+                )
+                v7_added_ids.append(cs_sid)
+                v7_added_tools.append('claim_strength_audit')
+                v7_reasons.append('无实验支撑定量因果语言触发 claim_strength_audit')
+
+            # B. When previous_document / baseline_document is supplied in run context and
+            #    `evidence_invalidation` wasn't scheduled yet, dynamically splice it.
+            has_prev_doc = isinstance(ctx.get('previous_document'), dict) or isinstance(ctx.get('baseline_document'), dict)
+            if (
+                has_prev_doc
+                and 'evidence_invalidation' not in existing_tools_now
+                and registry.get('evidence_invalidation') is not None
+            ):
+                inv_cap = registry.require('evidence_invalidation')
+                inv_sid = _next_replan_step_id(steps, 'ev_inval')
+                steps.append(
+                    _make_step_record(
+                        inv_sid,
+                        inv_cap,
+                        depends_on=[sid],
+                        reason='动态重规划触发：上下文包含历史基线版本稿件，自动增补跨版本证据失效追踪。',
+                        dynamically_added=True,
+                    )
+                )
+                v7_added_ids.append(inv_sid)
+                v7_added_tools.append('evidence_invalidation')
+                v7_reasons.append('历史版本上下文触发 evidence_invalidation')
+
+            # C. When rebuttal_text or reviewer_comments is supplied in run context and
+            #    `rebuttal_verification` wasn't scheduled yet, dynamically splice it.
+            reb_ctx = ctx.get('rebuttal_text')
+            has_reb_ctx = (
+                (isinstance(reb_ctx, str) and bool(reb_ctx.strip()))
+                or (isinstance(reb_ctx, (list, dict)) and bool(reb_ctx))
+                or bool(ctx.get('reviewer_comments'))
+            )
+            if (
+                has_reb_ctx
+                and 'rebuttal_verification' not in existing_tools_now
+                and registry.get('rebuttal_verification') is not None
+            ):
+                rb_cap = registry.require('rebuttal_verification')
+                rb_sid = _next_replan_step_id(steps, 'reb_verify')
+                steps.append(
+                    _make_step_record(
+                        rb_sid,
+                        rb_cap,
+                        depends_on=[sid],
+                        reason='动态重规划触发：上下文包含作者审稿回复信/审稿意见答复，自动增补回复信与修订稿数值一致性核验。',
+                        dynamically_added=True,
+                    )
+                )
+                v7_added_ids.append(rb_sid)
+                v7_added_tools.append('rebuttal_verification')
+                v7_reasons.append('审稿回复上下文触发 rebuttal_verification')
+
+            if v7_added_ids:
+                replan_entry = {
+                    'replan_id': f'replan_{len(replan_history) + 1}',
+                    'trigger_step': sid,
+                    'trigger_tool': tool_name,
+                    'reason': '；'.join(v7_reasons),
+                    'added_steps': v7_added_ids,
+                    'added_tools': v7_added_tools,
+                    'skipped_steps': [],
+                    'confirmed_findings_count': confirmed_count,
+                    'high_severity_confirmed_count': len(high_confirmed),
+                    'timestamp': _utc_now(),
+                }
+                replan_history.append(replan_entry)
+                budget['estimated_range_label'] = _build_estimated_range_label(
+                    len(steps), allow_model, int(budget['max_model_calls'])
+                )
+                _log('dynamic_replan', **replan_entry)
+
         elif tool_name == 'evidence_intelligence':
             ev_details = next_step.get('details') if isinstance(next_step.get('details'), dict) else {}
             if ev_details.get('needs_human_confirmation') and not any(
@@ -1742,10 +2063,16 @@ def create_and_run_v6_task(
     inject_failure_step: Any = None,
     venue_target: str = '',
     baseline_document: dict[str, Any] | None = None,
+    previous_document: dict[str, Any] | None = None,
+    prior_anchors: list[dict[str, Any]] | None = None,
+    rebuttal_text: str | list[Any] | dict[str, Any] | None = None,
+    reviewer_comments: list[Any] | str | None = None,
+    rail_probe: dict[str, Any] | None = None,
+    extra_context: dict[str, Any] | None = None,
     extra_tools: list[str] | None = None,
     experience_store: Any = None,
 ) -> dict[str, Any]:
-    """Create and execute a V6 capability-planned agent run with SQLite WAL persistence."""
+    """Create and execute a V6/V7 capability-planned agent run with SQLite WAL persistence."""
     validate_input(document)
     if not isinstance(goal, str) or not goal.strip():
         raise ValueError('任务目标 goal 不能为空。')
@@ -1768,6 +2095,17 @@ def create_and_run_v6_task(
         if existing is not None:
             return existing
 
+    internal_ctx = _merge_extra_context(
+        venue_target=venue_target,
+        baseline_document=baseline_document,
+        previous_document=previous_document,
+        prior_anchors=prior_anchors,
+        rebuttal_text=rebuttal_text,
+        reviewer_comments=reviewer_comments,
+        rail_probe=rail_probe,
+        extra_context=extra_context,
+    )
+
     registry = get_default_registry()
     profile = analyze_document_profile(document)
     steps = _build_initial_steps(
@@ -1775,8 +2113,13 @@ def create_and_run_v6_task(
         goal_clean,
         document,
         allow_model=allow_model,
-        venue_target=venue_target,
-        baseline_document=baseline_document,
+        venue_target=internal_ctx.get('venue_target', ''),
+        baseline_document=internal_ctx.get('baseline_document'),
+        previous_document=internal_ctx.get('previous_document'),
+        prior_anchors=internal_ctx.get('prior_anchors'),
+        rebuttal_text=internal_ctx.get('rebuttal_text'),
+        reviewer_comments=internal_ctx.get('reviewer_comments'),
+        rail_probe=internal_ctx.get('rail_probe'),
         extra_tools=extra_tools,
     )
     dag_check = registry.validate_dag(steps)
@@ -1809,11 +2152,6 @@ def create_and_run_v6_task(
             'idempotency_key': idem_key,
         }
     ]
-    internal_ctx: dict[str, Any] = {
-        'venue_target': str(venue_target or ''),
-    }
-    if isinstance(baseline_document, dict):
-        internal_ctx['baseline_document'] = baseline_document
 
     created = store.create_run(
         project_id=proj_id,
@@ -1850,6 +2188,9 @@ def create_and_run_v6_task(
         experience_store=experience_store,
         inject_failure_step=inject_failure_step,
     )
+
+
+start_v6_task = create_and_run_v6_task
 
 
 def resolve_checkpoint(
@@ -2061,10 +2402,16 @@ def resume_v6_task(
     db_path: Path | str | None = None,
     budget: dict[str, Any] | None = None,
     pause_after_step: int | None = None,
+    previous_document: dict[str, Any] | None = None,
+    prior_anchors: list[dict[str, Any]] | None = None,
+    rebuttal_text: str | list[Any] | dict[str, Any] | None = None,
+    reviewer_comments: list[Any] | str | None = None,
+    rail_probe: dict[str, Any] | None = None,
+    extra_context: dict[str, Any] | None = None,
     experience_store: Any = None,
     inject_failure_step: Any = None,
 ) -> dict[str, Any]:
-    """Resume an awaiting_human, paused, or failed V6 run with zero recomputation of done steps."""
+    """Resume an awaiting_human, paused, or failed V6/V7 run with zero recomputation of done steps."""
     store = V6AgentRunStore(db_path)
     run = store.get_run(run_id, include_internal=True)
     if run is None:
@@ -2096,6 +2443,18 @@ def resume_v6_task(
     trace = copy.deepcopy(run['trace'])
     usage = copy.deepcopy(run['usage'])
     internal_ctx = copy.deepcopy(run.get('_context') or {})
+    merged_extra = _merge_extra_context(
+        previous_document=previous_document,
+        prior_anchors=prior_anchors,
+        rebuttal_text=rebuttal_text,
+        reviewer_comments=reviewer_comments,
+        rail_probe=rail_probe,
+        extra_context=extra_context,
+    )
+    for k, v in merged_extra.items():
+        if k == 'venue_target' and not v:
+            continue
+        internal_ctx[k] = v
     norm_budget = copy.deepcopy(run['budget'])
     if isinstance(budget, dict):
         merged = {**norm_budget, **budget}

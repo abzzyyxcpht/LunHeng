@@ -17,7 +17,13 @@ import sys
 
 ASSET_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ASSET_ROOT))
-from academic_citation_connector import AcademicCitationConnector
+from academic_citation_connector import (
+    ACCESS_TIERS,
+    CONNECTOR_VERSION,
+    AcademicCitationConnector,
+    classify_access_tier,
+    guard_paywall_non_bypass,
+)
 
 
 def mock_transport(url: str, timeout: float, accept: str) -> dict:
@@ -107,10 +113,44 @@ def main():
     tool_res = asyncio.run(tools[0].invoke({'doi': '10.18653/v1/2021.naacl-main.365', 'expected_year': 2021}))
     assert tool_res['status'] == 'metadata_match'
 
+    # 7. V7 5-tier access classification & paywall non-bypass verification
+    assert ACCESS_TIERS == (
+        'open_fulltext',
+        'user_authorized_fulltext',
+        'abstract_only',
+        'metadata_only',
+        'restricted_access',
+    )
+    t_open = classify_access_tier({'is_oa': True, 'fulltext_available': True, 'license': 'CC-BY-4.0'})
+    t_user = classify_access_tier({'user_authorized_fulltext': True, 'license': 'publisher-copyright'})
+    t_abs = classify_access_tier({'has_abstract': True})
+    t_meta = classify_access_tier({'doi': '10.18653/v1/2021.naacl-main.365'})
+    t_rest = classify_access_tier({'is_oa': False, 'paywalled': True, 'http_status': 403})
+    assert t_open['access_tier'] == 'open_fulltext' and t_open['allow_bundle_redistribution'] is True
+    assert t_user['access_tier'] == 'user_authorized_fulltext' and t_user['allow_bundle_redistribution'] is False
+    assert t_abs['access_tier'] == 'abstract_only' and t_abs['support_status'] == 'unverifiable'
+    assert t_meta['access_tier'] == 'metadata_only' and t_meta['support_status'] == 'unverified'
+    assert t_rest['access_tier'] == 'restricted_access' and t_rest['support_status'] == 'unverifiable'
+
+    g_bypass = guard_paywall_non_bypass('https://api.crossref.org/works/10.1000/x', bypass_requested=True)
+    g_shadow = guard_paywall_non_bypass('https://sci-hub.invalid/10.1000/x')
+    g_rest = guard_paywall_non_bypass('https://api.crossref.org/works/10.1000/x', access_tier='restricted_access')
+    g_ssrf = guard_paywall_non_bypass('http://169.254.169.254/latest/meta-data')
+    g_ok = guard_paywall_non_bypass('https://export.arxiv.org/api/query?id_list=2403.00241v1', access_tier='open_fulltext')
+    assert not g_bypass['allowed'] and g_bypass['action'] == 'block_paywall_non_bypass'
+    assert not g_shadow['allowed'] and g_shadow['action'] == 'block_paywall_non_bypass'
+    assert not g_rest['allowed'] and g_rest['action'] == 'block_paywall_non_bypass'
+    assert not g_ssrf['allowed'] and g_ssrf['action'] == 'block_ssrf_or_disallowed_host'
+    assert g_ok['allowed'] and g_ok['host'] == 'export.arxiv.org'
+
+    manifest = json.loads((ASSET_ROOT / 'connector.json').read_text(encoding='utf-8'))
+    assert manifest['version'] == CONNECTOR_VERSION == '2.0.0'
+
     report = {
         'ok': True,
         'asset': 'academic-citation-connector',
         'kind': 'connector',
+        'version': CONNECTOR_VERSION,
         'verified_at_utc': datetime.now(timezone.utc).isoformat(),
         'external_network_calls': 0,
         'checks': {
@@ -120,6 +160,8 @@ def main():
             'arxiv_atom_match': r_arxiv['status'],
             'batch_summary': {k: batch[k] for k in ('total', 'matched', 'mismatched', 'invalid_or_not_found')},
             'epistemic_honesty_preserved': r_match['full_text_status'] == 'unverified',
+            'five_tier_access_verified': list(ACCESS_TIERS),
+            'paywall_non_bypass_enforced': True,
             'openjiuwen_tools_exported': tool_names,
         },
     }

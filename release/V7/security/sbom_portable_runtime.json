@@ -1,0 +1,2129 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T13:07:46.929773+00:00",
+    "component": {
+      "type": "application",
+      "name": "LunHeng-Windows-Portable-Runtime",
+      "version": "7.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "lunheng:runtime_python",
+        "value": "3.13.9"
+      },
+      {
+        "name": "lunheng:source_tree_sha256",
+        "value": "82e545cb194a70974a0b943d2fde94e59ab2b727a25898142e80e755aae8f9b9"
+      },
+      {
+        "name": "lunheng:total_sdk_packages",
+        "value": "161"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "agentdescent",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/agentdescent@0.4.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiofile",
+      "version": "3.12.3",
+      "purl": "pkg:pypi/aiofile@3.12.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiofiles",
+      "version": "25.1.0",
+      "purl": "pkg:pypi/aiofiles@25.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "purl": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "purl": "pkg:pypi/aiohttp@3.14.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/aiosignal@1.4.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "alembic",
+      "version": "1.20.0",
+      "purl": "pkg:pypi/alembic@1.20.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anthropic",
+      "version": "1.15.0",
+      "purl": "pkg:pypi/anthropic@1.15.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.15.1",
+      "purl": "pkg:pypi/anyio@4.15.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "authlib",
+      "version": "1.9.1",
+      "purl": "pkg:pypi/authlib@1.9.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "babel",
+      "version": "2.18.0",
+      "purl": "pkg:pypi/babel@2.18.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "beartype",
+      "version": "0.23.1",
+      "purl": "pkg:pypi/beartype@0.23.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "purl": "pkg:pypi/beautifulsoup4@4.15.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cacheout",
+      "version": "0.17.0",
+      "purl": "pkg:pypi/cacheout@0.17.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cachetools",
+      "version": "7.2.4",
+      "purl": "pkg:pypi/cachetools@7.2.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "caio",
+      "version": "0.12.9",
+      "purl": "pkg:pypi/caio@0.12.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.10.19",
+      "purl": "pkg:pypi/certifi@2026.10.19",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.0",
+      "purl": "pkg:pypi/click@8.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/contourpy@1.4.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "courlan",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/courlan@1.4.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cycler",
+      "version": "0.12.1",
+      "purl": "pkg:pypi/cycler@0.12.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cyclopts",
+      "version": "5.2.0",
+      "purl": "pkg:pypi/cyclopts@5.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dashscope",
+      "version": "1.27.8",
+      "purl": "pkg:pypi/dashscope@1.27.8",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dateparser",
+      "version": "1.4.3",
+      "purl": "pkg:pypi/dateparser@1.4.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dnspython",
+      "version": "2.9.0",
+      "purl": "pkg:pypi/dnspython@2.9.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "docstring-parser",
+      "version": "0.18.0",
+      "purl": "pkg:pypi/docstring-parser@0.18.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "docx2txt",
+      "version": "0.9",
+      "purl": "pkg:pypi/docx2txt@0.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "email-validator",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/email-validator@2.3.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/et-xmlfile@2.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "exceptiongroup",
+      "version": "1.3.1",
+      "purl": "pkg:pypi/exceptiongroup@1.3.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastmcp",
+      "version": "3.4.9",
+      "purl": "pkg:pypi/fastmcp@3.4.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastmcp-slim",
+      "version": "3.4.9",
+      "purl": "pkg:pypi/fastmcp-slim@3.4.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.2.4",
+      "purl": "pkg:pypi/filelock@4.2.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fonttools",
+      "version": "4.67.0",
+      "purl": "pkg:pypi/fonttools@4.67.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/frozenlist@1.8.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "purl": "pkg:pypi/fsspec@2026.9.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gitcode-api",
+      "version": "1.3.4",
+      "purl": "pkg:pypi/gitcode-api@1.3.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "greenlet",
+      "version": "3.5.6",
+      "purl": "pkg:pypi/greenlet@3.5.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "griffelib",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/griffelib@2.4.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "grpcio",
+      "version": "1.84.0",
+      "purl": "pkg:pypi/grpcio@1.84.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hf-xet",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/hf-xet@1.7.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "htmldate",
+      "version": "1.11.0",
+      "purl": "pkg:pypi/htmldate@1.11.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.15.1",
+      "purl": "pkg:pypi/httpcore2@2.15.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.28.1",
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "purl": "pkg:pypi/httpx-sse@0.4.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.15.1",
+      "purl": "pkg:pypi/httpx2@2.15.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "huggingface-hub",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/huggingface-hub@2.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.20",
+      "purl": "pkg:pypi/idna@3.20",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco-classes",
+      "version": "3.4.0",
+      "purl": "pkg:pypi/jaraco-classes@3.4.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco-context",
+      "version": "6.1.2",
+      "purl": "pkg:pypi/jaraco-context@6.1.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jaraco-functools",
+      "version": "4.6.0",
+      "purl": "pkg:pypi/jaraco-functools@4.6.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jiter",
+      "version": "0.17.0",
+      "purl": "pkg:pypi/jiter@0.17.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "joserfc",
+      "version": "1.7.7",
+      "purl": "pkg:pypi/joserfc@1.7.7",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "json-repair",
+      "version": "0.64.1",
+      "purl": "pkg:pypi/json-repair@0.64.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonref",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/jsonref@1.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema-path",
+      "version": "0.5.0",
+      "purl": "pkg:pypi/jsonschema-path@0.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "justext",
+      "version": "3.0.2",
+      "purl": "pkg:pypi/justext@3.0.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "keyring",
+      "version": "25.7.0",
+      "purl": "pkg:pypi/keyring@25.7.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "purl": "pkg:pypi/kiwisolver@1.5.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "loguru",
+      "version": "0.7.3",
+      "purl": "pkg:pypi/loguru@0.7.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lxml",
+      "version": "6.1.3",
+      "purl": "pkg:pypi/lxml@6.1.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lxml-html-clean",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/lxml-html-clean@0.4.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mako",
+      "version": "1.4.3",
+      "purl": "pkg:pypi/mako@1.4.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "purl": "pkg:pypi/markdown-it-py@4.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "purl": "pkg:pypi/matplotlib@3.11.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mcp",
+      "version": "1.30.0",
+      "purl": "pkg:pypi/mcp@1.30.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mermaid-py",
+      "version": "0.8.4",
+      "purl": "pkg:pypi/mermaid-py@0.8.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "more-itertools",
+      "version": "11.2.1",
+      "purl": "pkg:pypi/more-itertools@11.2.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "multidict",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/multidict@7.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.4",
+      "purl": "pkg:pypi/numpy@2.5.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "oauthlib",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/oauthlib@4.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openai",
+      "version": "3.35.1",
+      "purl": "pkg:pypi/openai@3.35.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openapi-pydantic",
+      "version": "0.6.0",
+      "purl": "pkg:pypi/openapi-pydantic@0.6.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openjiuwen",
+      "version": "0.1.19.post2",
+      "purl": "pkg:pypi/openjiuwen@0.1.19.post2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.45.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-sdk",
+      "version": "1.45.1",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.45.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b1",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "orjson",
+      "version": "3.13.0",
+      "purl": "pkg:pypi/orjson@3.13.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.3",
+      "purl": "pkg:pypi/packaging@26.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.0.6",
+      "purl": "pkg:pypi/pandas@3.0.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pathable",
+      "version": "0.6.0",
+      "purl": "pkg:pypi/pathable@0.6.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pdfminer-six",
+      "version": "20260107",
+      "purl": "pkg:pypi/pdfminer-six@20260107",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pdfplumber",
+      "version": "0.11.10",
+      "purl": "pkg:pypi/pdfplumber@0.11.10",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.13.5",
+      "purl": "pkg:pypi/platformdirs@4.13.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "portalocker",
+      "version": "4.4.1",
+      "purl": "pkg:pypi/portalocker@4.4.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "propcache",
+      "version": "0.5.4",
+      "purl": "pkg:pypi/propcache@0.5.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "protobuf",
+      "version": "7.36.2",
+      "purl": "pkg:pypi/protobuf@7.36.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "py-key-value-aio",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/py-key-value-aio@0.4.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.11",
+      "purl": "pkg:pypi/pycparser@3.11",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycryptodome",
+      "version": "4.1.0",
+      "purl": "pkg:pypi/pycryptodome@4.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.1",
+      "purl": "pkg:pypi/pydantic@2.14.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic-core",
+      "version": "2.50.1",
+      "purl": "pkg:pypi/pydantic-core@2.50.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic-settings",
+      "version": "2.16.0",
+      "purl": "pkg:pypi/pydantic-settings@2.16.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pymilvus",
+      "version": "2.6.9",
+      "purl": "pkg:pypi/pymilvus@2.6.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyoxigraph",
+      "version": "0.5.12",
+      "purl": "pkg:pypi/pyoxigraph@0.5.12",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pypdfium2",
+      "version": "5.14.0",
+      "purl": "pkg:pypi/pypdfium2@5.14.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyperclip",
+      "version": "1.11.0",
+      "purl": "pkg:pypi/pyperclip@1.11.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pysbd",
+      "version": "0.3.4",
+      "purl": "pkg:pypi/pysbd@0.3.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/python-docx@1.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "purl": "pkg:pypi/python-multipart@0.0.32",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytz",
+      "version": "2026.5",
+      "purl": "pkg:pypi/pytz@2026.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pywin32",
+      "version": "312",
+      "purl": "pkg:pypi/pywin32@312",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "regex",
+      "version": "2026.9.29",
+      "purl": "pkg:pypi/regex@2026.9.29",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rich-rst",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/rich-rst@2.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/safetensors@0.8.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.0",
+      "purl": "pkg:pypi/setuptools@84.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "purl": "pkg:pypi/shellingham@1.5.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "purl": "pkg:pypi/sniffio@1.3.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "soupsieve",
+      "version": "3.0.3",
+      "purl": "pkg:pypi/soupsieve@3.0.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlalchemy",
+      "version": "2.1.5",
+      "purl": "pkg:pypi/sqlalchemy@2.1.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlmodel",
+      "version": "0.0.48",
+      "purl": "pkg:pypi/sqlmodel@0.0.48",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sse-starlette",
+      "version": "3.5.0",
+      "purl": "pkg:pypi/sse-starlette@3.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.9.0",
+      "purl": "pkg:pypi/starlette@1.9.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tenacity",
+      "version": "9.2.1",
+      "purl": "pkg:pypi/tenacity@9.2.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tiktoken",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/tiktoken@0.14.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tld",
+      "version": "0.13.2",
+      "purl": "pkg:pypi/tld@0.13.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "purl": "pkg:pypi/tokenizers@0.23.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.1",
+      "purl": "pkg:pypi/tqdm@4.70.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "trafilatura",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/trafilatura@2.3.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "transformers",
+      "version": "5.20.2",
+      "purl": "pkg:pypi/transformers@5.20.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typer",
+      "version": "0.27.3",
+      "purl": "pkg:pypi/typer@0.27.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.5",
+      "purl": "pkg:pypi/tzdata@2026.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tzlocal",
+      "version": "5.4.4",
+      "purl": "pkg:pypi/tzlocal@5.4.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uncalled-for",
+      "version": "0.4.1",
+      "purl": "pkg:pypi/uncalled-for@0.4.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/watchfiles@1.3.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "websocket-client",
+      "version": "1.9.2",
+      "purl": "pkg:pypi/websocket-client@1.9.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "websockets",
+      "version": "17.3",
+      "purl": "pkg:pypi/websockets@17.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "win32-setctime",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/win32-setctime@1.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yarl",
+      "version": "1.25.1",
+      "purl": "pkg:pypi/yarl@1.25.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lunheng:runtime_target",
+          "value": "windows_portable_and_nsis_studio_sdk"
+        }
+      ]
+    }
+  ]
+}

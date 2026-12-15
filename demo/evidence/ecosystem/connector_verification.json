@@ -2,7 +2,8 @@
   "ok": true,
   "asset": "academic-citation-connector",
   "kind": "connector",
-  "verified_at_utc": "2026-12-13T03:04:32.386134+00:00",
+  "version": "2.0.0",
+  "verified_at_utc": "2026-12-14T14:38:34.674250+00:00",
   "external_network_calls": 0,
   "checks": {
     "crossref_match": "metadata_match",
@@ -18,6 +19,14 @@
       "invalid_or_not_found": 2
     },
     "epistemic_honesty_preserved": true,
+    "five_tier_access_verified": [
+      "open_fulltext",
+      "user_authorized_fulltext",
+      "abstract_only",
+      "metadata_only",
+      "restricted_access"
+    ],
+    "paywall_non_bypass_enforced": true,
     "openjiuwen_tools_exported": [
       "verify_doi_metadata",
       "verify_arxiv_metadata"

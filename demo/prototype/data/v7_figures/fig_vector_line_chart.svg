@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="470" viewBox="0 0 740 470">
+  <rect x="0" y="0" width="740" height="470" fill="#ffffff"/>
+  <text x="380" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#111111">Inference Latency Scaling</text>
+  <line x1="100" y1="70" x2="100" y2="390" stroke="#111111" stroke-width="2"/>
+  <line x1="100" y1="390" x2="660" y2="390" stroke="#111111" stroke-width="2"/>
+  <text x="88" y="394.0" text-anchor="end" font-size="12" fill="#111111">0</text>
+  <text x="88" y="314.0" text-anchor="end" font-size="12" fill="#111111">200</text>
+  <text x="88" y="234.0" text-anchor="end" font-size="12" fill="#111111">400</text>
+  <text x="88" y="154.0" text-anchor="end" font-size="12" fill="#111111">600</text>
+  <text x="88" y="74.0" text-anchor="end" font-size="12" fill="#111111">800</text>
+  <text x="32" y="230" text-anchor="middle" font-size="14" fill="#111111" transform="rotate(-90 32 230)">Latency (ms)</text>
+  <text x="140" y="414" text-anchor="middle" font-size="12" fill="#111111">16</text>
+  <text x="300" y="414" text-anchor="middle" font-size="12" fill="#111111">32</text>
+  <text x="460" y="414" text-anchor="middle" font-size="12" fill="#111111">64</text>
+  <text x="620" y="414" text-anchor="middle" font-size="12" fill="#111111">128</text>
+  <text x="380" y="446" text-anchor="middle" font-size="14" fill="#111111">Batch Size (samples)</text>
+  <g class="legend">
+    <rect x="122" y="82" width="172" height="52" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="134" y1="98" x2="156" y2="98" stroke="#dc2626" stroke-width="3"/>
+    <text x="164" y="102" font-size="12" fill="#111111">CPU Baseline</text>
+    <line x1="134" y1="118" x2="156" y2="118" stroke="#16a34a" stroke-width="3"/>
+    <text x="164" y="122" font-size="12" fill="#111111">NPU Accelerated</text>
+  </g>
+  <polyline fill="none" stroke="#dc2626" stroke-width="3" points="140,342.0 300,306.0 460,234.0 620,94.0"/>
+  <polyline fill="none" stroke="#16a34a" stroke-width="3" points="140,372.0 300,365.2 460,352.0 620,326.0"/>
+</svg>

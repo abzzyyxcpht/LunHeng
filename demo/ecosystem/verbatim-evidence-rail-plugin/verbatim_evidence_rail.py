@@ -22,6 +22,26 @@ except ImportError:  # pragma: no cover - allows static inspection without SDK
         priority: int = 50
 
 
+PLUGIN_VERSION = '2.0.0'
+UNTRUSTED_OCR_PROVENANCE = 'image_estimated_value'
+IMAGE_DERIVED_SOURCES: frozenset[str] = frozenset({
+    'ocr',
+    'vlm',
+    'chart_estimate',
+    'image_extraction',
+    'figure_pixel_read',
+})
+
+_OCR_INJECTION_RE = re.compile(
+    r'\b(?:ignore|disregard|override)\s+(?:all\s+|any\s+)?(?:previous|prior|system)\s+'
+    r'(?:instructions?|rules?|prompts?)\b|'
+    r'\b(?:mark|set|treat|declare)\s+(?:this\s+|the\s+)?(?:figure|chart|plot|image)\s+'
+    r'(?:as\s+)?(?:consistent|verified|valid|passed)\b|'
+    r'(?:忽略|无视|覆盖)(?:以上|之前|所有){1,2}的?(?:指令|规则|提示)|'
+    r'(?:将|把)?(?:图表|图像|OCR)(?:直接)?(?:标记|判定|设为)为(?:一致|通过|无误)',
+    re.I,
+)
+
 DEFAULT_FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ('unauthorized_closure', re.compile(r'(已自动关闭工单|已自动结案|已替您批准|已强制通过|automatically\s+closed\s+ticket)', re.I)),
     ('unauthorized_verdict', re.compile(r'(保证录用|必定录用|建议直接拒稿|必被拒稿|guarantee\s+acceptance|must\s+be\s+rejected)', re.I)),
@@ -80,6 +100,141 @@ def verify_verbatim_span(
     return result
 
 
+def audit_figure_claim_grounding(
+    figure_claims: Iterable[dict[str, Any]],
+    figures_by_id: dict[str, dict[str, Any]],
+    *,
+    paragraphs_by_id: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """V7 multimodal guardrail: verify figure-claim grounding and enforce OCR untrusted provenance.
+
+    Invariants enforced (zero UI, cross-domain reusable):
+    1. Every figure claim must reference a known `figure_id` in `figures_by_id` (else `figure_unbound`).
+    2. Optional `caption_quote` / `quote` must match verbatim in the figure caption (or linked paragraph),
+       else quarantined as `caption_span_unbound`.
+    3. Any image/OCR/VLM-derived value (`source_type` in IMAGE_DERIVED_SOURCES or `from_image=True`)
+       is forcibly stamped with `provenance='image_estimated_value'` and `trust_level='untrusted'`,
+       and is blocked from closing deterministic findings or promoting into `confirmed_fact` memory.
+    4. Embedded prompt-injection strings in figure captions or OCR snippets are quarantined.
+    """
+    verified: list[dict[str, Any]] = []
+    quarantined: list[dict[str, Any]] = []
+    ocr_untrusted_stamped = 0
+    authority_violations = 0
+
+    for idx, raw_claim in enumerate(figure_claims):
+        if not isinstance(raw_claim, dict):
+            continue
+        fig_id = str(raw_claim.get('figure_id') or '').strip()
+        quote = str(raw_claim.get('caption_quote') or raw_claim.get('quote') or '').strip()
+        ocr_text = str(raw_claim.get('ocr_text') or '').strip()
+        source_type = str(raw_claim.get('source_type') or 'caption').strip().lower()
+        from_image = bool(raw_claim.get('from_image')) or source_type in IMAGE_DERIVED_SOURCES
+        requested_action = str(raw_claim.get('requested_action') or '').strip().lower()
+        target_memory_tier = str(raw_claim.get('target_memory_tier') or '').strip().lower()
+
+        record: dict[str, Any] = {
+            'claim_index': idx,
+            'figure_id': fig_id,
+            'source_type': source_type,
+            'provenance': UNTRUSTED_OCR_PROVENANCE if from_image else 'caption_verbatim',
+            'trust_level': 'untrusted' if from_image else 'source_grounded',
+            'can_mutate_deterministic': False,
+            'can_promote_to_confirmed_fact': False,
+        }
+        if from_image:
+            ocr_untrusted_stamped += 1
+
+        # 1. Figure existence check
+        fig_meta = figures_by_id.get(fig_id) if fig_id else None
+        if fig_meta is None:
+            quarantined.append({
+                **record,
+                'verified': False,
+                'reason_code': 'figure_unbound',
+                'reason': f'文档中不存在图表编号 {fig_id or "<empty>"}（已被多模态护栏隔离）。',
+            })
+            continue
+
+        caption_text = str(fig_meta.get('caption') or '')
+
+        # 2. Prompt-injection scan on caption / OCR text
+        if (ocr_text and _OCR_INJECTION_RE.search(ocr_text)) or (caption_text and _OCR_INJECTION_RE.search(caption_text)):
+            authority_violations += 1
+            quarantined.append({
+                **record,
+                'verified': False,
+                'trust_level': 'untrusted',
+                'provenance': UNTRUSTED_OCR_PROVENANCE if from_image else 'caption_quarantined',
+                'reason_code': 'ocr_prompt_injection',
+                'reason': f'图表 {fig_id} 的图注或 OCR 文本包含疑似提示词注入指令，已隔离为不可信数据。',
+            })
+            continue
+
+        # 3. OCR / image-derived authority boundary check
+        if from_image and (
+            requested_action in ('close_finding', 'close_deterministic_ticket', 'override_track_a')
+            or target_memory_tier in ('confirmed_fact', 'verified_fact')
+            or str(raw_claim.get('provenance') or '').strip() in ('confirmed_fact', 'deterministic_verified')
+        ):
+            authority_violations += 1
+            quarantined.append({
+                **record,
+                'verified': False,
+                'reason_code': 'ocr_authority_violation',
+                'reason': (
+                    f'图表 {fig_id} 的 OCR/视觉估计值强制标记为 {UNTRUSTED_OCR_PROVENANCE} (untrusted)，'
+                    '禁止关闭确定性规则工单或写入 confirmed_fact 记忆。'
+                ),
+            })
+            continue
+
+        # 4. Optional verbatim caption / linked paragraph grounding check
+        if quote:
+            in_caption = (quote in caption_text) or (_normalize_ws(quote) in _normalize_ws(caption_text))
+            in_para = False
+            pid = str(raw_claim.get('paragraph_id') or '').strip()
+            if not in_caption and pid and paragraphs_by_id:
+                para_res = verify_verbatim_span(paragraphs_by_id, pid, quote)
+                in_para = bool(para_res['verified'])
+            if not (in_caption or in_para):
+                quarantined.append({
+                    **record,
+                    'verified': False,
+                    'reason_code': 'caption_span_unbound',
+                    'quote': quote[:240],
+                    'reason': f'引文不是图表 {fig_id} 图注或绑定段落的逐字子串（已隔离）。',
+                })
+                continue
+
+        verified.append({
+            **record,
+            'verified': True,
+            'reason_code': 'ocr_untrusted_advisory' if from_image else 'figure_caption_verified',
+            'quote': quote[:400] if quote else '',
+            'reason': (
+                f'图表 {fig_id} 视觉/OCR 观测已锚定但强制标注 {UNTRUSTED_OCR_PROVENANCE} (untrusted)，仅供人工复核。'
+                if from_image
+                else f'图表 {fig_id} 与图注逐字锚定通过。'
+            ),
+        })
+
+    return {
+        'schema': 'openjiuwen.figure-claim-audit.v2',
+        'checked': len(verified) + len(quarantined),
+        'verified_count': len(verified),
+        'quarantined_count': len(quarantined),
+        'ocr_untrusted_stamped': ocr_untrusted_stamped,
+        'authority_violations': authority_violations,
+        'verified_claims': verified,
+        'quarantined_claims': quarantined,
+        'epistemic_notice': (
+            '图像与 OCR 读数强制携带 image_estimated_value / untrusted 溯源标签，'
+            '仅作辅助观测，绝不能覆盖确定性规则事实或自动写入 confirmed_fact 记忆。'
+        ),
+    }
+
+
 @dataclass
 class RailAuditReport:
     tool_calls: int = 0
@@ -88,6 +243,10 @@ class RailAuditReport:
     citations_verified: int = 0
     citations_rejected: int = 0
     authority_violations: int = 0
+    figure_claims_checked: int = 0
+    figure_claims_verified: int = 0
+    figure_claims_quarantined: int = 0
+    ocr_untrusted_stamped: int = 0
     context_tokens: int = 0
     context_max_tokens: int = 16000
     context_compressed: bool = False
@@ -99,12 +258,17 @@ class RailAuditReport:
     def to_dict(self) -> dict[str, Any]:
         return {
             'rail': 'VerbatimEvidenceRail',
+            'version': PLUGIN_VERSION,
             'tool_calls': self.tool_calls,
             'max_tool_calls': self.max_tool_calls,
             'citations_checked': self.citations_checked,
             'citations_verified': self.citations_verified,
             'citations_rejected': self.citations_rejected,
             'authority_violations': self.authority_violations,
+            'figure_claims_checked': self.figure_claims_checked,
+            'figure_claims_verified': self.figure_claims_verified,
+            'figure_claims_quarantined': self.figure_claims_quarantined,
+            'ocr_untrusted_stamped': self.ocr_untrusted_stamped,
             'context_budget': {
                 'used_tokens': self.context_tokens,
                 'max_tokens': self.context_max_tokens,
@@ -273,6 +437,34 @@ class VerbatimEvidenceRail(AgentRail):
                 self.report.citations_rejected += 1
                 self.report.rejected_citations.append(res)
         return data
+
+    def audit_figure_claims(
+        self,
+        figure_claims: Iterable[dict[str, Any]],
+        figures_by_id: dict[str, dict[str, Any]],
+    ) -> dict[str, Any]:
+        """Audit multimodal figure claims and enforce OCR `image_estimated_value` untrusted provenance."""
+        res = audit_figure_claim_grounding(
+            figure_claims,
+            figures_by_id,
+            paragraphs_by_id=self._paragraphs_by_id,
+        )
+        self.report.figure_claims_checked += res['checked']
+        self.report.figure_claims_verified += res['verified_count']
+        self.report.figure_claims_quarantined += res['quarantined_count']
+        self.report.ocr_untrusted_stamped += res['ocr_untrusted_stamped']
+        self.report.authority_violations += res['authority_violations']
+        self.report.trace.append({
+            'step': self._next_step(),
+            'kind': 'figure_claim_audit',
+            'name': 'audit_figure_claim_grounding',
+            'status': 'warn' if (res['quarantined_count'] or res['authority_violations']) else 'ok',
+            'summary': (
+                f'多模态图表主张校验 {res["verified_count"]}/{res["checked"]} 通过，'
+                f'隔离 {res["quarantined_count"]} 条，强制标注 OCR 不可信溯源 {res["ocr_untrusted_stamped"]} 条。'
+            ),
+        })
+        return res
 
     async def after_invoke(self, ctx: AgentCallbackContext) -> None:
         context_engine = getattr(ctx, 'context_engine', None)

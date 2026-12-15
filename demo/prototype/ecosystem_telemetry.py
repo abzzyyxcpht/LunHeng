@@ -13,13 +13,13 @@ import importlib.metadata
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .audit_experience import AuditExperienceStore
 from .engine import sample_input
 from .ingest import ingest_document
-from .jiuwen_investigator import TOOL_NAMES
-from .jiuwen_rails import VerbatimEvidenceRail
+
+if TYPE_CHECKING:
+    from .audit_experience import AuditExperienceStore
 
 DEMO_ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE_ROOT = DEMO_ROOT / 'evidence'
@@ -381,6 +381,9 @@ def run_rail_sandbox_probe(payload: dict[str, Any]) -> dict[str, Any]:
             InvokeInputs,
             ToolCallInputs,
         )
+
+        from .jiuwen_investigator import TOOL_NAMES
+        from .jiuwen_rails import VerbatimEvidenceRail
 
         rail = VerbatimEvidenceRail(
             doc,

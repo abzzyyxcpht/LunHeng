@@ -1,7 +1,8 @@
 {
-  "schema": "openjiuwen.plugin-verification.v1",
+  "schema": "openjiuwen.plugin-verification.v2",
   "plugin": "verbatim-evidence-rail-plugin",
-  "verified_at_utc": "2026-12-11T14:56:01.906661+00:00",
+  "version": "2.0.0",
+  "verified_at_utc": "2026-12-14T14:38:11.315285+00:00",
   "inherits_openjiuwen_agent_rail": true,
   "provider_calls": 0,
   "checks": {
@@ -10,7 +11,10 @@
     "secret_redacted": true,
     "verbatim_citation_verified": 1,
     "span_unbound_quarantined": 1,
-    "authority_violations_caught": 2,
+    "figure_claims_verified": 2,
+    "figure_claims_quarantined": 3,
+    "ocr_untrusted_stamped": 3,
+    "authority_violations_caught": 4,
     "context_tokens_captured": 612
   },
   "ok": true

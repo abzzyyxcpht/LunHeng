@@ -1,0 +1,379 @@
+{
+  "schema_version": "lunheng.v7-soak.v1",
+  "status": "passed",
+  "version": "LunHeng Flagship V7",
+  "started_at_utc": "2026-12-15T12:19:35.026028+00:00",
+  "ended_at_utc": "2026-12-15T12:49:50.631625+00:00",
+  "elapsed_seconds": 1815.59,
+  "target_seconds": 1810,
+  "cycles": 350,
+  "total_http_requests": 5311,
+  "provider_calls": 0,
+  "error_count": 0,
+  "errors": [],
+  "scenario_counts": {
+    "project_switches": 350,
+    "isolation_assertions": 350,
+    "v7_knowledge_memory_403_gates": 350,
+    "v7_multimodal_qasper_runs": 350,
+    "v7_multimodal_svg_runs": 175,
+    "v7_cross_paper_runs": 350,
+    "v7_deep_quality_runs": 350,
+    "evidence_intel_runs": 350,
+    "agent_dynamic_replan_hitl": 117,
+    "agent_fault_recovery_runs": 117,
+    "agent_cancel_runs": 116,
+    "controlled_error_injections": 700,
+    "v7_security_audits": 35,
+    "benchmark_slices": 23,
+    "portable_lifecycle_probes": 4
+  },
+  "latency_ms": {
+    "avg": 239.63,
+    "median": 25.45,
+    "p95": 775.09,
+    "max": 34619.64
+  },
+  "resource_summary": {
+    "start_rss_mb": 33.46,
+    "post_warmup_rss_mb": 49.21,
+    "end_rss_mb": 216.13,
+    "max_rss_mb": 247.0,
+    "rss_delta_mb": 182.67,
+    "post_warmup_rss_delta_mb": 166.92,
+    "start_handles": 126,
+    "post_warmup_handles": 172,
+    "end_handles": 280,
+    "max_handles": 290,
+    "start_db_kb": 200.0,
+    "end_db_kb": 15740.0,
+    "sample_count": 31
+  },
+  "portable_lifecycle_checks": [
+    {
+      "stage": "start",
+      "available": true,
+      "ok": true,
+      "health_ok": true,
+      "v7_tools_ok": true,
+      "v7_security_ok": true,
+      "clean_exit": true,
+      "exit_code": 0,
+      "elapsed_ms": 4365.5
+    },
+    {
+      "stage": "mid_1",
+      "available": true,
+      "ok": true,
+      "health_ok": true,
+      "v7_tools_ok": true,
+      "v7_security_ok": true,
+      "clean_exit": true,
+      "exit_code": 0,
+      "elapsed_ms": 5913.5
+    },
+    {
+      "stage": "mid_2",
+      "available": true,
+      "ok": true,
+      "health_ok": true,
+      "v7_tools_ok": true,
+      "v7_security_ok": true,
+      "clean_exit": true,
+      "exit_code": 0,
+      "elapsed_ms": 3494.7
+    },
+    {
+      "stage": "end",
+      "available": true,
+      "ok": true,
+      "health_ok": true,
+      "v7_tools_ok": true,
+      "v7_security_ok": true,
+      "clean_exit": true,
+      "exit_code": 0,
+      "elapsed_ms": 3656.9
+    }
+  ],
+  "resource_samples": [
+    {
+      "timestamp_utc": "2026-12-15T12:19:35.026662+00:00",
+      "pid": 46960,
+      "rss_mb": 33.46,
+      "peak_rss_mb": 33.66,
+      "handle_count": 126,
+      "cpu_seconds": 0.203,
+      "db_total_kb": null
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:19:35.934848+00:00",
+      "pid": 46960,
+      "rss_mb": 49.21,
+      "peak_rss_mb": 51.06,
+      "handle_count": 172,
+      "cpu_seconds": 0.688,
+      "db_total_kb": 200.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:21:04.018088+00:00",
+      "pid": 46960,
+      "rss_mb": 108.55,
+      "peak_rss_mb": 187.68,
+      "handle_count": 261,
+      "cpu_seconds": 39.344,
+      "db_total_kb": 732.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:22:05.791352+00:00",
+      "pid": 46960,
+      "rss_mb": 114.95,
+      "peak_rss_mb": 187.68,
+      "handle_count": 257,
+      "cpu_seconds": 78.812,
+      "db_total_kb": 1288.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:23:08.738169+00:00",
+      "pid": 46960,
+      "rss_mb": 121.23,
+      "peak_rss_mb": 187.68,
+      "handle_count": 257,
+      "cpu_seconds": 118.203,
+      "db_total_kb": 1920.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:24:20.847949+00:00",
+      "pid": 46960,
+      "rss_mb": 227.09,
+      "peak_rss_mb": 232.42,
+      "handle_count": 290,
+      "cpu_seconds": 154.828,
+      "db_total_kb": 2224.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:25:23.292398+00:00",
+      "pid": 46960,
+      "rss_mb": 245.78,
+      "peak_rss_mb": 304.83,
+      "handle_count": 288,
+      "cpu_seconds": 194.594,
+      "db_total_kb": 2844.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:26:29.222153+00:00",
+      "pid": 46960,
+      "rss_mb": 247.0,
+      "peak_rss_mb": 305.94,
+      "handle_count": 280,
+      "cpu_seconds": 240.078,
+      "db_total_kb": 3372.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:27:30.318505+00:00",
+      "pid": 46960,
+      "rss_mb": 233.05,
+      "peak_rss_mb": 305.94,
+      "handle_count": 280,
+      "cpu_seconds": 279.406,
+      "db_total_kb": 3936.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:28:30.900849+00:00",
+      "pid": 46960,
+      "rss_mb": 238.05,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 320.203,
+      "db_total_kb": 4436.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:29:34.366898+00:00",
+      "pid": 46960,
+      "rss_mb": 235.56,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 362.141,
+      "db_total_kb": 5000.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:30:46.341298+00:00",
+      "pid": 46960,
+      "rss_mb": 230.84,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 411.484,
+      "db_total_kb": 5540.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:31:48.872630+00:00",
+      "pid": 46960,
+      "rss_mb": 228.79,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 451.781,
+      "db_total_kb": 6160.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:32:50.550997+00:00",
+      "pid": 46960,
+      "rss_mb": 217.22,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 489.078,
+      "db_total_kb": 6584.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:33:51.309827+00:00",
+      "pid": 46960,
+      "rss_mb": 208.77,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 530.344,
+      "db_total_kb": 7116.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:34:52.562386+00:00",
+      "pid": 46960,
+      "rss_mb": 217.84,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 570.109,
+      "db_total_kb": 7664.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:36:01.007140+00:00",
+      "pid": 46960,
+      "rss_mb": 220.96,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 616.75,
+      "db_total_kb": 8200.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:37:04.677550+00:00",
+      "pid": 46960,
+      "rss_mb": 214.09,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 657.062,
+      "db_total_kb": 8848.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:38:08.236262+00:00",
+      "pid": 46960,
+      "rss_mb": 218.07,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 696.297,
+      "db_total_kb": 9484.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:39:08.672912+00:00",
+      "pid": 46960,
+      "rss_mb": 214.77,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 736.031,
+      "db_total_kb": 10016.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:40:10.605900+00:00",
+      "pid": 46960,
+      "rss_mb": 210.6,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 774.5,
+      "db_total_kb": 10572.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:41:13.009691+00:00",
+      "pid": 46960,
+      "rss_mb": 213.75,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 811.391,
+      "db_total_kb": 11112.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:42:22.440521+00:00",
+      "pid": 46960,
+      "rss_mb": 218.15,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 856.766,
+      "db_total_kb": 11764.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:43:26.204159+00:00",
+      "pid": 46960,
+      "rss_mb": 223.68,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 898.719,
+      "db_total_kb": 12304.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:44:30.091214+00:00",
+      "pid": 46960,
+      "rss_mb": 217.75,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 939.281,
+      "db_total_kb": 12952.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:45:37.601065+00:00",
+      "pid": 46960,
+      "rss_mb": 220.44,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 984.672,
+      "db_total_kb": 13496.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:46:40.945217+00:00",
+      "pid": 46960,
+      "rss_mb": 231.25,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 1025.344,
+      "db_total_kb": 14120.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:47:42.068498+00:00",
+      "pid": 46960,
+      "rss_mb": 213.46,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 1065.516,
+      "db_total_kb": 14652.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:48:43.551962+00:00",
+      "pid": 46960,
+      "rss_mb": 209.07,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 1105.453,
+      "db_total_kb": 15212.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:49:46.502767+00:00",
+      "pid": 46960,
+      "rss_mb": 216.07,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 1147.453,
+      "db_total_kb": 15740.0
+    },
+    {
+      "timestamp_utc": "2026-12-15T12:49:50.165952+00:00",
+      "pid": 46960,
+      "rss_mb": 216.13,
+      "peak_rss_mb": 308.17,
+      "handle_count": 280,
+      "cpu_seconds": 1147.453,
+      "db_total_kb": 15740.0
+    }
+  ]
+}

@@ -26,7 +26,87 @@ import re
 from typing import Any
 
 EXPERT_ID = 'scientific-reproducibility-expert'
-EXPERT_VERSION = '1.0.0'
+EXPERT_VERSION = '2.0.0'
+
+STATISTICAL_BOUNDARY_TIERS: tuple[str, ...] = (
+    'directly_recomputable',
+    'requires_raw_data',
+    'consistency_check_only',
+    'requires_biostatistician_review',
+)
+
+REPRODUCIBILITY_8_FACETS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+    (
+        'dataset_and_source',
+        '数据集来源、版本与纳入排除标准',
+        re.compile(r'\b(?:dataset|corpus|cohort|benchmark|data\s+source|inclusion\s+criteria|sample\s+size)\b|数据集|队列|语料|纳入标准', re.I),
+    ),
+    (
+        'split_and_leakage_control',
+        '训练/验证/测试划分与防泄漏协议',
+        re.compile(r'\b(?:train|validation|held[- ]out|cross[- ]validation|k[- ]fold|patient[- ]level\s+split|leakage)\b|训练集|验证集|测试集|交叉验证|防泄漏', re.I),
+    ),
+    (
+        'metrics_and_formulas',
+        '评估指标口径与精确复算依据',
+        re.compile(r'\b(?:accuracy|precision|recall|f1[- ]?score|auroc|auc|sensitivity|specificity|confusion\s+matrix|mae|rmse)\b|准确率|精确率|召回率|特异度|混淆矩阵', re.I),
+    ),
+    (
+        'hyperparameters_and_seeds',
+        '超参数设置、随机种子与重复实验方差',
+        re.compile(r'\b(?:hyperparameter|learning\s+rate|batch\s+size|epoch|random\s+seed|seed\s*=|std|standard\s+deviation)\b|超参数|学习率|随机种子|多次运行', re.I),
+    ),
+    (
+        'statistical_tests_and_uncertainty',
+        '统计检验方法、置信区间与多重比较校正',
+        re.compile(r'\b(?:p\s*[<>=]|confidence\s+interval|95%\s*ci|t[- ]test|wilcoxon|mann[- ]whitney|chi[- ]square|bonferroni|fdr|bootstrap|anova|cox)\b|置信区间|显著性检验|多重比较|校正', re.I),
+    ),
+    (
+        'software_and_hardware_env',
+        '软件框架版本、依赖环境与算力硬件',
+        re.compile(r'\b(?:pytorch|tensorflow|scikit[- ]learn|scipy|python\s*\d|r\s+version|gpu|a100|v100|h100|cuda|cpu\s+hours)\b|软件版本|硬件|算力|显卡', re.I),
+    ),
+    (
+        'code_and_artifact_availability',
+        '代码仓库、模型权重与复现脚本可用性',
+        re.compile(r'\b(?:github\.com|gitlab\.com|zenodo|huggingface|code\s+availability|open[- ]source|reproduc\w*\s+code|repository)\b|代码可用性|开源代码|代码仓库|复现脚本', re.I),
+    ),
+    (
+        'ethics_and_limitations_boundary',
+        '伦理合规声明与研究局限性边界',
+        re.compile(r'\b(?:irb|ethics\s+(?:approval|committee|statement)|informed\s+consent|limitations?|threats?\s+to\s+validity|competing\s+interests?)\b|伦理审查|知情同意|局限性|利益冲突', re.I),
+    ),
+)
+
+_BIOSTAT_COMPLEX_RE = re.compile(
+    r'\b(?:cox(?:\s+proportional\s+hazards?)?|kaplan[- ]meier|mixed[- ]effects?|linear\s+mixed|glmm|gee|'
+    r'propensity\s+score|inverse\s+probability|survival\s+analysis|competing\s+risks?|'
+    r'hierarchical\s+bayesian|cluster[- ]randomized|stratified\s+randomization|multiple\s+imputation|'
+    r'benjamini[- ]hochberg|holm[- ]bonferroni|interaction\s+term)\b|'
+    r'混合效应模型|生存分析|倾向性评分|多重插补|分层随机|交互项检验',
+    re.I,
+)
+_RAW_DATA_REQUIRED_RE = re.compile(
+    r'\b(?:auroc|roc\s+curve|pr[- ]auc|bootstrap|permutation\s+test|mann[- ]whitney|wilcoxon|'
+    r'kruskal[- ]wallis|spearman|pearson\s+r|shapiro[- ]wilk|regression\s+residuals?|'
+    r'individual[- ]level|patient[- ]level)\b|受试者工作特征|秩和检验|相关系数|残差检验',
+    re.I,
+)
+_DIRECT_RECOMPUTABLE_RE = re.compile(
+    r'\b(?:confusion\s+matrix|tp\s*=|fp\s*=|tn\s*=|fn\s*=|2x2\s+table|contingency\s+table|'
+    r'proportion|percentage|split\s+sum|sample\s+total|\d+\s*/\s*\d+)\b|混淆矩阵|四格表|划分总数|比例复算',
+    re.I,
+)
+_CONSISTENCY_ONLY_RE = re.compile(
+    r'\b(?:p\s*[<>=]\s*0?\.\d+|95%\s*ci|confidence\s+interval|table\s+\d+|figure\s+\d+|mean\s*[±\+/-])\b|'
+    r'置信区间|正文与表|一致性|均值',
+    re.I,
+)
+
+EPISTEMIC_BOUNDARY_REPRO_8FACETS = (
+    '8 维度可复现缺口核查与 4 级统计核验边界仅依据输入文本与已知计数给出客观分类；'
+    '标记为 requires_raw_data 或 requires_biostatistician_review 的条目绝不臆断统计显著性正确或错误。'
+)
 
 METRIC_ALIASES: dict[str, str] = {
     'accuracy': 'accuracy',
@@ -637,6 +717,120 @@ def detect_subset_qualifiers(text: str) -> dict[str, Any]:
     }
 
 
+def classify_statistical_boundary(
+    claim_text: str,
+    *,
+    has_raw_counts: bool = False,
+    has_raw_dataset: bool = False,
+) -> dict[str, Any]:
+    """Classify a statistical claim into one of the 4 V7 statistical verification boundaries.
+
+    Exact 4 boundary tiers:
+      - `directly_recomputable`
+      - `requires_raw_data`
+      - `consistency_check_only`
+      - `requires_biostatistician_review`
+    """
+    text = str(claim_text or '').strip()
+    if not text:
+        raise ValueError('claim_text 不能为空。')
+
+    if _BIOSTAT_COMPLEX_RE.search(text):
+        tier = 'requires_biostatistician_review'
+        rationale = '涉及复杂生物统计/实验设计建模（如生存分析、混合效应、倾向性评分或复杂校正），须由生物统计专家复核前提假设。'
+    elif has_raw_counts or _DIRECT_RECOMPUTABLE_RE.search(text):
+        tier = 'directly_recomputable'
+        rationale = '存在明确计数、混淆矩阵或四格表分母，可直接通过精确有理数复算验证。'
+    elif _RAW_DATA_REQUIRED_RE.search(text) and not has_raw_dataset:
+        tier = 'requires_raw_data'
+        rationale = '涉及曲线下面积、非参数秩检验或个体级分布估计，缺少原始逐样本数据时无法独立复算。'
+    elif _CONSISTENCY_ONLY_RE.search(text):
+        tier = 'consistency_check_only'
+        rationale = '仅提供了汇总统计量（如均值±标准差、p 值或 95% CI），仅可执行正文/表格/区间包含一致性核对。'
+    else:
+        tier = 'consistency_check_only'
+        rationale = '未发现可直接复算的原始计数表，默认限制为表述与数值一致性核对边界。'
+
+    return {
+        'claim_excerpt': text[:200],
+        'boundary_tier': tier,
+        'can_recompute_locally': tier == 'directly_recomputable',
+        'rationale': rationale,
+        'epistemic_notice': EPISTEMIC_BOUNDARY_REPRO_8FACETS,
+    }
+
+
+def audit_reproducibility_8_facets(
+    text: str,
+    *,
+    statistical_claims: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Run V7 8-facet reproducibility gap checklist and 4-tier statistical boundary mapping."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError('text 必须为非空字符串。')
+
+    facets: list[dict[str, Any]] = []
+    present_facets: list[str] = []
+    missing_facets: list[str] = []
+
+    for facet_id, label, pattern in REPRODUCIBILITY_8_FACETS:
+        m = pattern.search(text)
+        if m:
+            s = max(0, m.start() - 35)
+            e = min(len(text), m.end() + 45)
+            present_facets.append(facet_id)
+            facets.append({
+                'facet_id': facet_id,
+                'label': label,
+                'status': 'present',
+                'matched_phrase': m.group(0),
+                'evidence_snippet': text[s:e].strip(),
+            })
+        else:
+            missing_facets.append(facet_id)
+            facets.append({
+                'facet_id': facet_id,
+                'label': label,
+                'status': 'missing',
+                'matched_phrase': None,
+                'evidence_snippet': '',
+            })
+
+    stat_items: list[dict[str, Any]] = []
+    if statistical_claims:
+        for item in statistical_claims:
+            if isinstance(item, str):
+                stat_items.append(classify_statistical_boundary(item))
+            elif isinstance(item, dict) and str(item.get('text') or '').strip():
+                stat_items.append(
+                    classify_statistical_boundary(
+                        str(item['text']),
+                        has_raw_counts=bool(item.get('has_raw_counts', False)),
+                        has_raw_dataset=bool(item.get('has_raw_dataset', False)),
+                    )
+                )
+    else:
+        stat_items.append(classify_statistical_boundary(text))
+
+    core = {
+        'facet_count': len(REPRODUCIBILITY_8_FACETS),
+        'present_count': len(present_facets),
+        'missing_count': len(missing_facets),
+        'present_facets': present_facets,
+        'missing_facets': missing_facets,
+        'facets': facets,
+        'statistical_boundaries': stat_items,
+        'boundary_tiers_supported': list(STATISTICAL_BOUNDARY_TIERS),
+    }
+    return {
+        **core,
+        'ok': True,
+        'schema': 'openjiuwen.reproducibility-8facets.v2',
+        'digest': _canonical_digest(core),
+        'epistemic_notice': EPISTEMIC_BOUNDARY_REPRO_8FACETS,
+    }
+
+
 def get_expert_profile() -> dict[str, Any]:
     """Return the openJiuwen Expert persona, system prompt, rubric, and epistemic boundaries."""
     return {
@@ -679,6 +873,12 @@ def get_expert_profile() -> dict[str, Any]:
                 'pass_criterion': '正确识别 large/small、dev/test、train/validation、full/subset 等并列子集，区分真实冲突与不同口径。',
             },
             {
+                'dimension': 'reproducibility_8_facets_and_stat_boundary',
+                'title': 'V7 8 维度可复现缺口与 4 级统计核验边界',
+                'tool': 'audit_reproducibility_8_facets',
+                'pass_criterion': '完整核查数据来源、划分、指标、超参种子、统计检验、软硬件、代码可用性与伦理局限 8 项要素，并按 4 级统计边界诚实标注可复算性。',
+            },
+            {
                 'dimension': 'epistemic_honesty',
                 'title': '认知与权限边界披露',
                 'tool': None,
@@ -688,6 +888,7 @@ def get_expert_profile() -> dict[str, Any]:
         'epistemic_boundaries': [
             '所有指标复算仅基于调用方提供的计数，不证明原始实验记录或标签本身的真实性。',
             '子集限定词消歧仅作为减少误报的上下文提示，绝不自动关闭轨道 A 确定性规则工单。',
+            '4 级统计边界严格区分 directly_recomputable / requires_raw_data / consistency_check_only / requires_biostatistician_review，绝不越界替代统计专家裁决。',
             '禁止输出录用/拒稿结论，禁止对作者作出“造假”“抄袭”“学术不端”等定性指控。',
             '完全离线零外部联网运行，确保未发表科研稿件与实验数据不外泄。',
         ],
@@ -695,6 +896,7 @@ def get_expert_profile() -> dict[str, Any]:
             'recompute_confusion_metrics',
             'verify_split_conservation',
             'detect_subset_qualifiers',
+            'audit_reproducibility_8_facets',
         ],
     }
 
@@ -737,6 +939,12 @@ def build_openjiuwen_expert_tools() -> list[Any]:
 
     def _tool_detect_subset_qualifiers(text: str) -> dict[str, Any]:
         return detect_subset_qualifiers(text)
+
+    def _tool_audit_reproducibility_8_facets(
+        text: str,
+        statistical_claims: list[dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        return audit_reproducibility_8_facets(text, statistical_claims=statistical_claims)
 
     specs = (
         (
@@ -793,6 +1001,22 @@ def build_openjiuwen_expert_tools() -> list[Any]:
                 'required': ['text'],
             },
             _tool_detect_subset_qualifiers,
+        ),
+        (
+            'audit_reproducibility_8_facets',
+            '执行 V7 8 维度科研可复现缺口核查与 4 级统计核验边界分类（directly_recomputable / requires_raw_data / consistency_check_only / requires_biostatistician_review）。',
+            {
+                'type': 'object',
+                'properties': {
+                    'text': {'type': 'string', 'description': '待核查的科研方法与实验段落文本'},
+                    'statistical_claims': {
+                        'type': 'array',
+                        'description': '可选：待分类统计主张列表（字符串或包含 text/has_raw_counts/has_raw_dataset 的对象）',
+                    },
+                },
+                'required': ['text'],
+            },
+            _tool_audit_reproducibility_8_facets,
         ),
     )
 

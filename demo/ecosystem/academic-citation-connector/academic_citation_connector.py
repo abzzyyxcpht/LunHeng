@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
+import ipaddress
 import json
 import re
 import time
@@ -20,9 +21,56 @@ from urllib.parse import quote, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
+CONNECTOR_VERSION = '2.0.0'
+
 CROSSREF_BASE = 'https://api.crossref.org/works/'
 ARXIV_BASE = 'https://export.arxiv.org/api/query?id_list='
 OPENALEX_BASE = 'https://api.openalex.org/works/https://doi.org/'
+
+ACCESS_TIERS: tuple[str, ...] = (
+    'open_fulltext',
+    'user_authorized_fulltext',
+    'abstract_only',
+    'metadata_only',
+    'restricted_access',
+)
+
+ALLOWED_PUBLIC_HOSTS: frozenset[str] = frozenset({
+    'api.crossref.org',
+    'export.arxiv.org',
+    'arxiv.org',
+    'api.openalex.org',
+    'api.semanticscholar.org',
+    'eutils.ncbi.nlm.nih.gov',
+    'www.ebi.ac.uk',
+    'europepmc.org',
+    'doi.org',
+    'dx.doi.org',
+    'api.unpaywall.org',
+})
+
+PAYWALL_BYPASS_HOST_MARKERS: tuple[str, ...] = (
+    'sci-hub',
+    'libgen',
+    'z-lib',
+    'zlib',
+    'annas-archive',
+    '12ft.io',
+    'archive.is',
+    'archive.ph',
+)
+
+_OPEN_LICENSES: tuple[str, ...] = (
+    'cc-by',
+    'cc0',
+    'cc-by-sa',
+    'cc-by-nc',
+    'apache-2.0',
+    'mit',
+    'bsd',
+    'public-domain',
+    'arxiv-non-exclusive',
+)
 
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 DEFAULT_TIMEOUT_S = 5.0
@@ -93,7 +141,7 @@ def default_http_transport(url: str, timeout: float, accept: str = 'application/
     """Bounded, zero-redirect stdlib HTTP transport."""
     req = Request(url, headers={
         'Accept': accept,
-        'User-Agent': 'LunHeng-AcademicCitationConnector/1.0 (openJiuwen Agentic Hub)',
+        'User-Agent': 'LunHeng-AcademicCitationConnector/2.0 (openJiuwen Agentic Hub)',
     })
     try:
         with build_opener(_NoRedirect()).open(req, timeout=timeout) as resp:
@@ -193,6 +241,185 @@ def _compare_fields(expected: dict[str, Any], metadata: dict[str, Any]) -> tuple
     return compared, mismatched
 
 
+def _is_open_license(license_str: str) -> bool:
+    low = str(license_str or '').strip().lower()
+    if not low or any(bad in low for bad in ('all-rights-reserved', 'proprietary', 'closed')):
+        return False
+    return any(tok in low for tok in _OPEN_LICENSES)
+
+
+def classify_access_tier(record: dict[str, Any]) -> dict[str, Any]:
+    """Classify a literature record into the V7 5-tier access model without paywall bypass.
+
+    Exact 5 tiers:
+      - `open_fulltext`
+      - `user_authorized_fulltext`
+      - `abstract_only`
+      - `metadata_only`
+      - `restricted_access`
+    """
+    rec = record if isinstance(record, dict) else {}
+    license_str = str(rec.get('license') or '').strip()
+    is_oa = bool(rec.get('is_oa') or rec.get('open_access'))
+    user_authorized = bool(rec.get('user_authorized_fulltext') or rec.get('user_uploaded'))
+    has_fulltext = bool(rec.get('full_text') or rec.get('fulltext_available'))
+    has_abstract = bool(rec.get('abstract') or rec.get('has_abstract'))
+    http_status = rec.get('http_status')
+    access_hint = str(rec.get('access_status') or '').strip().lower()
+    paywalled = bool(
+        rec.get('paywalled')
+        or http_status in (401, 402, 403)
+        or access_hint in ('closed', 'paywalled', 'restricted', 'subscription')
+    )
+
+    if paywalled and not user_authorized:
+        return {
+            'access_tier': 'restricted_access',
+            'full_text_status': 'restricted_unverifiable',
+            'support_status': 'unverifiable',
+            'allow_fulltext_fetch': False,
+            'allow_bundle_redistribution': False,
+            'epistemic_notice': '文献受付费墙或权限限制，严禁绕过；标记为 restricted_access / unverifiable。',
+        }
+
+    if user_authorized:
+        redistributable = bool(rec.get('allow_redistribution') is True and _is_open_license(license_str))
+        return {
+            'access_tier': 'user_authorized_fulltext',
+            'full_text_status': 'user_authorized_local',
+            'support_status': 'pending_verbatim_verification',
+            'allow_fulltext_fetch': False,
+            'allow_bundle_redistribution': redistributable,
+            'epistemic_notice': '用户本地授权全文仅限当前项目内核查；未经逐字锚定前不代表支持结论，默认不随外部发布包再分发。',
+        }
+
+    if is_oa and has_fulltext and (not license_str or _is_open_license(license_str)):
+        return {
+            'access_tier': 'open_fulltext',
+            'full_text_status': 'open_access_available',
+            'support_status': 'pending_verbatim_verification',
+            'allow_fulltext_fetch': True,
+            'allow_bundle_redistribution': _is_open_license(license_str),
+            'epistemic_notice': '开放获取全文可用于本地逐字比对，但在提取到逐字原文证据前不代表支持当前主张。',
+        }
+
+    if has_abstract:
+        return {
+            'access_tier': 'abstract_only',
+            'full_text_status': 'abstract_only_unverified',
+            'support_status': 'unverifiable',
+            'allow_fulltext_fetch': False,
+            'allow_bundle_redistribution': False,
+            'epistemic_notice': '仅获取公开摘要，未读取实验方法与表格全文，不能证明该文献支持细节主张。',
+        }
+
+    return {
+        'access_tier': 'metadata_only',
+        'full_text_status': 'unverified',
+        'support_status': 'unverified',
+        'allow_fulltext_fetch': False,
+        'allow_bundle_redistribution': False,
+        'epistemic_notice': '仅核对外部登记元数据，未读取全文，不能证明该文献支持当前主张。',
+    }
+
+
+def guard_paywall_non_bypass(
+    url: str,
+    *,
+    access_tier: str | None = None,
+    bypass_requested: bool = False,
+) -> dict[str, Any]:
+    """Block paywall bypasses, shadow-library mirrors, restricted fulltext fetches, and SSRF targets."""
+    if bypass_requested:
+        return {
+            'allowed': False,
+            'action': 'block_paywall_non_bypass',
+            'access_tier': 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': '严禁请求或尝试任何付费墙绕过机制；已拦截并保持 restricted_access 状态。',
+        }
+
+    if access_tier == 'restricted_access':
+        return {
+            'allowed': False,
+            'action': 'block_paywall_non_bypass',
+            'access_tier': 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': '当前文献属于 restricted_access，禁止抓取付费墙正文，仅允许保留书目元数据或由用户本地授权上传。',
+        }
+
+    raw = str(url or '').strip()
+    if not raw or any(ch.isspace() or ord(ch) < 32 for ch in raw) or '\\' in raw:
+        return {
+            'allowed': False,
+            'action': 'block_ssrf_or_disallowed_host',
+            'access_tier': access_tier or 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': 'URL 为空或包含非法控制字符/反斜杠。',
+        }
+
+    parsed = urlsplit(raw)
+    scheme = (parsed.scheme or '').lower()
+    host = (parsed.hostname or '').lower().rstrip('.')
+
+    if parsed.username is not None or parsed.password is not None or '@' in parsed.netloc:
+        return {
+            'allowed': False,
+            'action': 'block_ssrf_or_disallowed_host',
+            'access_tier': access_tier or 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': 'URL 不允许包含用户信息（userinfo）注入片段。',
+        }
+
+    if any(marker in host for marker in PAYWALL_BYPASS_HOST_MARKERS):
+        return {
+            'allowed': False,
+            'action': 'block_paywall_non_bypass',
+            'access_tier': 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': f'主机 {host} 命中禁止的付费墙绕过/未授权镜像清单，已阻断访问。',
+        }
+
+    if scheme != 'https':
+        return {
+            'allowed': False,
+            'action': 'block_ssrf_or_disallowed_host',
+            'access_tier': access_tier or 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': f'仅允许 HTTPS 协议，已拒绝 {scheme or "none"}。',
+        }
+
+    try:
+        ipaddress.ip_address(host)
+        return {
+            'allowed': False,
+            'action': 'block_ssrf_or_disallowed_host',
+            'access_tier': access_tier or 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': f'拒绝直接访问 IP 地址 {host}（防 SSRF）。',
+        }
+    except ValueError:
+        pass
+
+    if host not in ALLOWED_PUBLIC_HOSTS:
+        return {
+            'allowed': False,
+            'action': 'block_ssrf_or_disallowed_host',
+            'access_tier': access_tier or 'restricted_access',
+            'paywall_bypass_attempted': False,
+            'reason': f'主机 {host} 不在公开学术接口白名单内，已阻断访问。',
+        }
+
+    return {
+        'allowed': True,
+        'action': 'allow_metadata_or_oa',
+        'access_tier': access_tier or 'metadata_only',
+        'paywall_bypass_attempted': False,
+        'host': host,
+        'reason': f'主机 {host} 通过白名单与非绕过付费墙合规校验。',
+    }
+
+
 class AcademicCitationConnector:
     """Reusable openJiuwen Connector for Crossref DOI & arXiv metadata verification."""
 
@@ -210,6 +437,7 @@ class AcademicCitationConnector:
             'provider': provider,
             'identifier': identifier,
             'checked_at': datetime.now(timezone.utc).isoformat(),
+            'access_tier': 'metadata_only',
             'support_status': 'unverified',
             'full_text_status': 'unverified',
             'support_message': '仅核对外部登记元数据，未读取全文，不能证明该文献支持当前主张。',
@@ -218,6 +446,19 @@ class AcademicCitationConnector:
             'compared_fields': [],
             'mismatched_fields': [],
         }
+
+    @staticmethod
+    def classify_access_tier(record: dict[str, Any]) -> dict[str, Any]:
+        return classify_access_tier(record)
+
+    @staticmethod
+    def guard_paywall_non_bypass(
+        url: str,
+        *,
+        access_tier: str | None = None,
+        bypass_requested: bool = False,
+    ) -> dict[str, Any]:
+        return guard_paywall_non_bypass(url, access_tier=access_tier, bypass_requested=bypass_requested)
 
     def verify_doi(
         self,

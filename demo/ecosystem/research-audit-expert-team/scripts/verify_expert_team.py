@@ -27,9 +27,13 @@ def verify_team() -> dict:
     assert 'paragraph_id' in schema['properties']['findings']['items']['required']
     for sp in track_b['specialists']:
         assert sp.get('system_prompt') and 'quote' in sp['system_prompt'] or '逐字' in sp['system_prompt']
+    assert team['version'] == '2.0.0'
+    assert team['governance']['v7_security_boundaries']['ocr_untrusted_provenance'] == 'image_estimated_value'
+    assert team['governance']['v7_security_boundaries']['paywall_bypass_forbidden'] is True
     return {
-        'schema': 'openjiuwen.expert-team-verification.v1',
+        'schema': 'openjiuwen.expert-team-verification.v2',
         'expert_team': team['id'],
+        'version': team['version'],
         'verified_at_utc': datetime.now(timezone.utc).isoformat(),
         'track_a_specialists': len(track_a['specialists']),
         'track_b_specialists': len(track_b['specialists']),

@@ -1,6 +1,6 @@
 {
   "name": "scientific-reproducibility-expert",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "kind": "expert",
   "ecosystem": "openJiuwen Agentic Hub",
   "sdk_dependency": "openjiuwen>=0.1.19",
@@ -16,12 +16,16 @@
     "confusion-matrix",
     "split-conservation",
     "qualifier-guard",
+    "eight-facet-checklist",
+    "statistical-boundary",
+    "v7",
     "openJiuwen"
   ],
   "exported_tools": [
     "recompute_confusion_metrics",
     "verify_split_conservation",
-    "detect_subset_qualifiers"
+    "detect_subset_qualifiers",
+    "audit_reproducibility_8_facets"
   ],
-  "description": "Zero-UI openJiuwen Expert asset for scientific reproducibility and statistical verification: exact rational confusion-matrix metric recomputation with half-ULP rounding-interval auditing, dataset split conservation and overlap checking, qualifier-aware subset disambiguation (preventing CASIMIR-style large/small test false-positive conflicts), and native openjiuwen LocalFunction tool export."
+  "description": "Zero-UI openJiuwen Expert asset (v2.0.0 / LunHeng V7) for scientific reproducibility and statistical verification: exact rational confusion-matrix metric recomputation with half-ULP rounding-interval auditing, dataset split conservation and overlap checking, qualifier-aware subset disambiguation, V7 8-facet reproducibility gap checklist, 4-tier statistical verification boundary classification (directly_recomputable / requires_raw_data / consistency_check_only / requires_biostatistician_review), and native openjiuwen LocalFunction tool export."
 }
