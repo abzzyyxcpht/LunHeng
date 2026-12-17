@@ -1,0 +1,400 @@
+{
+  "schema": "lunheng.v8-round3-clean-deploy-receipt.v1",
+  "verified_at_utc": "2026-12-17T14:14:16.090080Z",
+  "all_passed": true,
+  "clean_environment_12_step": {
+    "all_12_steps_passed": true,
+    "passed_steps": 12,
+    "total_steps": 12,
+    "expected_steps": 12,
+    "python_executable_used": "python.exe",
+    "chinese_and_space_path_verified": true,
+    "program_vs_user_data_separated": true,
+    "temp_dir_cleaned": true,
+    "total_elapsed_ms": 14008.14,
+    "steps": [
+      {
+        "step": 1,
+        "id": "unpack_and_integrity",
+        "title": "Unpack clean app into Chinese+space path & verify zero dev artifacts",
+        "passed": true,
+        "evidence": {
+          "app_dir_has_chinese_and_space": true,
+          "program_and_user_data_separated": true,
+          "app_dir_name": "论衡 V8 Round3 洁净测试 60599b/app",
+          "user_data_dir_name": "论衡 V8 Round3 洁净测试 60599b/user data",
+          "staged_items": [
+            "prototype/",
+            "config/",
+            "examples/",
+            "ecosystem/",
+            "requirements.txt",
+            "start.ps1",
+            "LICENSE",
+            "THIRD_PARTY.md"
+          ],
+          "total_files": 467,
+          "total_bytes": 58549198,
+          "pycache_hits": [],
+          "pyc_hits": [],
+          "dev_local_db_hits": [],
+          "clean_integrity_ok": true,
+          "elapsed_ms": 447.46
+        }
+      },
+      {
+        "step": 2,
+        "id": "server_startup_health",
+        "title": "Start clean server & confirm /api/health 200 + credential isolation",
+        "passed": true,
+        "evidence": {
+          "port": 63265,
+          "health_http_status": 200,
+          "health_payload": {
+            "ok": true,
+            "version": "demo-1.0",
+            "mode": "offline-rules",
+            "llm_called": false,
+            "semantic_review": "computed-facts-and-two-model-stages"
+          },
+          "model_status_http_status": 200,
+          "model_configured": false,
+          "elapsed_ms": 4664.6
+        }
+      },
+      {
+        "step": 3,
+        "id": "web_ui_assets",
+        "title": "Access Web UI (/, v8_workspace_v3.js, v8_workspace_v3.css) -> 200",
+        "passed": true,
+        "evidence": {
+          "index_http_status": 200,
+          "index_bytes": 65498,
+          "index_content_type": "text/html; charset=utf-8",
+          "v8_workspace_v3_js_status": 200,
+          "v8_workspace_v3_js_bytes": 118539,
+          "v8_workspace_v3_css_status": 200,
+          "v8_workspace_v3_css_bytes": 23494,
+          "elapsed_ms": 131.4
+        }
+      },
+      {
+        "step": 4,
+        "id": "create_project",
+        "title": "Create new project (POST /api/projects)",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "project_id": "prj_cd0dc9994474",
+          "project_name": "V8 Round3 洁净环境实测项目",
+          "elapsed_ms": 39.27
+        }
+      },
+      {
+        "step": 5,
+        "id": "import_real_papers",
+        "title": "Import real QASPER 12-page PDF & LaTeX showcase (POST /api/import)",
+        "passed": true,
+        "evidence": {
+          "qasper_http_status": 200,
+          "qasper_page_count": 12,
+          "qasper_paragraph_count": 12,
+          "qasper_title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+          "latex_http_status": 200,
+          "latex_table_count": 2,
+          "latex_paragraph_count": 17,
+          "elapsed_ms": 765.2
+        }
+      },
+      {
+        "step": 6,
+        "id": "quality_v2_analyze",
+        "title": "Run Deep Scientific Quality V2 on QASPER PDF (POST /api/v8/quality/analyze)",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "schema": "lunheng.scientific-quality.v8",
+          "detected_discipline": "engineering_cs",
+          "detected_study_type": "ml_benchmark",
+          "dimensions_evaluated": 10,
+          "rule_evaluations_count": 8,
+          "llm_calls": 0,
+          "elapsed_ms": 1321.84
+        }
+      },
+      {
+        "step": 7,
+        "id": "experts_collab_and_counter_review",
+        "title": "Trigger Dynamic Expert Collaboration & Counter-Review",
+        "passed": true,
+        "evidence": {
+          "execute_http_status": 200,
+          "expert_run_id": "expv8_2a0defe9127144e6",
+          "executed_experts_count": 4,
+          "not_executed_experts_count": 0,
+          "counter_review_http_status": 200,
+          "independence_verified": false,
+          "independence_status": "independence_insufficiently_confirmed",
+          "independence_label_present": true,
+          "elapsed_ms": 3063.53
+        }
+      },
+      {
+        "step": 8,
+        "id": "ticket_v2_and_403_gate",
+        "title": "Create Ticket V2 & verify model close returns HTTP 403",
+        "passed": true,
+        "evidence": {
+          "create_http_status": 200,
+          "ticket_id": "tkt_c045f4e83acf",
+          "target_paragraph_id": "PG1-P1",
+          "initial_status": "Awaiting Author",
+          "model_close_http_status": 403,
+          "model_close_code": "model_cannot_close_ticket",
+          "audit_chain_valid": true,
+          "elapsed_ms": 93.6
+        }
+      },
+      {
+        "step": 9,
+        "id": "revision_impact_graph",
+        "title": "Author substantive revision + Impact Graph (POST /api/v8/workspace/impact)",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "changed_paragraph_ids": [
+            "PG1-P1"
+          ],
+          "impacted_tickets_count": 0,
+          "minimal_recheck_plan_keys": [
+            "checks_to_rerun",
+            "experts_to_rerun",
+            "full_rerun_avoided",
+            "no_op",
+            "recheck_scope_ratio",
+            "rules_to_rerun",
+            "skipped_unchanged_paragraph_ids",
+            "skipped_unchanged_sections",
+            "targeted_paragraph_ids",
+            "targeted_sections"
+          ],
+          "elapsed_ms": 9.42
+        }
+      },
+      {
+        "step": 10,
+        "id": "targeted_incremental_recheck",
+        "title": "Targeted incremental recheck (POST /api/v8/workspace/pipeline revise_recheck)",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "error_payload": null,
+          "ticket_id": "tkt_c045f4e83acf",
+          "ticket_status_after_recheck": "Resolved",
+          "decision_memory_total_records": 1,
+          "audit_chain_valid": true,
+          "audit_chain_head_hash": "39e0db54744ad944a8b52a60c8f0d5c3a8c3f7c4381f005ccad5c37e1bbb0586",
+          "elapsed_ms": 2435.46
+        }
+      },
+      {
+        "step": 11,
+        "id": "export_markdown_quality_report",
+        "title": "Export Markdown quality report (POST /api/v8/quality/report)",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "markdown_chars": 5082,
+          "markdown_sha256": "6a15ab0aec7ef3ba3c1e7ed47f321365a19ed655a1d3c56fea6a34143e4dddbc",
+          "markdown_heading_preview": "# 《论衡 LunHeng》深度科研质量审查报告 V2",
+          "elapsed_ms": 3.12
+        }
+      },
+      {
+        "step": 12,
+        "id": "restart_persistence_integrity",
+        "title": "Shut down, restart on same user-data dir & verify 100% persistence + SHA-256 chain",
+        "passed": true,
+        "evidence": {
+          "first_server_exit_code": 1,
+          "restarted_port": 63299,
+          "app_dir_dot_local_created": false,
+          "user_data_files_persisted": [
+            "agent_tasks.sqlite3",
+            "experience.sqlite3",
+            "projects.sqlite3",
+            "sessions.sqlite3",
+            "v6_benchmarks.sqlite3",
+            "v8_expert_runs.sqlite3",
+            "v8_quality_rules.sqlite3",
+            "v8_workspace_v2.sqlite3"
+          ],
+          "project_survived": true,
+          "ticket_survived": true,
+          "ticket_status_after_restart": "Resolved",
+          "decision_memory_survived": true,
+          "decision_memory_total_after_restart": 1,
+          "expert_trace_survived": true,
+          "audit_chain_valid_after_restart": true,
+          "audit_chain_head_hash_matches": true,
+          "audit_chain_head_hash": "39e0db54744ad944a8b52a60c8f0d5c3a8c3f7c4381f005ccad5c37e1bbb0586",
+          "elapsed_ms": 924.04
+        }
+      }
+    ]
+  },
+  "windows_portable_runtime_compat": {
+    "portable_runtime_found": true,
+    "portable_runtime_read_only_preserved": true,
+    "portable_python_relative": "LunHeng-Portable/runtime/python.exe",
+    "all_checks_passed": true,
+    "passed_checks": 5,
+    "total_checks": 5,
+    "temp_dir_cleaned": true,
+    "missing_optional_deps_gracefully_handled": [
+      "PIL",
+      "fastmcp",
+      "matplotlib",
+      "numpy",
+      "openjiuwen.core",
+      "playwright"
+    ],
+    "elapsed_ms": 7191.79,
+    "checks": [
+      {
+        "check_id": "portable_v8_imports",
+        "title": "Embedded CPython 3.13.9 imports all V8 core modules cleanly",
+        "passed": true,
+        "evidence": {
+          "exit_code": 0,
+          "python_version": "3.13.9",
+          "prototype_isolated_from_v7_source": true,
+          "module_imports": {
+            "prototype.server": {
+              "ok": true
+            },
+            "prototype.v8_api_bridge": {
+              "ok": true
+            },
+            "prototype.scientific_quality_v2": {
+              "ok": true
+            },
+            "prototype.expert_collaboration_v2": {
+              "ok": true
+            },
+            "prototype.multimodal_figure_v2": {
+              "ok": true
+            },
+            "prototype.cross_paper_network_v2": {
+              "ok": true
+            },
+            "prototype.ticket_workflow_v2": {
+              "ok": true
+            },
+            "prototype.research_innovations_v2": {
+              "ok": true
+            },
+            "prototype.quality_rules": {
+              "ok": true
+            }
+          },
+          "optional_deps": {
+            "pypdf": {
+              "installed": true
+            },
+            "pydantic": {
+              "installed": true
+            },
+            "httpx": {
+              "installed": true
+            },
+            "anthropic": {
+              "installed": true
+            },
+            "PIL": {
+              "installed": false,
+              "behavior": "ModuleNotFoundError: No module named 'PIL'"
+            },
+            "numpy": {
+              "installed": false,
+              "behavior": "ModuleNotFoundError: No module named 'numpy'"
+            },
+            "matplotlib": {
+              "installed": false,
+              "behavior": "ModuleNotFoundError: No module named 'matplotlib'"
+            },
+            "fastmcp": {
+              "installed": false,
+              "behavior": "ModuleNotFoundError: No module named 'fastmcp'"
+            },
+            "playwright": {
+              "installed": false,
+              "behavior": "ModuleNotFoundError: No module named 'playwright'"
+            },
+            "openjiuwen": {
+              "installed": true
+            },
+            "openjiuwen.core": {
+              "installed": false,
+              "behavior": "ModuleNotFoundError: No module named 'openjiuwen.core'"
+            },
+            "openjiuwen.agent_teams.workflow.engine.runner": {
+              "installed": true
+            }
+          },
+          "stderr_tail": ""
+        }
+      },
+      {
+        "check_id": "portable_server_startup",
+        "title": "Portable runtime starts prototype.server & returns /api/health 200",
+        "passed": true,
+        "evidence": {
+          "port": 63311,
+          "health_payload": {
+            "ok": true,
+            "version": "demo-1.0",
+            "mode": "offline-rules",
+            "llm_called": false,
+            "semantic_review": "computed-facts-and-two-model-stages"
+          }
+        }
+      },
+      {
+        "check_id": "portable_quality_v2",
+        "title": "Portable runtime executes PDF import + /api/v8/quality/analyze (10 dims)",
+        "passed": true,
+        "evidence": {
+          "pdf_import_http_status": 200,
+          "pdf_page_count": 12,
+          "quality_http_status": 200,
+          "discipline": "engineering_cs",
+          "dimensions_count": 10
+        }
+      },
+      {
+        "check_id": "portable_experts_execute",
+        "title": "Portable runtime executes /api/v8/experts/execute cleanly",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "run_id": "expv8_32c76f9555e1420e",
+          "executed_experts_count": 4
+        }
+      },
+      {
+        "check_id": "portable_figures_v2_stdlib",
+        "title": "Portable runtime executes /api/v8/figures/v2/analyze in pure-stdlib mode (no PIL/numpy)",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "chart_type": "bar_chart",
+          "runtime_mode": "portable_stdlib_lightweight",
+          "provenance_invariants_passed": true,
+          "provenance_points_checked": 4,
+          "latency_ms": 25.83
+        }
+      }
+    ]
+  }
+}

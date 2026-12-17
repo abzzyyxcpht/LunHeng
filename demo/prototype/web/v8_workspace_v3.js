@@ -10,6 +10,7 @@
     readiness: '/api/v8/workspace/readiness',
     explain: '/api/v8/workspace/explain',
     memory: '/api/v8/workspace/memory',
+    publicPapers: '/api/v8/workspace/public-papers',
     tickets: '/api/v8/tickets',
     qualityAnalyze: '/api/v8/quality/analyze',
     qualityReport: '/api/v8/quality/report',
@@ -20,6 +21,11 @@
     expertsCounter: '/api/v8/experts/counter-review',
     expertsTraces: '/api/v8/experts/traces',
     expertsBudget: '/api/v8/experts/budget',
+    traceExplorer: '/api/v8/trace/explorer',
+    judgmentPanel: '/api/v8/trace/judgment-panel',
+    traceEfficiency: '/api/v8/trace/efficiency',
+    demo12Act: '/api/v8/trace/demo-12act',
+    demoSessions: '/api/v8/trace/demo-sessions',
   });
 
   const byId = id => document.getElementById(id);
@@ -43,6 +49,22 @@
     fwd: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
     bell: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>',
     diff: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h5M6.5 5.5v5M15 16h5"/></svg>',
+    trace: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.3 7.8l4.5 8.2M17.7 7.8l-4.5 8.2"/></svg>',
+  });
+
+  const STATE_EXPLANATIONS_ZH = Object.freeze({
+    'Detected': '引擎已识别潜在科研质量/证据疑点，待进一步分诊或由作者审阅。',
+    'Needs Triage': '需结合研究设计与上下文确认优先级或分配专项专家复核。',
+    'Under Investigation': '专家/规则引擎正在汇集逐字原文与跨章节证据。',
+    'Counter-Review Requested': '已触发五阶段独立反证机制，正在构建反方假设与边界检验。',
+    'Disputed': '存在未决专家分歧（严禁简单多数决覆盖），需作者结合原始数据裁决。',
+    'Awaiting Author': '等待作者定位原文后提交实质正文修订或附证据驳回；模型永不可关闭此状态。',
+    'Revision Submitted': '作者已提交修订文本与回应，等待定向确定性复核。',
+    'Rechecking': '正在按 Scientific Revision Impact Graph 执行最小必要定向复核。',
+    'Resolved': '终态：已通过定向证据复核并由作者本人显式确认关闭（禁止直接撤销）。',
+    'Unresolved': '定向复核未通过或仅提交口头说明未改正文，问题保持未解决。',
+    'Rejected with Evidence': '作者已提供可复核反证或原始记录说明驳回此提示，已记入审计链。',
+    'Deferred': '作者明确延后处理（例如待外部实验补充），将继续保留在投稿就绪提示中。',
   });
 
   const DISCIPLINE_LABELS = Object.freeze({
@@ -193,9 +215,9 @@
   const ws = {
     mounted: false,
     initialized: false,
-    activeTab: 'reader', // reader | tickets | experts | quality
+    activeTab: 'reader', // reader | tickets | experts | quality | trace
     projectId: 'v8_round2_workspace_default',
-    docSource: 'clinical_rct_demo', // current_workbench | clinical_rct_demo | eng_cs_demo | social_psych_demo
+    docSource: 'clinical_rct_demo', // current_workbench | clinical_rct_demo | eng_cs_demo | social_psych_demo | qasper_2021 | scifact_2020
     disciplineOverride: 'auto',
     venueTemplateId: 'generic_preprint_v1',
 
@@ -203,6 +225,8 @@
     originalDoc: null,
     currentDoc: null,
     manuscriptKey: '',
+    publicPaperAttribution: null,
+    publicPaperLoading: false,
 
     // Pipeline & Module Data (100% live backend responses)
     pipelineBusy: false,
@@ -224,17 +248,31 @@
     ticketAggregation: null,
     ticketAuditChain: null,
     explainCardsByTicket: {},
+    judgmentPanelsByTicket: {},
     submissionReadiness: null,
     decisionMemory: null,
     revisionImpact: null,
     evidenceNetworkSummary: null,
 
+    // Round 3 Agent Trace Explorer, Efficiency Audit & 12-Act Demo state
+    traceExplorerData: null,
+    efficiencyAuditData: null,
+    demo12ActMode: 'normal_offline_deterministic',
+    demo12ActResult: null,
+    traceBusy: false,
+    traceFeedback: '',
+    demoMarkdownOpen: false,
+
     // Reader V3 UI state
     tocCollapsed: false,
+    readerRatio: 'balanced', // balanced | reading | review
     readerSearch: '',
+    searchHitIndex: 0,
+    diffViewMode: 'inline', // inline | split
     readerParaFilter: 'all', // all | issues | edited
     readerRightMode: 'tickets', // tickets | revision | explain
     activeParagraphId: '',
+    savedScrollTop: 0,
     jumpHistory: [],
     jumpIndex: -1,
     selectionText: '',
@@ -379,21 +417,25 @@
     if (!ws.manuscriptKey) return;
     try {
       const map = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
+      const leftScroll = byId('v8w-left-scroll')?.scrollTop;
+      if (typeof leftScroll === 'number') ws.savedScrollTop = leftScroll;
       map[ws.manuscriptKey] = {
         activeParagraphId: ws.activeParagraphId,
         activeTab: ws.activeTab,
+        readerRatio: ws.readerRatio,
+        scrollTop: ws.savedScrollTop || 0,
         updatedAt: new Date().toISOString(),
       };
       localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(map));
     } catch (_) {}
   }
 
-  function initDocument(srcKey, {checkDraft = true} = {}) {
+  function applyDocumentObject(srcKey, docObj, discipline, {attribution = null, checkDraft = true} = {}) {
     ws.docSource = srcKey;
-    const resolved = resolveDocumentFromSource(srcKey);
-    ws.originalDoc = cloneDoc(resolved.doc);
-    ws.currentDoc = cloneDoc(resolved.doc);
-    ws.disciplineOverride = resolved.discipline;
+    ws.originalDoc = cloneDoc(docObj);
+    ws.currentDoc = cloneDoc(docObj);
+    ws.publicPaperAttribution = attribution;
+    ws.disciplineOverride = discipline || 'auto';
     ws.manuscriptKey = String(ws.currentDoc.manuscript?.title || srcKey).slice(0, 120);
     const paras = getDocParagraphs(ws.currentDoc);
     ws.activeParagraphId = paras[0]?.id || '';
@@ -402,10 +444,15 @@
     ws.revisionAuthorResponse = '';
     ws.revisionImpact = null;
     ws.revisionNotice = '';
+    ws.traceExplorerData = null;
+    ws.efficiencyAuditData = null;
+    ws.judgmentPanelsByTicket = {};
     ws.jumpHistory = ws.activeParagraphId ? [ws.activeParagraphId] : [];
     ws.jumpIndex = ws.activeParagraphId ? 0 : -1;
     ws.selectionText = '';
     ws.selectionParagraphId = '';
+    ws.searchHitIndex = 0;
+    ws.savedScrollTop = 0;
     ws.recoveredDraftBanner = false;
 
     if (checkDraft) {
@@ -421,7 +468,52 @@
         if (prog?.activeParagraphId && paras.some(p => p.id === prog.activeParagraphId)) {
           ws.activeParagraphId = prog.activeParagraphId;
         }
+        if (prog?.readerRatio && ['balanced', 'reading', 'review'].includes(prog.readerRatio)) {
+          ws.readerRatio = prog.readerRatio;
+        }
+        if (typeof prog?.scrollTop === 'number' && prog.scrollTop > 0) {
+          ws.savedScrollTop = prog.scrollTop;
+        }
       } catch (_) {}
+    }
+  }
+
+  function initDocument(srcKey, {checkDraft = true} = {}) {
+    const resolved = resolveDocumentFromSource(srcKey);
+    applyDocumentObject(srcKey, resolved.doc, resolved.discipline, {attribution: null, checkDraft});
+  }
+
+  async function loadPublicPaper(paperKey = 'qasper_2021', {autoRun = true} = {}) {
+    const alias = {qasper: 'qasper_2021', scifact: 'scifact_2020'}[String(paperKey || '').toLowerCase()] || paperKey;
+    ws.publicPaperLoading = true;
+    ws.pipelineError = '';
+    renderStatusAndNotifs();
+    renderMain();
+    try {
+      const res = await reqJson(`${API.publicPapers}?paper_id=${encodeURIComponent(alias)}`);
+      if (!res?.document?.manuscript?.paragraphs?.length) {
+        throw new Error('公开论文文档结构为空');
+      }
+      applyDocumentObject(alias, res.document, 'engineering_cs', {
+        attribution: res.attribution || null,
+        checkDraft: true,
+      });
+      pushNotif(
+        'ok',
+        `已载入真实公开论文：${res.attribution?.acl_id || alias}`,
+        `${res.attribution?.license || 'CC BY 4.0'} · ${res.attribution?.page_count || 0} 页 · ${res.attribution?.total_text_chars || 0} 字符 · PDF SHA-256 核验=${res.attribution?.pdf_sha256_verified ? 'PASS' : '待核验'}`
+      );
+      renderStatusAndNotifs();
+      renderMain();
+      if (autoRun) await runFullPipeline();
+    } catch (err) {
+      ws.pipelineError = `真实公开论文载入失败：${err.message}`;
+      pushNotif('danger', '真实公开论文载入失败', err.message);
+    } finally {
+      ws.publicPaperLoading = false;
+      updateTabBadges();
+      renderStatusAndNotifs();
+      renderMain();
     }
   }
 
@@ -509,6 +601,7 @@
 
   async function refreshTicketsMetadata() {
     const qs = new URLSearchParams({project_id: ws.projectId, sort_by: ws.ticketSortBy || 'risk'});
+    if (ws.manuscriptKey) qs.set('manuscript_key', ws.manuscriptKey);
     if (ws.ticketFilterStatus) qs.set('status', ws.ticketFilterStatus);
     if (ws.ticketFilterRisk) qs.set('risk_level', ws.ticketFilterRisk);
     if (ws.ticketFilterSection) qs.set('section', ws.ticketFilterSection);
@@ -560,6 +653,137 @@
     } catch (err) {
       pushNotif('warn', '可解释决策卡加载失败', err.message);
     }
+  }
+
+  async function loadJudgmentPanelForTicket(ticket) {
+    if (!ticket) return;
+    ws.traceBusy = true;
+    renderMain();
+    try {
+      const panel = await reqJson(API.judgmentPanel, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson({
+          item: ticket,
+          source_kind: 'ticket',
+          document: ws.currentDoc,
+          quality_result: ws.qualityAnalysis,
+          expert_result: ws.expertResult,
+          related_memory: ws.decisionMemory?.records || [],
+        }),
+      });
+      ws.judgmentPanelsByTicket[ticket.ticket_id] = panel;
+      pushNotif('ok', '已构建 10 要素可解释科研判断面板', `工单 ${ticket.ticket_id} · hidden_chain_of_thought_fabricated=false`);
+    } catch (err) {
+      pushNotif('warn', '10 要素可解释判断面板加载失败', err.message);
+    } finally {
+      ws.traceBusy = false;
+      renderMain();
+    }
+  }
+
+  async function refreshTraceExplorer() {
+    ws.traceBusy = true;
+    ws.traceFeedback = '';
+    renderMain();
+    try {
+      ws.traceExplorerData = await reqJson(API.traceExplorer, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson({
+          project_id: ws.projectId,
+          manuscript_key: ws.manuscriptKey,
+          quality_result: ws.qualityAnalysis,
+          expert_result: ws.expertResult,
+          tickets: ws.tickets,
+          revision_impact: ws.revisionImpact,
+          readiness_result: ws.submissionReadiness,
+          task_goal: `对《${ws.manuscriptKey}》执行 V8 Round 3 完整科研质检、动态专家协同与可审计轨迹追踪`,
+        }),
+      });
+      ws.traceFeedback = `已刷新 Agent 轨迹浏览器（trace_id=${ws.traceExplorerData?.trace_id} · DAG 无环=${ws.traceExplorerData?.dag_dependencies?.cycle_free ? 'PASS' : 'CHECK'} · 模型状态=${ws.traceExplorerData?.model_telemetry?.model_call_status}）。`;
+      pushNotif('ok', 'Agent 轨迹浏览器已刷新', ws.traceFeedback);
+    } catch (err) {
+      ws.traceFeedback = `轨迹浏览器加载失败：${err.message}`;
+      pushNotif('danger', '轨迹浏览器异常', err.message);
+    } finally {
+      ws.traceBusy = false;
+      updateTabBadges();
+      renderMain();
+    }
+  }
+
+  async function runEfficiencyAudit() {
+    if (!ws.currentDoc) initDocument(ws.docSource);
+    ws.traceBusy = true;
+    ws.traceFeedback = '';
+    renderMain();
+    try {
+      ws.efficiencyAuditData = await reqJson(API.traceEfficiency, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson({
+          project_id: ws.projectId,
+          document: ws.originalDoc || ws.currentDoc,
+          revised_document: ws.currentDoc,
+          quality_result: ws.qualityAnalysis,
+          expert_result: ws.expertResult,
+        }),
+      });
+      const sp = ws.efficiencyAuditData?.readonly_hash_cache_audit?.speedup_factor ?? '-';
+      ws.traceFeedback = `效率与只读缓存审计完成：all_invariants_passed=${String(Boolean(ws.efficiencyAuditData?.all_invariants_passed))} · 只读哈希缓存加速 ${sp}x（不绕过独立反证）。`;
+      pushNotif('ok', 'Agent 效率与缓存审计完成', ws.traceFeedback);
+    } catch (err) {
+      ws.traceFeedback = `效率审计失败：${err.message}`;
+      pushNotif('danger', '效率审计失败', err.message);
+    } finally {
+      ws.traceBusy = false;
+      renderMain();
+    }
+  }
+
+  async function run12ActDemo(modeOverride = null) {
+    const mode = modeOverride || ws.demo12ActMode || 'normal_offline_deterministic';
+    ws.demo12ActMode = mode;
+    ws.traceBusy = true;
+    ws.traceFeedback = '';
+    renderMain();
+    try {
+      const res = await reqJson(API.demo12Act, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson({
+          mode,
+          paper_id: 'qasper_2021',
+          run_efficiency_audit: true,
+        }),
+      });
+      ws.demo12ActResult = res;
+      if (res.agent_trace_explorer) ws.traceExplorerData = res.agent_trace_explorer;
+      if (res.runtime_efficiency_audit) ws.efficiencyAuditData = res.runtime_efficiency_audit;
+      ws.traceFeedback = `12 幕真实公开论文演示完成（mode=${res.execution_mode} · ${res.passed_acts}/${res.total_acts} PASS · session=${res.session_id} · 耗时 ${res.elapsed_ms} ms · 模型状态=${res.actual_model_status}）。`;
+      pushNotif('ok', '12 幕 QASPER 真实论文演示完成', ws.traceFeedback);
+    } catch (err) {
+      ws.traceFeedback = `12 幕演示执行失败：${err.message}`;
+      pushNotif('danger', '12 幕演示执行失败', err.message);
+    } finally {
+      ws.traceBusy = false;
+      updateTabBadges();
+      renderMain();
+    }
+  }
+
+  function downloadDemoMarkdown() {
+    const md = ws.demo12ActResult?.final_report_markdown;
+    if (!md) { pushNotif('warn', '暂无可导出的 12 幕演示报告', '请先运行 12 幕真实公开论文演示。'); return; }
+    const blob = new Blob([md], {type: 'text/markdown;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lunheng-v8-round3-12act-demo-${ws.demo12ActResult.session_id || 'report'}.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    pushNotif('ok', '已导出 12 幕真实演示 Markdown 报告', a.download);
   }
 
   async function previewRevisionImpact() {
@@ -973,7 +1197,7 @@
     pushNotif('info', '已复制引用坐标', coord);
   }
 
-  function highlightMatches(text, query) {
+  function highlightMatches(text, query, counterRef = null, activeIdx = -1) {
     const q = String(query || '').trim();
     if (!q) return esc(text);
     const lower = text.toLowerCase();
@@ -986,15 +1210,58 @@
         out += esc(text.slice(idx));
         break;
       }
-      out += esc(text.slice(idx, hit)) + '<mark>' + esc(text.slice(hit, hit + q.length)) + '</mark>';
+      const hitNo = counterRef ? counterRef.count++ : -1;
+      const cls = hitNo >= 0 && hitNo === activeIdx ? ' class="active-hit" data-v8w-hit-active="1"' : '';
+      out += esc(text.slice(idx, hit)) + `<mark${cls}>` + esc(text.slice(hit, hit + q.length)) + '</mark>';
       idx = hit + q.length;
     }
     return out;
   }
 
+  function extractStructuredMentions(text) {
+    const s = String(text || '');
+    const chips = [];
+    const seen = new Set();
+    const add = (label, tone = '') => {
+      if (seen.has(label) || chips.length >= 6) return;
+      seen.add(label);
+      chips.push({label, tone});
+    };
+    const tbls = s.match(/\bTable\s+\d+[A-Za-z]?/gi) || [];
+    for (const m of tbls.slice(0, 2)) add(m.replace(/\s+/g, ' '), 'tone-info');
+    const figs = s.match(/\b(?:Figure|Fig\.?)\s*\d+[A-Za-z]?/gi) || [];
+    for (const m of figs.slice(0, 2)) add(m.replace(/\s+/g, ' '), 'tone-accent');
+    const pvals = s.match(/\bp\s*[=<>≤≥]\s*0?\.\d+/gi) || [];
+    for (const m of pvals.slice(0, 2)) add(m.replace(/\s+/g, ' '), 'tone-warning');
+    const metrics = s.match(/\b(?:F1|Dice|AUC|HR|OR|CI)\s*(?:=|:)?\s*\d+(?:\.\d+)?%?/g) || [];
+    for (const m of metrics.slice(0, 2)) add(m.replace(/\s+/g, ' '), '');
+    return chips;
+  }
+
+  function stepSearchHit(delta) {
+    const root = byId(ROOT_ID);
+    if (!root || !ws.readerSearch.trim()) return;
+    const total = root.querySelectorAll('#v8w-left-scroll mark').length;
+    if (!total) return;
+    ws.searchHitIndex = (ws.searchHitIndex + delta + total) % total;
+    renderMain();
+    requestAnimationFrame(() => {
+      const activeMark = root.querySelector('#v8w-left-scroll mark.active-hit');
+      if (activeMark) activeMark.scrollIntoView({block: 'center', behavior: 'smooth'});
+    });
+  }
+
   function renderSimpleDiff(origText, revText) {
     if (String(origText || '').trim() === String(revText || '').trim()) {
       return '<div class="v8w-diff-box"><div class="v8w-diff-ctx">当前修订草稿与原文一致（无实质文本变更；若仅填写口头说明提交复核，工单将按门禁保持 Unresolved）。</div></div>';
+    }
+    if (ws.diffViewMode === 'split') {
+      return `<div class="v8w-diff-box">
+        <div class="v8w-diff-split">
+          <div class="v8w-diff-del"><strong>原文基准</strong><div style="margin-top:4px;white-space:pre-wrap;">${esc(origText)}</div></div>
+          <div class="v8w-diff-add"><strong>修订草稿</strong><div style="margin-top:4px;white-space:pre-wrap;">${esc(revText)}</div></div>
+        </div>
+      </div>`;
     }
     return `<div class="v8w-diff-box">
       <div class="v8w-diff-del">- 原文：${esc(origText)}</div>
@@ -1024,15 +1291,17 @@
       <div class="v8w-shell" data-v8w-shell="persistent">
         <header class="v8w-topbar">
           <div class="v8w-topbar-left">
-            <span class="v8w-eyebrow">${ICO.quality} LunHeng V8.0 Round 2 · 科研智能研究工作空间 V3</span>
-            <h1 class="v8w-title">科研质量智能引擎 × 动态专家独立反证 × 双栏阅读器 V3 × 工单 V2</h1>
-            <p class="v8w-sub">完整科研闭环：导入解析 → 5 大学科深层质检 → 动态专家路由与反证 → 11 态工单 V2 → 修订影响图与定向复核 → 可追溯决策记忆。</p>
+            <span class="v8w-eyebrow">${ICO.quality} LunHeng V8.0 Round 3 · Competition Excellence 科研智能工作空间 V3</span>
+            <h1 class="v8w-title">科研质量智能引擎 × 动态专家独立反证 × 双栏阅读器 V3 × Agent 轨迹可解释中心</h1>
+            <p class="v8w-sub">完整科研闭环：公开长论文导入 → 5 大学科质检 → 动态专家与五阶段反证 → 11 态工单 V2 → 修订定向复核 → 可审计 Agent 轨迹与 12 幕演示。</p>
           </div>
           <div class="v8w-topbar-controls">
             <select id="v8w-doc-select" class="v8w-select" aria-label="切换工作区稿件">
               <option value="clinical_rct_demo">${esc(PRESET_DOCUMENTS.clinical_rct_demo.label)}</option>
               <option value="eng_cs_demo">${esc(PRESET_DOCUMENTS.eng_cs_demo.label)}</option>
               <option value="social_psych_demo">${esc(PRESET_DOCUMENTS.social_psych_demo.label)}</option>
+              <option value="qasper_2021">真实公开长论文：QASPER (NAACL 2021 · CC BY 4.0 · 12 页全文)</option>
+              <option value="scifact_2020">真实公开长论文：SciFact (EMNLP 2020 · CC BY 4.0 · 全文)</option>
               <option value="current_workbench">当前主工作台已载入稿件</option>
             </select>
             <select id="v8w-disc-select" class="v8w-select" aria-label="学科规则包">
@@ -1048,6 +1317,7 @@
           <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="tickets" aria-selected="false">${ICO.ticket} 工单 V2 中心 <span id="v8w-badge-tickets" class="v8w-tab-count">0</span></button>
           <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="experts" aria-selected="false">${ICO.experts} 动态专家与独立反证 <span id="v8w-badge-experts" class="v8w-tab-count">0</span></button>
           <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="quality" aria-selected="false">${ICO.quality} 科研质量驾驶舱 <span id="v8w-badge-quality" class="v8w-tab-count">10</span></button>
+          <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="trace" aria-selected="false">${ICO.trace} Agent 轨迹与 12 幕演示 <span id="v8w-badge-trace" class="v8w-tab-count">12</span></button>
         </nav>
 
         <div id="v8w-status-slot"></div>
@@ -1070,18 +1340,20 @@
     const bTickets = byId('v8w-badge-tickets');
     const bExperts = byId('v8w-badge-experts');
     const bQuality = byId('v8w-badge-quality');
+    const bTrace = byId('v8w-badge-trace');
     const bNotif = byId('v8w-notif-badge');
     if (bReader) bReader.textContent = String(getDocParagraphs(ws.currentDoc).length);
     if (bTickets) bTickets.textContent = String(ws.tickets.length);
     if (bExperts) bExperts.textContent = String((ws.expertResult?.expert_outputs || []).length);
     if (bQuality) bQuality.textContent = String((ws.qualityAnalysis?.quality_dimensions?.dimensions || []).length || 10);
+    if (bTrace) bTrace.textContent = ws.demo12ActResult ? `${ws.demo12ActResult.passed_acts}/${ws.demo12ActResult.total_acts}` : String((ws.traceExplorerData?.dag_dependencies?.nodes || []).length || 12);
     if (bNotif) bNotif.textContent = String(ws.notifications.length);
     const docSel = byId('v8w-doc-select');
     if (docSel && docSel.value !== ws.docSource) docSel.value = ws.docSource;
     const discSel = byId('v8w-disc-select');
     if (discSel && discSel.value !== ws.disciplineOverride) discSel.value = ws.disciplineOverride;
     const runBtn = byId('v8w-run-pipeline-btn');
-    if (runBtn) runBtn.disabled = ws.pipelineBusy;
+    if (runBtn) runBtn.disabled = ws.pipelineBusy || ws.publicPaperLoading;
   }
 
   function renderStatusAndNotifs() {
@@ -1165,8 +1437,26 @@
     const revOrigText = revPara ? (origMap.get(revPara.id) ?? revPara.text) : '';
     const activeTicket = ws.tickets.find(t => t.ticket_id === ws.selectedTicketId) || ws.tickets[0] || null;
     const activeExplain = activeTicket ? ws.explainCardsByTicket[activeTicket.ticket_id] : null;
+    const hitCounter = {count: 0};
+    let totalHits = 0;
+    if (q) {
+      for (const p of filteredParas) {
+        const lower = String(p.text || '').toLowerCase();
+        let pos = 0;
+        while ((pos = lower.indexOf(q, pos)) >= 0) { totalHits++; pos += q.length; }
+      }
+      if (ws.searchHitIndex >= totalHits) ws.searchHitIndex = 0;
+    }
+    const ratioClass = ws.readerRatio === 'reading' ? 'ratio-reading' : (ws.readerRatio === 'review' ? 'ratio-review' : '');
+    const attr = ws.publicPaperAttribution;
 
     return `
+      ${attr ? `
+        <div class="v8w-notice ok" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <span><strong>真实公开长论文：</strong>${esc(attr.acl_id)} · ${esc(attr.license)} · DOI <span class="v8w-mono">${esc(attr.doi)}</span> · ${esc(attr.page_count)} 页 / ${esc(attr.total_text_chars)} 字符 · PDF SHA-256 核验=${attr.pdf_sha256_verified ? 'PASS' : '待核验'}</span>
+          <span class="v8w-pill tone-success">original_pdf_unmodified=true</span>
+        </div>` : ''}
+
       ${ws.recoveredDraftBanner ? `
         <div class="v8w-notice info" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
           <span>检测到本稿件存在上次自动保存的本地修订草稿，是否立即恢复？</span>
@@ -1183,11 +1473,20 @@
         <div style="display:inline-flex;align-items:center;gap:6px;flex:1 1 210px;min-width:160px;">
           ${ICO.search}
           <input id="v8w-reader-search" class="v8w-input v8w-grow" type="search" value="${esc(ws.readerSearch)}" placeholder="全文即时搜索段落、数值或术语（Ctrl+F）…" aria-label="阅读器内全文搜索">
+          ${q ? `
+            <button type="button" id="v8w-search-prev" class="v8w-btn sm subtle" ${totalHits ? '' : 'disabled'} title="上一个命中">↑</button>
+            <button type="button" id="v8w-search-next" class="v8w-btn sm subtle" ${totalHits ? '' : 'disabled'} title="下一个命中">↓</button>
+            <span class="v8w-pill tone-accent" id="v8w-search-hit-count">${totalHits ? `${ws.searchHitIndex + 1}/${totalHits}` : '0 命中'}</span>` : ''}
         </div>
         <select id="v8w-para-filter" class="v8w-select" aria-label="段落筛选">
           <option value="all" ${ws.readerParaFilter === 'all' ? 'selected' : ''}>全部段落 (${paras.length})</option>
           <option value="issues" ${ws.readerParaFilter === 'issues' ? 'selected' : ''}>仅含问题段落</option>
           <option value="edited" ${ws.readerParaFilter === 'edited' ? 'selected' : ''}>仅已修订段落</option>
+        </select>
+        <select id="v8w-reader-ratio" class="v8w-select" aria-label="双栏宽比">
+          <option value="balanced" ${ws.readerRatio === 'balanced' ? 'selected' : ''}>宽比：平衡 (1:1)</option>
+          <option value="reading" ${ws.readerRatio === 'reading' ? 'selected' : ''}>宽比：阅读优先 (1.6:1)</option>
+          <option value="review" ${ws.readerRatio === 'review' ? 'selected' : ''}>宽比：审阅优先 (1:1.5)</option>
         </select>
         <span class="v8w-pill">命中 ${filteredParas.length}/${paras.length} 段</span>
       </div>
@@ -1203,7 +1502,7 @@
           </div>
         </div>` : ''}
 
-      <div class="v8w-reader-grid ${ws.tocCollapsed ? 'toc-collapsed' : ''}" style="margin-top:12px;">
+      <div class="v8w-reader-grid ${ws.tocCollapsed ? 'toc-collapsed' : ''} ${ratioClass}" style="margin-top:12px;">
         ${ws.tocCollapsed ? '' : `
           <aside class="v8w-pane v8w-reader-toc" aria-label="章节大纲目录">
             <div class="v8w-pane-head"><strong>章节目录</strong><span class="v8w-pill">${paras.length} 段</span></div>
@@ -1212,7 +1511,7 @@
                 const cnt = (ticketsByPara.get(p.id) || []).length;
                 const active = p.id === ws.activeParagraphId;
                 return `<button type="button" class="v8w-toc-item ${active ? 'active' : ''}" data-v8w-locate="${esc(p.id)}">
-                  <span>§${esc(p.section || 'Body')} · #${esc(p.id)}</span>
+                  <span>§${esc(p.section || 'Body')} · #${esc(p.id)}${p.page ? ` (P${esc(p.page)})` : ''}</span>
                   ${cnt ? `<span class="v8w-pill tone-warning">${cnt}</span>` : ''}
                 </button>`;
               }).join('')}
@@ -1222,7 +1521,7 @@
         <section class="v8w-pane" aria-label="左侧论文原文阅读栏">
           <div class="v8w-pane-head">
             <strong>论文原文：${esc(ws.currentDoc?.manuscript?.title || '未命名稿件')}</strong>
-            <span class="v8w-pill">独立滚动 · 划词触发工具栏</span>
+            <span class="v8w-pill">独立滚动 · 划词建单 · 进度自动保存</span>
           </div>
           <div class="v8w-pane-scroll" id="v8w-left-scroll">
             ${filteredParas.length ? filteredParas.map(p => {
@@ -1230,16 +1529,18 @@
               const hasHigh = pTickets.some(t => ['high', 'critical'].includes(t.risk_level));
               const isEdited = origMap.get(p.id) !== p.text;
               const isActive = p.id === ws.activeParagraphId;
+              const mentions = extractStructuredMentions(p.text || '');
               return `
                 <article id="v8w-para-${esc(p.id)}" data-v8w-para-id="${esc(p.id)}" class="v8w-para ${pTickets.length ? 'has-issue' : ''} ${hasHigh ? 'has-high' : ''} ${isActive ? 'is-highlighted' : ''}">
                   <div class="v8w-para-meta">
-                    <span><strong>#${esc(p.id)}</strong> · §${esc(p.section || 'Body')}</span>
+                    <span><strong>#${esc(p.id)}</strong> · §${esc(p.section || 'Body')}${p.page ? ` · 第 ${esc(p.page)} 页` : ''}</span>
                     <div style="display:flex;flex-wrap:wrap;gap:5px;">
                       ${isEdited ? '<span class="v8w-pill tone-success">已修订</span>' : ''}
+                      ${mentions.map(m => `<span class="v8w-pill ${m.tone}">${esc(m.label)}</span>`).join('')}
                       ${pTickets.length ? `<span class="v8w-pill ${hasHigh ? 'tone-danger' : 'tone-warning'}">${pTickets.length} 项关联工单</span>` : '<span class="v8w-pill">无阻塞标记</span>'}
                     </div>
                   </div>
-                  <p class="v8w-para-text">${highlightMatches(p.text || '', ws.readerSearch)}</p>
+                  <p class="v8w-para-text">${highlightMatches(p.text || '', ws.readerSearch, hitCounter, ws.searchHitIndex)}</p>
                   <div class="v8w-para-actions">
                     <button type="button" class="v8w-btn sm subtle" data-v8w-edit-para="${esc(p.id)}">${ICO.diff} 在右侧修订此段</button>
                     <button type="button" class="v8w-btn sm subtle" data-v8w-copy-coord="${esc(p.id)}">复制引用坐标</button>
@@ -1310,7 +1611,10 @@
             ${paras.map(p => `<option value="${esc(p.id)}" ${p.id === revPara.id ? 'selected' : ''}>#${esc(p.id)} · §${esc(p.section || 'Body')}</option>`).join('')}
           </select>
         </div>
-        <label style="font-size:12.5px;font-weight:600;" for="v8w-rev-textarea">修订正文（自动实时保存本地草稿，绝不替作者自动改写）：</label>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <label style="font-size:12.5px;font-weight:600;" for="v8w-rev-textarea">修订正文（自动实时保存本地草稿，绝不替作者自动改写）：</label>
+          <button type="button" id="v8w-diff-mode-toggle" class="v8w-btn sm subtle">${ws.diffViewMode === 'split' ? '切换行内 Diff' : '切换双栏并排 Diff'}</button>
+        </div>
         <textarea id="v8w-rev-textarea" class="v8w-textarea" rows="5">${esc(ws.revisionDraftText)}</textarea>
         ${renderSimpleDiff(revOrigText, ws.revisionDraftText)}
 
@@ -1387,6 +1691,7 @@
   function renderTicketV2Hub() {
     const selected = ws.tickets.find(t => t.ticket_id === ws.selectedTicketId) || ws.tickets[0] || null;
     const explainCard = selected ? ws.explainCardsByTicket[selected.ticket_id] : null;
+    const judgmentPanel = selected ? ws.judgmentPanelsByTicket[selected.ticket_id] : null;
     const nextStates = selected ? (ws.allowedTransitions[selected.status] || []) : [];
     const agg = ws.ticketAggregation || {};
     const clusters = agg.clusters || [];
@@ -1494,11 +1799,19 @@
                 ${selected.paragraph_id ? `<button type="button" class="v8w-btn sm subtle" data-v8w-jump-reader="${esc(selected.paragraph_id)}">跳转阅读器 #${esc(selected.paragraph_id)}</button>` : ''}
               </div>
               <h4 style="margin:4px 0 0;font-size:14.5px;">${esc(selected.title)}</h4>
+              <div class="v8w-notice info" style="font-size:12.5px;">
+                <strong>状态释义（${esc(ws.ticketLabelsZh[selected.status] || selected.status)}）：</strong>${esc(STATE_EXPLANATIONS_ZH[selected.status] || '遵循 11 态严格状态机与 SHA-256 不可篡改审计链。')}
+              </div>
               ${selected.verbatim_quote ? `<blockquote class="v8w-quote">${esc(selected.verbatim_quote)}</blockquote>` : ''}
-              <div style="font-size:12.5px;color:var(--text-secondary)">
-                <div>触发规则：<span class="v8w-mono">${esc((selected.triggered_rules || []).join(', ') || '无')}</span></div>
-                <div>不确定性边界：${esc(selected.uncertainty || '未获取原始实验数据，需作者核实')}</div>
-                <div>修订建议：${esc(selected.revision_suggestion || '请结合原文与证据进行精准修订')}</div>
+              <div class="v8w-q8-grid" aria-label="工单 V2 八问题一屏速览">
+                <div class="v8w-q8-cell"><b>1. 什么问题</b>${esc(selected.title)}（风险：${esc(selected.risk_level)}）</div>
+                <div class="v8w-q8-cell"><b>2. 位于哪里</b>§${esc(selected.section || 'Body')}${selected.paragraph_id ? ` · #${esc(selected.paragraph_id)}` : ''}</div>
+                <div class="v8w-q8-cell"><b>3. 依据什么规则或证据</b>${esc((selected.triggered_rules || []).join(', ') || '人工建单 / 逐字原文')}（证据 ${(selected.supporting_evidence || []).length || 1} 项）</div>
+                <div class="v8w-q8-cell"><b>4. 是否存在反方意见</b>${selected.has_expert_dispute || (selected.counter_evidence || []).length ? '存在反证或专家分歧，已完整保留供作者审阅' : '暂未检出额外反证，建议结合原始记录核对'}</div>
+                <div class="v8w-q8-cell"><b>5. 不确定性是什么</b>${esc(selected.uncertainty || '未访问原始实验数据（raw_data_verified=false），需作者核实')}</div>
+                <div class="v8w-q8-cell"><b>6. 为什么需要修订</b>${esc(selected.revision_suggestion || '请核对原文证据边界或补充必要披露')}</div>
+                <div class="v8w-q8-cell"><b>7. 修订后如何复核</b>提交实质正文修订后按最小影响图执行定向确定性复核；仅口头说明不可关闭。</div>
+                <div class="v8w-q8-cell"><b>8. 是否需要作者确认</b>必须由作者本人显式确认关闭；模型/系统永不可关闭工单。</div>
               </div>
 
               <input id="v8w-tk-note" class="v8w-input" value="${esc(ws.ticketActionNote)}" placeholder="输入本次状态流转备注或驳回证据说明…">
@@ -1506,8 +1819,10 @@
                 ${nextStates.map(ns => `<button type="button" class="v8w-btn sm ${ns === 'Resolved' ? 'primary' : ''}" data-v8w-tx-id="${esc(selected.ticket_id)}" data-v8w-tx-to="${esc(ns)}" ${ws.ticketBusy ? 'disabled' : ''}>流转 → ${esc(ws.ticketLabelsZh[ns] || ns)}</button>`).join('')}
                 <button type="button" class="v8w-btn sm subtle" data-v8w-undo-id="${esc(selected.ticket_id)}" ${ws.ticketBusy ? 'disabled' : ''}>安全撤销上一步</button>
                 <button type="button" class="v8w-btn sm danger" data-v8w-test-model-close="${esc(selected.ticket_id)}" ${ws.ticketBusy ? 'disabled' : ''}>验证硬门禁：模拟模型越权关闭</button>
+                <button type="button" class="v8w-btn sm" data-v8w-load-judgment="${esc(selected.ticket_id)}" ${ws.traceBusy ? 'disabled' : ''}>${judgmentPanel ? '刷新 10 要素判断面板' : '查看 10 要素可解释判断面板'}</button>
               </div>
 
+              ${judgmentPanel ? renderJudgmentPanelHtml(judgmentPanel) : ''}
               ${explainCard ? renderExplainableCardHtml(explainCard) : `<button type="button" class="v8w-btn sm subtle" data-v8w-load-explain="${esc(selected.ticket_id)}">加载七要素可解释决策卡</button>`}
             ` : '<div class="v8w-empty">请从左侧选择一张工单进行详查。</div>'}
           </div>
@@ -1857,6 +2172,247 @@
   }
 
   /* =========================================================================
+   * Tab 5 (V8 Round 3): Agent Trace Explorer, 10-Element Panel & 12-Act Demo
+   * ========================================================================= */
+  function renderJudgmentPanelHtml(panel) {
+    if (!panel) return '';
+    const oc = panel.original_claim || {};
+    const rules = Array.isArray(panel.triggered_rules) ? panel.triggered_rules : [];
+    const quotes = Array.isArray(panel.verbatim_text_evidence) ? panel.verbatim_text_evidence : [];
+    const supp = Array.isArray(panel.supporting_evidence) ? panel.supporting_evidence : [];
+    const cnt = Array.isArray(panel.counter_evidence) ? panel.counter_evidence : [];
+    const ops = Array.isArray(panel.expert_opinions) ? panel.expert_opinions : [];
+    const ind = panel.expert_independence || {};
+    const unc = panel.uncertainty || {};
+    const basis = panel.judgment_basis || {};
+    const hc = panel.human_confirmation_required || {};
+    const indVerified = Boolean(ind.independence_verified);
+
+    return `
+      <div class="v8w-card" data-v8w-judgment-panel="1">
+        <div class="v8w-card-head">
+          <div>
+            <h3>科研判断 10 要素可解释面板（可审计证据，绝不伪造隐藏思维链）</h3>
+            <p><span class="v8w-mono">${esc(panel.panel_id || '')}</span> · 来源：${esc(panel.source_kind || 'ticket')}</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="v8w-pill tone-success">hidden_chain_of_thought_fabricated: ${String(Boolean(panel.hidden_chain_of_thought_fabricated))}</span>
+            <span class="v8w-pill tone-accent">auditable_evidence_only: ${String(Boolean(panel.auditable_evidence_only))}</span>
+          </div>
+        </div>
+        <div class="v8w-card-body">
+          <div class="v8w-explain-grid">
+            <div class="v8w-explain-cell"><b>1. 原始论断 (original_claim)</b>${esc(oc.text || oc.claim_text || oc.summary || '—')} <span class="v8w-mono">${oc.paragraph_id ? `(#${esc(oc.paragraph_id)})` : ''}</span></div>
+            <div class="v8w-explain-cell"><b>2. 触发规则 (triggered_rules)</b>${rules.length ? esc(rules.map(r => `${r.rule_id}@${r.version || '1.0'} (${r.status || 'triggered'})`).join('；')) : '无'}</div>
+            <div class="v8w-explain-cell"><b>3. 逐字原文证据 (verbatim_text_evidence)</b>${quotes.length ? quotes.slice(0, 2).map(q => `<div>[${q.verified_verbatim ? '逐字已验' : '未验证隔离'}] ${esc((q.quote || '').slice(0, 120))}</div>`).join('') : '无'}</div>
+            <div class="v8w-explain-cell"><b>4. 支持证据 (supporting_evidence)</b>${esc(supp.slice(0, 2).map(s => s.summary || s.source).join('；') || '—')}</div>
+            <div class="v8w-explain-cell"><b>5. 反方/替代证据 (counter_evidence)</b>${esc(cnt.slice(0, 2).map(c => c.summary || c.source).join('；') || '—')}</div>
+            <div class="v8w-explain-cell"><b>6. 专家意见 (expert_opinions)</b>${esc(ops.slice(0, 3).map(o => `${o.role || o.expert_id}[${o.stance}, conf=${o.confidence}]`).join('；') || '—')}</div>
+            <div class="v8w-explain-cell"><b>7. 专家独立性审计 (expert_independence)</b><span class="v8w-pill ${indVerified ? 'tone-success' : 'tone-warning'}">${esc(ind.independence_label_zh || '独立性未充分确认')}</span> ${esc((ind.reasons || []).slice(0, 2).join('；'))}</div>
+            <div class="v8w-explain-cell"><b>8. 不确定性边界 (uncertainty)</b>raw_data_verified=${String(Boolean(unc.raw_data_verified))} · ${esc(unc.summary || (unc.unknowns || []).slice(0, 2).join('；') || '未访问原始实验数据')}</div>
+            <div class="v8w-explain-cell"><b>9. 裁决与证据依据 (judgment_basis)</b>${esc(basis.summary || basis.epistemic_class || '—')}（majority_vote_used=${String(Boolean(basis.majority_vote_used))}）</div>
+            <div class="v8w-explain-cell"><b>10. 需作者人工确认 (human_confirmation_required)</b>required=${String(Boolean(hc.required !== false))} · model_can_close=${String(Boolean(hc.model_can_close))} · ${esc(hc.reason || '须由作者核对原始记录后显式确认')}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTraceAndDemoTab() {
+    const tr = ws.traceExplorerData;
+    const eff = ws.efficiencyAuditData;
+    const demo = ws.demo12ActResult;
+    const dag = tr?.dag_dependencies || {};
+    const routing = tr?.dynamic_routing || {};
+    const execOrder = tr?.execution_order || {};
+    const tools = tr?.tool_calls?.invocations || [];
+    const cr = tr?.counter_review_stages || {};
+    const adj = tr?.conflict_adjudication || {};
+    const fail = tr?.failures_and_retries || {};
+    const mt = tr?.model_telemetry || {};
+    const demoPanel = demo?.judgment_panel || null;
+    const activeTicket = ws.tickets.find(t => t.ticket_id === ws.selectedTicketId) || ws.tickets[0] || null;
+    const activePanel = (activeTicket && ws.judgmentPanelsByTicket[activeTicket.ticket_id]) || demoPanel || null;
+
+    return `
+      <div class="v8w-card">
+        <div class="v8w-card-head">
+          <div>
+            <h2>Agent 轨迹浏览器 × 效率与只读缓存审计 × 12 幕真实公开论文演示</h2>
+            <p>100% 真实引擎执行与可审计证据；绝不伪造隐藏思维链、绝不伪造线上模型调用/Token/费用；支持 4 种真实容灾降级路径。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" id="v8w-trace-refresh-btn" class="v8w-btn sm" ${ws.traceBusy ? 'disabled' : ''}>刷新当前稿件轨迹</button>
+            <button type="button" id="v8w-trace-eff-btn" class="v8w-btn sm" ${ws.traceBusy ? 'disabled' : ''}>运行效率与缓存审计</button>
+            <select id="v8w-demo-mode-select" class="v8w-select" aria-label="12 幕演示运行模式">
+              <option value="normal_offline_deterministic" ${ws.demo12ActMode === 'normal_offline_deterministic' ? 'selected' : ''}>模式 1：标准离线确定性全链路</option>
+              <option value="network_degraded" ${ws.demo12ActMode === 'network_degraded' ? 'selected' : ''}>模式 2：断网/外部超时容灾降级</option>
+              <option value="model_unavailable_402" ${ws.demo12ActMode === 'model_unavailable_402' ? 'selected' : ''}>模式 3：模型余额不足 HTTP 402 降级</option>
+              <option value="fault_recovery_wal" ${ws.demo12ActMode === 'fault_recovery_wal' ? 'selected' : ''}>模式 4：任务中断 SQLite WAL 幂等恢复</option>
+            </select>
+            <button type="button" id="v8w-demo-run-btn" class="v8w-btn sm primary" ${ws.traceBusy ? 'disabled' : ''}>${ICO.play} 运行 12 幕 QASPER 真实论文演示</button>
+          </div>
+        </div>
+        <div class="v8w-card-body">
+          ${ws.traceFeedback ? `<div id="v8w-trace-feedback" class="v8w-notice ${ws.traceFeedback.includes('失败') ? 'danger' : 'ok'}">${esc(ws.traceFeedback)}</div>` : ''}
+
+          ${tr ? `
+            <div class="v8w-kpi-grid">
+              <div class="v8w-kpi">
+                <span class="v8w-kpi-label">Kahn DAG 与并行波次</span>
+                <span class="v8w-kpi-value" style="font-size:15px;">cycle_free=${String(Boolean(dag.cycle_free))} · ${(execOrder.waves || []).length} 波次</span>
+                <span class="v8w-kpi-sub">节点 ${(dag.nodes || []).length} · 边 ${(dag.edges || []).length}</span>
+              </div>
+              <div class="v8w-kpi">
+                <span class="v8w-kpi-label">动态专家选中 / 未调用</span>
+                <span class="v8w-kpi-value">${routing.selected_count ?? 0} / ${routing.unselected_count ?? 0}</span>
+                <span class="v8w-kpi-sub">未调用显式标注 not_executed</span>
+              </div>
+              <div class="v8w-kpi">
+                <span class="v8w-kpi-label">真实工具调用 / 独立反证</span>
+                <span class="v8w-kpi-value">${tools.length} 次 · ${(cr.stages_completed || []).length}/5 阶段</span>
+                <span class="v8w-kpi-sub">独立性：${esc(cr.independence_audit?.independence_label_zh || '独立性未充分确认')}</span>
+              </div>
+              <div class="v8w-kpi">
+                <span class="v8w-kpi-label">诚实模型遥测 (绝不造假)</span>
+                <span class="v8w-kpi-value" style="font-size:14px;">${esc(mt.model_call_status || 'not_called_offline')}</span>
+                <span class="v8w-kpi-sub">succeeded=${String(Boolean(mt.model_succeeded))} · tokens=${esc(mt.actual_tokens === null || mt.actual_tokens === undefined ? 'null' : mt.actual_tokens)} · cost=${esc(mt.actual_cost_usd === null || mt.actual_cost_usd === undefined ? 'null' : mt.actual_cost_usd)}</span>
+              </div>
+              <div class="v8w-kpi">
+                <span class="v8w-kpi-label">冲突裁决 / WAL 恢复</span>
+                <span class="v8w-kpi-value" style="font-size:14px;">${esc(adj.status || 'not_executed')}</span>
+                <span class="v8w-kpi-sub">majority_vote=${String(Boolean(adj.majority_vote_used))} · WAL=${String(Boolean(fail.wal_recovery?.resumed_from_wal))}</span>
+              </div>
+            </div>
+
+            <div class="v8w-notice info">
+              <strong>任务目标：</strong>${esc(tr.task_goal || '')} · <span class="v8w-mono">${esc(tr.trace_id || '')}</span>
+            </div>
+
+            <div class="v8w-split">
+              <div class="v8w-card">
+                <div class="v8w-card-head"><h3>一、任务拆解与 Kahn DAG 并行执行波次</h3><span class="v8w-pill tone-accent">耗时 ${esc(execOrder.total_elapsed_ms ?? 0)} ms</span></div>
+                <div class="v8w-card-body">
+                  <div class="v8w-list">
+                    ${(tr.task_decomposition || []).map(st => `
+                      <div class="v8w-item">
+                        <div class="v8w-item-head">
+                          <span class="v8w-item-title">${esc(st.title)}</span>
+                          <span class="v8w-pill ${st.status === 'completed' ? 'tone-success' : (st.status === 'not_executed' ? '' : 'tone-warning')}">${esc(st.status)} · ${esc(st.elapsed_ms)} ms</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-secondary)">${esc(st.summary)}</div>
+                      </div>`).join('')}
+                  </div>
+                  ${(execOrder.waves || []).length ? `
+                    <h4 style="margin:6px 0 0;font-size:13.5px;">并行执行波次 (Execution Waves)</h4>
+                    <div class="v8w-wave-row">
+                      ${execOrder.waves.map(w => `
+                        <div class="v8w-wave-card">
+                          <div class="v8w-item-head"><strong>Wave ${esc(w.wave_index)}</strong><span class="v8w-pill ${w.parallel ? 'tone-accent' : ''}">${w.parallel ? '并行' : '串行'} · ${esc(w.elapsed_ms)} ms</span></div>
+                          <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${esc((w.experts || []).join(' · '))}</div>
+                        </div>`).join('')}
+                    </div>` : ''}
+                </div>
+              </div>
+
+              <div class="v8w-card">
+                <div class="v8w-card-head"><h3>二、专家路由理由、未调用清单与工具调用轨迹</h3><span class="v8w-pill">${tools.length} 次工具调用</span></div>
+                <div class="v8w-card-body">
+                  <div class="v8w-list">
+                    ${(routing.selected_experts || []).map(se => `
+                      <div class="v8w-item">
+                        <div class="v8w-item-head">
+                          <span class="v8w-item-title">${esc(se.role_name_zh)} (<span class="v8w-mono">${esc(se.expert_id)}</span>)</span>
+                          <span class="v8w-pill ${se.executed ? 'tone-success' : 'tone-warning'}">${se.executed ? 'executed' : 'not_executed'}</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-secondary)">选中理由：${esc(se.reason)}</div>
+                      </div>`).join('')}
+                    ${(routing.unselected_experts || []).map(ue => `
+                      <div class="v8w-item" style="background:var(--surface-subtle)">
+                        <div class="v8w-item-head">
+                          <span class="v8w-item-title">${esc(ue.role_name_zh)} (<span class="v8w-mono">${esc(ue.expert_id)}</span>)</span>
+                          <span class="v8w-pill">not_executed</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-muted)">跳过原因：${esc(ue.reason)}</div>
+                      </div>`).join('')}
+                  </div>
+                  ${tools.length ? `
+                    <div class="v8w-table-wrap">
+                      <table class="v8w-table">
+                        <thead><tr><th>工具名称</th><th>调用方</th><th>状态</th><th>输出摘要</th></tr></thead>
+                        <tbody>
+                          ${tools.slice(0, 10).map(t => `
+                            <tr>
+                              <td class="v8w-mono">${esc(t.tool_name)}</td>
+                              <td>${esc(t.caller)}</td>
+                              <td><span class="v8w-pill tone-success">${esc(t.status)}</span></td>
+                              <td>${esc((t.outputs_summary || '').slice(0, 90))}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                      </table>
+                    </div>` : ''}
+                </div>
+              </div>
+            </div>
+          ` : '<div class="v8w-empty">点击「刷新当前稿件轨迹」查看当前稿件完整 Agent 执行轨迹，或直接运行「12 幕 QASPER 真实论文演示」。</div>'}
+        </div>
+      </div>
+
+      ${activePanel ? renderJudgmentPanelHtml(activePanel) : ''}
+
+      ${eff ? `
+        <div class="v8w-card">
+          <div class="v8w-card-head">
+            <div><h3>Agent 运行效率、增量复核与只读文档哈希缓存审计</h3><p>绝不牺牲证据完整性，绝不绕过独立反证，绝不缓存可变工单状态。</p></div>
+            <span class="v8w-pill ${eff.all_invariants_passed ? 'tone-success' : 'tone-danger'}">all_invariants_passed: ${String(Boolean(eff.all_invariants_passed))}</span>
+          </div>
+          <div class="v8w-card-body">
+            <div class="v8w-kpi-grid">
+              <div class="v8w-kpi"><span class="v8w-kpi-label">重复专家调用</span><span class="v8w-kpi-value">${eff.duplicate_invocation_audit?.duplicate_invocation_count ?? 0}</span><span class="v8w-kpi-sub">zero_duplicate=${String(Boolean(eff.duplicate_invocation_audit?.zero_duplicate_invocations))}</span></div>
+              <div class="v8w-kpi"><span class="v8w-kpi-label">只读哈希缓存加速</span><span class="v8w-kpi-value">${esc(eff.readonly_hash_cache_audit?.speedup_factor ?? '-')}x</span><span class="v8w-kpi-sub">冷 ${esc(eff.readonly_hash_cache_audit?.cold_ms ?? '-')} ms → 热 ${esc(eff.readonly_hash_cache_audit?.warm_ms ?? '-')} ms</span></div>
+              <div class="v8w-kpi"><span class="v8w-kpi-label">增量复核规则跳过率</span><span class="v8w-kpi-value">${Math.round((eff.incremental_recheck_audit?.followup_untouched_section_edit?.rule_skip_ratio || 0) * 100)}%</span><span class="v8w-kpi-sub">证据一致性 100%：${String(Boolean(eff.incremental_recheck_audit?.evidence_completeness_verified))}</span></div>
+              <div class="v8w-kpi"><span class="v8w-kpi-label">认识论安全护栏</span><span class="v8w-kpi-value" style="font-size:14px;">read_only=${String(Boolean(eff.readonly_hash_cache_audit?.read_only_mutation_safe))}</span><span class="v8w-kpi-sub">counter_review_bypassed=${String(Boolean(eff.epistemic_safeguards?.counter_review_bypassed))}</span></div>
+            </div>
+          </div>
+        </div>` : ''}
+
+      ${demo ? `
+        <div class="v8w-card" data-v8w-demo12-result="1">
+          <div class="v8w-card-head">
+            <div>
+              <h3>12 幕真实公开论文全流程演示结果（${esc(demo.paper_attribution?.acl_id || 'QASPER')} · ${esc(demo.paper_attribution?.license || 'CC BY 4.0')}）</h3>
+              <p>Session <span class="v8w-mono">${esc(demo.session_id)}</span> · 模式 ${esc(demo.execution_mode)} · 耗时 ${esc(demo.elapsed_ms)} ms · WAL 演示账本有效=${String(Boolean(demo.demo_ledger_chain?.valid))}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="v8w-pill ${demo.all_acts_passed ? 'tone-success' : 'tone-danger'}">${esc(demo.passed_acts)}/${esc(demo.total_acts)} 幕 PASS</span>
+              <button type="button" id="v8w-demo-md-toggle" class="v8w-btn sm subtle">${ws.demoMarkdownOpen ? '收起演示报告' : '预览演示报告'}</button>
+              <button type="button" id="v8w-demo-md-download" class="v8w-btn sm">导出演示 Markdown</button>
+            </div>
+          </div>
+          <div class="v8w-card-body">
+            <div class="v8w-notice info">
+              真实工具调用：<strong>${(demo.actual_tools || []).length}</strong> 项 · 外网调用：<strong>${esc(demo.external_network_calls ?? 0)}</strong> ·
+              模型状态：<strong>${esc(demo.actual_model_status)}</strong> · Tokens：<strong>${esc(demo.actual_tokens === null ? 'null' : demo.actual_tokens)}</strong> ·
+              费用：<strong>${esc(demo.actual_cost_usd === null ? 'null' : demo.actual_cost_usd)}</strong> ·
+              PDF SHA-256：<span class="v8w-mono">${esc((demo.paper_attribution?.source_pdf_sha256 || '').slice(0, 16))}…</span>
+            </div>
+            ${ws.demoMarkdownOpen && demo.final_report_markdown ? `<pre class="v8w-diff-box" style="padding:12px;max-height:320px;overflow:auto;white-space:pre-wrap;">${esc(demo.final_report_markdown)}</pre>` : ''}
+            <div class="v8w-act-grid">
+              ${(demo.acts || []).map(a => `
+                <div class="v8w-act-card">
+                  <div class="v8w-item-head">
+                    <strong>第 ${esc(a.act)} 幕 · ${esc(a.name)}</strong>
+                    <span class="v8w-pill ${a.status === 'PASS' ? 'tone-success' : 'tone-danger'}">${esc(a.status)} · ${esc(a.elapsed_ms)} ms</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-secondary)">${esc(a.summary)}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>` : ''}
+    `;
+  }
+
+  /* =========================================================================
    * Localized Render (Preserves Shell, Focus & Independent Scroll Positions)
    * ========================================================================= */
   function renderMain() {
@@ -1868,7 +2424,8 @@
     const slot = byId('v8w-main-slot');
     if (!slot) return;
 
-    const leftScrollTop = byId('v8w-left-scroll')?.scrollTop || 0;
+    const prevLeft = byId('v8w-left-scroll');
+    const leftScrollTop = prevLeft ? prevLeft.scrollTop : (ws.savedScrollTop || 0);
     const rightScrollTop = byId('v8w-right-scroll')?.scrollTop || 0;
     const activeEl = document.activeElement;
     const focusedId = activeEl && slot.contains(activeEl) ? activeEl.id : '';
@@ -1878,11 +2435,18 @@
     if (ws.activeTab === 'reader') slot.innerHTML = renderReaderV3();
     else if (ws.activeTab === 'tickets') slot.innerHTML = renderTicketV2Hub();
     else if (ws.activeTab === 'experts') slot.innerHTML = renderExpertWorkspace();
+    else if (ws.activeTab === 'trace') slot.innerHTML = renderTraceAndDemoTab();
     else slot.innerHTML = renderQualityDashboard();
 
     const newLeft = byId('v8w-left-scroll');
     const newRight = byId('v8w-right-scroll');
-    if (newLeft) newLeft.scrollTop = leftScrollTop;
+    if (newLeft) {
+      newLeft.scrollTop = leftScrollTop;
+      newLeft.addEventListener('scroll', () => {
+        ws.savedScrollTop = newLeft.scrollTop;
+        saveReadingProgress();
+      }, {passive: true});
+    }
     if (newRight) newRight.scrollTop = rightScrollTop;
 
     if (focusedId) {
@@ -1914,6 +2478,7 @@
           saveReadingProgress();
           if (next === 'quality' && !ws.qualityRules) refreshRulesAndCandidates().then(() => renderMain());
           if (next === 'experts' && !ws.budgetStatus) refreshBudgetStatus().then(() => renderMain());
+          if (next === 'trace' && !ws.traceExplorerData && (ws.qualityAnalysis || ws.expertResult)) refreshTraceExplorer();
           renderMain();
         }
         return;
@@ -2011,6 +2576,13 @@
         return;
       }
 
+      const loadJpBtn = ev.target.closest('[data-v8w-load-judgment]');
+      if (loadJpBtn) {
+        const t = ws.tickets.find(x => x.ticket_id === loadJpBtn.dataset.v8wLoadJudgment);
+        if (t) loadJudgmentPanelForTicket(t);
+        return;
+      }
+
       const ruleBtn = ev.target.closest('[data-v8w-toggle-rule]');
       if (ruleBtn) { toggleRuleEnabled(ruleBtn.dataset.v8wToggleRule, ruleBtn.dataset.v8wRuleNext === '1'); return; }
 
@@ -2031,6 +2603,14 @@
       if (btn.id === 'v8w-toc-toggle') { ws.tocCollapsed = !ws.tocCollapsed; renderMain(); return; }
       if (btn.id === 'v8w-jump-back') { jumpHistoryStep(-1); return; }
       if (btn.id === 'v8w-jump-fwd') { jumpHistoryStep(1); return; }
+      if (btn.id === 'v8w-search-prev') { stepSearchHit(-1); return; }
+      if (btn.id === 'v8w-search-next') { stepSearchHit(1); return; }
+      if (btn.id === 'v8w-diff-mode-toggle') { ws.diffViewMode = ws.diffViewMode === 'split' ? 'inline' : 'split'; renderMain(); return; }
+      if (btn.id === 'v8w-trace-refresh-btn') { refreshTraceExplorer(); return; }
+      if (btn.id === 'v8w-trace-eff-btn') { runEfficiencyAudit(); return; }
+      if (btn.id === 'v8w-demo-run-btn') { run12ActDemo(); return; }
+      if (btn.id === 'v8w-demo-md-toggle') { ws.demoMarkdownOpen = !ws.demoMarkdownOpen; renderMain(); return; }
+      if (btn.id === 'v8w-demo-md-download') { downloadDemoMarkdown(); return; }
       if (btn.id === 'v8w-recover-draft-btn') { applyRecoveredDraft(); return; }
       if (btn.id === 'v8w-discard-draft-btn') { clearDraftFromLocal(ws.manuscriptKey); ws.recoveredDraftBanner = false; renderMain(); return; }
       if (btn.id === 'v8w-sel-clear-btn') { ws.selectionText = ''; ws.selectionParagraphId = ''; renderMain(); return; }
@@ -2095,7 +2675,7 @@
 
     root.addEventListener('input', ev => {
       const t = ev.target;
-      if (t.id === 'v8w-reader-search') { ws.readerSearch = t.value; renderMain(); }
+      if (t.id === 'v8w-reader-search') { ws.readerSearch = t.value; ws.searchHitIndex = 0; renderMain(); }
       else if (t.id === 'v8w-rev-textarea') {
         ws.revisionDraftText = t.value;
         saveDraftToLocal();
@@ -2118,14 +2698,24 @@
     root.addEventListener('change', ev => {
       const t = ev.target;
       if (t.id === 'v8w-doc-select') {
-        initDocument(t.value);
-        runFullPipeline();
+        if (t.value === 'qasper_2021' || t.value === 'scifact_2020') {
+          loadPublicPaper(t.value, {autoRun: true});
+        } else {
+          initDocument(t.value);
+          runFullPipeline();
+        }
       } else if (t.id === 'v8w-disc-select') {
         ws.disciplineOverride = t.value;
         runFullPipeline();
       } else if (t.id === 'v8w-para-filter') {
         ws.readerParaFilter = t.value;
         renderMain();
+      } else if (t.id === 'v8w-reader-ratio') {
+        ws.readerRatio = t.value;
+        saveReadingProgress();
+        renderMain();
+      } else if (t.id === 'v8w-demo-mode-select') {
+        ws.demo12ActMode = t.value;
       } else if (t.id === 'v8w-rev-para-sel') {
         ws.revisionParaId = t.value;
         const p = getDocParagraphs(ws.currentDoc).find(x => x.id === t.value);
@@ -2227,8 +2817,11 @@
     window.lunhengWorkspaceV3 = {
       switchTab: tab => {
         ensureInitialized();
-        if (['reader', 'tickets', 'experts', 'quality'].includes(tab)) {
+        if (['reader', 'tickets', 'experts', 'quality', 'trace'].includes(tab)) {
           ws.activeTab = tab;
+          if (tab === 'trace' && !ws.traceExplorerData && (ws.qualityAnalysis || ws.expertResult)) {
+            refreshTraceExplorer();
+          }
           renderMain();
         }
       },
@@ -2240,6 +2833,52 @@
         ensureInitialized();
         ws.activeTab = 'reader';
         locateParagraph(pid);
+      },
+      loadPublicPaper: (paperId = 'qasper_2021') => {
+        ensureInitialized();
+        ws.activeTab = 'reader';
+        return loadPublicPaper(paperId, {autoRun: true});
+      },
+      openNewTicket: () => {
+        ensureInitialized();
+        ws.activeTab = 'tickets';
+        ws.showCreateTicketForm = true;
+        renderMain();
+      },
+      openRevisionPanel: () => {
+        ensureInitialized();
+        ws.activeTab = 'reader';
+        ws.readerRightMode = 'revision';
+        renderMain();
+      },
+      openTicket: ticketId => {
+        ensureInitialized();
+        ws.selectedTicketId = ticketId;
+        ws.activeTab = 'tickets';
+        const t = ws.tickets.find(x => x.ticket_id === ticketId);
+        if (t && !ws.explainCardsByTicket[t.ticket_id]) loadExplainCardForTicket(t);
+        renderMain();
+      },
+      exportReport: () => {
+        ensureInitialized();
+        downloadQualityMarkdown();
+      },
+      switchProject: projectId => {
+        ensureInitialized();
+        if (!projectId) return;
+        ws.projectId = String(projectId);
+        pushNotif('info', '已切换科研工作空间项目', `当前项目：${ws.projectId}`);
+        runFullPipeline();
+      },
+      run12ActDemo: (mode = 'normal_offline_deterministic') => {
+        ensureInitialized();
+        ws.activeTab = 'trace';
+        return run12ActDemo(mode);
+      },
+      refreshTraceExplorer: () => {
+        ensureInitialized();
+        ws.activeTab = 'trace';
+        return refreshTraceExplorer();
       },
       state: ws,
     };

@@ -1,0 +1,1841 @@
+{
+  "schema": "lunheng.v8-round3-12act-demo-receipt.v8",
+  "generated_at_utc": "2026-12-17T14:08:18.100517Z",
+  "total_elapsed_ms": 24119.76,
+  "paper_attribution": {
+    "paper_id": "qasper_2021",
+    "acl_id": "2021.naacl-main.365",
+    "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+    "authors": [
+      "Pradeep Dasigi",
+      "Kyle Lo",
+      "Iz Beltagy",
+      "Arman Cohan",
+      "Noah A. Smith",
+      "Matt Gardner"
+    ],
+    "year": 2021,
+    "doi": "10.18653/v1/2021.naacl-main.365",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_basis": "https://aclanthology.org/faq/copyright/",
+    "publication_url": "https://aclanthology.org/2021.naacl-main.365/",
+    "pdf_url": "https://aclanthology.org/2021.naacl-main.365.pdf",
+    "source_pdf_filename": "2021.naacl-main.365.pdf",
+    "source_pdf_sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+    "expected_pdf_sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+    "pdf_sha256_verified": true,
+    "normalized_json_filename": "2021.naacl-main.365.normalized.imported.json",
+    "normalized_json_sha256": "d4c3856246609aea1009eda80bfd4474a0a990e606143a345f8c42035eea8387",
+    "page_count": 12,
+    "paragraph_count": 12,
+    "total_text_chars": 50144,
+    "original_pdf_unmodified": true,
+    "extraction_method": "pypdf-text-only",
+    "normalization_method": "pdf-text-canonical-v1"
+  },
+  "all_modes_passed": true,
+  "passed_modes": 4,
+  "total_modes": 4,
+  "total_acts_per_mode": 12,
+  "llm_calls": 0,
+  "network_calls": 0,
+  "actual_tokens": null,
+  "actual_cost_usd": null,
+  "demo_ledger_chain": {
+    "schema": "lunheng.demo-12act-run.v8",
+    "valid": true,
+    "checked": 4,
+    "broken_entries": [],
+    "head_hash": "769755bc67b2f0ab086a298b7d420d0cd2f82dd283a57434cb2d113d13cd84fb"
+  },
+  "modes": {
+    "normal_offline_deterministic": {
+      "session_id": "demo12_normal_offline_deterministic_a414472e37",
+      "execution_mode": "normal_offline_deterministic",
+      "status": "completed",
+      "all_acts_passed": true,
+      "passed_acts": 12,
+      "total_acts": 12,
+      "elapsed_ms": 10585.16,
+      "actual_model_status": "not_called_offline",
+      "model_succeeded": false,
+      "actual_tokens": null,
+      "actual_cost_usd": null,
+      "external_network_calls": 0,
+      "actual_tools_count": 21,
+      "actual_tools": [
+        "agent_trace_observability_v3.load_real_open_paper",
+        "consistency_network.analyze_consistency_network",
+        "scientific_quality_v2.detect_discipline_and_study_type",
+        "scientific_quality_v2.analyze_scientific_quality_v2",
+        "agent_trace_observability_v3.build_scientific_judgment_panel_v3",
+        "expert_collaboration_v2.execute_expert_collaboration_v2",
+        "expert_collaboration_v2.IndependentCounterReviewEngine",
+        "expert_collaboration_v2.audit_expert_independence_v2",
+        "expert_collaboration_v2.adjudicate_expert_conflicts_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.create_tickets_from_quality_and_experts",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.submit_revision_and_recheck",
+        "research_innovations_v2.compute_scientific_revision_impact",
+        "scientific_quality_v2.recheck_scientific_quality_v2",
+        "cross_paper_network_v2.build_evidence_network_v2",
+        "research_innovations_v2.ResearchDecisionMemoryStore",
+        "research_innovations_v2.evaluate_submission_readiness_v2",
+        "agent_trace_observability_v3.build_agent_trace_explorer",
+        "agent_trace_observability_v3.audit_agent_runtime_efficiency",
+        "scientific_quality_v2.build_quality_report_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.verify_ticket_audit_chain",
+        "agent_trace_observability_v3.DemoRunRecorder"
+      ],
+      "errors": [],
+      "acts": [
+        {
+          "act": 1,
+          "id": "act_1_task_and_paper_intake",
+          "name": "基于真实 CC BY 4.0 公开论文提出科研审查任务",
+          "status": "PASS",
+          "elapsed_ms": 5.91,
+          "summary": "载入 2021.naacl-main.365 (CC BY 4.0, 12 页, 50144 字符, PDF SHA-256 校验通过)",
+          "metrics": {
+            "paper_id": "qasper_2021",
+            "doi": "10.18653/v1/2021.naacl-main.365",
+            "license": "CC BY 4.0",
+            "pdf_sha256_verified": true,
+            "network_probe": {
+              "mode": "normal_offline_deterministic",
+              "external_network_calls": 0
+            }
+          }
+        },
+        {
+          "act": 2,
+          "id": "act_2_parse_and_identify",
+          "name": "解析全篇长论文并识别学科、研究类型与章节结构",
+          "status": "PASS",
+          "elapsed_ms": 377.03,
+          "summary": "完整解析 12 段落 / 50144 字符；识别 discipline=engineering_cs, study_type=ml_benchmark",
+          "metrics": {
+            "paragraph_count": 12,
+            "total_chars": 50144,
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "sections_mapped": 1
+          }
+        },
+        {
+          "act": 3,
+          "id": "act_3_scientific_quality_v2",
+          "name": "深度科研质量引擎 V2 检出报告/方法/主张缺口",
+          "status": "PASS",
+          "elapsed_ms": 905.42,
+          "summary": "10 维独立评估完成；检出 8 条规则缺口与 10 条主张评估（0 LLM 调用，0 自动改写）",
+          "metrics": {
+            "dimensions": 10,
+            "active_rules": 8,
+            "gap_findings_count": 8,
+            "claims_count": 10,
+            "has_substantive_quality_risk": true,
+            "triggered_rule_ids": [
+              "ECS-BASE-003",
+              "ECS-LEAK-001",
+              "ECS-ABL-004",
+              "ECS-CONTAM-005",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002",
+              "ECS-ERR-008"
+            ]
+          }
+        },
+        {
+          "act": 4,
+          "id": "act_4_judgment_panel_10_elements",
+          "name": "展开十要素可解释科学判断面板与逐字原稿定位",
+          "status": "PASS",
+          "elapsed_ms": 0.57,
+          "summary": "规则 ECS-BASE-003 10/10 要素完备；逐字校验命中 3 条；无伪造思维链",
+          "metrics": {
+            "panel_id": "jpanel_12ac4bcfedc2ecbb",
+            "featured_rule_id": "ECS-BASE-003",
+            "all_10_elements_present": true,
+            "verified_verbatim_quotes": 3,
+            "hidden_chain_of_thought_fabricated": false,
+            "raw_data_verified": false
+          }
+        },
+        {
+          "act": 5,
+          "id": "act_5_dynamic_expert_router",
+          "name": "动态专家路由与 Kahn DAG 并行编排（显式标注 not_executed）",
+          "status": "PASS",
+          "elapsed_ms": 3356.83,
+          "summary": "选中 5 位专家，未选中 2 位显式标注 not_executed；DAG 无环=True，并行层=2",
+          "metrics": {
+            "run_id": "expv8_c914dfc87c174c9c",
+            "status": "completed",
+            "selected_experts": [
+              "ethics_transparency_expert",
+              "research_design_expert",
+              "statistical_methodology_expert",
+              "literature_citation_expert",
+              "independent_counter_reviewer"
+            ],
+            "unselected_experts": [
+              "data_figure_expert",
+              "domain_specialist_expert"
+            ],
+            "parallel_layers_count": 2,
+            "cycle_free": true,
+            "retry_count": 0,
+            "resumed_from_wal": false,
+            "reused_completed_steps": [],
+            "wal_pause_snapshot": null
+          }
+        },
+        {
+          "act": 6,
+          "id": "act_6_independent_counter_review",
+          "name": "五阶段独立反方审查生成替代解释与边界检验",
+          "status": "PASS",
+          "elapsed_ms": 0.0,
+          "summary": "完成 5/5 阶段（盲审隐藏正方裁决=True）；替代解释 1 条、边界检验 1 条、交叉核验通过 4 条",
+          "metrics": {
+            "stages_completed": [
+              "stage_1_initial_analysis",
+              "stage_2_independent_counter_review",
+              "stage_3_evidence_cross_verification",
+              "stage_4_conflict_explanation",
+              "stage_5_adjudication_and_uncertainty"
+            ],
+            "proponent_verdict_hidden": true,
+            "alternative_explanations_count": 1,
+            "boundary_checks_count": 1,
+            "verified_quotes_count": 4,
+            "rejected_quotes_count": 0
+          }
+        },
+        {
+          "act": 7,
+          "id": "act_7_independence_and_adjudication",
+          "name": "独立性防伪审计与非多数决冲突裁决",
+          "status": "PASS",
+          "elapsed_ms": 0.63,
+          "summary": "独立性诚实标注「独立性未充分确认」；majority_vote_used=False；裁决状态=disputed_preserved",
+          "metrics": {
+            "independence_verified": false,
+            "independence_label_zh": "独立性未充分确认",
+            "majority_vote_used": false,
+            "adjudication_status": "disputed_preserved",
+            "preserved_disputes_count": 7,
+            "panel_expert_opinions_count": 5
+          }
+        },
+        {
+          "act": 8,
+          "id": "act_8_ticket_v2_and_reader_anchors",
+          "name": "生成工单 V2 并绑定逐字证据与阅读器页码坐标",
+          "status": "PASS",
+          "elapsed_ms": 99.85,
+          "summary": "生成 9 条工单 V2，其中 6 条绑定精确 PDF 页码/行号阅读器锚点",
+          "metrics": {
+            "tickets_created": 9,
+            "anchored_with_page_coords": 6,
+            "cluster_count": 2,
+            "sample_anchors": [
+              {
+                "ticket_id": "tkt_60ad70683b78",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-LEAK-001"
+                ],
+                "has_verbatim_quote": false
+              },
+              {
+                "ticket_id": "tkt_91522577ab8f",
+                "paragraph_id": "PG1-P1",
+                "page": 1,
+                "line_start": 1,
+                "line_end": 121,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-BASE-003"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_268d95f842bc",
+                "paragraph_id": "PG6-P1",
+                "page": 6,
+                "line_start": 1,
+                "line_end": 100,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-REPRO-006"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_2c073d5cc6c1",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "General",
+                "triggered_rules": [
+                  "EXPERT:文献与引用专家"
+                ],
+                "has_verbatim_quote": false
+              }
+            ]
+          }
+        },
+        {
+          "act": 9,
+          "id": "act_9_substantive_revision_and_hard_gate",
+          "name": "验证口头说明硬门禁拒关并提交作者实质正文修订",
+          "status": "PASS",
+          "elapsed_ms": 26.21,
+          "summary": "Agent 自动关闭拦截=True；仅口头说明拒关=True（状态=Unresolved）；作者已对 PG6-P1 提交实质修订草稿",
+          "metrics": {
+            "probe_ticket_id": "tkt_60ad70683b78",
+            "agent_closure_blocked": true,
+            "verbal_only_blocked": true,
+            "verbal_only_resulting_status": "Unresolved",
+            "revised_paragraph_id": "PG6-P1",
+            "revision_chars_added": 1207
+          }
+        },
+        {
+          "act": 10,
+          "id": "act_10_targeted_incremental_recheck",
+          "name": "科学修订影响图与最小必要定向复核闭环",
+          "status": "PASS",
+          "elapsed_ms": 986.88,
+          "summary": "仅改动 1/12 段落（PG6-P1）；定向复核消除 6 项问题，经作者确认关闭 6 条工单",
+          "metrics": {
+            "changed_paragraphs": [
+              "PG6-P1"
+            ],
+            "untouched_paragraphs_skipped": 11,
+            "reevaluated_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-ERR-008",
+              "ECS-LEAK-001",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "carried_forward_rule_ids": [],
+            "resolved_findings_count": 6,
+            "resolved_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-LEAK-001",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "closed_ticket_ids": [
+              "tkt_91522577ab8f",
+              "tkt_60ad70683b78",
+              "tkt_268d95f842bc",
+              "tkt_55958a190094",
+              "tkt_739b74356645",
+              "tkt_f22678f0408d"
+            ]
+          }
+        },
+        {
+          "act": 11,
+          "id": "act_11_network_memory_readiness_efficiency",
+          "name": "更新证据网络 V2、项目决策记忆、投稿就绪与效率审计",
+          "status": "PASS",
+          "elapsed_ms": 4730.09,
+          "summary": "证据网络 24 节点/23 边；决策记忆 6 条（严禁跨项目/外部训练）；投稿就绪=needs_author_verification（predicts_acceptance=False）",
+          "metrics": {
+            "evidence_network_nodes": 24,
+            "evidence_network_edges": 23,
+            "decision_memory_records": 6,
+            "readiness_stage": "needs_author_verification",
+            "predicts_acceptance": false,
+            "acceptance_probability": null,
+            "efficiency_invariants_passed": true
+          }
+        },
+        {
+          "act": 12,
+          "id": "act_12_export_and_wal_ledger",
+          "name": "导出可审计 Markdown 报告、SHA-256 审计链与 WAL 演示账本",
+          "status": "PASS",
+          "elapsed_ms": 2.93,
+          "summary": "导出 Markdown 报告（8399 字符, SHA-256=99ac63af2479）；工单审计链 valid=True（30 条）",
+          "metrics": {
+            "report_markdown_chars": 8399,
+            "report_sha256": "99ac63af24795a9dcad22c8ff16779a387933cc8a24737c4ce668db78fe93704",
+            "ticket_audit_chain_valid": true,
+            "ticket_audit_chain_checked": 30,
+            "ticket_audit_head_hash": "5fa62fa775bb47f2d49fbfbf5815df01c1f1d61f50445ec478dd4b201d5dcef9",
+            "demo_ledger_chain_valid": true,
+            "demo_session_record_sha256": "05f4b4f23a98657822ba43451b967e165334d9c5f1008984101ecc5923dc369a"
+          }
+        }
+      ],
+      "ticket_audit_chain": {
+        "schema": "lunheng.ticket-workflow.v8",
+        "valid": true,
+        "checked": 30,
+        "broken_entries": [],
+        "projects_checked": [
+          "proj_demo12_normal_offline_deterministic_a414472e37"
+        ],
+        "head_hashes": {
+          "proj_demo12_normal_offline_deterministic_a414472e37": "5fa62fa775bb47f2d49fbfbf5815df01c1f1d61f50445ec478dd4b201d5dcef9"
+        },
+        "head_hash": "5fa62fa775bb47f2d49fbfbf5815df01c1f1d61f50445ec478dd4b201d5dcef9"
+      },
+      "demo_ledger_chain": {
+        "schema": "lunheng.demo-12act-run.v8",
+        "valid": true,
+        "checked": 1,
+        "broken_entries": [],
+        "head_hash": "05f4b4f23a98657822ba43451b967e165334d9c5f1008984101ecc5923dc369a"
+      },
+      "final_report_chars": 8399,
+      "final_report_sha256": "99ac63af24795a9dcad22c8ff16779a387933cc8a24737c4ce668db78fe93704",
+      "judgment_panel_summary": {
+        "panel_id": "jpanel_12ac4bcfedc2ecbb",
+        "hidden_chain_of_thought_fabricated": false,
+        "auditable_evidence_only": true,
+        "independence_label_zh": "独立性未充分确认",
+        "raw_data_verified": false,
+        "cannot_auto_close": true
+      },
+      "trace_explorer_summary": {
+        "trace_id": "trace_40d56cca9a295554",
+        "selected_experts": [
+          "ethics_transparency_expert",
+          "research_design_expert",
+          "statistical_methodology_expert",
+          "literature_citation_expert",
+          "independent_counter_reviewer"
+        ],
+        "unselected_not_executed": [
+          "data_figure_expert",
+          "domain_specialist_expert"
+        ],
+        "cycle_free": true,
+        "parallel_layers": [
+          [
+            "step_01_ethics_transparency_expert",
+            "step_02_research_design_expert",
+            "step_03_statistical_methodology_expert",
+            "step_04_literature_citation_expert"
+          ],
+          [
+            "step_05_independent_counter_reviewer"
+          ]
+        ],
+        "counter_review_stages_completed": [
+          "stage_1_initial_analysis",
+          "stage_2_independent_counter_review",
+          "stage_3_evidence_cross_verification",
+          "stage_4_conflict_explanation",
+          "stage_5_adjudication_and_uncertainty"
+        ],
+        "majority_vote_used": false,
+        "resumed_from_wal": false,
+        "reused_completed_steps": [],
+        "retry_count": 0
+      },
+      "runtime_efficiency_audit": {
+        "schema": "lunheng.runtime-efficiency-audit.v8",
+        "audited_at_utc": "2026-12-17T14:08:04.900359Z",
+        "elapsed_ms": 4153.57,
+        "all_invariants_passed": true,
+        "duplicate_invocation_audit": {
+          "zero_duplicate_invocations": true,
+          "duplicate_invocation_count": 0,
+          "completed_counts_by_expert": {
+            "ethics_transparency_expert": 1,
+            "research_design_expert": 1,
+            "statistical_methodology_expert": 1,
+            "literature_citation_expert": 1,
+            "independent_counter_reviewer": 1
+          },
+          "output_counts_by_expert": {
+            "ethics_transparency_expert": 1,
+            "research_design_expert": 1,
+            "statistical_methodology_expert": 1,
+            "literature_citation_expert": 1,
+            "independent_counter_reviewer": 1
+          },
+          "idempotent_replay": false,
+          "reused_completed_steps": []
+        },
+        "parallel_wave_audit": {
+          "parallel_utilization_verified": true,
+          "planned_parallel_layers_count": 2,
+          "planned_multi_expert_layers": 1,
+          "executed_waves_count": 2,
+          "executed_parallel_waves_count": 1,
+          "max_wave_concurrency": 4,
+          "total_executed_steps": 5,
+          "wave_compression_ratio": 2.5,
+          "unnecessary_serialization_detected": false
+        },
+        "incremental_recheck_audit": {
+          "primary_revision": {
+            "changed_paragraph_ids": [
+              "PG6-P1"
+            ],
+            "full_eval_ms": 870.177,
+            "incremental_recheck_ms": 795.432,
+            "reevaluated_rules_count": 8,
+            "carried_forward_rules_count": 0,
+            "reevaluated_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-ERR-008",
+              "ECS-LEAK-001",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "carried_forward_rule_ids": [],
+            "evidence_completeness_100pct": true
+          },
+          "followup_untouched_section_edit": {
+            "changed_paragraph_id": "PG7-P1",
+            "full_eval_ms": 888.542,
+            "incremental_recheck_ms": 736.605,
+            "reevaluated_rules_count": 5,
+            "carried_forward_rules_count": 3,
+            "carried_forward_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-CONTAM-005",
+              "ECS-REPRO-006"
+            ],
+            "reevaluated_rule_ids": [
+              "ECS-BASE-003",
+              "ECS-ERR-008",
+              "ECS-LEAK-001",
+              "ECS-METRIC-007",
+              "ECS-SEED-002"
+            ],
+            "rule_skip_ratio": 0.375,
+            "evidence_completeness_100pct": true
+          },
+          "evidence_completeness_verified": true
+        },
+        "readonly_hash_cache_audit": {
+          "document_sha256": "509b026083f1486f17c272a13a2ea224ac690a2611272483f9a40636c98c1de3",
+          "cold_miss_verified": true,
+          "warm_hit_verified": true,
+          "cold_ms": 860.046,
+          "warm_ms": 1.07,
+          "speedup_factor": 803.78,
+          "payload_equivalence_verified": true,
+          "read_only_mutation_safe": true,
+          "cache_stats": {
+            "entries": 1,
+            "max_entries": 32,
+            "hits": 2,
+            "misses": 1,
+            "puts": 1,
+            "evictions": 0,
+            "hit_rate": 0.6667,
+            "by_namespace": {
+              "quality_v2_readonly_audit": {
+                "hits": 2,
+                "misses": 1
+              }
+            },
+            "read_only_enforced": true,
+            "mutable_state_cached": false,
+            "counter_review_bypass_blocked": true
+          }
+        },
+        "epistemic_safeguards": {
+          "evidence_completeness_100pct": true,
+          "independent_counter_review_preserved": true,
+          "counter_review_bypassed": false,
+          "mutable_state_cached": false
+        }
+      }
+    },
+    "network_degraded": {
+      "session_id": "demo12_network_degraded_2549fb8c9e",
+      "execution_mode": "network_degraded",
+      "status": "completed_degraded",
+      "all_acts_passed": true,
+      "passed_acts": 12,
+      "total_acts": 12,
+      "elapsed_ms": 4276.5,
+      "actual_model_status": "not_called_offline",
+      "model_succeeded": false,
+      "actual_tokens": null,
+      "actual_cost_usd": null,
+      "external_network_calls": 0,
+      "actual_tools_count": 21,
+      "actual_tools": [
+        "agent_trace_observability_v3.load_real_open_paper",
+        "open_research_adapter.OpenResearchRouter",
+        "consistency_network.analyze_consistency_network",
+        "scientific_quality_v2.detect_discipline_and_study_type",
+        "scientific_quality_v2.analyze_scientific_quality_v2",
+        "agent_trace_observability_v3.build_scientific_judgment_panel_v3",
+        "expert_collaboration_v2.execute_expert_collaboration_v2",
+        "expert_collaboration_v2.IndependentCounterReviewEngine",
+        "expert_collaboration_v2.audit_expert_independence_v2",
+        "expert_collaboration_v2.adjudicate_expert_conflicts_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.create_tickets_from_quality_and_experts",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.submit_revision_and_recheck",
+        "research_innovations_v2.compute_scientific_revision_impact",
+        "scientific_quality_v2.recheck_scientific_quality_v2",
+        "cross_paper_network_v2.build_evidence_network_v2",
+        "research_innovations_v2.ResearchDecisionMemoryStore",
+        "research_innovations_v2.evaluate_submission_readiness_v2",
+        "agent_trace_observability_v3.build_agent_trace_explorer",
+        "scientific_quality_v2.build_quality_report_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.verify_ticket_audit_chain",
+        "agent_trace_observability_v3.DemoRunRecorder"
+      ],
+      "errors": [
+        {
+          "stage": "act_1_network_degraded_probe",
+          "code": "network_error",
+          "degraded_cleanly": true,
+          "detail": "外网断连/离线策略下已自动降级为本地快照溯源与离线确定性审查，0 崩溃。"
+        }
+      ],
+      "acts": [
+        {
+          "act": 1,
+          "id": "act_1_task_and_paper_intake",
+          "name": "基于真实 CC BY 4.0 公开论文提出科研审查任务",
+          "status": "PASS",
+          "elapsed_ms": 50.67,
+          "summary": "载入 2021.naacl-main.365 (CC BY 4.0, 12 页, 50144 字符, PDF SHA-256 校验通过)",
+          "metrics": {
+            "paper_id": "qasper_2021",
+            "doi": "10.18653/v1/2021.naacl-main.365",
+            "license": "CC BY 4.0",
+            "pdf_sha256_verified": true,
+            "network_probe": {
+              "mode": "network_degraded",
+              "cached_snapshot_fetch_status": "ok",
+              "cached_snapshot_access_level": "metadata_only",
+              "cached_can_verify_fulltext": false,
+              "offline_miss_fetch_status": "offline_cache_miss",
+              "offline_miss_access_level": "unavailable_restricted",
+              "simulated_outage_fetch_status": "network_error",
+              "simulated_outage_access_level": "unavailable_restricted",
+              "open_research_audit_chain_valid": true,
+              "crashes": 0,
+              "external_network_calls": 0
+            }
+          }
+        },
+        {
+          "act": 2,
+          "id": "act_2_parse_and_identify",
+          "name": "解析全篇长论文并识别学科、研究类型与章节结构",
+          "status": "PASS",
+          "elapsed_ms": 366.43,
+          "summary": "完整解析 12 段落 / 50144 字符；识别 discipline=engineering_cs, study_type=ml_benchmark",
+          "metrics": {
+            "paragraph_count": 12,
+            "total_chars": 50144,
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "sections_mapped": 1
+          }
+        },
+        {
+          "act": 3,
+          "id": "act_3_scientific_quality_v2",
+          "name": "深度科研质量引擎 V2 检出报告/方法/主张缺口",
+          "status": "PASS",
+          "elapsed_ms": 857.17,
+          "summary": "10 维独立评估完成；检出 8 条规则缺口与 10 条主张评估（0 LLM 调用，0 自动改写）",
+          "metrics": {
+            "dimensions": 10,
+            "active_rules": 8,
+            "gap_findings_count": 8,
+            "claims_count": 10,
+            "has_substantive_quality_risk": true,
+            "triggered_rule_ids": [
+              "ECS-BASE-003",
+              "ECS-LEAK-001",
+              "ECS-ABL-004",
+              "ECS-CONTAM-005",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002",
+              "ECS-ERR-008"
+            ]
+          }
+        },
+        {
+          "act": 4,
+          "id": "act_4_judgment_panel_10_elements",
+          "name": "展开十要素可解释科学判断面板与逐字原稿定位",
+          "status": "PASS",
+          "elapsed_ms": 0.57,
+          "summary": "规则 ECS-BASE-003 10/10 要素完备；逐字校验命中 3 条；无伪造思维链",
+          "metrics": {
+            "panel_id": "jpanel_12ac4bcfedc2ecbb",
+            "featured_rule_id": "ECS-BASE-003",
+            "all_10_elements_present": true,
+            "verified_verbatim_quotes": 3,
+            "hidden_chain_of_thought_fabricated": false,
+            "raw_data_verified": false
+          }
+        },
+        {
+          "act": 5,
+          "id": "act_5_dynamic_expert_router",
+          "name": "动态专家路由与 Kahn DAG 并行编排（显式标注 not_executed）",
+          "status": "PASS",
+          "elapsed_ms": 1380.09,
+          "summary": "选中 5 位专家，未选中 2 位显式标注 not_executed；DAG 无环=True，并行层=2",
+          "metrics": {
+            "run_id": "expv8_ee0ef6992cc2464a",
+            "status": "completed",
+            "selected_experts": [
+              "ethics_transparency_expert",
+              "research_design_expert",
+              "statistical_methodology_expert",
+              "literature_citation_expert",
+              "independent_counter_reviewer"
+            ],
+            "unselected_experts": [
+              "data_figure_expert",
+              "domain_specialist_expert"
+            ],
+            "parallel_layers_count": 2,
+            "cycle_free": true,
+            "retry_count": 0,
+            "resumed_from_wal": false,
+            "reused_completed_steps": [],
+            "wal_pause_snapshot": null
+          }
+        },
+        {
+          "act": 6,
+          "id": "act_6_independent_counter_review",
+          "name": "五阶段独立反方审查生成替代解释与边界检验",
+          "status": "PASS",
+          "elapsed_ms": 0.0,
+          "summary": "完成 5/5 阶段（盲审隐藏正方裁决=True）；替代解释 1 条、边界检验 1 条、交叉核验通过 4 条",
+          "metrics": {
+            "stages_completed": [
+              "stage_1_initial_analysis",
+              "stage_2_independent_counter_review",
+              "stage_3_evidence_cross_verification",
+              "stage_4_conflict_explanation",
+              "stage_5_adjudication_and_uncertainty"
+            ],
+            "proponent_verdict_hidden": true,
+            "alternative_explanations_count": 1,
+            "boundary_checks_count": 1,
+            "verified_quotes_count": 4,
+            "rejected_quotes_count": 0
+          }
+        },
+        {
+          "act": 7,
+          "id": "act_7_independence_and_adjudication",
+          "name": "独立性防伪审计与非多数决冲突裁决",
+          "status": "PASS",
+          "elapsed_ms": 0.59,
+          "summary": "独立性诚实标注「独立性未充分确认」；majority_vote_used=False；裁决状态=disputed_preserved",
+          "metrics": {
+            "independence_verified": false,
+            "independence_label_zh": "独立性未充分确认",
+            "majority_vote_used": false,
+            "adjudication_status": "disputed_preserved",
+            "preserved_disputes_count": 7,
+            "panel_expert_opinions_count": 5
+          }
+        },
+        {
+          "act": 8,
+          "id": "act_8_ticket_v2_and_reader_anchors",
+          "name": "生成工单 V2 并绑定逐字证据与阅读器页码坐标",
+          "status": "PASS",
+          "elapsed_ms": 83.51,
+          "summary": "生成 9 条工单 V2，其中 6 条绑定精确 PDF 页码/行号阅读器锚点",
+          "metrics": {
+            "tickets_created": 9,
+            "anchored_with_page_coords": 6,
+            "cluster_count": 2,
+            "sample_anchors": [
+              {
+                "ticket_id": "tkt_18b7196feae0",
+                "paragraph_id": "PG1-P1",
+                "page": 1,
+                "line_start": 1,
+                "line_end": 121,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-BASE-003"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_757ad8819d2b",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-LEAK-001"
+                ],
+                "has_verbatim_quote": false
+              },
+              {
+                "ticket_id": "tkt_16ce19981a8c",
+                "paragraph_id": "PG6-P1",
+                "page": 6,
+                "line_start": 1,
+                "line_end": 100,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-REPRO-006"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_2db60be28a4c",
+                "paragraph_id": "PG5-P1",
+                "page": 5,
+                "line_start": 1,
+                "line_end": 102,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-CONTAM-005"
+                ],
+                "has_verbatim_quote": true
+              }
+            ]
+          }
+        },
+        {
+          "act": 9,
+          "id": "act_9_substantive_revision_and_hard_gate",
+          "name": "验证口头说明硬门禁拒关并提交作者实质正文修订",
+          "status": "PASS",
+          "elapsed_ms": 25.94,
+          "summary": "Agent 自动关闭拦截=True；仅口头说明拒关=True（状态=Unresolved）；作者已对 PG6-P1 提交实质修订草稿",
+          "metrics": {
+            "probe_ticket_id": "tkt_18b7196feae0",
+            "agent_closure_blocked": true,
+            "verbal_only_blocked": true,
+            "verbal_only_resulting_status": "Unresolved",
+            "revised_paragraph_id": "PG6-P1",
+            "revision_chars_added": 1207
+          }
+        },
+        {
+          "act": 10,
+          "id": "act_10_targeted_incremental_recheck",
+          "name": "科学修订影响图与最小必要定向复核闭环",
+          "status": "PASS",
+          "elapsed_ms": 919.76,
+          "summary": "仅改动 1/12 段落（PG6-P1）；定向复核消除 6 项问题，经作者确认关闭 6 条工单",
+          "metrics": {
+            "changed_paragraphs": [
+              "PG6-P1"
+            ],
+            "untouched_paragraphs_skipped": 11,
+            "reevaluated_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-ERR-008",
+              "ECS-LEAK-001",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "carried_forward_rule_ids": [],
+            "resolved_findings_count": 6,
+            "resolved_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-LEAK-001",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "closed_ticket_ids": [
+              "tkt_757ad8819d2b",
+              "tkt_18b7196feae0",
+              "tkt_16ce19981a8c",
+              "tkt_2db60be28a4c",
+              "tkt_b2aecb9114fb",
+              "tkt_e2875c1f222b"
+            ]
+          }
+        },
+        {
+          "act": 11,
+          "id": "act_11_network_memory_readiness_efficiency",
+          "name": "更新证据网络 V2、项目决策记忆、投稿就绪与效率审计",
+          "status": "PASS",
+          "elapsed_ms": 545.27,
+          "summary": "证据网络 24 节点/23 边；决策记忆 6 条（严禁跨项目/外部训练）；投稿就绪=needs_author_verification（predicts_acceptance=False）",
+          "metrics": {
+            "evidence_network_nodes": 24,
+            "evidence_network_edges": 23,
+            "decision_memory_records": 6,
+            "readiness_stage": "needs_author_verification",
+            "predicts_acceptance": false,
+            "acceptance_probability": null,
+            "efficiency_invariants_passed": null
+          }
+        },
+        {
+          "act": 12,
+          "id": "act_12_export_and_wal_ledger",
+          "name": "导出可审计 Markdown 报告、SHA-256 审计链与 WAL 演示账本",
+          "status": "PASS",
+          "elapsed_ms": 2.49,
+          "summary": "导出 Markdown 报告（8125 字符, SHA-256=3da114b89cc8）；工单审计链 valid=True（30 条）",
+          "metrics": {
+            "report_markdown_chars": 8125,
+            "report_sha256": "3da114b89cc895aa2ef1e4f2ed7290739772c9e0eb0953800df19d2f3e81d742",
+            "ticket_audit_chain_valid": true,
+            "ticket_audit_chain_checked": 30,
+            "ticket_audit_head_hash": "45baa03f6079cb9439af1bfb16cb0179e7a0d2aac143bb7e2099be7229c56546",
+            "demo_ledger_chain_valid": true,
+            "demo_session_record_sha256": "aa73994ed05cdb3a5bf4f00a03af7c1668feaf9c903378ef539897c14cc2aa59"
+          }
+        }
+      ],
+      "ticket_audit_chain": {
+        "schema": "lunheng.ticket-workflow.v8",
+        "valid": true,
+        "checked": 30,
+        "broken_entries": [],
+        "projects_checked": [
+          "proj_demo12_network_degraded_2549fb8c9e"
+        ],
+        "head_hashes": {
+          "proj_demo12_network_degraded_2549fb8c9e": "45baa03f6079cb9439af1bfb16cb0179e7a0d2aac143bb7e2099be7229c56546"
+        },
+        "head_hash": "45baa03f6079cb9439af1bfb16cb0179e7a0d2aac143bb7e2099be7229c56546"
+      },
+      "demo_ledger_chain": {
+        "schema": "lunheng.demo-12act-run.v8",
+        "valid": true,
+        "checked": 2,
+        "broken_entries": [],
+        "head_hash": "aa73994ed05cdb3a5bf4f00a03af7c1668feaf9c903378ef539897c14cc2aa59"
+      },
+      "final_report_chars": 8125,
+      "final_report_sha256": "3da114b89cc895aa2ef1e4f2ed7290739772c9e0eb0953800df19d2f3e81d742",
+      "judgment_panel_summary": {
+        "panel_id": "jpanel_12ac4bcfedc2ecbb",
+        "hidden_chain_of_thought_fabricated": false,
+        "auditable_evidence_only": true,
+        "independence_label_zh": "独立性未充分确认",
+        "raw_data_verified": false,
+        "cannot_auto_close": true
+      },
+      "trace_explorer_summary": {
+        "trace_id": "trace_b98c570b6b773907",
+        "selected_experts": [
+          "ethics_transparency_expert",
+          "research_design_expert",
+          "statistical_methodology_expert",
+          "literature_citation_expert",
+          "independent_counter_reviewer"
+        ],
+        "unselected_not_executed": [
+          "data_figure_expert",
+          "domain_specialist_expert"
+        ],
+        "cycle_free": true,
+        "parallel_layers": [
+          [
+            "step_01_ethics_transparency_expert",
+            "step_02_research_design_expert",
+            "step_03_statistical_methodology_expert",
+            "step_04_literature_citation_expert"
+          ],
+          [
+            "step_05_independent_counter_reviewer"
+          ]
+        ],
+        "counter_review_stages_completed": [
+          "stage_1_initial_analysis",
+          "stage_2_independent_counter_review",
+          "stage_3_evidence_cross_verification",
+          "stage_4_conflict_explanation",
+          "stage_5_adjudication_and_uncertainty"
+        ],
+        "majority_vote_used": false,
+        "resumed_from_wal": false,
+        "reused_completed_steps": [],
+        "retry_count": 0
+      },
+      "runtime_efficiency_audit": null
+    },
+    "model_unavailable_402": {
+      "session_id": "demo12_model_unavailable_402_7e9b8a2330",
+      "execution_mode": "model_unavailable_402",
+      "status": "completed_degraded",
+      "all_acts_passed": true,
+      "passed_acts": 12,
+      "total_acts": 12,
+      "elapsed_ms": 4499.79,
+      "actual_model_status": "model_unavailable",
+      "model_succeeded": false,
+      "actual_tokens": null,
+      "actual_cost_usd": null,
+      "external_network_calls": 0,
+      "actual_tools_count": 20,
+      "actual_tools": [
+        "agent_trace_observability_v3.load_real_open_paper",
+        "consistency_network.analyze_consistency_network",
+        "scientific_quality_v2.detect_discipline_and_study_type",
+        "scientific_quality_v2.analyze_scientific_quality_v2",
+        "agent_trace_observability_v3.build_scientific_judgment_panel_v3",
+        "expert_collaboration_v2.execute_expert_collaboration_v2",
+        "expert_collaboration_v2.IndependentCounterReviewEngine",
+        "expert_collaboration_v2.audit_expert_independence_v2",
+        "expert_collaboration_v2.adjudicate_expert_conflicts_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.create_tickets_from_quality_and_experts",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.submit_revision_and_recheck",
+        "research_innovations_v2.compute_scientific_revision_impact",
+        "scientific_quality_v2.recheck_scientific_quality_v2",
+        "cross_paper_network_v2.build_evidence_network_v2",
+        "research_innovations_v2.ResearchDecisionMemoryStore",
+        "research_innovations_v2.evaluate_submission_readiness_v2",
+        "agent_trace_observability_v3.build_agent_trace_explorer",
+        "scientific_quality_v2.build_quality_report_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.verify_ticket_audit_chain",
+        "agent_trace_observability_v3.DemoRunRecorder"
+      ],
+      "errors": [
+        {
+          "stage": "act_5_model_unavailable_402",
+          "code": "insufficient_balance",
+          "http_status": 402,
+          "degraded_cleanly": true,
+          "detail": "模拟在线模型 HTTP 402 余额不足；已诚实标注 model_unavailable 并安全降级为离线确定性审查。"
+        }
+      ],
+      "acts": [
+        {
+          "act": 1,
+          "id": "act_1_task_and_paper_intake",
+          "name": "基于真实 CC BY 4.0 公开论文提出科研审查任务",
+          "status": "PASS",
+          "elapsed_ms": 2.99,
+          "summary": "载入 2021.naacl-main.365 (CC BY 4.0, 12 页, 50144 字符, PDF SHA-256 校验通过)",
+          "metrics": {
+            "paper_id": "qasper_2021",
+            "doi": "10.18653/v1/2021.naacl-main.365",
+            "license": "CC BY 4.0",
+            "pdf_sha256_verified": true,
+            "network_probe": {
+              "mode": "model_unavailable_402",
+              "external_network_calls": 0
+            }
+          }
+        },
+        {
+          "act": 2,
+          "id": "act_2_parse_and_identify",
+          "name": "解析全篇长论文并识别学科、研究类型与章节结构",
+          "status": "PASS",
+          "elapsed_ms": 349.0,
+          "summary": "完整解析 12 段落 / 50144 字符；识别 discipline=engineering_cs, study_type=ml_benchmark",
+          "metrics": {
+            "paragraph_count": 12,
+            "total_chars": 50144,
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "sections_mapped": 1
+          }
+        },
+        {
+          "act": 3,
+          "id": "act_3_scientific_quality_v2",
+          "name": "深度科研质量引擎 V2 检出报告/方法/主张缺口",
+          "status": "PASS",
+          "elapsed_ms": 903.65,
+          "summary": "10 维独立评估完成；检出 8 条规则缺口与 10 条主张评估（0 LLM 调用，0 自动改写）",
+          "metrics": {
+            "dimensions": 10,
+            "active_rules": 8,
+            "gap_findings_count": 8,
+            "claims_count": 10,
+            "has_substantive_quality_risk": true,
+            "triggered_rule_ids": [
+              "ECS-BASE-003",
+              "ECS-LEAK-001",
+              "ECS-ABL-004",
+              "ECS-CONTAM-005",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002",
+              "ECS-ERR-008"
+            ]
+          }
+        },
+        {
+          "act": 4,
+          "id": "act_4_judgment_panel_10_elements",
+          "name": "展开十要素可解释科学判断面板与逐字原稿定位",
+          "status": "PASS",
+          "elapsed_ms": 0.57,
+          "summary": "规则 ECS-BASE-003 10/10 要素完备；逐字校验命中 3 条；无伪造思维链",
+          "metrics": {
+            "panel_id": "jpanel_12ac4bcfedc2ecbb",
+            "featured_rule_id": "ECS-BASE-003",
+            "all_10_elements_present": true,
+            "verified_verbatim_quotes": 3,
+            "hidden_chain_of_thought_fabricated": false,
+            "raw_data_verified": false
+          }
+        },
+        {
+          "act": 5,
+          "id": "act_5_dynamic_expert_router",
+          "name": "动态专家路由与 Kahn DAG 并行编排（显式标注 not_executed）",
+          "status": "PASS",
+          "elapsed_ms": 1422.36,
+          "summary": "选中 5 位专家，未选中 2 位显式标注 not_executed；DAG 无环=True，并行层=2",
+          "metrics": {
+            "run_id": "expv8_0036efb1d4704275",
+            "status": "completed_degraded",
+            "selected_experts": [
+              "ethics_transparency_expert",
+              "research_design_expert",
+              "statistical_methodology_expert",
+              "literature_citation_expert",
+              "independent_counter_reviewer"
+            ],
+            "unselected_experts": [
+              "data_figure_expert",
+              "domain_specialist_expert"
+            ],
+            "parallel_layers_count": 2,
+            "cycle_free": true,
+            "retry_count": 0,
+            "resumed_from_wal": false,
+            "reused_completed_steps": [],
+            "wal_pause_snapshot": null
+          }
+        },
+        {
+          "act": 6,
+          "id": "act_6_independent_counter_review",
+          "name": "五阶段独立反方审查生成替代解释与边界检验",
+          "status": "PASS",
+          "elapsed_ms": 0.0,
+          "summary": "完成 5/5 阶段（盲审隐藏正方裁决=True）；替代解释 1 条、边界检验 1 条、交叉核验通过 4 条",
+          "metrics": {
+            "stages_completed": [
+              "stage_1_initial_analysis",
+              "stage_2_independent_counter_review",
+              "stage_3_evidence_cross_verification",
+              "stage_4_conflict_explanation",
+              "stage_5_adjudication_and_uncertainty"
+            ],
+            "proponent_verdict_hidden": true,
+            "alternative_explanations_count": 1,
+            "boundary_checks_count": 1,
+            "verified_quotes_count": 4,
+            "rejected_quotes_count": 0
+          }
+        },
+        {
+          "act": 7,
+          "id": "act_7_independence_and_adjudication",
+          "name": "独立性防伪审计与非多数决冲突裁决",
+          "status": "PASS",
+          "elapsed_ms": 0.82,
+          "summary": "独立性诚实标注「独立性未充分确认」；majority_vote_used=False；裁决状态=disputed_preserved",
+          "metrics": {
+            "independence_verified": false,
+            "independence_label_zh": "独立性未充分确认",
+            "majority_vote_used": false,
+            "adjudication_status": "disputed_preserved",
+            "preserved_disputes_count": 7,
+            "panel_expert_opinions_count": 5
+          }
+        },
+        {
+          "act": 8,
+          "id": "act_8_ticket_v2_and_reader_anchors",
+          "name": "生成工单 V2 并绑定逐字证据与阅读器页码坐标",
+          "status": "PASS",
+          "elapsed_ms": 93.65,
+          "summary": "生成 9 条工单 V2，其中 6 条绑定精确 PDF 页码/行号阅读器锚点",
+          "metrics": {
+            "tickets_created": 9,
+            "anchored_with_page_coords": 6,
+            "cluster_count": 2,
+            "sample_anchors": [
+              {
+                "ticket_id": "tkt_201d6f5d3945",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-LEAK-001"
+                ],
+                "has_verbatim_quote": false
+              },
+              {
+                "ticket_id": "tkt_633eca36576b",
+                "paragraph_id": "PG1-P1",
+                "page": 1,
+                "line_start": 1,
+                "line_end": 121,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-BASE-003"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_277ebdea268c",
+                "paragraph_id": "PG1-P1",
+                "page": 1,
+                "line_start": 1,
+                "line_end": 121,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-METRIC-007"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_47b3295fb183",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-SEED-002"
+                ],
+                "has_verbatim_quote": false
+              }
+            ]
+          }
+        },
+        {
+          "act": 9,
+          "id": "act_9_substantive_revision_and_hard_gate",
+          "name": "验证口头说明硬门禁拒关并提交作者实质正文修订",
+          "status": "PASS",
+          "elapsed_ms": 27.8,
+          "summary": "Agent 自动关闭拦截=True；仅口头说明拒关=True（状态=Unresolved）；作者已对 PG6-P1 提交实质修订草稿",
+          "metrics": {
+            "probe_ticket_id": "tkt_201d6f5d3945",
+            "agent_closure_blocked": true,
+            "verbal_only_blocked": true,
+            "verbal_only_resulting_status": "Unresolved",
+            "revised_paragraph_id": "PG6-P1",
+            "revision_chars_added": 1207
+          }
+        },
+        {
+          "act": 10,
+          "id": "act_10_targeted_incremental_recheck",
+          "name": "科学修订影响图与最小必要定向复核闭环",
+          "status": "PASS",
+          "elapsed_ms": 1058.62,
+          "summary": "仅改动 1/12 段落（PG6-P1）；定向复核消除 6 项问题，经作者确认关闭 6 条工单",
+          "metrics": {
+            "changed_paragraphs": [
+              "PG6-P1"
+            ],
+            "untouched_paragraphs_skipped": 11,
+            "reevaluated_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-ERR-008",
+              "ECS-LEAK-001",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "carried_forward_rule_ids": [],
+            "resolved_findings_count": 6,
+            "resolved_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-LEAK-001",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "closed_ticket_ids": [
+              "tkt_633eca36576b",
+              "tkt_201d6f5d3945",
+              "tkt_47b3295fb183",
+              "tkt_7a786ed3c38c",
+              "tkt_904cc74b8917",
+              "tkt_f630aaf82cf2"
+            ]
+          }
+        },
+        {
+          "act": 11,
+          "id": "act_11_network_memory_readiness_efficiency",
+          "name": "更新证据网络 V2、项目决策记忆、投稿就绪与效率审计",
+          "status": "PASS",
+          "elapsed_ms": 596.08,
+          "summary": "证据网络 24 节点/23 边；决策记忆 6 条（严禁跨项目/外部训练）；投稿就绪=needs_author_verification（predicts_acceptance=False）",
+          "metrics": {
+            "evidence_network_nodes": 24,
+            "evidence_network_edges": 23,
+            "decision_memory_records": 6,
+            "readiness_stage": "needs_author_verification",
+            "predicts_acceptance": false,
+            "acceptance_probability": null,
+            "efficiency_invariants_passed": null
+          }
+        },
+        {
+          "act": 12,
+          "id": "act_12_export_and_wal_ledger",
+          "name": "导出可审计 Markdown 报告、SHA-256 审计链与 WAL 演示账本",
+          "status": "PASS",
+          "elapsed_ms": 2.93,
+          "summary": "导出 Markdown 报告（8134 字符, SHA-256=43831dbdf670）；工单审计链 valid=True（30 条）",
+          "metrics": {
+            "report_markdown_chars": 8134,
+            "report_sha256": "43831dbdf6707645d7f81b15577f0142e60b784b42629e1430ea853f3d9c648e",
+            "ticket_audit_chain_valid": true,
+            "ticket_audit_chain_checked": 30,
+            "ticket_audit_head_hash": "3600516508a754b67d6ba6706edbc06ee51a1f42c824ce9f9137f35bdf61f538",
+            "demo_ledger_chain_valid": true,
+            "demo_session_record_sha256": "865092c565d5600f1ad4c9da532d4d3b68b4c531f9f402e3c13778dc478e5e86"
+          }
+        }
+      ],
+      "ticket_audit_chain": {
+        "schema": "lunheng.ticket-workflow.v8",
+        "valid": true,
+        "checked": 30,
+        "broken_entries": [],
+        "projects_checked": [
+          "proj_demo12_model_unavailable_402_7e9b8a2330"
+        ],
+        "head_hashes": {
+          "proj_demo12_model_unavailable_402_7e9b8a2330": "3600516508a754b67d6ba6706edbc06ee51a1f42c824ce9f9137f35bdf61f538"
+        },
+        "head_hash": "3600516508a754b67d6ba6706edbc06ee51a1f42c824ce9f9137f35bdf61f538"
+      },
+      "demo_ledger_chain": {
+        "schema": "lunheng.demo-12act-run.v8",
+        "valid": true,
+        "checked": 3,
+        "broken_entries": [],
+        "head_hash": "865092c565d5600f1ad4c9da532d4d3b68b4c531f9f402e3c13778dc478e5e86"
+      },
+      "final_report_chars": 8134,
+      "final_report_sha256": "43831dbdf6707645d7f81b15577f0142e60b784b42629e1430ea853f3d9c648e",
+      "judgment_panel_summary": {
+        "panel_id": "jpanel_12ac4bcfedc2ecbb",
+        "hidden_chain_of_thought_fabricated": false,
+        "auditable_evidence_only": true,
+        "independence_label_zh": "独立性未充分确认",
+        "raw_data_verified": false,
+        "cannot_auto_close": true
+      },
+      "trace_explorer_summary": {
+        "trace_id": "trace_1638168da23c2f5f",
+        "selected_experts": [
+          "ethics_transparency_expert",
+          "research_design_expert",
+          "statistical_methodology_expert",
+          "literature_citation_expert",
+          "independent_counter_reviewer"
+        ],
+        "unselected_not_executed": [
+          "data_figure_expert",
+          "domain_specialist_expert"
+        ],
+        "cycle_free": true,
+        "parallel_layers": [
+          [
+            "step_01_ethics_transparency_expert",
+            "step_02_research_design_expert",
+            "step_03_statistical_methodology_expert",
+            "step_04_literature_citation_expert"
+          ],
+          [
+            "step_05_independent_counter_reviewer"
+          ]
+        ],
+        "counter_review_stages_completed": [
+          "stage_1_initial_analysis",
+          "stage_2_independent_counter_review",
+          "stage_3_evidence_cross_verification",
+          "stage_4_conflict_explanation",
+          "stage_5_adjudication_and_uncertainty"
+        ],
+        "majority_vote_used": false,
+        "resumed_from_wal": false,
+        "reused_completed_steps": [],
+        "retry_count": 0
+      },
+      "runtime_efficiency_audit": null
+    },
+    "fault_recovery_wal": {
+      "session_id": "demo12_fault_recovery_wal_32f147be41",
+      "execution_mode": "fault_recovery_wal",
+      "status": "completed",
+      "all_acts_passed": true,
+      "passed_acts": 12,
+      "total_acts": 12,
+      "elapsed_ms": 4368.91,
+      "actual_model_status": "not_called_offline",
+      "model_succeeded": false,
+      "actual_tokens": null,
+      "actual_cost_usd": null,
+      "external_network_calls": 0,
+      "actual_tools_count": 21,
+      "actual_tools": [
+        "agent_trace_observability_v3.load_real_open_paper",
+        "consistency_network.analyze_consistency_network",
+        "scientific_quality_v2.detect_discipline_and_study_type",
+        "scientific_quality_v2.analyze_scientific_quality_v2",
+        "agent_trace_observability_v3.build_scientific_judgment_panel_v3",
+        "expert_collaboration_v2.execute_expert_collaboration_v2",
+        "expert_collaboration_v2.resume_expert_run_v2",
+        "expert_collaboration_v2.IndependentCounterReviewEngine",
+        "expert_collaboration_v2.audit_expert_independence_v2",
+        "expert_collaboration_v2.adjudicate_expert_conflicts_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.create_tickets_from_quality_and_experts",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.submit_revision_and_recheck",
+        "research_innovations_v2.compute_scientific_revision_impact",
+        "scientific_quality_v2.recheck_scientific_quality_v2",
+        "cross_paper_network_v2.build_evidence_network_v2",
+        "research_innovations_v2.ResearchDecisionMemoryStore",
+        "research_innovations_v2.evaluate_submission_readiness_v2",
+        "agent_trace_observability_v3.build_agent_trace_explorer",
+        "scientific_quality_v2.build_quality_report_v2",
+        "ticket_workflow_v2.TicketWorkflowStoreV2.verify_ticket_audit_chain",
+        "agent_trace_observability_v3.DemoRunRecorder"
+      ],
+      "errors": [
+        {
+          "stage": "act_5_fault_recovery_wal",
+          "code": "transient_worker_fault_recovered",
+          "degraded_cleanly": true,
+          "detail": "注入 research_design_expert 临时故障并触发 Wave 1 WAL 暂停，恢复后复用 4 个已完成步骤且重试恢复成功。"
+        }
+      ],
+      "acts": [
+        {
+          "act": 1,
+          "id": "act_1_task_and_paper_intake",
+          "name": "基于真实 CC BY 4.0 公开论文提出科研审查任务",
+          "status": "PASS",
+          "elapsed_ms": 3.94,
+          "summary": "载入 2021.naacl-main.365 (CC BY 4.0, 12 页, 50144 字符, PDF SHA-256 校验通过)",
+          "metrics": {
+            "paper_id": "qasper_2021",
+            "doi": "10.18653/v1/2021.naacl-main.365",
+            "license": "CC BY 4.0",
+            "pdf_sha256_verified": true,
+            "network_probe": {
+              "mode": "fault_recovery_wal",
+              "external_network_calls": 0
+            }
+          }
+        },
+        {
+          "act": 2,
+          "id": "act_2_parse_and_identify",
+          "name": "解析全篇长论文并识别学科、研究类型与章节结构",
+          "status": "PASS",
+          "elapsed_ms": 373.53,
+          "summary": "完整解析 12 段落 / 50144 字符；识别 discipline=engineering_cs, study_type=ml_benchmark",
+          "metrics": {
+            "paragraph_count": 12,
+            "total_chars": 50144,
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "sections_mapped": 1
+          }
+        },
+        {
+          "act": 3,
+          "id": "act_3_scientific_quality_v2",
+          "name": "深度科研质量引擎 V2 检出报告/方法/主张缺口",
+          "status": "PASS",
+          "elapsed_ms": 901.35,
+          "summary": "10 维独立评估完成；检出 8 条规则缺口与 10 条主张评估（0 LLM 调用，0 自动改写）",
+          "metrics": {
+            "dimensions": 10,
+            "active_rules": 8,
+            "gap_findings_count": 8,
+            "claims_count": 10,
+            "has_substantive_quality_risk": true,
+            "triggered_rule_ids": [
+              "ECS-BASE-003",
+              "ECS-LEAK-001",
+              "ECS-ABL-004",
+              "ECS-CONTAM-005",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002",
+              "ECS-ERR-008"
+            ]
+          }
+        },
+        {
+          "act": 4,
+          "id": "act_4_judgment_panel_10_elements",
+          "name": "展开十要素可解释科学判断面板与逐字原稿定位",
+          "status": "PASS",
+          "elapsed_ms": 0.61,
+          "summary": "规则 ECS-BASE-003 10/10 要素完备；逐字校验命中 3 条；无伪造思维链",
+          "metrics": {
+            "panel_id": "jpanel_12ac4bcfedc2ecbb",
+            "featured_rule_id": "ECS-BASE-003",
+            "all_10_elements_present": true,
+            "verified_verbatim_quotes": 3,
+            "hidden_chain_of_thought_fabricated": false,
+            "raw_data_verified": false
+          }
+        },
+        {
+          "act": 5,
+          "id": "act_5_dynamic_expert_router",
+          "name": "动态专家路由与 Kahn DAG 并行编排（显式标注 not_executed）",
+          "status": "PASS",
+          "elapsed_ms": 1439.67,
+          "summary": "选中 5 位专家，未选中 2 位显式标注 not_executed；DAG 无环=True，并行层=2",
+          "metrics": {
+            "run_id": "expv8_1ed5d6d4b81e4adc",
+            "status": "completed",
+            "selected_experts": [
+              "ethics_transparency_expert",
+              "research_design_expert",
+              "statistical_methodology_expert",
+              "literature_citation_expert",
+              "independent_counter_reviewer"
+            ],
+            "unselected_experts": [
+              "data_figure_expert",
+              "domain_specialist_expert"
+            ],
+            "parallel_layers_count": 2,
+            "cycle_free": true,
+            "retry_count": 1,
+            "resumed_from_wal": true,
+            "reused_completed_steps": [
+              "step_01_ethics_transparency_expert",
+              "step_02_research_design_expert",
+              "step_03_statistical_methodology_expert",
+              "step_04_literature_citation_expert"
+            ],
+            "wal_pause_snapshot": {
+              "run_id": "expv8_1ed5d6d4b81e4adc",
+              "paused_status": "paused",
+              "paused_reason": "pause_after_wave:1",
+              "retry_count_before_resume": 1,
+              "completed_wave1_experts": [
+                "ethics_transparency_expert",
+                "research_design_expert",
+                "statistical_methodology_expert",
+                "literature_citation_expert"
+              ]
+            }
+          }
+        },
+        {
+          "act": 6,
+          "id": "act_6_independent_counter_review",
+          "name": "五阶段独立反方审查生成替代解释与边界检验",
+          "status": "PASS",
+          "elapsed_ms": 0.0,
+          "summary": "完成 5/5 阶段（盲审隐藏正方裁决=True）；替代解释 1 条、边界检验 1 条、交叉核验通过 4 条",
+          "metrics": {
+            "stages_completed": [
+              "stage_1_initial_analysis",
+              "stage_2_independent_counter_review",
+              "stage_3_evidence_cross_verification",
+              "stage_4_conflict_explanation",
+              "stage_5_adjudication_and_uncertainty"
+            ],
+            "proponent_verdict_hidden": true,
+            "alternative_explanations_count": 1,
+            "boundary_checks_count": 1,
+            "verified_quotes_count": 4,
+            "rejected_quotes_count": 0
+          }
+        },
+        {
+          "act": 7,
+          "id": "act_7_independence_and_adjudication",
+          "name": "独立性防伪审计与非多数决冲突裁决",
+          "status": "PASS",
+          "elapsed_ms": 0.59,
+          "summary": "独立性诚实标注「独立性未充分确认」；majority_vote_used=False；裁决状态=disputed_preserved",
+          "metrics": {
+            "independence_verified": false,
+            "independence_label_zh": "独立性未充分确认",
+            "majority_vote_used": false,
+            "adjudication_status": "disputed_preserved",
+            "preserved_disputes_count": 7,
+            "panel_expert_opinions_count": 5
+          }
+        },
+        {
+          "act": 8,
+          "id": "act_8_ticket_v2_and_reader_anchors",
+          "name": "生成工单 V2 并绑定逐字证据与阅读器页码坐标",
+          "status": "PASS",
+          "elapsed_ms": 82.68,
+          "summary": "生成 9 条工单 V2，其中 6 条绑定精确 PDF 页码/行号阅读器锚点",
+          "metrics": {
+            "tickets_created": 9,
+            "anchored_with_page_coords": 6,
+            "cluster_count": 2,
+            "sample_anchors": [
+              {
+                "ticket_id": "tkt_78d430180d4c",
+                "paragraph_id": "PG1-P1",
+                "page": 1,
+                "line_start": 1,
+                "line_end": 121,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-BASE-003"
+                ],
+                "has_verbatim_quote": true
+              },
+              {
+                "ticket_id": "tkt_b36f3ecd953e",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-LEAK-001"
+                ],
+                "has_verbatim_quote": false
+              },
+              {
+                "ticket_id": "tkt_18252dd5349a",
+                "paragraph_id": null,
+                "page": null,
+                "line_start": null,
+                "line_end": null,
+                "section": "General",
+                "triggered_rules": [
+                  "EXPERT:文献与引用专家"
+                ],
+                "has_verbatim_quote": false
+              },
+              {
+                "ticket_id": "tkt_1f28e8abdb7c",
+                "paragraph_id": "PG1-P1",
+                "page": 1,
+                "line_start": 1,
+                "line_end": 121,
+                "section": "engineering_cs",
+                "triggered_rules": [
+                  "ECS-METRIC-007"
+                ],
+                "has_verbatim_quote": true
+              }
+            ]
+          }
+        },
+        {
+          "act": 9,
+          "id": "act_9_substantive_revision_and_hard_gate",
+          "name": "验证口头说明硬门禁拒关并提交作者实质正文修订",
+          "status": "PASS",
+          "elapsed_ms": 23.65,
+          "summary": "Agent 自动关闭拦截=True；仅口头说明拒关=True（状态=Unresolved）；作者已对 PG6-P1 提交实质修订草稿",
+          "metrics": {
+            "probe_ticket_id": "tkt_78d430180d4c",
+            "agent_closure_blocked": true,
+            "verbal_only_blocked": true,
+            "verbal_only_resulting_status": "Unresolved",
+            "revised_paragraph_id": "PG6-P1",
+            "revision_chars_added": 1207
+          }
+        },
+        {
+          "act": 10,
+          "id": "act_10_targeted_incremental_recheck",
+          "name": "科学修订影响图与最小必要定向复核闭环",
+          "status": "PASS",
+          "elapsed_ms": 962.3,
+          "summary": "仅改动 1/12 段落（PG6-P1）；定向复核消除 6 项问题，经作者确认关闭 6 条工单",
+          "metrics": {
+            "changed_paragraphs": [
+              "PG6-P1"
+            ],
+            "untouched_paragraphs_skipped": 11,
+            "reevaluated_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-ERR-008",
+              "ECS-LEAK-001",
+              "ECS-METRIC-007",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "carried_forward_rule_ids": [],
+            "resolved_findings_count": 6,
+            "resolved_rule_ids": [
+              "ECS-ABL-004",
+              "ECS-BASE-003",
+              "ECS-CONTAM-005",
+              "ECS-LEAK-001",
+              "ECS-REPRO-006",
+              "ECS-SEED-002"
+            ],
+            "closed_ticket_ids": [
+              "tkt_b36f3ecd953e",
+              "tkt_78d430180d4c",
+              "tkt_77ec847974d6",
+              "tkt_a9122593a028",
+              "tkt_bda4e2bcbe1f",
+              "tkt_debe0ae9127f"
+            ]
+          }
+        },
+        {
+          "act": 11,
+          "id": "act_11_network_memory_readiness_efficiency",
+          "name": "更新证据网络 V2、项目决策记忆、投稿就绪与效率审计",
+          "status": "PASS",
+          "elapsed_ms": 530.47,
+          "summary": "证据网络 24 节点/23 边；决策记忆 6 条（严禁跨项目/外部训练）；投稿就绪=needs_author_verification（predicts_acceptance=False）",
+          "metrics": {
+            "evidence_network_nodes": 24,
+            "evidence_network_edges": 23,
+            "decision_memory_records": 6,
+            "readiness_stage": "needs_author_verification",
+            "predicts_acceptance": false,
+            "acceptance_probability": null,
+            "efficiency_invariants_passed": null
+          }
+        },
+        {
+          "act": 12,
+          "id": "act_12_export_and_wal_ledger",
+          "name": "导出可审计 Markdown 报告、SHA-256 审计链与 WAL 演示账本",
+          "status": "PASS",
+          "elapsed_ms": 2.39,
+          "summary": "导出 Markdown 报告（8128 字符, SHA-256=b46eff45b76b）；工单审计链 valid=True（30 条）",
+          "metrics": {
+            "report_markdown_chars": 8128,
+            "report_sha256": "b46eff45b76bc6e109f25e8f979bd5895110de5dda3576c097ea546379d8b1d2",
+            "ticket_audit_chain_valid": true,
+            "ticket_audit_chain_checked": 30,
+            "ticket_audit_head_hash": "196df9ed568a0834f60632a05803c96a4c40502247deebf3c09e4f82cc528514",
+            "demo_ledger_chain_valid": true,
+            "demo_session_record_sha256": "769755bc67b2f0ab086a298b7d420d0cd2f82dd283a57434cb2d113d13cd84fb"
+          }
+        }
+      ],
+      "ticket_audit_chain": {
+        "schema": "lunheng.ticket-workflow.v8",
+        "valid": true,
+        "checked": 30,
+        "broken_entries": [],
+        "projects_checked": [
+          "proj_demo12_fault_recovery_wal_32f147be41"
+        ],
+        "head_hashes": {
+          "proj_demo12_fault_recovery_wal_32f147be41": "196df9ed568a0834f60632a05803c96a4c40502247deebf3c09e4f82cc528514"
+        },
+        "head_hash": "196df9ed568a0834f60632a05803c96a4c40502247deebf3c09e4f82cc528514"
+      },
+      "demo_ledger_chain": {
+        "schema": "lunheng.demo-12act-run.v8",
+        "valid": true,
+        "checked": 4,
+        "broken_entries": [],
+        "head_hash": "769755bc67b2f0ab086a298b7d420d0cd2f82dd283a57434cb2d113d13cd84fb"
+      },
+      "final_report_chars": 8128,
+      "final_report_sha256": "b46eff45b76bc6e109f25e8f979bd5895110de5dda3576c097ea546379d8b1d2",
+      "judgment_panel_summary": {
+        "panel_id": "jpanel_12ac4bcfedc2ecbb",
+        "hidden_chain_of_thought_fabricated": false,
+        "auditable_evidence_only": true,
+        "independence_label_zh": "独立性未充分确认",
+        "raw_data_verified": false,
+        "cannot_auto_close": true
+      },
+      "trace_explorer_summary": {
+        "trace_id": "trace_0a233e351e9865e6",
+        "selected_experts": [
+          "ethics_transparency_expert",
+          "research_design_expert",
+          "statistical_methodology_expert",
+          "literature_citation_expert",
+          "independent_counter_reviewer"
+        ],
+        "unselected_not_executed": [
+          "data_figure_expert",
+          "domain_specialist_expert"
+        ],
+        "cycle_free": true,
+        "parallel_layers": [
+          [
+            "step_01_ethics_transparency_expert",
+            "step_02_research_design_expert",
+            "step_03_statistical_methodology_expert",
+            "step_04_literature_citation_expert"
+          ],
+          [
+            "step_05_independent_counter_reviewer"
+          ]
+        ],
+        "counter_review_stages_completed": [
+          "stage_1_initial_analysis",
+          "stage_2_independent_counter_review",
+          "stage_3_evidence_cross_verification",
+          "stage_4_conflict_explanation",
+          "stage_5_adjudication_and_uncertainty"
+        ],
+        "majority_vote_used": false,
+        "resumed_from_wal": true,
+        "reused_completed_steps": [
+          "step_01_ethics_transparency_expert",
+          "step_02_research_design_expert",
+          "step_03_statistical_methodology_expert",
+          "step_04_literature_citation_expert"
+        ],
+        "retry_count": 1
+      },
+      "runtime_efficiency_audit": null
+    }
+  },
+  "epistemic_notice": "《论衡》V8 Round 3 Agent 轨迹与可解释判断引擎严格执行可审计证据原则：（1）绝不伪造隐藏思维链（hidden_chain_of_thought_fabricated=False），仅展示可验证的触发规则、逐字证据、反证与裁决记录；（2）未调用或失败的模型调用绝不伪造成功、Token 或费用（离线恒为 actual_tokens=null, actual_cost_usd=null）；（3）未选中的专家显式标注 not_executed；同源/离线多专家一致意见诚实标注「独立性未充分确认」；（4）绝不采用简单多数决覆盖分歧，绝不自动关闭工单，绝不预测期刊或会议录用概率。"
+}

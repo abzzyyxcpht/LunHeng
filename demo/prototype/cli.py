@@ -351,6 +351,21 @@ def build_parser():
     v8_et.add_argument('--budget', action='store_true', help='同时输出真实模型可用性与成本遥测')
     v8_et.add_argument('--json', type=Path, help='写出轨迹与预算 JSON')
     v8_et.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_b3 = commands.add_parser('v8-benchmark-v3', help='执行 V8 Round 3 真实工作流 + 12 对抗场景基准与主动错误分析（全离线）')
+    v8_b3.add_argument('--include-error-analysis', action='store_true', help='同时执行 12 项主动错误分析探针')
+    v8_b3.add_argument('--json', type=Path, help='写出 Benchmark V3 评测 JSON')
+    v8_b3.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_te = commands.add_parser('v8-trace-explorer', help='对真实公开论文或本地稿件生成 V8 Round 3 Agent 可审计执行轨迹与效率报告')
+    v8_te.add_argument('source', nargs='?', default='qasper_2021', help='公开论文 ID（qasper_2021/scifact_2020）或稿件路径')
+    v8_te.add_argument('--discipline', default=None, help='可选指定学科规则包')
+    v8_te.add_argument('--json', type=Path, help='写出 Agent 轨迹 JSON')
+    v8_te.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_d12 = commands.add_parser('v8-demo-12act', help='运行 V8 Round 3 12 幕真实公开论文（QASPER CC BY 4.0）端到端演示')
+    v8_d12.add_argument('--mode', default='normal_offline_deterministic', choices=('normal_offline_deterministic', 'network_degraded', 'model_unavailable_402', 'fault_recovery_wal'), help='运行与容灾模式')
+    v8_d12.add_argument('--paper', default='qasper_2021', choices=('qasper_2021', 'scifact_2020'), help='真实 CC BY 4.0 公开论文')
+    v8_d12.add_argument('--json', type=Path, help='写出 12 幕演示回执 JSON')
+    v8_d12.add_argument('--markdown', type=Path, help='写出 12 幕可审计 Markdown 报告')
+    v8_d12.add_argument('--force', action='store_true', help='允许覆盖已有输出')
     return parser
 
 
@@ -614,6 +629,64 @@ def main(argv=None):
                     _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 专家轨迹 JSON')
                     print(f'已写出 V8 专家轨迹报告：{options.json}')
                 return EXIT_CLEAN
+        if options.command == 'v8-benchmark-v3':
+            from .v8_api_bridge import handle_v8_benchmarks_v3_run
+            res = handle_v8_benchmarks_v3_run({'include_error_analysis': bool(options.include_error_analysis), 'write_receipt': False})
+            wf = res.get('overall') or {}
+            adv = res.get('adversarial_12') or {}
+            comb = res.get('combined_all') or {}
+            print(
+                f"论衡 V8 Round 3 Benchmark V3：工作流={wf.get('passed_cases')}/{wf.get('total_cases')} · "
+                f"对抗 12={adv.get('passed_cases')}/{adv.get('total_cases')} · "
+                f"Combined P={comb.get('precision')} R={comb.get('recall')} F1={comb.get('f1')} FPR={comb.get('fpr')}"
+            )
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 Round 3 Benchmark V3 JSON')
+                print(f'已写出 Benchmark V3 报告：{options.json}')
+            return EXIT_CLEAN
+        if options.command == 'v8-trace-explorer':
+            from . import v8_api_bridge as v8b
+            src = str(options.source or 'qasper_2021')
+            if src in ('qasper_2021', 'scifact_2020', 'qasper', 'scifact'):
+                loaded = v8b.handle_v8_workspace_public_papers({'paper_id': src})
+                doc = loaded['document']
+            else:
+                doc, _ = load_document(src, options)
+            pipe = v8b.handle_v8_workspace_pipeline({'stage': 'analyze', 'project_id': 'cli_trace_explorer', 'document': doc, 'discipline': options.discipline})
+            trace = v8b.handle_v8_trace_explorer({
+                'project_id': 'cli_trace_explorer',
+                'quality_result': pipe.get('quality_analysis'),
+                'expert_result': pipe.get('expert_collaboration'),
+                'tickets': pipe.get('tickets'),
+                'readiness_result': pipe.get('submission_readiness'),
+            })
+            mt = trace.get('model_telemetry') or {}
+            dag = trace.get('dag_dependencies') or {}
+            print(
+                f"论衡 V8 Round 3 Agent 轨迹浏览器：trace_id={trace.get('trace_id')} · "
+                f"DAG 无环={dag.get('cycle_free')} · 工具调用={len((trace.get('tool_calls') or {}).get('invocations') or [])} · "
+                f"模型状态={mt.get('model_call_status')} (tokens={mt.get('actual_tokens')}, cost={mt.get('actual_cost_usd')})"
+            )
+            if options.json:
+                _write(options.json, json.dumps(trace, ensure_ascii=False, indent=2), options.force, 'V8 Round 3 Agent 轨迹 JSON')
+                print(f'已写出 Agent 轨迹报告：{options.json}')
+            return EXIT_CLEAN
+        if options.command == 'v8-demo-12act':
+            from .v8_api_bridge import handle_v8_trace_demo_12act
+            res = handle_v8_trace_demo_12act({'mode': options.mode, 'paper_id': options.paper, 'run_efficiency_audit': True})
+            print(
+                f"论衡 V8 Round 3 12 幕真实演示：mode={res.get('execution_mode')} · "
+                f"{res.get('passed_acts')}/{res.get('total_acts')} PASS · "
+                f"session={res.get('session_id')} · 耗时={res.get('elapsed_ms')} ms · "
+                f"模型={res.get('actual_model_status')}"
+            )
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 Round 3 12 幕演示 JSON')
+                print(f'已写出 12 幕演示 JSON：{options.json}')
+            if options.markdown:
+                _write(options.markdown, res.get('final_report_markdown') or '', options.force, 'V8 Round 3 12 幕演示报告')
+                print(f'已写出 12 幕演示报告：{options.markdown}')
+            return EXIT_CLEAN if res.get('all_acts_passed') else EXIT_CONFIRMED
         if options.command == 'v7-figures':
             from .multimodal_figure_engine import analyze_manuscript_figures, extract_figures_from_source
             src_path = Path(options.source)

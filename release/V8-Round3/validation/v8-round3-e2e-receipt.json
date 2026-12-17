@@ -1,0 +1,123 @@
+{
+  "schema": "lunheng.v8-round3-e2e-receipt.v8",
+  "generated_at_utc": "2026-12-17T14:37:09.827579Z",
+  "all_passed": true,
+  "passed": 22,
+  "total": 22,
+  "checks": [
+    {
+      "check": "workspace_v3_shell_booted",
+      "passed": true,
+      "detail": "initial_tickets=6"
+    },
+    {
+      "check": "reader_v3_real_qasper_long_paper",
+      "passed": true,
+      "detail": "paragraphs=12, attribution_verified=True"
+    },
+    {
+      "check": "reader_v3_width_ratio_switch",
+      "passed": true,
+      "detail": "ratio-reading applied & restored"
+    },
+    {
+      "check": "reader_v3_search_hit_navigation",
+      "passed": true,
+      "detail": "before=1/35, after=2/35, active_marks=1"
+    },
+    {
+      "check": "reader_v3_side_by_side_diff",
+      "passed": true,
+      "detail": "v8w-diff-split rendered"
+    },
+    {
+      "check": "reader_v3_verbal_only_hard_gate",
+      "passed": true,
+      "detail": "硬门禁已验证：仅口头回复未修改正文，9 张工单维持未解决（Resolved=0）。"
+    },
+    {
+      "check": "ticket_v2_8_question_matrix",
+      "passed": true,
+      "detail": "q8_cells=8"
+    },
+    {
+      "check": "ticket_v2_model_close_403_gate",
+      "passed": true,
+      "detail": "权限硬门禁拦截（HTTP 403 / model_cannot_close_ticket）：硬性科研可信度门禁：model 严禁将工单流转至终态 'Resolved'，仅作者本人（"
+    },
+    {
+      "check": "ticket_v2_10_element_judgment_panel",
+      "passed": true,
+      "detail": "10-element panel rendered with honest flags"
+    },
+    {
+      "check": "agent_trace_explorer_live",
+      "passed": true,
+      "detail": "Kahn DAG, not_executed, and honest offline telemetry verified"
+    },
+    {
+      "check": "agent_runtime_efficiency_audit",
+      "passed": true,
+      "detail": "all_invariants_passed=True, cache_speedup=765.89x"
+    },
+    {
+      "check": "demo_12act_real_qasper_ui",
+      "passed": true,
+      "detail": "act_cards=12, 12/12 PASS verified"
+    },
+    {
+      "check": "zero_flicker_persistent_shell_5_tabs",
+      "passed": true,
+      "detail": "outer .v8w-shell DOM identity preserved across all 5 tabs"
+    },
+    {
+      "check": "command_palette_ctrl_k_v8_round3",
+      "passed": true,
+      "detail": "Ctrl+K finds Agent Trace & 12-Act Demo action"
+    },
+    {
+      "check": "responsive_desktop_1440",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_laptop_1280",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_tablet_1024",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_tablet_768",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_mobile_390",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "zero_unexpected_console_errors",
+      "passed": true,
+      "detail": "console_errors=0"
+    },
+    {
+      "check": "zero_page_errors",
+      "passed": true,
+      "detail": "page_errors=0"
+    },
+    {
+      "check": "zero_http_5xx",
+      "passed": true,
+      "detail": "http_5xx=0"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "http_5xx": [],
+  "screenshots_dir": "release/V8-Round3/validation/screenshots"
+}

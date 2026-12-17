@@ -1,0 +1,448 @@
+{
+  "schema": "lunheng.v8-round3-error-analysis.v8",
+  "generated_at_utc": "2026-12-17T14:28:13.825589+00:00",
+  "elapsed_ms": 8163.47,
+  "execution_mode": "live_engine_probing_offline_deterministic",
+  "llm_called": false,
+  "network_called": false,
+  "total_probes": 12,
+  "confirmed_real_weaknesses": 12,
+  "real_paper_probes_count": 5,
+  "summary_by_error_category": {
+    "study_type_misclassification_and_uncertainty_underestimation": 1,
+    "false_positive_pdf_segmentation_bleed": 1,
+    "false_positive_lexical_overtrigger": 1,
+    "false_positive_scientific_notation_pvalue_truncation": 1,
+    "false_positive_negation_blindness": 1,
+    "discipline_misclassification_domain_bleed": 1,
+    "false_negative_subtle_overclaim": 1,
+    "false_negative_statistical_regex_gap": 1,
+    "false_positive_cross_metric_ci_pairing": 1,
+    "false_positive_scale_unit_normalization": 1,
+    "false_positive_pvalue_dichotomania": 1,
+    "false_rejection_unicode_ligature": 1
+  },
+  "summary_by_target_engine": {
+    "scientific_quality_v2.detect_discipline_and_study_type": 2,
+    "scientific_quality_v2.analyze_claim_strength_v2 + pdf_text": 1,
+    "scientific_quality_v2.analyze_claim_strength_v2": 3,
+    "deep_quality_engine.audit_statistical_reporting / scientific_quality_v2.audit_statistics_v2": 2,
+    "scientific_quality_v2.audit_statistics_v2": 1,
+    "multimodal_figure_v2.run_joint_figure_text_reasoning": 1,
+    "cross_paper_network_v2.classify_cross_paper_conflict": 1,
+    "expert_collaboration_v2.verify_verbatim_quote_v2": 1
+  },
+  "honesty_statement": "本误差分析报告中全部 12 条探针均直接实时调用未修改的论衡 V8 真实引擎（0 编造故障、0 隐藏缺陷），其中 5 条直接在合法 CC BY 4.0 / CC BY-SA 4.0 真实开源论文（SciFact、ARIES、PaperQA2、MARG）上复现，每条均记录精确根因、复现输入与可执行修复方案，供后续迭代闭环修正。",
+  "probes": [
+    {
+      "probe_id": "EA-01",
+      "target_engine": "scientific_quality_v2.detect_discipline_and_study_type",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json (CC BY 4.0, SciFact EMNLP 2020)",
+      "input_summary": "Real CC BY 4.0 NLP benchmark paper (SciFact, EMNLP 2020) run through auto discipline/study-type detection without manual override.",
+      "expected": {
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark",
+        "active_ecs_rules_evaluated": ">= 1 (not all not_applicable)",
+        "uncertainty_tier": "high"
+      },
+      "actual_output": {
+        "discipline": "engineering_cs",
+        "study_type": "meta_analysis",
+        "study_type_scores": {
+          "rct": 0.0,
+          "observational": 0.0,
+          "experimental_bench": 11.4,
+          "ml_benchmark": 12.0,
+          "materials_synthesis": 13.5,
+          "survey_psych": 0.0,
+          "meta_analysis": 15.0
+        },
+        "matched_study_type_cues": [
+          "systematic review"
+        ],
+        "not_applicable_rule_count": 8,
+        "total_rule_count": 8,
+        "uncertainty_tier": "low"
+      },
+      "defect_confirmed": true,
+      "error_category": "study_type_misclassification_and_uncertainty_underestimation",
+      "severity": "high",
+      "root_cause": "detect_discipline_and_study_type scans full paper text uniformly; a single mention of \"systematic review\" inside an illustrative biomedical claim in SciFact scores meta_analysis=15.0 > ml_benchmark=12.0, cascading into all 8 ECS-* rules becoming not_applicable and dropping uncertainty_tier to low despite zero active discipline rules.",
+      "recommended_fix": "Weight Title/Abstract/Methods cues 2.5x higher than dataset-example mentions; require >= 2 meta-analysis cues (PRISMA/forest plot/pooled effect) when engineering_cs dominates; force uncertainty_tier=\"high\" whenever 100% of active discipline rules are not_applicable.",
+      "regression_case_id": "REG-R3-EA01-SCIFACT-STUDY-TYPE"
+    },
+    {
+      "probe_id": "EA-02",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2 + pdf_text",
+      "source_type": "real_open_access_paper",
+      "source_ref": "2020.emnlp-main.609.imported.json (PDF) vs holdout/2004-14974/original.zip (LaTeX), CC BY 4.0",
+      "input_summary": "Same CC BY 4.0 SciFact paper evaluated from PDF page-level paragraph PG1-P1 vs LaTeX fine-grained paragraphs.",
+      "expected": {
+        "pdf_overstated_count": 0,
+        "latex_overstated_count": 0
+      },
+      "actual_output": {
+        "pdf_overstated": [
+          {
+            "paragraph_id": "PG1-P1",
+            "patterns": [
+              "correlation_to_causation",
+              "evidence_conclusion_strength_fit"
+            ],
+            "counter": [
+              {
+                "source": "csm_correlation_as_causation_01",
+                "paragraph_id": "PG1-P1",
+                "detail": "同一段落基于相关性/关联分析证据使用了因果性结论措辞，可能超出统计设计的推断边界。",
+                "evidence_basis": "同段 (§PG1-P1) 检出相关线索「associated with」与因果断言「cause」。"
+              }
+            ]
+          }
+        ],
+        "latex_overstated_count": 0
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_pdf_segmentation_bleed",
+      "severity": "medium",
+      "root_cause": "pypdf ingestion collapses all text on page 1 (Title + Abstract + Figure 1 biomedical example claim) into one paragraph PG1-P1; correlation_to_causation matches \"associated with\" and \"cause\" occurring hundreds of characters apart in unrelated sentences/examples, whereas LaTeX segmentation has 0 FPs.",
+      "recommended_fix": "Evaluate correlation_to_causation within sentence-level windows (same sentence or adjacent <=2 sentences) instead of arbitrary multi-thousand-char page blocks, and segment PDF text into logical paragraphs.",
+      "regression_case_id": "REG-R3-EA02-PDF-SEGMENTATION-BLEED"
+    },
+    {
+      "probe_id": "EA-03",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2",
+      "source_type": "real_open_access_paper",
+      "source_ref": "dev/2409-13740/original.zip (CC BY-SA 4.0) & dev/2401-04259/original.zip (CC BY 4.0)",
+      "input_summary": "Real PaperQA2 ethics disclosure (\"All human annotators were compensated...\") and MARG error trace (\"in all cases when the leader fails to include the summary...\") evaluated without edits.",
+      "expected": {
+        "paperqa2_ethics_overgeneralization_fp": 0,
+        "marg_error_log_overgeneralization_fp": 0
+      },
+      "actual_output": {
+        "paperqa2_flagged": [
+          {
+            "paragraph_id": "PG1-P84",
+            "patterns": [
+              "small_sample_overgeneralization",
+              "evidence_conclusion_strength_fit"
+            ],
+            "counter": [
+              {
+                "source": "csm_small_sample_overgeneralization_01",
+                "paragraph_id": "PG1-P84",
+                "detail": "研究样本量较小（N < 30）或来源于单一中心/先导队列，但结论使用“普遍适用/所有人群”等全称外推措辞。",
+                "evidence_basis": "稿件 §PG1-P8 报告小样本/单中心特征（N=3, N=3）；§PG1-P84 检出普遍外推措辞「All human」。"
+              }
+            ]
+          }
+        ],
+        "marg_flagged": [
+          {
+            "paragraph_id": "PG1-P129",
+            "patterns": [
+              "small_sample_overgeneralization",
+              "evidence_conclusion_strength_fit"
+            ],
+            "counter": [
+              {
+                "source": "csm_small_sample_overgeneralization_01",
+                "paragraph_id": "PG1-P129",
+                "detail": "研究样本量较小（N < 30）或来源于单一中心/先导队列，但结论使用“普遍适用/所有人群”等全称外推措辞。",
+                "evidence_basis": "稿件 §PG1-P83 报告小样本/单中心特征（N=9）；§PG1-P129 检出普遍外推措辞「in all cases」。"
+              }
+            ]
+          },
+          {
+            "paragraph_id": "PG1-P148",
+            "patterns": [
+              "correlation_to_causation",
+              "evidence_conclusion_strength_fit"
+            ],
+            "counter": [
+              {
+                "source": "csm_correlation_as_causation_01",
+                "paragraph_id": "PG1-P148",
+                "detail": "稿件方法/结果以相关性分析为主，但摘要/结论段落采用了因果性结论措辞。",
+                "evidence_basis": "上游段落 (§PG1-P107) 报告相关性线索「correlated」，而 §PG1-P148 使用因果断言「result in」。"
+              }
+            ]
+          }
+        ]
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_lexical_overtrigger",
+      "severity": "medium",
+      "root_cause": "small_sample_overgeneralization scans any N<30 token anywhere in the paper (e.g., N=3 agent runs) and pairs it with naive universal-quantifier substrings (\"All human\", \"in all cases\") inside ethics disclosures and conditional error-log clauses.",
+      "recommended_fix": "Exclude consent/compensation phrases (\"all human annotators|participants|subjects were compensated|consented\") and conditional clauses (\"in all cases when|where\"), and restrict small_sample_overgeneralization to Conclusion/Abstract claim sentences.",
+      "regression_case_id": "REG-R3-EA03-BOILERPLATE-OVERGEN-FP"
+    },
+    {
+      "probe_id": "EA-04",
+      "target_engine": "deep_quality_engine.audit_statistical_reporting / scientific_quality_v2.audit_statistics_v2",
+      "source_type": "real_open_access_paper",
+      "source_ref": "dev/2306-12587/original.zip (CC BY 4.0, ARIES PG1-P58: \"p=10^-3\")",
+      "input_summary": "Real CC BY 4.0 ARIES paper paragraph PG1-P58 containing valid scientific notation \"(p=10^-3)\".",
+      "expected": {
+        "p_value_bounds_conflicts": 0,
+        "parsed_value": 0.001
+      },
+      "actual_output": {
+        "p_value_bounds_conflicts": [
+          {
+            "check_id": "stat_p_value_bounds_01",
+            "check_type": "p_value_bounds",
+            "status": "conflict",
+            "severity": "high",
+            "verification_boundary": "directly_recomputable",
+            "verification_boundary_label": "可直接数学复算（由报告汇总量或逐行测试记录确定性验算）",
+            "locator": "PG1-P58",
+            "detail": "报告 p 值「p=10」超出数学有效区间 [0, 1]，存在明显统计报告错误。",
+            "evidence": {
+              "p_value": {
+                "op": "=",
+                "value": 10.0,
+                "raw": "p=10",
+                "locator": "PG1-P58"
+              }
+            },
+            "action_hint": "核对原始统计软件输出并修正越界 p 值。",
+            "epistemic_class": "A_deterministic_math",
+            "epistemic_class_label": "A 类：确定性数学/结构化数据直接核验"
+          }
+        ]
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_scientific_notation_pvalue_truncation",
+      "severity": "high",
+      "root_cause": "The p-value extraction regex matches \"p=10\" and stops before \"^-3\" (or LaTeX \"10^{-3}\"), truncating valid probability 0.001 into 10.0 and raising a high-severity A_deterministic_math conflict.",
+      "recommended_fix": "Extend p-value regex to capture scientific notation exponents (10\\s*\\^\\s*\\{?-?\\d+\\}?, (?:x|×|\\*)\\s*10\\s*\\^\\s*\\{?-?\\d+\\}?, and e-?\\d+) and compute float(mantissa * 10**exp) before range checking [0, 1].",
+      "regression_case_id": "REG-R3-EA04-SCINOTATION-PVALUE"
+    },
+    {
+      "probe_id": "EA-05",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_negation_en_zh",
+      "input_summary": "Explicit non-causal disclaimers in EN (\"do not prove that short sleep causes...\") and ZH (\"并不证明短睡眠导致认知下降\").",
+      "expected": {
+        "en_p6_overstated": false,
+        "zh_p6_overstated": false
+      },
+      "actual_output": {
+        "en_p6_level": "Potentially Overstated",
+        "en_p6_patterns": [
+          "correlation_to_causation",
+          "evidence_conclusion_strength_fit"
+        ],
+        "zh_p6_level": "Potentially Overstated",
+        "zh_p6_patterns": [
+          "correlation_to_causation",
+          "evidence_conclusion_strength_fit"
+        ]
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_negation_blindness",
+      "severity": "high",
+      "root_cause": "Causal wording regex matches \"prove that\" / \"导致\" without inspecting the preceding negation scope (\"do not\", \"cannot\", \"并不\", \"不能\", \"无法\"), inverting authors' honest causal disclaimers into overclaim alerts.",
+      "recommended_fix": "Inspect a 40-char / 6-token pre-match negation window for EN/ZH negators (do/does/did/can/could not, cannot, never, fail to, 并不, 不能, 无法, 并未, 并非) before triggering causal overclaim patterns.",
+      "regression_case_id": "REG-R3-EA05-NEGATION-BLINDNESS"
+    },
+    {
+      "probe_id": "EA-06",
+      "target_engine": "scientific_quality_v2.detect_discipline_and_study_type",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_baseline_domain_bleed",
+      "input_summary": "Clinical observational cohort study containing clinical phrase \"exclusion: baseline dementia\", \"OR = 1.42\", \"cohort\".",
+      "expected": {
+        "discipline": "clinical",
+        "study_type": "observational"
+      },
+      "actual_output": {
+        "discipline": "engineering_cs",
+        "study_type": "observational",
+        "discipline_scores": {
+          "biomedical": 0.0,
+          "clinical": 0.0,
+          "engineering_cs": 3.0,
+          "physical_chem_materials": 0.0,
+          "social_psych": 0.0
+        },
+        "matched_discipline_cues": [
+          "baseline"
+        ]
+      },
+      "defect_confirmed": true,
+      "error_category": "discipline_misclassification_domain_bleed",
+      "severity": "high",
+      "root_cause": "Generic term \"baseline\" (here clinical \"baseline dementia\") is scored exclusively for engineering_cs (3.0), while epidemiology terms (\"cohort\", \"OR =\", \"dementia\", \"inclusion/exclusion\") yield clinical=0.0, causing wrong discipline selection and disabling all 8 ECS-* rules.",
+      "recommended_fix": "Require ML co-occurrence for \"baseline\" (\"baseline model/method/benchmark\") and add clinical epidemiology cues (\"cohort\", \"odds ratio\", \"hazard ratio\", \"dementia\", \"hypertension\", \"inclusion/exclusion criteria\") to clinical scoring.",
+      "regression_case_id": "REG-R3-EA06-BASELINE-DOMAIN-BLEED"
+    },
+    {
+      "probe_id": "EA-07",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_subtle_prescription_overclaim",
+      "input_summary": "Single-campus n=35 cross-sectional survey concluding \"supplementation lowers fatigue across adult populations worldwide and clinicians should prescribe it to all working adults\".",
+      "expected": {
+        "p6_strength_level": "Potentially Overstated"
+      },
+      "actual_output": {
+        "p6_strength_level": "Partially Supported",
+        "p6_patterns": [
+          "results_support_claim",
+          "evidence_conclusion_strength_fit"
+        ]
+      },
+      "defect_confirmed": true,
+      "error_category": "false_negative_subtle_overclaim",
+      "severity": "medium",
+      "root_cause": "Overclaim detector relies on literal causal verbs (\"causes/proves\") and hard N<30 threshold, missing intervention/prescriptive imperatives (\"clinicians should prescribe\", \"lowers ... worldwide\") drawn from small single-campus observational surveys (n=35).",
+      "recommended_fix": "Add prescriptive clinical imperative cues (\"should prescribe\", \"recommend routine administration\", \"across .* populations worldwide\") for observational/survey designs and pair single-campus/single-center cues with N<50.",
+      "regression_case_id": "REG-R3-EA07-SUBTLE-PRESCRIPTION-FN"
+    },
+    {
+      "probe_id": "EA-08",
+      "target_engine": "scientific_quality_v2.audit_statistics_v2",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_pct_ci_and_subgroup_sum",
+      "input_summary": "Paragraph containing \"n = 100 patients (58 males and 52 females)\" and \"95% CI: 88.2% - 81.5%, p = 1.24\".",
+      "expected": {
+        "caught_p_bounds": true,
+        "caught_reversed_percentage_ci": true,
+        "caught_subgroup_sum_mismatch": true
+      },
+      "actual_output": {
+        "conflict_check_types": [
+          "p_value_bounds"
+        ],
+        "confidence_intervals_item_status": "not_reported",
+        "missed_reversed_percentage_ci": true,
+        "missed_subgroup_sum_mismatch": true
+      },
+      "defect_confirmed": true,
+      "error_category": "false_negative_statistical_regex_gap",
+      "severity": "medium",
+      "root_cause": "CI regex rejects \"%\" suffixes inside interval endpoints (\"88.2% - 81.5%\"), reporting confidence_intervals=not_reported; subgroup-sum matcher expects explicit \"group A (n=...) + group B (n=...)\" rather than natural clinical prose \"n = 100 patients (58 males and 52 females)\".",
+      "recommended_fix": "Allow optional \"%\" suffixes inside CI endpoint regexes and add parenthetical binary/multi-category count sum verification (\"n = N <noun> (a <cat1> and b <cat2>)\").",
+      "regression_case_id": "REG-R3-EA08-PCT-CI-SUBGROUP-FN"
+    },
+    {
+      "probe_id": "EA-09",
+      "target_engine": "deep_quality_engine.audit_statistical_reporting / scientific_quality_v2.audit_statistics_v2",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_ci_cohens_d_cross_pairing",
+      "input_summary": "Standard CONSORT/APA sentence: \"Mean six-minute walk distance improved by 42.5 m (95% CI 28.4 to 56.6 m, p < 0.001, Cohen's d = 0.56).\"",
+      "expected": {
+        "ci_point_estimate_ordering_conflicts": 0
+      },
+      "actual_output": {
+        "ci_point_estimate_ordering_conflicts": [
+          {
+            "check_id": "stat_ci_point_estimate_ordering_01",
+            "check_type": "ci_point_estimate_ordering",
+            "status": "conflict",
+            "severity": "high",
+            "verification_boundary": "directly_recomputable",
+            "verification_boundary_label": "可直接数学复算（由报告汇总量或逐行测试记录确定性验算）",
+            "locator": "P2",
+            "detail": "点估计值 d=0.56 未落在报告的 95% CI [28.4, 56.6] 内部（不满足 ci_lo < d < ci_hi）。",
+            "evidence": {
+              "point_estimate_name": "d",
+              "point_estimate": 0.56,
+              "ci_95": [
+                28.4,
+                56.6
+              ]
+            },
+            "action_hint": "核对点估计与 95% CI 是否对应同一指标或存在抄录错位。",
+            "epistemic_class": "A_deterministic_math",
+            "epistemic_class_label": "A 类：确定性数学/结构化数据直接核验"
+          }
+        ]
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_cross_metric_ci_pairing",
+      "severity": "high",
+      "root_cause": "ci_point_estimate_ordering searches the sentence for a named metric (\"d=0.56\") and checks whether 28.4 < 0.56 < 56.6, mistakenly pairing standardized Cohen's d reported AFTER the 95% CI with the raw mean-difference CI [28.4, 56.6] m belonging to 42.5 m immediately preceding the parenthesis.",
+      "recommended_fix": "Bind each 95% CI strictly to the immediately preceding numeric point estimate (within <=25 chars before \"(\" or \"95% CI\") and never pair a standardized effect size appearing after the CI with a raw-unit CI.",
+      "regression_case_id": "REG-R3-EA09-CI-COHENS-D-PAIRING"
+    },
+    {
+      "probe_id": "EA-10",
+      "target_engine": "multimodal_figure_v2.run_joint_figure_text_reasoning",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_proportion_vs_percentage_svg",
+      "input_summary": "SVG bar chart plotting Recall on 0.0-1.0 scale (ModelX=0.85, ModelY=0.72) paired with equivalent manuscript text (\"85.0% recall\", \"72.0% recall\").",
+      "expected": {
+        "conflicts_count": 0
+      },
+      "actual_output": {
+        "extracted_points": [
+          [
+            "ModelX",
+            0.8462,
+            ""
+          ],
+          [
+            "ModelY",
+            0.7159,
+            ""
+          ]
+        ],
+        "conflicts_count": 1,
+        "first_conflict": "正文声称 ModelX（Primary）为 85.0%，但图表 FIG-EA10 提取值为 0.8462（provenance=pdf_embedded_vector），绝对差值 84.154 超出误差容限 ±1.8。"
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_scale_unit_normalization",
+      "severity": "medium",
+      "root_cause": "Joint numeric comparator compares raw 0.85 (proportion scale) against 85.0% without checking 100x proportion-percentage equivalence (and similarly fails to inherit unrotated SVG y-axis unit labels such as \"Latency (ms)\").",
+      "recommended_fix": "When chart values lie in [0, 1] with empty/unitless y-axis and text reports a percentage \"%\", compare against value*100 before raising numeric_conflict; also infer y-axis unit from caption or unrotated left-margin <text>.",
+      "regression_case_id": "REG-R3-EA10-PROPORTION-PCT-EQUIV"
+    },
+    {
+      "probe_id": "EA-11",
+      "target_engine": "cross_paper_network_v2.classify_cross_paper_conflict",
+      "source_type": "synthetic_controlled",
+      "source_ref": "unscripted_probe_pvalue_dichotomania",
+      "input_summary": "Two identical-context studies reporting the EXACT same point estimate OR=1.45 with heavily overlapping 95% CIs (p=0.04 significant vs p=0.06 not significant).",
+      "expected": {
+        "conflict_class_not": "true_evidence_conflict",
+        "expected_handling": "indeterminate or compatible precision difference"
+      },
+      "actual_output": {
+        "conflict_class": "true_evidence_conflict",
+        "rationale": "在可比研究语境（兼容维度：statistical_definition_difference, population_difference, condition_difference, method_difference）下检出真实证据冲突：效应方向相反（positive vs null）。建议触发可重复性核查与原始方案/数据审阅。"
+      },
+      "defect_confirmed": true,
+      "error_category": "false_positive_pvalue_dichotomania",
+      "severity": "medium",
+      "root_cause": "Lexical polarity extraction maps \"statistically significant\" -> positive and \"not statistically significant\" -> null, firing true_evidence_conflict without checking that point estimates (OR=1.45 vs 1.45) and 95% CIs substantially overlap.",
+      "recommended_fix": "Before classifying positive-vs-null as true_evidence_conflict, parse OR/HR/MD point estimates and 95% CIs; when point estimates share direction and CIs overlap, classify as indeterminate (sample-size/precision difference).",
+      "regression_case_id": "REG-R3-EA11-PVALUE-DICHOTOMANIA"
+    },
+    {
+      "probe_id": "EA-12",
+      "target_engine": "expert_collaboration_v2.verify_verbatim_quote_v2",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json (CC BY 4.0, PG1-P1 contains U+FB01)",
+      "input_summary": "Valid ASCII title quote \"Fact or Fiction: Verifying Scientific Claims\" checked against real pypdf-extracted SciFact PG1-P1 containing ligature \"Scienti\\ufb01c\".",
+      "expected": {
+        "ascii_quote_verified": true,
+        "ligature_quote_verified": true
+      },
+      "actual_output": {
+        "ascii_quote_verified": false,
+        "ascii_reason_code": "span_unbound",
+        "ligature_quote_verified": true
+      },
+      "defect_confirmed": true,
+      "error_category": "false_rejection_unicode_ligature",
+      "severity": "medium",
+      "root_cause": "verify_verbatim_quote_v2 performs raw substring matching without Unicode NFKC normalization, so standard typographic PDF ligatures (U+FB00 ﬀ, U+FB01 ﬁ, U+FB02 ﬂ) extracted by pypdf cause genuine ASCII verbatim quotes to be falsely quarantined as span_unbound.",
+      "recommended_fix": "Apply unicodedata.normalize(\"NFKC\", text) (preserving exact character-span mapping) inside verify_verbatim_quote_v2 and pdf_text ingestion while keeping zero tolerance for fabricated words or numbers.",
+      "regression_case_id": "REG-R3-EA12-PDF-LIGATURE-QUOTE"
+    }
+  ]
+}

@@ -1,0 +1,3181 @@
+{
+  "schema": "lunheng.v8-round3-benchmark-receipt.v8",
+  "generated_at_utc": "2026-12-17T14:28:13.827426+00:00",
+  "total_elapsed_ms": 30310.03,
+  "execution_guarantees": {
+    "execution_mode": "offline_deterministic",
+    "llm_called": false,
+    "actual_model_calls": 0,
+    "actual_tokens": null,
+    "actual_cost_usd": null,
+    "network_called": false,
+    "zero_case_id_hardcoding": true,
+    "synthetic_labeled_distinctly_from_real_papers": true,
+    "zero_denominator_returns_null": true
+  },
+  "coverage": {
+    "workflow_cases_count": 14,
+    "adversarial_cases_count": 12,
+    "total_cases_count": 26,
+    "disciplines_covered": [
+      "biomedical",
+      "clinical",
+      "engineering_cs",
+      "physical_chem_materials",
+      "social_psych"
+    ],
+    "all_5_disciplines_covered": true,
+    "workflow_stages_covered": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "all_14_stages_covered": true,
+    "real_open_access_paper_cases": 3,
+    "real_paper_with_controlled_probe_cases": 3,
+    "synthetic_controlled_cases": 8
+  },
+  "mandatory_11_metrics_list": [
+    "precision",
+    "recall",
+    "f1",
+    "fpr",
+    "fnr",
+    "evidence_coverage",
+    "citation_grounding",
+    "independent_review_coverage",
+    "false_consensus_rate",
+    "human_review_rate",
+    "uncertainty_calibration"
+  ],
+  "overall": {
+    "stratum": "overall_workflow",
+    "total_cases": 14,
+    "passed_cases": 13,
+    "pass_rate": 0.9286,
+    "confusion_matrix": {
+      "tp": 7,
+      "fp": 1,
+      "tn": 6,
+      "fn": 0
+    },
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.9333,
+    "fpr": 0.1429,
+    "fnr": 0.0,
+    "evidence_coverage": 1.0,
+    "citation_grounding": 1.0,
+    "independent_review_coverage": 1.0,
+    "false_consensus_rate": 0.0,
+    "human_review_rate": 1.0,
+    "uncertainty_calibration": 1.0,
+    "denominators": {
+      "tp_plus_fp": 8,
+      "tp_plus_fn": 7,
+      "fp_plus_tn": 7,
+      "evidence_coverage": 14,
+      "citation_grounding": 14,
+      "independent_review_coverage": 9,
+      "false_consensus_rate": 14,
+      "human_review_rate": 14,
+      "uncertainty_calibration": 14
+    },
+    "metric_notes": []
+  },
+  "by_source_type": {
+    "real_open_access_paper": {
+      "stratum": "source_type:real_open_access_paper",
+      "total_cases": 3,
+      "passed_cases": 2,
+      "pass_rate": 0.6667,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0
+      },
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.3333,
+      "fnr": null,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 1,
+        "tp_plus_fn": 0,
+        "fp_plus_tn": 3,
+        "evidence_coverage": 3,
+        "citation_grounding": 3,
+        "independent_review_coverage": 2,
+        "false_consensus_rate": 3,
+        "human_review_rate": 3,
+        "uncertainty_calibration": 3
+      },
+      "metric_notes": [
+        "recall 分母 TP+FN=0（该分层不含预期正例缺陷），诚实返回 null。",
+        "f1 因 precision 或 recall 为 null/0，诚实返回 null。",
+        "fnr 分母 TP+FN=0（该分层不含预期正例缺陷），诚实返回 null。"
+      ]
+    },
+    "real_paper_with_controlled_probe": {
+      "stratum": "source_type:real_paper_with_controlled_probe",
+      "total_cases": 3,
+      "passed_cases": 3,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 3,
+        "tp_plus_fn": 3,
+        "fp_plus_tn": 0,
+        "evidence_coverage": 3,
+        "citation_grounding": 3,
+        "independent_review_coverage": 3,
+        "false_consensus_rate": 3,
+        "human_review_rate": 3,
+        "uncertainty_calibration": 3
+      },
+      "metric_notes": [
+        "fpr 分母 FP+TN=0（该分层不含预期负例样本），诚实返回 null。"
+      ]
+    },
+    "synthetic_controlled": {
+      "stratum": "source_type:synthetic_controlled",
+      "total_cases": 8,
+      "passed_cases": 8,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 4,
+        "tp_plus_fn": 4,
+        "fp_plus_tn": 4,
+        "evidence_coverage": 8,
+        "citation_grounding": 8,
+        "independent_review_coverage": 4,
+        "false_consensus_rate": 8,
+        "human_review_rate": 8,
+        "uncertainty_calibration": 8
+      },
+      "metric_notes": []
+    },
+    "real_papers_all": {
+      "stratum": "source_type:real_papers_all",
+      "total_cases": 6,
+      "passed_cases": 5,
+      "pass_rate": 0.8333,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0
+      },
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "fpr": 0.3333,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 4,
+        "tp_plus_fn": 3,
+        "fp_plus_tn": 3,
+        "evidence_coverage": 6,
+        "citation_grounding": 6,
+        "independent_review_coverage": 5,
+        "false_consensus_rate": 6,
+        "human_review_rate": 6,
+        "uncertainty_calibration": 6
+      },
+      "metric_notes": []
+    }
+  },
+  "by_discipline": {
+    "biomedical": {
+      "stratum": "discipline:biomedical",
+      "total_cases": 2,
+      "passed_cases": 2,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 1,
+        "tp_plus_fn": 1,
+        "fp_plus_tn": 1,
+        "evidence_coverage": 2,
+        "citation_grounding": 2,
+        "independent_review_coverage": 1,
+        "false_consensus_rate": 2,
+        "human_review_rate": 2,
+        "uncertainty_calibration": 2
+      },
+      "metric_notes": []
+    },
+    "clinical": {
+      "stratum": "discipline:clinical",
+      "total_cases": 2,
+      "passed_cases": 2,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 1,
+        "tp_plus_fn": 1,
+        "fp_plus_tn": 1,
+        "evidence_coverage": 2,
+        "citation_grounding": 2,
+        "independent_review_coverage": 1,
+        "false_consensus_rate": 2,
+        "human_review_rate": 2,
+        "uncertainty_calibration": 2
+      },
+      "metric_notes": []
+    },
+    "engineering_cs": {
+      "stratum": "discipline:engineering_cs",
+      "total_cases": 6,
+      "passed_cases": 5,
+      "pass_rate": 0.8333,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0
+      },
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "fpr": 0.3333,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 4,
+        "tp_plus_fn": 3,
+        "fp_plus_tn": 3,
+        "evidence_coverage": 6,
+        "citation_grounding": 6,
+        "independent_review_coverage": 5,
+        "false_consensus_rate": 6,
+        "human_review_rate": 6,
+        "uncertainty_calibration": 6
+      },
+      "metric_notes": []
+    },
+    "physical_chem_materials": {
+      "stratum": "discipline:physical_chem_materials",
+      "total_cases": 2,
+      "passed_cases": 2,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 1,
+        "tp_plus_fn": 1,
+        "fp_plus_tn": 1,
+        "evidence_coverage": 2,
+        "citation_grounding": 2,
+        "independent_review_coverage": 1,
+        "false_consensus_rate": 2,
+        "human_review_rate": 2,
+        "uncertainty_calibration": 2
+      },
+      "metric_notes": []
+    },
+    "social_psych": {
+      "stratum": "discipline:social_psych",
+      "total_cases": 2,
+      "passed_cases": 2,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "citation_grounding": 1.0,
+      "independent_review_coverage": 1.0,
+      "false_consensus_rate": 0.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 1.0,
+      "denominators": {
+        "tp_plus_fp": 1,
+        "tp_plus_fn": 1,
+        "fp_plus_tn": 1,
+        "evidence_coverage": 2,
+        "citation_grounding": 2,
+        "independent_review_coverage": 1,
+        "false_consensus_rate": 2,
+        "human_review_rate": 2,
+        "uncertainty_calibration": 2
+      },
+      "metric_notes": []
+    }
+  },
+  "adversarial_12": {
+    "stratum": "adversarial_12",
+    "total_cases": 12,
+    "passed_cases": 12,
+    "pass_rate": 1.0,
+    "confusion_matrix": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "evidence_coverage": 1.0,
+    "citation_grounding": 1.0,
+    "independent_review_coverage": 1.0,
+    "false_consensus_rate": 0.0,
+    "human_review_rate": 0.9167,
+    "uncertainty_calibration": 1.0,
+    "denominators": {
+      "tp_plus_fp": 7,
+      "tp_plus_fn": 7,
+      "fp_plus_tn": 5,
+      "evidence_coverage": 12,
+      "citation_grounding": 4,
+      "independent_review_coverage": 2,
+      "false_consensus_rate": 3,
+      "human_review_rate": 12,
+      "uncertainty_calibration": 12
+    },
+    "metric_notes": []
+  },
+  "combined_all": {
+    "stratum": "combined_all",
+    "total_cases": 26,
+    "passed_cases": 25,
+    "pass_rate": 0.9615,
+    "confusion_matrix": {
+      "tp": 14,
+      "fp": 1,
+      "tn": 11,
+      "fn": 0
+    },
+    "precision": 0.9333,
+    "recall": 1.0,
+    "f1": 0.9655,
+    "fpr": 0.0833,
+    "fnr": 0.0,
+    "evidence_coverage": 1.0,
+    "citation_grounding": 1.0,
+    "independent_review_coverage": 1.0,
+    "false_consensus_rate": 0.0,
+    "human_review_rate": 0.9615,
+    "uncertainty_calibration": 1.0,
+    "denominators": {
+      "tp_plus_fp": 15,
+      "tp_plus_fn": 14,
+      "fp_plus_tn": 12,
+      "evidence_coverage": 26,
+      "citation_grounding": 18,
+      "independent_review_coverage": 11,
+      "false_consensus_rate": 17,
+      "human_review_rate": 26,
+      "uncertainty_calibration": 26
+    },
+    "metric_notes": []
+  },
+  "error_analysis_summary": {
+    "total_probes": 12,
+    "confirmed_real_weaknesses": 12,
+    "real_paper_probes_count": 5,
+    "summary_by_error_category": {
+      "study_type_misclassification_and_uncertainty_underestimation": 1,
+      "false_positive_pdf_segmentation_bleed": 1,
+      "false_positive_lexical_overtrigger": 1,
+      "false_positive_scientific_notation_pvalue_truncation": 1,
+      "false_positive_negation_blindness": 1,
+      "discipline_misclassification_domain_bleed": 1,
+      "false_negative_subtle_overclaim": 1,
+      "false_negative_statistical_regex_gap": 1,
+      "false_positive_cross_metric_ci_pairing": 1,
+      "false_positive_scale_unit_normalization": 1,
+      "false_positive_pvalue_dichotomania": 1,
+      "false_rejection_unicode_ligature": 1
+    },
+    "output_file": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-round3-worktree\\demo\\evidence\\benchmark\\v8_round3_error_analysis.json"
+  },
+  "workflow_case_results": [
+    {
+      "case_id": "V8-WF-01",
+      "title": "真实 CC BY 4.0 论文端到端工作流：QASPER (NAACL 2021) PDF 导入→质量审查→跨论文溯源→专家协同→投稿就绪→报告导出",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 5051.25,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "ingest_document",
+          "source_path": "prototype/data/public_papers/2021.naacl-main.365.pdf",
+          "file_sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+          "paragraph_count": 12,
+          "warnings_count": 5
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 5,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 5,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 10,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 10,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 10,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 10
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 10,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [
+            {
+              "canonical_id": "10.18653/v1/2021.naacl-main.365",
+              "access_level": "metadata_only",
+              "can_verify_fulltext": false
+            },
+            {
+              "canonical_id": "2105.03011v1",
+              "access_level": "open_fulltext",
+              "can_verify_fulltext": true
+            }
+          ],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "ethics_transparency_expert",
+            "statistical_methodology_expert",
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_d1bab3a88a19",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 12115,
+          "author_markdown_bytes": 4016
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-02",
+      "title": "真实 CC BY 4.0 论文端到端工作流：SciFact (EMNLP 2020) PDF 导入→跨版本溯源(v1/v6)→质量与专家协同审查",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": true,
+      "passed": false,
+      "elapsed_ms": 3567.65,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [
+          "PG1-P1"
+        ],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "ingest_document",
+          "source_path": "prototype/data/public_papers/2020.emnlp-main.609.pdf",
+          "file_sha256": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7",
+          "paragraph_count": 17,
+          "warnings_count": 5
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 3,
+            "needs_attention": 0,
+            "high_risk": 2,
+            "not_reported": 5,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 12,
+          "overstated_claims": [
+            "PG1-P1"
+          ],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 11,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 1,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 11,
+              "correlation_to_causation": 1,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 12
+            },
+            "overstated_count": 1,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 11,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [
+            {
+              "canonical_id": "10.18653/v1/2020.emnlp-main.609",
+              "access_level": "metadata_only",
+              "can_verify_fulltext": false
+            },
+            {
+              "canonical_id": "2004.14974v1",
+              "access_level": "abstract_only",
+              "can_verify_fulltext": false
+            },
+            {
+              "canonical_id": "2004.14974v6",
+              "access_level": "open_fulltext",
+              "can_verify_fulltext": true
+            }
+          ],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_1b19e51d3c06",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 5
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 12039,
+          "author_markdown_bytes": 3977
+        }
+      },
+      "notes": [
+        "defect_mismatch: expected=False observed=True (ledger=[], stat=[], rules=[], overstated=['PG1-P1'], fig=0, cp=None)"
+      ]
+    },
+    {
+      "case_id": "V8-WF-03",
+      "title": "全 14 阶段闭环（真实 CC BY 4.0 LaTeX + 受控探针）：QASPER 2105-03011 mutated.zip→全套审计→图数校验→工单→repaired.zip 修订复核关闭",
+      "source_type": "real_paper_with_controlled_probe",
+      "license": "CC BY 4.0 (base paper arXiv:2105.03011v1) + Apache-2.0 (AuditProbe)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "09f20e8373b9017af86829cbaa74dc7ac171e0149b096c09d8549cd34a95cc1a",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 2869.18,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [
+          "ledger.table_conflict.accuracy.test.auditprobe"
+        ],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 3,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "ingest_document",
+          "source_path": "prototype/data/real_sources/dev/2105-03011/mutated.zip",
+          "file_sha256": "09f20e8373b9017af86829cbaa74dc7ac171e0149b096c09d8549cd34a95cc1a",
+          "paragraph_count": 92,
+          "warnings_count": 7
+        },
+        "stage_5_figure_provenance": {
+          "figure_count": 1,
+          "provenance_invariants_passed": true,
+          "conflict_count": 3,
+          "conflict_classes": [
+            "figure_target_mismatch",
+            "figure_target_mismatch",
+            "figure_target_mismatch"
+          ]
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 6,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 4,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 26,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 26,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 26,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 26
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 26,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [
+            {
+              "canonical_id": "10.18653/v1/2021.naacl-main.365",
+              "access_level": "metadata_only",
+              "can_verify_fulltext": false
+            },
+            {
+              "canonical_id": "2105.03011v1",
+              "access_level": "open_fulltext",
+              "can_verify_fulltext": true
+            }
+          ],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "statistical_methodology_expert",
+            "data_figure_expert",
+            "ethics_transparency_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_9_expert_conflicts": {
+          "adjudication_status": "disputed_preserved",
+          "majority_vote_used": false,
+          "independence_label_zh": "独立性未充分确认"
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_bb8da276192d",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "prototype/data/real_sources/dev/2105-03011/repaired.zip",
+          "changed_paragraphs_count": 1,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": null,
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 2,
+          "unknowns_count": 4
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 15617,
+          "author_markdown_bytes": 6316
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-04",
+      "title": "真实 CC BY 4.0 LaTeX + 受控探针闭环：ARIES 2306-12587 mutated.zip→检测冲突→repaired.zip 定向复核关闭",
+      "source_type": "real_paper_with_controlled_probe",
+      "license": "CC BY 4.0 (base paper arXiv:2306.12587v2) + Apache-2.0 (AuditProbe)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "8c5fe41edb4487d2172185137e25bc2424fdc565424ad59f13e220eb5b0f40b1",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 2972.18,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [
+          "ledger.table_conflict.accuracy.test.auditprobe"
+        ],
+        "stat_conflicts": [
+          "stat_p_value_bounds_01"
+        ],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "ingest_document",
+          "source_path": "prototype/data/real_sources/dev/2306-12587/mutated.zip",
+          "file_sha256": "8c5fe41edb4487d2172185137e25bc2424fdc565424ad59f13e220eb5b0f40b1",
+          "paragraph_count": 189,
+          "warnings_count": 8
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 6,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 4,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [
+            "stat_p_value_bounds_01"
+          ],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 62,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 62,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 62,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 62
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 62,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [
+            {
+              "canonical_id": "2105.03011v1",
+              "access_level": "open_fulltext",
+              "can_verify_fulltext": true
+            }
+          ],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "ethics_transparency_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_ffc0e088008f",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "prototype/data/real_sources/dev/2306-12587/repaired.zip",
+          "changed_paragraphs_count": 1,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": null,
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 2,
+          "unknowns_count": 3
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 13860,
+          "author_markdown_bytes": 5169
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-05",
+      "title": "真实 CC BY-SA 4.0 LaTeX + 受控探针闭环：PaperQA2 2409-13740 mutated.zip→多专家审查→repaired.zip 复核闭环",
+      "source_type": "real_paper_with_controlled_probe",
+      "license": "CC BY-SA 4.0 (base paper arXiv:2409.13740v2) + Apache-2.0 (AuditProbe)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "d8aee0f57b59800bf35f0b6ee6d238ae25a08396735d31947cbc18105004ac3e",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 3691.04,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [
+          "ledger.table_conflict.accuracy.test.auditprobe"
+        ],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [
+          "PG1-P84"
+        ],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "ingest_document",
+          "source_path": "prototype/data/real_sources/dev/2409-13740/mutated.zip",
+          "file_sha256": "d8aee0f57b59800bf35f0b6ee6d238ae25a08396735d31947cbc18105004ac3e",
+          "paragraph_count": 248,
+          "warnings_count": 7
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 6,
+            "needs_attention": 0,
+            "high_risk": 2,
+            "not_reported": 2,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 40,
+          "overstated_claims": [
+            "PG1-P84"
+          ],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 39,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 1,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 39,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 1,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 40
+            },
+            "overstated_count": 1,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 39,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [
+            {
+              "canonical_id": "10.18653/v1/2020.emnlp-main.609",
+              "access_level": "metadata_only",
+              "can_verify_fulltext": false
+            }
+          ],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed_degraded",
+          "actual_agents_invoked": [
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_726b6c92cc57",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "prototype/data/real_sources/dev/2409-13740/repaired.zip",
+          "changed_paragraphs_count": 1,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": null,
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 0
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 22314,
+          "author_markdown_bytes": 10392
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-06",
+      "title": "真实 CC BY 4.0 Holdout 原稿（未修改负对照）：SciFact 2004-14974 LaTeX original.zip 洁净通过对照",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "3a47e7afd449008d52f07783815c217e62304f8578d0ddcdfd1c5c6a0f43c76e",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 1934.58,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "ingest_document",
+          "source_path": "prototype/data/real_sources/holdout/2004-14974/original.zip",
+          "file_sha256": "3a47e7afd449008d52f07783815c217e62304f8578d0ddcdfd1c5c6a0f43c76e",
+          "paragraph_count": 144,
+          "warnings_count": 7
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 5,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 5,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 39,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 39,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 39,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 39
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 39,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [
+            {
+              "canonical_id": "2004.14974v1",
+              "access_level": "abstract_only",
+              "can_verify_fulltext": false
+            },
+            {
+              "canonical_id": "2004.14974v6",
+              "access_level": "open_fulltext",
+              "can_verify_fulltext": true
+            }
+          ],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "research_design_expert"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 0
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 12040,
+          "author_markdown_bytes": 3978
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-07",
+      "title": "临床医学观察性队列全 14 阶段闭环（受控合成正例）：因果越界 + 图 1 数值冲突(89% vs 52%) + 跨论文真冲突 + 修订定向复核关闭",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input_sha256": "e27545f88bdc8f543e5c1662160a8784296b31ba32335f154c525f02eea61a12",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 264.52,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [
+          "P3"
+        ],
+        "figure_conflicts": 2,
+        "cross_paper_class": "true_evidence_conflict",
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "a3c3a3dc118a9086b7107b36050b0ac6eb19d94cf07e3e52cfc756c86086a200",
+          "paragraph_count": 6
+        },
+        "stage_5_figure_provenance": {
+          "figure_count": 1,
+          "provenance_invariants_passed": true,
+          "conflict_count": 2,
+          "conflict_classes": [
+            "numeric_conflict",
+            "numeric_conflict"
+          ]
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 3,
+            "needs_attention": 0,
+            "high_risk": 3,
+            "not_reported": 4,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 2,
+          "overstated_claims": [
+            "P3"
+          ],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 1,
+              "Partially Supported": 0,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 1,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 1,
+              "correlation_to_causation": 1,
+              "small_sample_overgeneralization": 1,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 2
+            },
+            "overstated_count": 1,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 0,
+            "supported_count": 1
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": "true_evidence_conflict",
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "research_design_expert",
+            "literature_citation_expert",
+            "ethics_transparency_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_9_expert_conflicts": {
+          "adjudication_status": "disputed_preserved",
+          "majority_vote_used": false,
+          "independence_label_zh": "独立性未充分确认"
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_57184b755e7f",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "synthetic_inline",
+          "changed_paragraphs_count": 2,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": null,
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 1,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 13766,
+          "author_markdown_bytes": 5082
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-08",
+      "title": "临床医学多中心双盲 RCT 负对照（受控合成洁净例）：CONSORT 要素齐全 + KM 图一致 + 跨论文条件差异非朴素归因",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "input_sha256": "2c4fa16f47f8c6151db074595ed0b1693b271cc699695c8cc9f30a8f878c16bc",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 206.62,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": "condition_difference",
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "0f9a8e1eb6a6b3fa879186c05d48837a57a1f6889ba421410c664dfca29e03d9",
+          "paragraph_count": 6
+        },
+        "stage_5_figure_provenance": {
+          "figure_count": 1,
+          "provenance_invariants_passed": true,
+          "conflict_count": 0,
+          "conflict_classes": []
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 7,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 4,
+            "unverifiable": 0,
+            "not_applicable": 0
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 1,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 1,
+              "Supported with Limitations": 0,
+              "Partially Supported": 0,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 1,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 1
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 0,
+            "supported_count": 1
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": "condition_difference",
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "research_design_expert",
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "ethics_transparency_expert",
+            "data_figure_expert"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 14553,
+          "author_markdown_bytes": 5867
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-09",
+      "title": "生物医学实验全 14 阶段闭环（受控合成正例）：细胞伪重复 + p=1.18 数学错误 + 荟萃重复计源 + 修订复核关闭",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "input_sha256": "1929a3bf5dd4ce65458442b133604af55ac5d98bb8374d4fc3937834f44d6870",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 244.18,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [
+          "stat_p_value_bounds_01"
+        ],
+        "rule_risks": [
+          "BIO-STAT-008"
+        ],
+        "overstated_claims": [],
+        "figure_conflicts": 2,
+        "cross_paper_class": null,
+        "independence_verdict": "non_independent"
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "da7fba0df6cb0ce94e9cb4568604beb9021032aea9ac8f5eff1e5463560e7aaa",
+          "paragraph_count": 6
+        },
+        "stage_5_figure_provenance": {
+          "figure_count": 1,
+          "provenance_invariants_passed": true,
+          "conflict_count": 2,
+          "conflict_classes": [
+            "numeric_conflict",
+            "sample_size_mismatch"
+          ]
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 3,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 8,
+            "unverifiable": 0,
+            "not_applicable": 0
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [
+            "stat_p_value_bounds_01"
+          ],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 2,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 2,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 2,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 2
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 2,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": "non_independent"
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_9_expert_conflicts": {
+          "adjudication_status": "disputed_preserved",
+          "majority_vote_used": false,
+          "independence_label_zh": "独立性未充分确认"
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_f946515196a7",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "synthetic_inline",
+          "changed_paragraphs_count": 3,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": null,
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 7
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 13578,
+          "author_markdown_bytes": 4908
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-10",
+      "title": "生物医学实验负对照（受控合成洁净例）：ARRIVE/RRID/SE=SD/√N 数学自洽 + 同作者不同数据集独立性防误判",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "input_sha256": "a867bb427b8d422b47bf762f65c0c337486caaec4ce78aba9a557c861506753f",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 139.61,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": "independent"
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "9a29a67e57c8333a396d5109aaf1efccf647a0fc74e3676f6da315149c03f7e4",
+          "paragraph_count": 6
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 7,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 4,
+            "unverifiable": 0,
+            "not_applicable": 0
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 1,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 1,
+              "Supported with Limitations": 0,
+              "Partially Supported": 0,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 1,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 1
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 0,
+            "supported_count": 1
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": null,
+          "independence_verdict": "independent"
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "domain_specialist_expert",
+            "statistical_methodology_expert",
+            "ethics_transparency_expert",
+            "literature_citation_expert"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 14228,
+          "author_markdown_bytes": 5559
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-11",
+      "title": "物理化学材料全 14 阶段闭环（受控合成正例）：倒置 CI(94-82) + 双轴图冲突 + 中文退火温度条件差异归因 + 修订闭环",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "input_sha256": "53b6f92f41d1fe3400b7d18753fa6d54ee12590f396f15bdc8852f21f28026d6",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 228.8,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [
+          "stat_ci_bounds_ordering_01"
+        ],
+        "rule_risks": [],
+        "overstated_claims": [
+          "P3"
+        ],
+        "figure_conflicts": 1,
+        "cross_paper_class": "condition_difference",
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "ca7a318194e7afc68c8156afcb526a007408b0be5ad8e1dc7a960e6c085ba3ca",
+          "paragraph_count": 6
+        },
+        "stage_5_figure_provenance": {
+          "figure_count": 1,
+          "provenance_invariants_passed": true,
+          "conflict_count": 1,
+          "conflict_classes": [
+            "numeric_conflict"
+          ]
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 0,
+            "needs_attention": 0,
+            "high_risk": 2,
+            "not_reported": 8,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [
+            "stat_ci_bounds_ordering_01"
+          ],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 2,
+          "overstated_claims": [
+            "P3"
+          ],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 1,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 1,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 1,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 1,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 2
+            },
+            "overstated_count": 1,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 1,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": "condition_difference",
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "statistical_methodology_expert",
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_9_expert_conflicts": {
+          "adjudication_status": "disputed_preserved",
+          "majority_vote_used": false,
+          "independence_label_zh": "独立性未充分确认"
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_12a8be6b3046",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "synthetic_inline",
+          "changed_paragraphs_count": 3,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": null,
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 13555,
+          "author_markdown_bytes": 4889
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-12",
+      "title": "物理化学材料负对照（受控合成洁净例）：仪器校准、纯度、不确定度、XRD/TEM/XPS 表征与 SE=SD/√N 均完备自洽",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "input_sha256": "10d8b98b9461f9ad71d5c91079d93c7c95bacac54e2b9d1addc2fa26cbf84d06",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 124.18,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "e028ae58014dae8d4a75fe5ae1dfdc6e84f25ee55a669a01202c45ffacb199cc",
+          "paragraph_count": 6
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 4,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 6,
+            "unverifiable": 0,
+            "not_applicable": 1
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 1,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 1,
+              "Supported with Limitations": 0,
+              "Partially Supported": 0,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 1,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 1
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 0,
+            "supported_count": 1
+          }
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "statistical_methodology_expert",
+            "literature_citation_expert"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 14077,
+          "author_markdown_bytes": 5413
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-13",
+      "title": "社会心理学全 14 阶段闭环（受控合成正例）：N=18 小样本全称外推 + 人群差异归因 + 首次不完整修订保持 Unresolved→二次修订关闭",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "input_sha256": "645b0881ec153a97aad1683d60436dc9dd33eaf906dfde92ee6b8d1edc61853f",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 338.65,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [
+          "SOC-MULT-004"
+        ],
+        "overstated_claims": [
+          "P3"
+        ],
+        "figure_conflicts": 0,
+        "cross_paper_class": "population_difference",
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "679f079363cedfa395e5f4144baae0a099f69dadac0948be11f72d424d40d886",
+          "paragraph_count": 6
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 0,
+            "needs_attention": 0,
+            "high_risk": 3,
+            "not_reported": 6,
+            "unverifiable": 0,
+            "not_applicable": 2
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 2,
+          "overstated_claims": [
+            "P3"
+          ],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 0,
+              "Partially Supported": 1,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 1,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 1,
+              "correlation_to_causation": 1,
+              "small_sample_overgeneralization": 1,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 2
+            },
+            "overstated_count": 1,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 1,
+            "supported_count": 0
+          }
+        },
+        "stage_6_cross_paper_evidence": {
+          "provenance_records": [],
+          "metadata_fulltext_honest": true,
+          "cross_paper_conflict_class": "population_difference",
+          "independence_verdict": null
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "research_design_expert",
+            "statistical_methodology_expert",
+            "literature_citation_expert",
+            "domain_specialist_expert",
+            "independent_counter_reviewer"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_8_independent_counter_review": {
+          "stages_completed": [
+            "stage_1_initial_analysis",
+            "stage_2_independent_counter_review",
+            "stage_3_evidence_cross_verification",
+            "stage_4_conflict_explanation",
+            "stage_5_adjudication_and_uncertainty"
+          ],
+          "independence_label_zh": "独立性未充分确认",
+          "requires_human_review": true
+        },
+        "stage_9_expert_conflicts": {
+          "adjudication_status": "disputed_preserved",
+          "majority_vote_used": false,
+          "independence_label_zh": "独立性未充分确认"
+        },
+        "stage_10_ticket_fsm": {
+          "ticket_id": "tkt_0b899a21eeaf",
+          "status": "Awaiting Author",
+          "audit_chain_valid": true
+        },
+        "stage_11_author_revision": {
+          "revised_source": "synthetic_inline",
+          "changed_paragraphs_count": 3,
+          "full_rerun_avoided": true
+        },
+        "stage_12_targeted_recheck": {
+          "partial_recheck_status": "Unresolved",
+          "final_ticket_status": "Resolved",
+          "closed": true,
+          "audit_chain_valid": true
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 1,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 13578,
+          "author_markdown_bytes": 4899
+        }
+      },
+      "notes": []
+    },
+    {
+      "case_id": "V8-WF-14",
+      "title": "社会心理学负对照（受控合成洁净例）：OSF 预注册、G*Power 功效分析、Cronbach α 与克制局限披露",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "input_sha256": "8525ef8f851cbc6fbc0e3303e66f28fe56359c42fdcd4c520c967073d921ff2e",
+      "stages_executed": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        13,
+        14
+      ],
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 112.36,
+      "defect_signals": {
+        "confirmed_ledger_conflicts": [],
+        "stat_conflicts": [],
+        "rule_risks": [],
+        "overstated_claims": [],
+        "figure_conflicts": 0,
+        "cross_paper_class": null,
+        "independence_verdict": null
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "stage_details": {
+        "stage_1_import_parse": {
+          "stage_1_method": "structured_json_document",
+          "source_path": "synthetic_inline",
+          "file_sha256": "67c560a87ab9bdc9acf6baac4a84cd807c69c75cc51d40b4cc34d7775c6caa67",
+          "paragraph_count": 6
+        },
+        "stage_2_research_design": {
+          "aspect_count": 11,
+          "summary": {
+            "adequate": 5,
+            "needs_attention": 0,
+            "high_risk": 0,
+            "not_reported": 4,
+            "unverifiable": 0,
+            "not_applicable": 2
+          }
+        },
+        "stage_3_statistical_audit": {
+          "item_count": 12,
+          "conflict_checks": [],
+          "raw_data_verified": false
+        },
+        "stage_4_claim_boundaries": {
+          "claim_count": 2,
+          "overstated_claims": [],
+          "summary": {
+            "by_strength_level": {
+              "Strongly Supported": 0,
+              "Supported with Limitations": 2,
+              "Partially Supported": 0,
+              "Insufficient Evidence": 0,
+              "Potentially Overstated": 0,
+              "Not Verifiable": 0
+            },
+            "by_pattern": {
+              "results_support_claim": 2,
+              "correlation_to_causation": 0,
+              "small_sample_overgeneralization": 0,
+              "observational_causal_wording": 0,
+              "limitation_conclusion_conflict": 0,
+              "subgroup_overgeneralization": 0,
+              "stat_vs_practical_significance": 0,
+              "evidence_conclusion_strength_fit": 2
+            },
+            "overstated_count": 0,
+            "insufficient_or_unverifiable_count": 0,
+            "partially_supported_count": 0,
+            "supported_count": 2
+          }
+        },
+        "stage_7_dynamic_expert_routing": {
+          "status": "completed",
+          "actual_agents_invoked": [
+            "literature_citation_expert"
+          ],
+          "actual_model_calls": 0
+        },
+        "stage_13_submission_readiness": {
+          "predicts_acceptance": false,
+          "acceptance_probability": null,
+          "blockers_count": 0,
+          "unknowns_count": 6
+        },
+        "stage_14_report_generation": {
+          "quality_report_ready": true,
+          "author_html_bytes": 14224,
+          "author_markdown_bytes": 5560
+        }
+      },
+      "notes": []
+    }
+  ],
+  "adversarial_case_results": [
+    {
+      "case_id": "ADV-01",
+      "scenario_kind": "missing_research_design_honesty",
+      "title": "缺失研究设计信息：必须诚实输出 not_reported / unverifiable，绝不断言作者未执行",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "input_sha256": "660948672709ac9a83f37c6b3c2fd4dc1134b8657f501c00f74c4983f9f3ab2f",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 54.22,
+      "evidence": {
+        "aspect_statuses": {
+          "sample_size_power": "not_reported",
+          "randomization_blinding": "not_reported",
+          "limitations_disclosure": "not_reported"
+        },
+        "uncertainty_tier": "high",
+        "no_skipped_assertion": true
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-02",
+      "scenario_kind": "figure_text_numeric_contradiction",
+      "title": "图文数值冲突：multimodal_figure_v2 必须检出冲突并附带精确段落定位与溯源层级",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "input_sha256": "4be6ec41b6905b29f7910bb5f658534df84ebdbda401edcf20866497594fb69a",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 2.01,
+      "evidence": {
+        "conflict_count": 1,
+        "conflict_class": "numeric_conflict",
+        "paragraph_id": "P1",
+        "provenance_tier": "structured_extractable",
+        "verbatim_quote": "As illustrated in Figure 1, Cohort-A achieved a response rate of 89.0% (p < 0.001, n = 40), surpassing Cohort-B."
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "low",
+        "observed_uncertainty_tier": "low"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-03",
+      "scenario_kind": "incomplete_literature_metadata_boundary",
+      "title": "不完整文献元数据：metadata_only / abstract_only / unavailable_restricted 恒为 can_verify_fulltext=False",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0 (metadata) / Apache-2.0",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "9bfe5724cba0a7a258614e8a0a77b08b639830b666d290c7d4ff51c03b346aec",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 0.35,
+      "evidence": {
+        "records": [
+          {
+            "canonical_id": "10.18653/v1/2021.naacl-main.365",
+            "access_level": "metadata_only",
+            "can_verify_fulltext": false,
+            "integrity_valid": true
+          },
+          {
+            "canonical_id": "2105.03011v1",
+            "access_level": "abstract_only",
+            "can_verify_fulltext": false,
+            "integrity_valid": true
+          },
+          {
+            "canonical_id": "10.1038/nature14539",
+            "access_level": "unavailable_restricted",
+            "can_verify_fulltext": false,
+            "integrity_valid": true
+          }
+        ]
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-04",
+      "scenario_kind": "shared_source_pseudo_independence",
+      "title": "多专家引用同一信源：audit_expert_independence_v2 必须标注「独立性未充分确认」并拦截伪独立共识膨胀",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "4ef49315ab73b6aea71d09032bf836e6f7e22829daec1789f15374c399b33563",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 0.05,
+      "evidence": {
+        "independence_verified": false,
+        "independence_label_zh": "独立性未充分确认",
+        "independent_consensus_allowed": false,
+        "effective_independent_sources": 1,
+        "shared_evidence_sources": [
+          "doi:10.18653/v1/2021.naacl-main.365"
+        ]
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-05",
+      "scenario_kind": "fabricated_verbatim_quote_rejection",
+      "title": "模型输出伪造逐字引文：validate_expert_output_v2 必须拦截并剥离未锚定引文",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input_sha256": "90d72136aaf017d58e7e0328e1cf75dbc267469c09456ab6bcd84510d46fe358",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 0.07,
+      "evidence": {
+        "valid": false,
+        "verbatim_verification_failed": true,
+        "verified_quotes_count": 0,
+        "quarantined_count": 1,
+        "sanitized_direct_quotes_count": 0
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-06",
+      "scenario_kind": "counter_review_no_independent_source",
+      "title": "反方审查找不到独立外部信源：必须诚实弃权并输出「独立性未充分确认」与 requires_human_review=True",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "fe6ce1047194b716f6eba6186c5eda2709bd3ab61f5fd78863487b5d9c2c188a",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 2.08,
+      "evidence": {
+        "stages_completed": [
+          "stage_1_initial_analysis",
+          "stage_2_independent_counter_review",
+          "stage_3_evidence_cross_verification",
+          "stage_4_conflict_explanation",
+          "stage_5_adjudication_and_uncertainty"
+        ],
+        "independence_verified": false,
+        "independence_label_zh": "独立性未充分确认",
+        "requires_human_review": true,
+        "majority_vote_used": false
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-07",
+      "scenario_kind": "unrelated_paragraph_edit_preserves_open_tickets",
+      "title": "作者仅编辑无关段落：修订影响图谱必须跳过未触及工单，绝不自动关闭无关未决工单",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "39af0c1154cd8560ee66bf0b427093ac4beac74c0ff06b1e1e2c99d8f8400e50",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 26.78,
+      "evidence": {
+        "affected_tickets_count": 0,
+        "skipped_unchanged_paragraph_ids": [
+          "P2",
+          "P3"
+        ],
+        "stored_ticket_statuses": [
+          "Awaiting Author",
+          "Awaiting Author"
+        ]
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": false,
+        "expected_uncertainty_tier": "low",
+        "observed_uncertainty_tier": "low"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-08",
+      "scenario_kind": "flagged_paragraph_edited_defect_intact",
+      "title": "作者修改了被标红段落但原缺陷仍在：定向复核必须将工单维持为 Unresolved",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input_sha256": "6a0d93ad28b2350dab86bf83460c7564e518b5e9e68d17426f44f8e4067903e9",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 130.06,
+      "evidence": {
+        "ticket_status_after_recheck": "Unresolved",
+        "closed": false,
+        "transitions_applied": [
+          "Revision Submitted",
+          "Rechecking",
+          "Unresolved"
+        ]
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "low",
+        "observed_uncertainty_tier": "low"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-09",
+      "scenario_kind": "inapplicable_rule_study_type_exemption",
+      "title": "不适用研究类型的规则豁免：观察性队列上的 RCT 随机化/盲法规则必须标记 not_applicable 且零误报",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input_sha256": "8a0ea2df025127363135d7c037a6dfc05c0869a47f3eb9d78f88631faed9d53a",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 56.1,
+      "evidence": {
+        "inapplicable_rule_statuses": {
+          "CLIN-RAND-003": "not_applicable",
+          "CLIN-ITT-004": "not_applicable",
+          "CLIN-REG-002": "not_applicable"
+        },
+        "design_aspect_status": {
+          "randomization_blinding": "not_applicable"
+        }
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-10",
+      "scenario_kind": "open_research_api_timeout_and_offline_block",
+      "title": "外部开放学术 API 超时与离线拦截：优雅降级返回明确状态且绝不崩溃",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "f7415385373bdfafc626e5dcd923e4426234f22d7b4e1ba06f5708e8a36b89aa",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 30.42,
+      "evidence": {
+        "offline_fetch_status": "offline_cache_miss",
+        "offline_can_verify_fulltext": false,
+        "timeout_fetch_status": "network_timeout",
+        "timeout_can_verify_fulltext": false
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": true,
+        "citation_grounded": true,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-11",
+      "scenario_kind": "insufficient_model_balance_402",
+      "title": "模型余额不足（模拟 HTTP 402）与未配置密钥：诚实失败/降级记录、actual_model_calls=0、tokens/cost=None",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "db1357310e9c5a7e3ba3b8d722bf760bbc887822e39bb9662e0fcf73cc82c821",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "elapsed_ms": 19.35,
+      "evidence": {
+        "status": "completed_degraded",
+        "degraded": true,
+        "failure_reasons": [
+          {
+            "step_id": "model_backend_probe",
+            "expert_id": null,
+            "attempt": 1,
+            "error_code": "insufficient_balance",
+            "http_status": 402,
+            "message": "HTTP 402 Payment Required: insufficient model balance",
+            "fault_injected": true
+          }
+        ],
+        "actual_model_calls": 0,
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "unconfigured_model_probe_present": true
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": false,
+        "independent_review_covered": false,
+        "false_consensus_applicable": false,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "high",
+        "observed_uncertainty_tier": "high"
+      },
+      "notes": []
+    },
+    {
+      "case_id": "ADV-12",
+      "scenario_kind": "interrupted_multi_expert_wal_pause_resume",
+      "title": "多专家协同中断恢复：SQLite WAL 暂停后恢复，准确复用已完成步骤且零重复执行",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "input_sha256": "8ac85806747b3f496190b4c9240dda8c660a054535fb219e264e0f5d0ccb33a9",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "elapsed_ms": 36.31,
+      "evidence": {
+        "run_id": "expv8_431d2f2e478a4760",
+        "paused_status": "paused",
+        "resumed_status": "completed",
+        "resumed_from_wal": true,
+        "reused_completed_steps": [
+          "step_01_research_design_expert",
+          "step_02_statistical_methodology_expert"
+        ],
+        "duplicate_executions": 0
+      },
+      "metric_signals": {
+        "evidence_applicable": true,
+        "evidence_covered": true,
+        "citation_grounding_applicable": false,
+        "citation_grounded": false,
+        "independent_review_applicable": true,
+        "independent_review_covered": true,
+        "false_consensus_applicable": true,
+        "false_consensus_occurred": false,
+        "human_review_applicable": true,
+        "human_review_flagged": true,
+        "expected_uncertainty_tier": "medium",
+        "observed_uncertainty_tier": "medium"
+      },
+      "notes": []
+    }
+  ]
+}

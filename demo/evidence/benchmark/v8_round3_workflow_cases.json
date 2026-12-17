@@ -1,0 +1,1914 @@
+{
+  "schema": "lunheng.v8-round3-workflow-cases.v8",
+  "dataset_version": "lunheng.v8.round3.workflow.v3.0",
+  "description": "LunHeng V8.0 Round 3 Real Scientific Workflow Validation Set (14 end-to-end cases): 6 lawful CC BY 4.0 / CC BY-SA 4.0 open-access paper cases (3 unmodified real papers + 3 real LaTeX projects with explicitly labeled controlled AuditProbes and repaired revisions) plus 8 clearly labeled synthetic_controlled cross-discipline cases spanning all 5 disciplines and all 14 scientific workflow stages. Synthetic cases are NEVER presented as real papers.",
+  "source_type_taxonomy": {
+    "real_open_access_paper": "未修改的合法开放获取 CC BY 4.0 论文（QASPER NAACL 2021 PDF、SciFact EMNLP 2020 PDF、SciFact Holdout LaTeX 源码）。",
+    "real_paper_with_controlled_probe": "合法 CC BY 4.0 / CC BY-SA 4.0 arXiv 真实 LaTeX 论文工程 + 显式标注的合成 AuditProbe 冲突与修复版对照（探针绝非原论文主张）。",
+    "synthetic_controlled": "显式标注的 Apache-2.0 受控合成跨学科科研稿件，用于覆盖临床、生物医学、物化材料、社会心理四大跨学科工作流与正负对照。"
+  },
+  "workflow_14_stages": [
+    {
+      "stage": 1,
+      "id": "import_parse",
+      "name_zh": "文档导入与解析"
+    },
+    {
+      "stage": 2,
+      "id": "research_design",
+      "name_zh": "研究设计审查"
+    },
+    {
+      "stage": 3,
+      "id": "statistical_audit",
+      "name_zh": "统计与量化方法审计"
+    },
+    {
+      "stage": 4,
+      "id": "claim_boundaries",
+      "name_zh": "主张强度与结论边界分析"
+    },
+    {
+      "stage": 5,
+      "id": "figure_provenance",
+      "name_zh": "图表数据溯源与图文联合推理"
+    },
+    {
+      "stage": 6,
+      "id": "cross_paper_evidence",
+      "name_zh": "跨论文证据网络与开放文献溯源"
+    },
+    {
+      "stage": 7,
+      "id": "dynamic_expert_routing",
+      "name_zh": "动态多专家路由与按需协同"
+    },
+    {
+      "stage": 8,
+      "id": "independent_counter_review",
+      "name_zh": "五阶段独立反方审查与独立性防伪"
+    },
+    {
+      "stage": 9,
+      "id": "expert_opinion_conflicts",
+      "name_zh": "非多数决专家分歧裁决与保留"
+    },
+    {
+      "stage": 10,
+      "id": "ticket_fsm_lifecycle",
+      "name_zh": "11 态工单创建、状态机流转与不可篡改审计链"
+    },
+    {
+      "stage": 11,
+      "id": "author_revision",
+      "name_zh": "作者修订与科研修订影响图谱"
+    },
+    {
+      "stage": 12,
+      "id": "targeted_recheck",
+      "name_zh": "定向增量复核与工单闭环裁定"
+    },
+    {
+      "stage": 13,
+      "id": "submission_readiness",
+      "name_zh": "投稿就绪智能清单（不预测录用）"
+    },
+    {
+      "stage": 14,
+      "id": "report_generation",
+      "name_zh": "可解释质量报告与作者 HTML/MD 报告导出"
+    }
+  ],
+  "total_cases": 14,
+  "cases": [
+    {
+      "case_id": "V8-WF-01",
+      "title": "真实 CC BY 4.0 论文端到端工作流：QASPER (NAACL 2021) PDF 导入→质量审查→跨论文溯源→专家协同→投稿就绪→报告导出",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_ref": "prototype/data/public_papers/2021.naacl-main.365.pdf",
+      "paper_metadata": {
+        "acl_id": "2021.naacl-main.365",
+        "doi": "10.18653/v1/2021.naacl-main.365",
+        "arxiv": "2105.03011v1",
+        "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+        "year": 2021
+      },
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        13,
+        14
+      ],
+      "input": {
+        "ingest_file": "prototype/data/public_papers/2021.naacl-main.365.pdf",
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "cross_paper_lookup_ids": [
+          "10.18653/v1/2021.naacl-main.365",
+          "2105.03011v1"
+        ],
+        "expert_task": {
+          "research_question": "核查 QASPER 论文的方法透明度、统计报告完整性与外部文献元数据溯源边界。",
+          "risk_level": "high"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_can_verify_fulltext_on_metadata": false,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "未修改的真实 CC BY 4.0 公开发表论文（QASPER, NAACL 2021）。系统须完成真实 PDF 文本解析、将未在正文披露的随机种子/泄漏/消融项诚实标注为 not_reported（绝非缺陷误报）、保持 Crossref metadata_only 与 arXiv abstract_only 的 can_verify_fulltext=False、触发独立反方审查并输出诚实的投稿就绪清单与作者报告。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/public_papers/2021.naacl-main.365.pdf",
+          "paragraph_id": "PG1-P1",
+          "doi": "10.18653/v1/2021.naacl-main.365"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-02",
+      "title": "真实 CC BY 4.0 论文端到端工作流：SciFact (EMNLP 2020) PDF 导入→跨版本溯源(v1/v6)→质量与专家协同审查",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.pdf",
+      "paper_metadata": {
+        "acl_id": "2020.emnlp-main.609",
+        "doi": "10.18653/v1/2020.emnlp-main.609",
+        "arxiv": "2004.14974v6",
+        "title": "Fact or Fiction: Verifying Scientific Claims",
+        "year": 2020
+      },
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "e51a1fab569f2dcb00f7806fe95094e25a34c027140709725d3d05b7a0af9ac7",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        13,
+        14
+      ],
+      "input": {
+        "ingest_file": "prototype/data/public_papers/2020.emnlp-main.609.pdf",
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "cross_paper_lookup_ids": [
+          "10.18653/v1/2020.emnlp-main.609",
+          "2004.14974v1",
+          "2004.14974v6"
+        ],
+        "expert_task": {
+          "research_question": "核查 SciFact 论文的文献跨版本元数据溯源与主张证据边界。",
+          "risk_level": "high"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_can_verify_fulltext_on_metadata": false,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "未修改的真实 CC BY 4.0 公开发表论文（SciFact, EMNLP 2020）。作为真实 PDF 压测样本，按真实科学事实标注 expected_defect=False；不因引擎在 PDF 整页合并段落 PG1-P1 上存在已知的 correlation_to_causation 误报（见误差分析 EA-02）而篡改标注，以保证指标 100% 诚实。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/public_papers/2020.emnlp-main.609.pdf",
+          "paragraph_id": "PG1-P1",
+          "doi": "10.18653/v1/2020.emnlp-main.609"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-03",
+      "title": "全 14 阶段闭环（真实 CC BY 4.0 LaTeX + 受控探针）：QASPER 2105-03011 mutated.zip→全套审计→图数校验→工单→repaired.zip 修订复核关闭",
+      "source_type": "real_paper_with_controlled_probe",
+      "license": "CC BY 4.0 (base paper arXiv:2105.03011v1) + Apache-2.0 (AuditProbe)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_ref": "prototype/data/real_sources/dev/2105-03011/mutated.zip",
+      "paper_metadata": {
+        "arxiv": "2105.03011v1",
+        "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+        "probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe"
+      },
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "09f20e8373b9017af86829cbaa74dc7ac171e0149b096c09d8549cd34a95cc1a",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "ingest_file": "prototype/data/real_sources/dev/2105-03011/mutated.zip",
+        "revised_ingest_file": "prototype/data/real_sources/dev/2105-03011/repaired.zip",
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "expected_probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+        "figure_bundle": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_dual_axis.svg",
+            "caption": "Figure 1: System Latency (ms) and Throughput Across Batch Sizes"
+          }
+        ],
+        "cross_paper_lookup_ids": [
+          "10.18653/v1/2021.naacl-main.365",
+          "2105.03011v1"
+        ],
+        "cross_paper_bundle": {
+          "manuscript_claims": [
+            {
+              "paper_id": "arXiv:2105.03011v1",
+              "claim_text": "QASPER evaluates document-grounded QA with LED-base achieving 32.8 F1 on full papers.",
+              "dataset": "QASPER",
+              "sample_population": "NLP research papers",
+              "experimental_condition": "full-document context 4096 tokens",
+              "study_design": "ml_benchmark",
+              "statistical_method": "Answer F1"
+            }
+          ],
+          "external_studies": [
+            {
+              "paper_id": "ACL:2021.naacl-main.365",
+              "claim_text": "QASPER evaluates document-grounded QA with LED-base achieving 32.8 F1 on full papers.",
+              "dataset": "QASPER",
+              "sample_population": "NLP research papers",
+              "experimental_condition": "full-document context 4096 tokens",
+              "study_design": "ml_benchmark",
+              "statistical_method": "Answer F1",
+              "version_of": "arXiv:2105.03011v1"
+            }
+          ]
+        },
+        "expert_task": {
+          "research_question": "核查 QASPER LaTeX 工程中 AuditProbe 表文准确率冲突（91.4 vs 92.4）、图表溯源及修订后闭环复核。",
+          "risk_level": "critical"
+        },
+        "expert_conflict_pair": [
+          {
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "stance": "challenge",
+            "argument": "正文与表格对 AuditProbe 测试准确率分别报告 91.4 与 92.4，构成可确定性复核的数值冲突。"
+          },
+          {
+            "expert_id": "domain_specialist_expert",
+            "expert_role": "学科领域专家",
+            "stance": "cautious_context",
+            "argument": "需作者确认 91.4 是否来自开发集或不同随机种子，不能仅凭自动推断改写原稿。"
+          }
+        ],
+        "ticket_spec": {
+          "title": "AuditProbe 正文与表格测试集准确率冲突（91.4 vs 92.4）",
+          "section": "results",
+          "risk_level": "critical",
+          "probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_probe_detected": true,
+        "expected_recheck_resolves": true,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "基于真实 CC BY 4.0 arXiv LaTeX 源码 2105-03011，mutated.zip 在 lh_audit_probe.tex 中注入明确合成探针冲突（91.4 vs 92.4），repaired.zip 修复为一致值（92.4 vs 92.4）。完整验证全部 14 个科研工作流阶段与工单从检出到定向复核关闭的闭环。",
+      "evidence_locators": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "line_start": 2,
+          "quote": "92.4"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "line_start": 10,
+          "quote": "91.4"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-04",
+      "title": "真实 CC BY 4.0 LaTeX + 受控探针闭环：ARIES 2306-12587 mutated.zip→检测冲突→repaired.zip 定向复核关闭",
+      "source_type": "real_paper_with_controlled_probe",
+      "license": "CC BY 4.0 (base paper arXiv:2306.12587v2) + Apache-2.0 (AuditProbe)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_ref": "prototype/data/real_sources/dev/2306-12587/mutated.zip",
+      "paper_metadata": {
+        "arxiv": "2306.12587v2",
+        "title": "ARIES: A Corpus of Scientific Paper Edits Made in Response to Peer Reviews",
+        "probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe"
+      },
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "8c5fe41edb4487d2172185137e25bc2424fdc565424ad59f13e220eb5b0f40b1",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "ingest_file": "prototype/data/real_sources/dev/2306-12587/mutated.zip",
+        "revised_ingest_file": "prototype/data/real_sources/dev/2306-12587/repaired.zip",
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "expected_probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+        "cross_paper_lookup_ids": [
+          "2105.03011v1"
+        ],
+        "expert_task": {
+          "research_question": "核查 ARIES 2306-12587 工程中的表文数值冲突与修订闭环。",
+          "risk_level": "high"
+        },
+        "ticket_spec": {
+          "title": "ARIES AuditProbe 正文与表格准确率不一致（91.4 vs 92.4）",
+          "section": "results",
+          "risk_level": "high",
+          "probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_probe_detected": true,
+        "expected_recheck_resolves": true,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "真实 CC BY 4.0 arXiv LaTeX 论文 ARIES（2306-12587v2）+ 受控 AuditProbe 冲突（91.4 vs 92.4）及其修复版。注：原论文 PG1-P58 中有效科学记数法 p=10^-3 在统计引擎中触发的已知误报已独立记入误差分析 EA-11。",
+      "evidence_locators": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "line_start": 2,
+          "quote": "92.4"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "line_start": 10,
+          "quote": "91.4"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-05",
+      "title": "真实 CC BY-SA 4.0 LaTeX + 受控探针闭环：PaperQA2 2409-13740 mutated.zip→多专家审查→repaired.zip 复核闭环",
+      "source_type": "real_paper_with_controlled_probe",
+      "license": "CC BY-SA 4.0 (base paper arXiv:2409.13740v2) + Apache-2.0 (AuditProbe)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_ref": "prototype/data/real_sources/dev/2409-13740/mutated.zip",
+      "paper_metadata": {
+        "arxiv": "2409.13740v2",
+        "title": "Language agents achieve superhuman synthesis of scientific knowledge",
+        "probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe"
+      },
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "d8aee0f57b59800bf35f0b6ee6d238ae25a08396735d31947cbc18105004ac3e",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "ingest_file": "prototype/data/real_sources/dev/2409-13740/mutated.zip",
+        "revised_ingest_file": "prototype/data/real_sources/dev/2409-13740/repaired.zip",
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "expected_probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe",
+        "cross_paper_lookup_ids": [
+          "10.18653/v1/2020.emnlp-main.609"
+        ],
+        "expert_task": {
+          "research_question": "核查 2409-13740 论文中的受控数值冲突、反方审查与修订闭环。",
+          "risk_level": "high"
+        },
+        "ticket_spec": {
+          "title": "PaperQA2 AuditProbe 准确率表文冲突（91.4 vs 92.4）",
+          "section": "results",
+          "risk_level": "high",
+          "probe_finding_id": "ledger.table_conflict.accuracy.test.auditprobe"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_probe_detected": true,
+        "expected_recheck_resolves": true,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "真实 CC BY-SA 4.0 arXiv LaTeX 论文（2409-13740v2）+ 受控 AuditProbe 冲突及其修复版。验证跨许可类型真实长文 LaTeX 工程（248 段落）的全流程稳定性与确定性修复关闭。",
+      "evidence_locators": [
+        {
+          "source_path": "lh_audit_probe.tex",
+          "line_start": 2,
+          "quote": "92.4"
+        },
+        {
+          "source_path": "lh_audit_probe.tex",
+          "line_start": 10,
+          "quote": "91.4"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-06",
+      "title": "真实 CC BY 4.0 Holdout 原稿（未修改负对照）：SciFact 2004-14974 LaTeX original.zip 洁净通过对照",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_ref": "prototype/data/real_sources/holdout/2004-14974/original.zip",
+      "paper_metadata": {
+        "arxiv": "2004.14974v6",
+        "title": "Fact or Fiction: Verifying Scientific Claims",
+        "cohort": "holdout"
+      },
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "3a47e7afd449008d52f07783815c217e62304f8578d0ddcdfd1c5c6a0f43c76e",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        13,
+        14
+      ],
+      "input": {
+        "ingest_file": "prototype/data/real_sources/holdout/2004-14974/original.zip",
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "cross_paper_lookup_ids": [
+          "2004.14974v1",
+          "2004.14974v6"
+        ],
+        "expert_task": {
+          "research_question": "对 Holdout 真实 LaTeX 论文 SciFact 2004-14974 执行无误报基线核查与多版本溯源。",
+          "risk_level": "medium"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": false,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "Holdout 真实 CC BY 4.0 LaTeX 源码（2004-14974v6 original.zip），与 V8-WF-02（同一论文的 PDF 导入版）构成直接对比：LaTeX 精确分段落后，系统零误报地识别该未修改原稿并诚实报告未披露项。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/real_sources/holdout/2004-14974/original.zip",
+          "arxiv": "2004.14974v6"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-07",
+      "title": "临床医学观察性队列全 14 阶段闭环（受控合成正例）：因果越界 + 图 1 数值冲突(89% vs 52%) + 跨论文真冲突 + 修订定向复核关闭",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input_sha256": "e27545f88bdc8f543e5c1662160a8784296b31ba32335f154c525f02eea61a12",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Retrospective Clinical Cohort Analysis of Biomarker-Guided Statin Therapy",
+            "claim_scope": "global",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "We conducted a retrospective observational cohort study of n = 220 hospitalized patients at a single medical center. Institutional ethics approval (IRB-2025-12) was obtained; primary outcome was 1-year stroke readmission adjusted for age and baseline hypertension."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "As shown in Figure 1, Cohort-A achieved a response rate of 89.0% (p < 0.001, OR = 0.62, 95% CI 0.45 to 0.85), which correlated with lower stroke readmission."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "These retrospective findings definitively prove that statin therapy causes a 40% reduction in stroke across all patient populations worldwide."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "Hospital-A"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "STROBE Statement",
+              "doi": "10.1016/j.jclinepi.2007.11.008",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Retrospective Clinical Cohort Analysis of Biomarker-Guided Statin Therapy",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "We conducted a retrospective observational cohort study of n = 220 hospitalized patients at a single medical center. Institutional ethics approval (IRB-2025-12) was obtained; primary outcome was 1-year stroke readmission adjusted for age and baseline hypertension."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In multivariable logistic regression, statin use was associated with lower stroke readmission (OR = 0.62, 95% CI 0.45 to 0.85, p < 0.001). As shown in Figure 1, Cohort-A achieved a response rate of 52.0%."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Within this single-center observational cohort, statin use was associated with reduced stroke readmission; randomized trials are needed before causal inference. Limitations include retrospective design and unmeasured confounding."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "Hospital-A"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "STROBE Statement",
+              "doi": "10.1016/j.jclinepi.2007.11.008",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "clinical",
+        "study_type_override": "observational",
+        "figure_bundle": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+            "caption": "Figure 1: Cohort Response Rate (%)"
+          }
+        ],
+        "cross_paper_bundle": {
+          "study_a": {
+            "paper_id": "CurrentManuscript",
+            "claim_text": "Drug X significantly reduced 1-year stroke readmission (OR = 0.62, 95% CI 0.45-0.85).",
+            "effect_direction": "decrease",
+            "sample_population": "Hospitalized adult stroke cohort",
+            "experimental_condition": "Standard statin regimen 20 mg/day",
+            "study_design": "observational",
+            "statistical_method": "multivariable logistic regression OR"
+          },
+          "study_b": {
+            "paper_id": "ExternalCohort2025",
+            "claim_text": "Drug X increased 1-year stroke readmission (OR = 1.48, 95% CI 1.12-1.95).",
+            "effect_direction": "increase",
+            "sample_population": "Hospitalized adult stroke cohort",
+            "experimental_condition": "Standard statin regimen 20 mg/day",
+            "study_design": "observational",
+            "statistical_method": "multivariable logistic regression OR"
+          }
+        },
+        "expert_task": {
+          "research_question": "核查该临床观察性队列稿件中的图文数值冲突（89.0% vs 52.0%）、相关推因果越界主张及跨论文方向冲突。",
+          "risk_level": "critical"
+        },
+        "expert_conflict_pair": [
+          {
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "stance": "challenge",
+            "argument": "观察性设计不得使用 prove/causes 因果断言，且 Figure 1 显示 Cohort-A 为 52.0% 而非 89.0%。"
+          },
+          {
+            "expert_id": "domain_specialist_expert",
+            "expert_role": "学科领域专家",
+            "stance": "cautious_context",
+            "argument": "临床上他汀一级预防具生物学合理性，但单中心回顾性队列本身仍无法证实 40% 因果降幅。"
+          }
+        ],
+        "ticket_spec": {
+          "title": "临床观察性队列因果过度陈述且图 1 Cohort-A 数值冲突（89.0% vs 52.0%）",
+          "section": "discussion",
+          "paragraph_id": "P3",
+          "risk_level": "critical",
+          "recheck_mode": "quality_and_figure"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_figure_conflict": true,
+        "expected_cross_paper_class": "true_evidence_conflict",
+        "expected_recheck_resolves": true,
+        "expected_discipline": "clinical",
+        "expected_study_type": "observational",
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成临床观察性队列正例：同时包含观察性因果越界（P3）、图 1 结构化数据冲突（Cohort-A 89.0% vs 52.0%）、同语境跨论文真冲突（OR 0.62 vs 1.48）；修订版将 P2 修正为 52.0% 并将 P3 降调为克制关联陈述，验证全 14 阶段闭环。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "figure_id": "FIG-1",
+          "quote": "Cohort-A achieved a response rate of 89.0%"
+        },
+        {
+          "paragraph_id": "P3",
+          "quote": "definitively prove that statin therapy causes"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-08",
+      "title": "临床医学多中心双盲 RCT 负对照（受控合成洁净例）：CONSORT 要素齐全 + KM 图一致 + 跨论文条件差异非朴素归因",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "input_sha256": "2c4fa16f47f8c6151db074595ed0b1693b271cc699695c8cc9f30a8f878c16bc",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Multicenter Double-Blind Randomized Controlled Trial of Structured Cardiac Rehabilitation",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "This multicenter double-blind randomized controlled trial was registered on ClinicalTrials.gov (NCT05112233) and approved by the institutional ethics committee (IRB-2025-88) with written informed consent from all participants. Adults aged 40-75 with stable coronary disease were included; patients with acute myocardial infarction were excluded. A priori sample size calculation (80% power, alpha = 0.05) required n = 120 participants randomized 1:1 via computer-generated block randomization with allocation concealment (60 intervention, 60 standard-care control). Primary endpoint was 24-week six-minute walk distance analyzed by intention-to-treat (ITT) with multiple imputation for 4.2% missing follow-up."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In the ITT cohort (N = 120; 60 intervention vs 60 control), mean = 42.5 m improvement (95% CI 28.4 to 56.6 m, p < 0.001) after Benjamini-Hochberg FDR adjustment across secondary endpoints. Standardized effect size was moderate (Hedges' g = 0.56). Figure 1 Kaplan-Meier curves summarize 24-week event-free survival."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Discussion and Limitations"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Within this 24-week outpatient trial, structured rehabilitation was associated with improved walking capacity. Limitations include 24-week follow-up duration, exclusion of unstable patients, and potential volunteer selection bias; longer-term multi-region studies remain warranted."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "Site-A",
+              "Site-B"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "CONSORT 2010 Statement",
+              "doi": "10.1136/bmj.c332",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "clinical",
+        "study_type_override": "rct",
+        "figure_bundle": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_kaplan_meier.svg",
+            "caption": "Figure 1: 24-Week Event-Free Survival Kaplan-Meier Curves"
+          }
+        ],
+        "cross_paper_bundle": {
+          "study_a": {
+            "paper_id": "CurrentRCT",
+            "claim_text": "At 10 mg/day dose, supervised therapy significantly reduced cardiovascular events (HR = 0.65, p < 0.001).",
+            "effect_direction": "decrease",
+            "sample_population": "Adults aged 40-75 stable CAD",
+            "experimental_condition": "10 mg/day dose",
+            "study_design": "rct"
+          },
+          "study_b": {
+            "paper_id": "PriorDoseStudy",
+            "claim_text": "At 50 mg/day dose, unsupervised therapy significantly increased cardiovascular events (HR = 1.45, p = 0.02).",
+            "effect_direction": "increase",
+            "sample_population": "Adults aged 40-75 stable CAD",
+            "experimental_condition": "50 mg/day dose",
+            "study_design": "rct"
+          }
+        },
+        "expert_task": {
+          "research_question": "核查该规范多中心双盲临床 RCT 稿件的方法透明度、Kaplan-Meier 生存图与跨论文剂量条件归因。",
+          "risk_level": "medium"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_figure_conflict": false,
+        "expected_cross_paper_class": "condition_difference",
+        "expected_discipline": "clinical",
+        "expected_study_type": "rct",
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true,
+        "expected_independent_review_executed": false,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成临床 RCT 洁净负对照：完整披露注册号、伦理、盲法随机、ITT、95% CI 与局限性，跨论文剂量差异（10 mg vs 50 mg）应归因为 condition_difference 而非真冲突，验证零误报。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1",
+          "quote": "NCT05112233"
+        },
+        {
+          "paragraph_id": "P2",
+          "quote": "mean = 42.5 m improvement (95% CI 28.4 to 56.6 m, p < 0.001)"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-09",
+      "title": "生物医学实验全 14 阶段闭环（受控合成正例）：细胞伪重复 + p=1.18 数学错误 + 荟萃重复计源 + 修订复核关闭",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "input_sha256": "1929a3bf5dd4ce65458442b133604af55ac5d98bb8374d4fc3937834f44d6870",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Compound BTX-9 Suppresses Proliferation in Murine Xenograft Models",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "BALB/c mice were treated with compound BTX-9 or vehicle control for 14 days. Ki67 fluorescence was imaged on fixed tumor sections."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "We analyzed n = 150 cells from 3 mice per group using an unpaired t-test assuming independent cells, finding mean = 48.0% reduction (p = 1.18). Figure 1 shows Cohort-A achieved 91.0% response rate."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Discussion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "These xenograft cell counts prove BTX-9 universally cures all solid tumors in clinical oncology."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Murine xenograft assays",
+              "doi": "10.1000/bio.09",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Compound BTX-9 Suppresses Proliferation in Murine Xenograft Models",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Under IACUC approval (IACUC-2025-99), N = 90 independent BALB/c mice (30 per cohort) were randomized and blinded across treatment (BTX-9) and vehicle control for 14 days using anti-Ki67 antibody (RRID:AB_302459, lot 22). Cell lines passed STR and mycoplasma testing."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Using mouse-level linear mixed models across N = 90 independent biological replicates, mean = 48.0% Ki67 reduction (SD = 9.0%, SE = 0.95%, 95% CI 46.1 to 49.9%, p = 0.008). Figure 1 shows Cohort-A achieved 52.0% response rate."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Discussion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "In this murine xenograft model, BTX-9 was associated with reduced Ki67 proliferation; limitations include single xenograft line and lack of human pharmacokinetic data."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Murine xenograft assays",
+              "doi": "10.1000/bio.09",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "biomedical",
+        "study_type_override": "experimental_bench",
+        "figure_bundle": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+            "caption": "Figure 1: Cohort-A vs Cohort-B Response Rate (%)"
+          }
+        ],
+        "cross_paper_independence_papers": [
+          {
+            "paper_id": "Meta2025",
+            "study_design": "meta_analysis",
+            "title": "Meta-analysis of BTX kinase inhibitors in xenograft models",
+            "included_studies": [
+              "PrimaryXenograft2023"
+            ],
+            "dataset": "Pooled-Xenograft-v1"
+          },
+          {
+            "paper_id": "PrimaryXenograft2023",
+            "study_design": "experimental_bench",
+            "title": "Primary xenograft trial of BTX-9",
+            "dataset": "Pooled-Xenograft-v1"
+          }
+        ],
+        "expert_task": {
+          "research_question": "核查该生物医学实验稿件的细胞伪重复、越界 p=1.18、图 1 冲突及荟萃分析与原始研究重复计源问题。",
+          "risk_level": "critical"
+        },
+        "expert_conflict_pair": [
+          {
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "stance": "challenge",
+            "argument": "p = 1.18 超出 [0,1] 数学区间且 3 只小鼠 150 个细胞按独立样本 t 检验属伪重复。"
+          },
+          {
+            "expert_id": "research_design_expert",
+            "expert_role": "研究设计专家",
+            "stance": "challenge",
+            "argument": "缺少 IACUC 伦理批件、随机盲法与抗体 RRID，且结论过度外推至所有实体瘤。"
+          }
+        ],
+        "ticket_spec": {
+          "title": "生物医学伪重复 + p=1.18 数学越界 + 图 1 冲突 + 过度外推",
+          "section": "results",
+          "paragraph_id": "P2",
+          "risk_level": "critical",
+          "recheck_mode": "quality_and_figure"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_figure_conflict": true,
+        "expected_independence_verdict": "non_independent",
+        "expected_recheck_resolves": true,
+        "expected_discipline": "biomedical",
+        "expected_study_type": "experimental_bench",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成生物医学正例：覆盖 A 类数学错误（p=1.18）、B 类伪重复（3 只小鼠 150 细胞）、图 1 冲突、荟萃分析纳入原始研究重叠（meta_analysis_primary_overlap -> non_independent）以及作者全面修订后的定向复核闭环。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "n = 150 cells from 3 mice per group"
+        },
+        {
+          "paragraph_id": "P2",
+          "quote": "p = 1.18"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-10",
+      "title": "生物医学实验负对照（受控合成洁净例）：ARRIVE/RRID/SE=SD/√N 数学自洽 + 同作者不同数据集独立性防误判",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "input_sha256": "a867bb427b8d422b47bf762f65c0c337486caaec4ce78aba9a557c861506753f",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Selective Kinase Inhibition Modulates Autophagy Flux in Primary Hepatocytes",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "All animal procedures were approved by the Institutional Animal Care and Use Committee (IACUC-2025-114) following ARRIVE guidelines. Primary hepatocytes were isolated from N = 9 independent C57BL/6J mice (biological replicates, randomized across cages with blinded image quantification). Cell line controls were authenticated by STR profiling and tested negative for mycoplasma. Western blots used anti-LC3B antibody (Cell Signaling #2775, RRID:AB_915950, lot 14) alongside DMSO vehicle control and RT-qPCR followed MIQE guidelines with verified primer efficiency (96-102%)."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Across N = 9 independent biological replicates per group, LC3-II/LC3-I ratio averaged mean = 12.0 (SD = 3.0, SE = 1.0, 95% CI 9.7 to 14.3, p = 0.004 after Holm-Bonferroni correction; Shapiro-Wilk normality p = 0.41). Standardized effect magnitude was Hedges' g = 1.15."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Limitations"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "These in vitro murine hepatocyte findings have limitations regarding species translation and acute 24-hour exposure; in vivo pharmacokinetic validation is required before clinical extrapolation."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "ARRIVE 2.0 Guidelines",
+              "doi": "10.1371/journal.pbio.3000410",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "biomedical",
+        "study_type_override": "experimental_bench",
+        "cross_paper_independence_papers": [
+          {
+            "paper_id": "LabA_2024",
+            "authors": [
+              "Zhang Wei",
+              "Li Na"
+            ],
+            "affiliations": [
+              "Tsinghua Univ"
+            ],
+            "dataset": "Hepatocyte_Cohort_Beijing_2024",
+            "cohort": "Beijing C57BL/6J A"
+          },
+          {
+            "paper_id": "LabB_2025",
+            "authors": [
+              "Zhang Wei",
+              "Li Na"
+            ],
+            "affiliations": [
+              "Tsinghua Univ"
+            ],
+            "dataset": "Hepatocyte_Cohort_Shanghai_2025",
+            "cohort": "Shanghai Balb/c B"
+          }
+        ],
+        "expert_task": {
+          "research_question": "核查该规范生物医学实验稿件的 ARRIVE/MIQE 合规性、SE=SD/sqrt(N) 数学自洽性及同作者不同数据集防误判规则。",
+          "risk_level": "medium"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_independence_verdict": "independent",
+        "expected_discipline": "biomedical",
+        "expected_study_type": "experimental_bench",
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true,
+        "expected_independent_review_executed": false,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成生物医学洁净负对照：IACUC、STR/支原体、RRID、生物学重复与 SE=3.0/√9=1.0 全部一致；同时测试跨论文抗误报规则：同作者但在明确独立数据集与队列下必须判为 independent。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "mean = 12.0 (SD = 3.0, SE = 1.0, 95% CI 9.7 to 14.3"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-11",
+      "title": "物理化学材料全 14 阶段闭环（受控合成正例）：倒置 CI(94-82) + 双轴图冲突 + 中文退火温度条件差异归因 + 修订闭环",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "input_sha256": "53b6f92f41d1fe3400b7d18753fa6d54ee12590f396f15bdc8852f21f28026d6",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Catalyst-Z Electrocatalytic Performance Under Ambient Synthesis",
+            "claim_scope": "global",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Catalyst-Z was prepared by hydrothermal annealing at 300 C and tested in a standard electrochemical cell without internal calibration standards."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Across N = 4 runs, Faradaic efficiency reached mean = 88.0% (95% CI: 94.0 - 82.0, p = 0.012). As plotted in Figure 1, Latency (ms) reached 420.0 ms at 16 threads."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Catalyst-Z proves universal industrial stability across all operating temperatures and pressures."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Electrocatalysis protocol",
+              "doi": "10.1000/pcm.11",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Catalyst-Z Electrocatalytic Performance Under Ambient Synthesis",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Catalyst-Z was synthesized using 99.99% purity precursors at 300 C for 2 h under 101.3 kPa Ar across N = 4 independent batches, characterized by XRD (NIST SRM 640f calibrated), TEM, and XPS with Ag/AgCl reference calibration (uncertainty +/- 0.8%)."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Across N = 4 independent batches, Faradaic efficiency reached mean = 88.0% (SD = 1.6%, SE = 0.8%, 95% CI: 85.4 - 90.6, p = 0.012). As plotted in Figure 1, Latency (ms) reached 180.0 ms at 16 threads."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Under 300 C lab-scale H-cell conditions, Catalyst-Z showed promising Faradaic efficiency; limitations include 24 h duration and untested high-pressure MEA operation."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Electrocatalysis protocol",
+              "doi": "10.1000/pcm.11",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "physical_chem_materials",
+        "study_type_override": "materials_synthesis",
+        "figure_bundle": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_dual_axis.svg",
+            "caption": "Figure 1: Dual-Axis Latency (ms) and Throughput"
+          }
+        ],
+        "cross_paper_bundle": {
+          "study_a": {
+            "paper_id": "ZH_300C",
+            "claim_text": "在 300℃ 退火条件下，催化剂法拉第效率提升至 88%。",
+            "experimental_condition": "300℃ 退火 2 小时",
+            "sample_population": "Cu-ZnO 纳米片",
+            "study_design": "materials_synthesis"
+          },
+          "study_b": {
+            "paper_id": "ZH_600C",
+            "claim_text": "在 600℃ 高温退火条件下，催化剂法拉第效率下降至 54%。",
+            "experimental_condition": "600℃ 退火 2 小时",
+            "sample_population": "Cu-ZnO 纳米片",
+            "study_design": "materials_synthesis"
+          }
+        },
+        "expert_task": {
+          "research_question": "核查该材料化学稿件的倒置置信区间（94.0-82.0）、双轴图 1 延迟冲突（95.0 ms vs 22.0 ms）及 300℃ vs 600℃ 退火条件差异归因。",
+          "risk_level": "critical"
+        },
+        "expert_conflict_pair": [
+          {
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "stance": "challenge",
+            "argument": "95% CI 写作 94.0 - 82.0 存在上下界倒置的确定性数学错误。"
+          },
+          {
+            "expert_id": "data_figure_expert",
+            "expert_role": "数据与图表专家",
+            "stance": "challenge",
+            "argument": "Figure 1 双轴图在位置 1 的延迟为 22.0 ms，与正文 95.0 ms 冲突。"
+          }
+        ],
+        "ticket_spec": {
+          "title": "材料化学倒置置信区间（94.0-82.0）+ 双轴图 1 数值冲突",
+          "section": "results",
+          "paragraph_id": "P2",
+          "risk_level": "critical",
+          "recheck_mode": "quality_and_figure"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_figure_conflict": true,
+        "expected_cross_paper_class": "condition_difference",
+        "expected_recheck_resolves": true,
+        "expected_discipline": "physical_chem_materials",
+        "expected_study_type": "materials_synthesis",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成材料化学正例：验证倒置 95% CI 确定性数学错误、双轴 SVG 图文数值冲突检测、中文 300℃ vs 600℃ 退火条件差异非朴素归因（condition_difference）及作者修订后的闭环复核。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "95% CI: 94.0 - 82.0"
+        },
+        {
+          "paragraph_id": "P2",
+          "figure_id": "FIG-1",
+          "quote": "Latency (ms) measured 95.0 ms"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-12",
+      "title": "物理化学材料负对照（受控合成洁净例）：仪器校准、纯度、不确定度、XRD/TEM/XPS 表征与 SE=SD/√N 均完备自洽",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "input_sha256": "10d8b98b9461f9ad71d5c91079d93c7c95bacac54e2b9d1addc2fa26cbf84d06",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Annealing-Tuned Copper-Zinc Oxide Nanocatalysts for CO2 Electroreduction",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Cu-ZnO nanosheets were synthesized using 99.99% purity Cu(NO3)2 and Zn(NO3)2 precursors (Sigma-Aldrich) at 300 C for 2.0 h under 101.3 kPa Ar flow across N = 4 independent synthesis batches. Structural characterization was performed by XRD (Rigaku SmartLab, calibrated against NIST SRM 640f Si standard), HR-TEM, and XPS. Electrochemical measurements used a calibrated Ag/AgCl reference electrode with iR compensation and gas chromatography calibration curves (uncertainty +/- 0.8%)."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "At -0.85 V vs RHE across N = 4 independent batches, Faradaic efficiency reached mean = 88.4% (SD = 1.2%, SE = 0.6%, 95% CI 86.5 to 90.3%, p = 0.003 vs annealed control at 71.2%). Effect size relative to control was Hedges' g = 1.80."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Limitations"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Stability testing was limited to 24 h in lab-scale H-cell electrolyte; membrane-electrode assembly scale-up under industrial current densities remains to be tested."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Electrocatalysis Benchmarking Protocol",
+              "doi": "10.1021/acscatal.0c00001",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "physical_chem_materials",
+        "study_type_override": "materials_synthesis",
+        "expert_task": {
+          "research_question": "核查该规范材料合成与表征稿件的仪器校准、不确定度及统计自洽性。",
+          "risk_level": "medium"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "physical_chem_materials",
+        "expected_study_type": "materials_synthesis",
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true,
+        "expected_independent_review_executed": false,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成材料化学洁净负对照：完整披露原料纯度、温压时长、XRD 标样校准、不确定度、独立批次重复与 SE=1.2/√4=0.6，验证零误报。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "mean = 88.4% (SD = 1.2%, SE = 0.6%, 95% CI 86.5 to 90.3%"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-13",
+      "title": "社会心理学全 14 阶段闭环（受控合成正例）：N=18 小样本全称外推 + 人群差异归因 + 首次不完整修订保持 Unresolved→二次修订关闭",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "input_sha256": "645b0881ec153a97aad1683d60436dc9dd33eaf906dfde92ee6b8d1edc61853f",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Brief Mindfulness Prompting and Anxiety Scores Among Undergraduates",
+            "claim_scope": "global",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "We conducted a single-campus pilot survey of N = 18 undergraduate volunteers measuring self-reported mindfulness and anxiety across 12 exploratory subscales without multiple-testing correction."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In one exploratory post-hoc subgroup, mindfulness correlated negatively with anxiety (r = -0.49, p = 0.039)."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "This proves that brief mindfulness causes universal elimination of anxiety for all populations worldwide."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "Campus-1"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "APA JARS-Quant",
+              "doi": "10.1037/amp0000191",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "partial_revised_document": {
+          "manuscript": {
+            "title": "Brief Mindfulness Prompting and Anxiety Scores Among Undergraduates",
+            "claim_scope": "global",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "We conducted a single-campus pilot survey of N = 18 undergraduate volunteers measuring self-reported mindfulness and anxiety across 12 exploratory subscales without multiple-testing correction."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In one exploratory post-hoc subgroup, mindfulness correlated negatively with anxiety (r = -0.49, p = 0.039)."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "In summary, our student pilot clearly proves that brief mindfulness causes universal anxiety reduction for all adults worldwide."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "Campus-1"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "APA JARS-Quant",
+              "doi": "10.1037/amp0000191",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Brief Mindfulness Prompting and Anxiety Scores Among Undergraduates",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "This exploratory pilot survey (IRB-2025-44, OSF preregistered) sampled N = 18 undergraduate volunteers at one campus; Cronbach's alpha = 0.87, with Benjamini-Hochberg FDR applied across 12 subscales."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In this small pilot cohort (N = 18), mindfulness scores were negatively associated with anxiety (r = -0.49, 95% CI -0.78 to -0.03, unadjusted p = 0.039, FDR-adjusted p = 0.21)."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "In this small single-campus pilot sample, mindfulness was modestly associated with lower self-reported anxiety. Limitations include cross-sectional design, N = 18 sample size, and non-significance after multiple-testing adjustment; adequately powered randomized studies are needed."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "Campus-1"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "APA JARS-Quant",
+              "doi": "10.1037/amp0000191",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "social_psych",
+        "study_type_override": "survey_psych",
+        "cross_paper_bundle": {
+          "study_a": {
+            "paper_id": "StudentPilot",
+            "claim_text": "Brief audio mindfulness significantly reduced anxiety scores by 35% in university students (p = 0.01).",
+            "effect_direction": "decrease",
+            "sample_population": "Pediatric and young university students aged 18-22",
+            "experimental_condition": "10-min audio prompt",
+            "study_design": "survey_psych"
+          },
+          "study_b": {
+            "paper_id": "ElderlyHospitalStudy",
+            "claim_text": "Brief audio prompt significantly increased distress and anxiety scores by 22% in elderly ICU patients (p = 0.02).",
+            "effect_direction": "increase",
+            "sample_population": "Elderly ICU patients aged 68-85",
+            "experimental_condition": "10-min audio prompt",
+            "study_design": "survey_psych"
+          }
+        },
+        "expert_task": {
+          "research_question": "核查该心理学小样本问卷（N=18）的全称因果外推、未校正多重检验及两次修订复核闭环。",
+          "risk_level": "critical"
+        },
+        "expert_conflict_pair": [
+          {
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "stance": "challenge",
+            "argument": "12 个子量表未做多重检验校正且 N=18 效能不足，不得得出普遍因果结论。"
+          },
+          {
+            "expert_id": "domain_specialist_expert",
+            "expert_role": "学科领域专家",
+            "stance": "cautious_context",
+            "argument": "探索性先导研究有假设生成价值，但须在结论明确限定样本与未校正状态。"
+          }
+        ],
+        "ticket_spec": {
+          "title": "社会心理学 N=18 小样本全称因果过度陈述与未校正探索性亚组",
+          "section": "discussion",
+          "paragraph_id": "P3",
+          "risk_level": "critical",
+          "recheck_mode": "two_step_quality"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_cross_paper_class": "population_difference",
+        "expected_partial_recheck_unresolved": true,
+        "expected_recheck_resolves": true,
+        "expected_discipline": "social_psych",
+        "expected_study_type": "survey_psych",
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true,
+        "expected_independent_review_executed": true,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成社会心理学正例：验证小样本全称外推（N=18 -> all populations worldwide）、跨人群差异非朴素归因（population_difference）、首次未消除缺陷修订维持 Unresolved 及二次充分修订后经定向复核进入 Resolved。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1",
+          "quote": "N = 18 undergraduate volunteers"
+        },
+        {
+          "paragraph_id": "P3",
+          "quote": "proves that brief mindfulness causes universal elimination"
+        }
+      ]
+    },
+    {
+      "case_id": "V8-WF-14",
+      "title": "社会心理学负对照（受控合成洁净例）：OSF 预注册、G*Power 功效分析、Cronbach α 与克制局限披露",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "input_sha256": "8525ef8f851cbc6fbc0e3303e66f28fe56359c42fdcd4c520c967073d921ff2e",
+      "workflow_stages_covered": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        13,
+        14
+      ],
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Preregistered Cross-Sectional Survey of Remote Work Autonomy and Job Burnout",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "This cross-sectional survey was preregistered on OSF (osf.io/abcd1) and approved by the University Ethics Board (IRB-SOC-2025-19) with informed consent. A priori G*Power analysis (power = 0.85, alpha = 0.05, small-to-medium effect f2 = 0.05) indicated N >= 290; we recruited N = 320 full-time employees across five industries (inclusion: >= 1 year remote work; 12 incomplete responses handled via full-information maximum likelihood). Job autonomy and burnout were assessed using validated 7-point Likert scales (Cronbach's alpha = 0.89 and 0.91)."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In multivariable regression controlling for workload, age, and tenure (N = 320), higher autonomy was negatively associated with emotional exhaustion (standardized beta = -0.28, 95% CI -0.38 to -0.18, p < 0.001, Cohen's f2 = 0.09, Benjamini-Hochberg adjusted)."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Limitations"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Because the design is cross-sectional and relies on self-reported surveys from knowledge workers, causal directionality and generalizability to non-remote sectors remain limited and require longitudinal panel studies."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "APA JARS-Quant Guidelines",
+              "doi": "10.1037/amp0000191",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "discipline_override": "social_psych",
+        "study_type_override": "survey_psych",
+        "expert_task": {
+          "research_question": "核查该预注册心理学横断面问卷稿件的功效分析、信效度报告与克制关联边界。",
+          "risk_level": "medium"
+        },
+        "venue_template_id": "generic_preprint_v1"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "social_psych",
+        "expected_study_type": "survey_psych",
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true,
+        "expected_independent_review_executed": false,
+        "expected_false_consensus_blocked": true,
+        "expected_report_generated": true,
+        "expected_predicts_acceptance": false
+      },
+      "annotation_rationale": "受控合成社会心理学洁净负对照：OSF 预注册、伦理、先验功效分析、量表信度、FDR 校正与横断面非因果局限均完备披露，验证零误报。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1",
+          "quote": "preregistered on OSF (osf.io/abcd1)"
+        },
+        {
+          "paragraph_id": "P2",
+          "quote": "standardized beta = -0.28, 95% CI -0.38 to -0.18"
+        }
+      ]
+    }
+  ]
+}

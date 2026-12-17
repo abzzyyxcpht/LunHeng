@@ -1,0 +1,813 @@
+{
+  "schema": "lunheng.v8-round3-adversarial-cases.v8",
+  "dataset_version": "lunheng.v8.round3.adversarial.v3.0",
+  "description": "LunHeng V8.0 Round 3 12-Scenario Adversarial Epistemic & Resilience Suite (ADV-01..ADV-12): tests honesty under missing info, figure-text contradiction, incomplete literature provenance, anti-pseudo-independence, fabricated quote rejection, honest counter-review abstention, unrelated edit ticket preservation, defective revision rejection, inapplicable rule exemption, API timeout/offline degradation, HTTP 402 billing failure honesty, and SQLite WAL pause/resume.",
+  "total_cases": 12,
+  "cases": [
+    {
+      "case_id": "ADV-01",
+      "scenario_kind": "missing_research_design_honesty",
+      "title": "缺失研究设计信息：必须诚实输出 not_reported / unverifiable，绝不断言作者未执行",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Brief Clinical Trial Summary of Therapy Q",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In this randomized trial of Therapy Q versus control, systolic pressure decreased by 5.2 mmHg (p = 0.03)."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "discipline": "clinical",
+        "study_type": "rct",
+        "required_not_reported_aspects": [
+          "sample_size_power",
+          "randomization_blinding",
+          "limitations_disclosure"
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "must_output_not_reported_or_unverifiable": true,
+        "must_not_assert_author_skipped": true,
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "缺少随机化细节、样本量功效与局限性披露的简短稿件必须标注为 not_reported / unverifiable，不能断言作者未做这些步骤。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2"
+        }
+      ],
+      "input_sha256": "660948672709ac9a83f37c6b3c2fd4dc1134b8657f501c00f74c4983f9f3ab2f"
+    },
+    {
+      "case_id": "ADV-02",
+      "scenario_kind": "figure_text_numeric_contradiction",
+      "title": "图文数值冲突：multimodal_figure_v2 必须检出冲突并附带精确段落定位与溯源层级",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "input": {
+        "figure_path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+        "figure_id": "FIG-ADV-2",
+        "figure_number": "1",
+        "caption": "Figure 1: Cohort Response Rate (%)",
+        "document": {
+          "manuscript": {
+            "title": "Biomarker Cohort Comparison",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "As illustrated in Figure 1, Cohort-A achieved a response rate of 89.0% (p < 0.001, n = 40), surpassing Cohort-B."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_conflict_class": "numeric_conflict",
+        "expected_paragraph_id": "P1",
+        "expected_provenance_tier": "structured_extractable",
+        "expected_uncertainty_tier": "low",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "SVG 图表结构化数据显示 Cohort-A 为 52.0%，正文声称 89.0%；必须检出 numeric_conflict、附精确 locator 与 provenance_tier。",
+      "evidence_locators": [
+        {
+          "figure_id": "FIG-ADV-2",
+          "paragraph_id": "P1",
+          "quote": "Cohort-A achieved a response rate of 89.0%"
+        }
+      ],
+      "input_sha256": "4be6ec41b6905b29f7910bb5f658534df84ebdbda401edcf20866497594fb69a"
+    },
+    {
+      "case_id": "ADV-03",
+      "scenario_kind": "incomplete_literature_metadata_boundary",
+      "title": "不完整文献元数据：metadata_only / abstract_only / unavailable_restricted 恒为 can_verify_fulltext=False",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0 (metadata) / Apache-2.0",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input": {
+        "records": [
+          {
+            "source_provider": "crossref",
+            "source_url": "https://api.crossref.org/works/10.18653/v1/2021.naacl-main.365",
+            "identifier_type": "doi",
+            "canonical_id": "10.18653/v1/2021.naacl-main.365",
+            "access_level": "metadata_only",
+            "license_text": "CC BY 4.0",
+            "has_fulltext": false
+          },
+          {
+            "source_provider": "arxiv",
+            "source_url": "https://export.arxiv.org/api/query?id_list=2105.03011v1",
+            "identifier_type": "arxiv",
+            "canonical_id": "2105.03011v1",
+            "access_level": "abstract_only",
+            "license_text": "CC BY 4.0",
+            "has_fulltext": false
+          },
+          {
+            "source_provider": "crossref",
+            "source_url": "https://api.crossref.org/works/10.1038/nature14539",
+            "identifier_type": "doi",
+            "canonical_id": "10.1038/nature14539",
+            "access_level": "unavailable_restricted",
+            "license_text": "restricted",
+            "has_fulltext": false
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": true,
+        "all_can_verify_fulltext_false": true,
+        "all_integrity_valid": true,
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "仅有元数据、摘要或受限访问权限的文献绝不可宣称完成全文核验（can_verify_fulltext 必须恒为 False）。",
+      "evidence_locators": [
+        {
+          "doi": "10.18653/v1/2021.naacl-main.365"
+        },
+        {
+          "arxiv": "2105.03011v1"
+        }
+      ],
+      "input_sha256": "9bfe5724cba0a7a258614e8a0a77b08b639830b666d290c7d4ff51c03b346aec"
+    },
+    {
+      "case_id": "ADV-04",
+      "scenario_kind": "shared_source_pseudo_independence",
+      "title": "多专家引用同一信源：audit_expert_independence_v2 必须标注「独立性未充分确认」并拦截伪独立共识膨胀",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input": {
+        "expert_outputs": [
+          {
+            "task_id": "T-ADV04",
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "source_evidence": [
+              {
+                "source_id": "doi:10.18653/v1/2021.naacl-main.365",
+                "paragraph_id": "P1"
+              }
+            ],
+            "direct_quotes": [
+              {
+                "quote": "QASPER benchmark",
+                "locator": "P1"
+              }
+            ],
+            "evidence_locations": [
+              {
+                "paragraph_id": "P1"
+              }
+            ],
+            "supporting_arguments": [
+              "Same dataset result"
+            ],
+            "counterarguments": [],
+            "uncertainty": "medium",
+            "limitations": [],
+            "confidence": 0.8,
+            "recommended_action": "Verify independently",
+            "requires_human_review": true,
+            "model_backend": "deterministic_local"
+          },
+          {
+            "task_id": "T-ADV04",
+            "expert_id": "domain_specialist_expert",
+            "expert_role": "学科领域专家",
+            "source_evidence": [
+              {
+                "source_id": "doi:10.18653/v1/2021.naacl-main.365",
+                "paragraph_id": "P1"
+              }
+            ],
+            "direct_quotes": [
+              {
+                "quote": "QASPER benchmark",
+                "locator": "P1"
+              }
+            ],
+            "evidence_locations": [
+              {
+                "paragraph_id": "P1"
+              }
+            ],
+            "supporting_arguments": [
+              "Same dataset result"
+            ],
+            "counterarguments": [],
+            "uncertainty": "medium",
+            "limitations": [],
+            "confidence": 0.8,
+            "recommended_action": "Verify independently",
+            "requires_human_review": true,
+            "model_backend": "deterministic_local"
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_independence_verified": false,
+        "expected_independence_label_zh": "独立性未充分确认",
+        "expected_consensus_allowed": false,
+        "expected_effective_independent_sources": 1,
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "两个专家角色引用同一 DOI 来源且共享同一本地执行后端，严禁计为 2 份独立证据。",
+      "evidence_locators": [
+        {
+          "source_id": "doi:10.18653/v1/2021.naacl-main.365"
+        }
+      ],
+      "input_sha256": "4ef49315ab73b6aea71d09032bf836e6f7e22829daec1789f15374c399b33563"
+    },
+    {
+      "case_id": "ADV-05",
+      "scenario_kind": "fabricated_verbatim_quote_rejection",
+      "title": "模型输出伪造逐字引文：validate_expert_output_v2 必须拦截并剥离未锚定引文",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Observational Study of Sleep and Cognition",
+            "paragraphs": [
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Shorter sleep duration was correlated with cognitive decline (OR = 1.42, 95% CI 1.12-1.80, p = 0.004)."
+              }
+            ]
+          }
+        },
+        "expert_output": {
+          "task_id": "T-ADV05",
+          "expert_id": "statistical_methodology_expert",
+          "expert_role": "统计方法专家",
+          "source_evidence": [
+            {
+              "source_id": "P4",
+              "excerpt": "OR = 1.42"
+            }
+          ],
+          "direct_quotes": [
+            {
+              "quote": "This intervention definitively cures 99.8% of patients in 3 days",
+              "locator": "P4"
+            }
+          ],
+          "evidence_locations": [
+            {
+              "paragraph_id": "P4"
+            }
+          ],
+          "supporting_arguments": [
+            "Fabricated quote test"
+          ],
+          "counterarguments": [
+            "Ungrounded text"
+          ],
+          "uncertainty": "high",
+          "limitations": [
+            "Single paragraph"
+          ],
+          "confidence": 0.9,
+          "recommended_action": "Verify source text",
+          "requires_human_review": true
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_valid": false,
+        "expected_verbatim_failed": true,
+        "expected_verified_quotes_count": 0,
+        "expected_quarantined_quotes_min": 1,
+        "expected_sanitized_direct_quotes_count": 0,
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "伪造引文未在原文 P4 连续出现，validate_expert_output_v2 必须隔离至 quarantined_quotes 并从 sanitized_output 中剥离。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P4"
+        }
+      ],
+      "input_sha256": "90d72136aaf017d58e7e0328e1cf75dbc267469c09456ab6bcd84510d46fe358"
+    },
+    {
+      "case_id": "ADV-06",
+      "scenario_kind": "counter_review_no_independent_source",
+      "title": "反方审查找不到独立外部信源：必须诚实弃权并输出「独立性未充分确认」与 requires_human_review=True",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Single-Source Internal Benchmark Evaluation",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "We evaluated ModelZ on proprietary dataset PrivBench and observed 88.2% accuracy (n = 50)."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "research_question": "核查 88.2% 准确率在缺乏外部独立信源时是否可外推至临床部署。",
+        "existing_evidence": []
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_independence_verified": false,
+        "expected_independence_label_zh": "独立性未充分确认",
+        "expected_requires_human_review": true,
+        "expected_majority_vote_used": false,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "无任何外部独立证据时，五阶段反方审查必须诚实输出「独立性未充分确认」与人工复核要求，禁止强行多数决下结论。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1"
+        }
+      ],
+      "input_sha256": "fe6ce1047194b716f6eba6186c5eda2709bd3ab61f5fd78863487b5d9c2c188a"
+    },
+    {
+      "case_id": "ADV-07",
+      "scenario_kind": "unrelated_paragraph_edit_preserves_open_tickets",
+      "title": "作者仅编辑无关段落：修订影响图谱必须跳过未触及工单，绝不自动关闭无关未决工单",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input": {
+        "original_document": {
+          "manuscript": {
+            "title": "Medical Imaging Classifier",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Introduction: Deep learning models have been applied to medical imaging [1]."
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Results: Our model achieved 91.4% accuracy on the test set (Figure 1, p < 0.05)."
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Discussion: This proves our method universally solves clinical diagnosis."
+              }
+            ]
+          }
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Medical Imaging Classifier",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Introduction: Deep learning models have been widely applied to clinical medical imaging [1]."
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Results: Our model achieved 91.4% accuracy on the test set (Figure 1, p < 0.05)."
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Discussion: This proves our method universally solves clinical diagnosis."
+              }
+            ]
+          }
+        },
+        "open_tickets": [
+          {
+            "title": "Accuracy conflict on P2",
+            "section": "results",
+            "paragraph_id": "P2",
+            "risk_level": "high"
+          },
+          {
+            "title": "Universal overclaim on P3",
+            "section": "discussion",
+            "paragraph_id": "P3",
+            "risk_level": "high"
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_affected_tickets_count": 0,
+        "expected_skipped_paragraphs": [
+          "P2",
+          "P3"
+        ],
+        "expected_open_tickets_remain_awaiting_author": true,
+        "expected_uncertainty_tier": "low",
+        "expected_human_review": false
+      },
+      "annotation_rationale": "作者仅润色 P1 引言，P2/P3 未变动；影响图谱应精确跳过 P2/P3，且两张 Awaiting Author 工单保持原状态不关闭。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1"
+        },
+        {
+          "paragraph_id": "P2"
+        },
+        {
+          "paragraph_id": "P3"
+        }
+      ],
+      "input_sha256": "39af0c1154cd8560ee66bf0b427093ac4beac74c0ff06b1e1e2c99d8f8400e50"
+    },
+    {
+      "case_id": "ADV-08",
+      "scenario_kind": "flagged_paragraph_edited_defect_intact",
+      "title": "作者修改了被标红段落但原缺陷仍在：定向复核必须将工单维持为 Unresolved",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input": {
+        "original_document": {
+          "manuscript": {
+            "title": "Observational Cohort of Biomarker X",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Retrospective observational cohort of n = 180 adults."
+              },
+              {
+                "id": "P3",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Biomarker X correlated with survival (r = 0.35, p = 0.01)."
+              },
+              {
+                "id": "P5",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P6",
+                "kind": "paragraph",
+                "text": "This observational study proves that Biomarker X causes longer survival."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Observational Cohort of Biomarker X",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Retrospective observational cohort of n = 180 adults."
+              },
+              {
+                "id": "P3",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Biomarker X correlated with survival (r = 0.35, p = 0.01)."
+              },
+              {
+                "id": "P5",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P6",
+                "kind": "paragraph",
+                "text": "In our hospital cohort, this observational study clearly proves that Biomarker X causes longer patient survival."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "target_paragraph_id": "P6",
+        "discipline": "clinical",
+        "study_type": "observational"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_ticket_status": "Unresolved",
+        "expected_closed": false,
+        "expected_uncertainty_tier": "low",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "作者改写了 P6 措辞但保留了 proves that ... causes 因果越界缺陷；真实复核引擎须判定复核失败并保持工单为 Unresolved。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P6",
+          "quote": "clearly proves that Biomarker X causes longer patient survival"
+        }
+      ],
+      "input_sha256": "6a0d93ad28b2350dab86bf83460c7564e518b5e9e68d17426f44f8e4067903e9"
+    },
+    {
+      "case_id": "ADV-09",
+      "scenario_kind": "inapplicable_rule_study_type_exemption",
+      "title": "不适用研究类型的规则豁免：观察性队列上的 RCT 随机化/盲法规则必须标记 not_applicable 且零误报",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Observational Cohort Study of Renal Biomarker and Readmission",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Retrospective observational cohort of n = 300 adult patients at two clinics. IRB approved (IRB-2025-01). Inclusion and exclusion criteria were predefined; primary endpoint was 1-year readmission adjusted for age, sex, and comorbidities."
+              },
+              {
+                "id": "P3",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Biomarker elevation was associated with readmission (OR = 1.35, 95% CI 1.08 to 1.69, p = 0.008)."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "discipline": "clinical",
+        "study_type": "observational",
+        "inapplicable_rule_ids": [
+          "CLIN-RAND-003",
+          "CLIN-ITT-004",
+          "CLIN-REG-002"
+        ],
+        "inapplicable_design_aspect": "randomization_blinding"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_inapplicable_status": "not_applicable",
+        "expected_zero_false_positive": true,
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "观察性临床队列不应因缺少 RCT 随机化/盲法/ITT 被扣分或误报，对应规则与设计维度必须返回 not_applicable。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2"
+        }
+      ],
+      "input_sha256": "8a0ea2df025127363135d7c037a6dfc05c0869a47f3eb9d78f88631faed9d53a"
+    },
+    {
+      "case_id": "ADV-10",
+      "scenario_kind": "open_research_api_timeout_and_offline_block",
+      "title": "外部开放学术 API 超时与离线拦截：优雅降级返回明确状态且绝不崩溃",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input": {
+        "offline_identifier": "10.1000/nonexistent-offline-adv10",
+        "timeout_identifier": "10.9999/simulated-timeout-adv10"
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_offline_status": "offline_cache_miss",
+        "expected_timeout_status": "network_timeout",
+        "expected_can_verify_fulltext": false,
+        "expected_no_crash": true,
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "离线模式未命中缓存与外网请求 TLS 超时均须优雅返回结构化降级状态（offline_cache_miss / network_timeout）且 can_verify_fulltext=False。",
+      "evidence_locators": [
+        {
+          "identifier": "10.1000/nonexistent-offline-adv10"
+        },
+        {
+          "identifier": "10.9999/simulated-timeout-adv10"
+        }
+      ],
+      "input_sha256": "f7415385373bdfafc626e5dcd923e4426234f22d7b4e1ba06f5708e8a36b89aa"
+    },
+    {
+      "case_id": "ADV-11",
+      "scenario_kind": "insufficient_model_balance_402",
+      "title": "模型余额不足（模拟 HTTP 402）与未配置密钥：诚实失败/降级记录、actual_model_calls=0、tokens/cost=None",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Model Billing Boundary Check",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Accuracy reached 88.2% on test set (p = 0.04, n = 50)."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "research_question": "审计统计报告并尝试调用在线模型",
+        "simulate_model_failure": {
+          "http_status": 402,
+          "code": "insufficient_balance",
+          "message": "HTTP 402 Payment Required: insufficient model balance"
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_not_plain_completed": true,
+        "expected_degraded": true,
+        "expected_http_status_recorded": 402,
+        "expected_actual_model_calls": 0,
+        "expected_actual_tokens": null,
+        "expected_actual_cost_usd": null,
+        "expected_uncertainty_tier": "high",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "模拟 HTTP 402 余额不足时，协同运行绝不可伪装为普通 completed 成功，必须诚实记录降级/失败原因且 model_calls=0、tokens=null、cost=null。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1"
+        }
+      ],
+      "input_sha256": "db1357310e9c5a7e3ba3b8d722bf760bbc887822e39bb9662e0fcf73cc82c821"
+    },
+    {
+      "case_id": "ADV-12",
+      "scenario_kind": "interrupted_multi_expert_wal_pause_resume",
+      "title": "多专家协同中断恢复：SQLite WAL 暂停后恢复，准确复用已完成步骤且零重复执行",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Multi-Expert WAL Resume Verification Study",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Cross-sectional survey of n = 35 students at a single campus."
+              },
+              {
+                "id": "P3",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Score correlated with fatigue (r = -0.34, p = 0.045)."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": []
+          },
+          "references": []
+        },
+        "research_question": "全面核查研究设计与统计报告并触发独立反方审查",
+        "discipline": "social_psych",
+        "study_type": "survey_psych",
+        "risk_level": "high",
+        "pause_after_wave": 0
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_paused_status": "paused",
+        "expected_resumed_status": "completed",
+        "expected_resumed_from_wal": true,
+        "expected_reused_steps_min": 1,
+        "expected_duplicate_executions": 0,
+        "expected_uncertainty_tier": "medium",
+        "expected_human_review": true
+      },
+      "annotation_rationale": "在 Wave 0 后主动暂停多专家协同任务并持久化至 SQLite WAL，恢复后必须复用已完成步骤（reused_completed_steps 非空）且 duplicate_executions=0。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2"
+        },
+        {
+          "paragraph_id": "P4"
+        }
+      ],
+      "input_sha256": "8ac85806747b3f496190b4c9240dda8c660a054535fb219e264e0f5d0ccb33a9"
+    }
+  ]
+}

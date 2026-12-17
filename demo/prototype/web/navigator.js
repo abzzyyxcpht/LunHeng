@@ -205,10 +205,59 @@
         showTab('workspace-v3');
         window.lunhengWorkspaceV3.switchTab('quality');
       });
+      action('打开 Agent 轨迹浏览器与 12 幕真实演示', 'Kahn DAG · 专家选择理由 · 10 要素解释面板 · QASPER 公开论文演示', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.switchTab('trace');
+      });
       action('一键运行 V8 Round 2 全链路质检与专家反证', '科研质量分析 → 动态专家路由 → 独立反证 → 工单 V2', () => {
         showTab('workspace-v3');
         window.lunhengWorkspaceV3.runFullPipeline();
       });
+      action('载入真实公开长论文（QASPER · CC BY 4.0）', '12 页全文长文档阅读器性能与全链路核查体验', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.loadPublicPaper('qasper');
+      });
+      action('新建科研问题工单 V2', '进入工单 V2 中心并打开新建表单', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.openNewTicket();
+      });
+      action('发起修订定向复核', '切换阅读器 V3 修订面板并运行最小必要定向复核', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.openRevisionPanel();
+      });
+      action('导出 V8 Markdown 科研质量报告', '导出当前稿件的十维质量与证据报告', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.exportReport();
+      });
+      const wsState = window.lunhengWorkspaceV3.state;
+      for (const tk of (wsState?.tickets || []).slice(0, 20)) {
+        entries.push(makeEntry(
+          'current',
+          'V8 工单 V2（最近处理）',
+          '工单V2',
+          tk.title || tk.ticket_id,
+          `${tk.ticket_id} · ${tk.status} · ${tk.risk_level} · §${tk.section || ''}${tk.paragraph_id ? ' #' + tk.paragraph_id : ''}`,
+          () => {
+            showTab('workspace-v3');
+            window.lunhengWorkspaceV3.openTicket(tk.ticket_id);
+          },
+          [tk.verbatim_quote || '', ...(tk.triggered_rules || [])].join(' '),
+        ));
+      }
+      for (const p of (wsState?.currentDoc?.manuscript?.paragraphs || []).slice(0, 40)) {
+        entries.push(makeEntry(
+          'current',
+          'V8 阅读器 V3 章节快跳',
+          '章节',
+          `§${p.section || 'Body'} · #${p.id}`,
+          String(p.text || '').slice(0, 120),
+          () => {
+            showTab('workspace-v3');
+            window.lunhengWorkspaceV3.locateParagraph(p.id);
+          },
+          p.text || '',
+        ));
+      }
     }
     // The live review and manuscript use different identities after an edit.
     // Historical replies remain in history. Obsolete tickets are never current matches.
@@ -371,9 +420,24 @@
     dialog.showModal(); input.focus();
     trigger.setAttribute('aria-expanded', 'true');
     try {
-      const result = await api('/api/sessions');
+      const [result, projRes] = await Promise.all([
+        api('/api/sessions'),
+        api('/api/projects?include_archived=0').catch(() => ({projects: []})),
+      ]);
       if (!dialog.open || token !== generation) return;
-      sessions = savedEntries(result.sessions);
+      const projEntries = (projRes?.projects || []).slice(0, 8).map(pr => makeEntry(
+        'commands',
+        '最近打开科研项目',
+        '项目',
+        pr.name || pr.id,
+        `${pr.id} · ${pr.discipline || '综合科研'} · 切换至 V8 工作台`,
+        () => {
+          showTab('workspace-v3');
+          window.lunhengWorkspaceV3?.switchProject?.(pr.id);
+        },
+        pr.description || '',
+      ));
+      sessions = [...projEntries, ...savedEntries(result.sessions)];
       sessionMessage = '';
     } catch (error) {
       if (!dialog.open || token !== generation) return;

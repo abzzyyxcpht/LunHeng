@@ -178,6 +178,30 @@ def handle_v8_open_research_fetch(
     bypass_cache = bool(data.get('bypass_cache', False))
     user_ctx = data.get('user_authorized_context') if isinstance(data.get('user_authorized_context'), dict) else None
 
+    # Security hardening (V8 Round 3): block arbitrary local OS file reads via HTTP user_authorized_context.file_path
+    if user_ctx is not None:
+        raw_fp = user_ctx.get('file_path') or user_ctx.get('path')
+        if raw_fp is not None and str(raw_fp).strip():
+            fp_str = str(raw_fp).strip()
+            allowed_roots = (
+                (PROTOTYPE_DIR / 'data' / 'public_papers').resolve(),
+                (DEMO_ROOT / 'examples').resolve(),
+            )
+            try:
+                candidate = Path(fp_str).resolve()
+            except OSError as exc:
+                raise SecurityPolicyError(f'非法的本地授权文件路径：{exc}', code='local_file_path_blocked') from exc
+            if '..' in Path(fp_str).parts or not any(candidate.is_relative_to(r) for r in allowed_roots):
+                raise SecurityPolicyError(
+                    '安全策略拦截：HTTP 接口禁止读取受控公开示例目录之外的任意本地文件路径。',
+                    code='local_file_path_blocked',
+                )
+            if candidate.suffix.lower() not in ('.json', '.md', '.txt', '.tex', '.pdf', '.xml'):
+                raise SecurityPolicyError(
+                    f'安全策略拦截：不支持的本地授权文件扩展名 {candidate.suffix!r}。',
+                    code='local_file_path_blocked',
+                )
+
     # Enforce strict SSRF guard on any raw URL-like identifier before routing
     lower_id = identifier.lower()
     if '://' in identifier or lower_id.startswith(('http:', 'https:', 'file:', 'ftp:', 'gopher:', 'javascript:')):
@@ -370,6 +394,28 @@ def handle_v8_figures_v2_analyze(data: dict[str, Any]) -> dict[str, Any]:
             joint_reasoning = run_joint_figure_text_reasoning(analyzed_figures, doc)
     elif doc is not None:
         source_mode = 'manuscript'
+        # Security hardening (V8 Round 3): prevent arbitrary local file path oracle/read via document.figures[].path
+        allowed_fig_root = V8_FIGURES_DIR.resolve()
+        fig_lists = []
+        if isinstance(doc.get('figures'), list):
+            fig_lists.append(doc['figures'])
+        if isinstance(doc.get('manuscript'), dict) and isinstance(doc['manuscript'].get('figures'), list):
+            fig_lists.append(doc['manuscript']['figures'])
+        for flist in fig_lists:
+            for fitem in flist:
+                if not isinstance(fitem, dict):
+                    continue
+                for pkey in ('path', 'file_path'):
+                    raw_p = fitem.get(pkey)
+                    if raw_p is None or not str(raw_p).strip():
+                        continue
+                    raw_s = str(raw_p).strip()
+                    p_obj = Path(raw_s)
+                    if p_obj.is_absolute() or '..' in p_obj.parts or ':' in raw_s:
+                        raise ValueError('非法的图表文件路径（禁止绝对路径、盘符或目录穿越）')
+                    resolved_fig = (allowed_fig_root / p_obj).resolve()
+                    if not resolved_fig.is_relative_to(allowed_fig_root):
+                        raise ValueError('非法的图表文件路径（超出允许的图表样例目录范围）')
         res = analyze_manuscript_figures_v2(
             doc,
             base_dir=V8_FIGURES_DIR,
@@ -796,6 +842,7 @@ def _resolve_db_paths(storage_dir: Path | None = None) -> dict[str, Path]:
         'expert_runs': base / 'v8_expert_runs.sqlite3',
         'workspace_v2': base / 'v8_workspace_v2.sqlite3',
         'open_research': base / 'open_research_cache.sqlite3',
+        'demo_runs': base / 'v8_demo_runs.sqlite3',
     }
 
 
@@ -1904,6 +1951,170 @@ def handle_v8_workspace_pipeline(
     raise ValueError(f'不支持的工作流阶段：{stage!r}（仅支持 analyze 或 revise_recheck）')
 
 
+# ---------------------------------------------------------------------------
+# V8 Round 3 — Agent Trace Explorer, 10-Element Judgment Panel & 12-Act Demo
+# ---------------------------------------------------------------------------
+
+def handle_v8_workspace_public_papers(query: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Return catalog or full normalized document of lawful CC BY 4.0 public papers (QASPER / SciFact)."""
+    from prototype.agent_trace_observability_v3 import list_real_open_papers, load_real_open_paper
+
+    q = query or {}
+    pid = str(q.get('paper_id') or '').strip()
+    if not pid:
+        return {
+            'schema': 'lunheng.public-papers-catalog.v8',
+            'papers': list_real_open_papers(),
+        }
+    alias = {'qasper': 'qasper_2021', 'scifact': 'scifact_2020'}.get(pid.lower(), pid)
+    loaded = load_real_open_paper(alias)
+    return {
+        'schema': 'lunheng.public-paper-document.v8',
+        **loaded,
+    }
+
+
+def handle_v8_trace_explorer(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.agent_trace_observability_v3 import build_agent_trace_explorer
+    from prototype.ticket_workflow_v2 import TicketWorkflowStoreV2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    tstore = TicketWorkflowStoreV2(dbs['workspace_v2'])
+    return build_agent_trace_explorer(
+        quality_result=data.get('quality_result') if isinstance(data.get('quality_result'), dict) else None,
+        expert_result=data.get('expert_result') if isinstance(data.get('expert_result'), dict) else None,
+        expert_run_id=str(data.get('expert_run_id') or '').strip() or None,
+        expert_db_path=dbs['expert_runs'],
+        tickets=data.get('tickets') if isinstance(data.get('tickets'), list) else None,
+        ticket_store=tstore,
+        project_id=str(data.get('project_id') or '').strip() or None,
+        manuscript_key=str(data.get('manuscript_key') or '').strip() or None,
+        revision_impact=data.get('revision_impact') if isinstance(data.get('revision_impact'), dict) else None,
+        recheck_result=data.get('recheck_result') if isinstance(data.get('recheck_result'), dict) else None,
+        evidence_network=data.get('evidence_network') if isinstance(data.get('evidence_network'), dict) else None,
+        readiness_result=data.get('readiness_result') if isinstance(data.get('readiness_result'), dict) else None,
+        task_goal=str(data.get('task_goal') or ''),
+        model_status_override=data.get('model_status_override') if isinstance(data.get('model_status_override'), dict) else None,
+    )
+
+
+def handle_v8_trace_judgment_panel(data: dict[str, Any]) -> dict[str, Any]:
+    from prototype.agent_trace_observability_v3 import build_scientific_judgment_panel_v3
+
+    if not isinstance(data, dict) or not isinstance(data.get('item'), dict):
+        raise ValueError('科研判断 10 要素可解释面板必须提供 item 对象')
+    return build_scientific_judgment_panel_v3(
+        data['item'],
+        source_kind=str(data.get('source_kind') or 'auto'),
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        quality_result=data.get('quality_result') if isinstance(data.get('quality_result'), dict) else None,
+        expert_result=data.get('expert_result') if isinstance(data.get('expert_result'), dict) else None,
+        related_memory=data.get('related_memory') if isinstance(data.get('related_memory'), list) else None,
+    )
+
+
+def handle_v8_trace_efficiency(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.agent_trace_observability_v3 import audit_agent_runtime_efficiency
+    from prototype.quality_rules import QualityRuleStore
+
+    if not isinstance(data, dict) or not isinstance(data.get('document'), dict):
+        raise ValueError('运行效率与缓存审计必须提供 document 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    return audit_agent_runtime_efficiency(
+        document=data['document'],
+        revised_document=data.get('revised_document') if isinstance(data.get('revised_document'), dict) else None,
+        quality_result=data.get('quality_result') if isinstance(data.get('quality_result'), dict) else None,
+        expert_result=data.get('expert_result') if isinstance(data.get('expert_result'), dict) else None,
+        recheck_result=data.get('recheck_result') if isinstance(data.get('recheck_result'), dict) else None,
+        rule_store=QualityRuleStore(dbs['quality_rules']),
+        project_id=str(data.get('project_id') or 'efficiency_audit'),
+    )
+
+
+def handle_v8_trace_demo_12act(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.agent_trace_observability_v3 import run_12act_real_paper_demo
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    return run_12act_real_paper_demo(
+        mode=str(data.get('mode') or 'normal_offline_deterministic'),
+        paper_id=str(data.get('paper_id') or 'qasper_2021'),
+        storage_dir=storage_dir,
+        demo_db_path=dbs['demo_runs'],
+        include_author_revision_note=bool(data.get('include_author_revision_note', True)),
+        author_revision_note=str(data.get('author_revision_note') or '').strip() or None,
+        run_efficiency_audit=bool(data.get('run_efficiency_audit', True)),
+    )
+
+
+def handle_v8_trace_demo_sessions(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.agent_trace_observability_v3 import DemoRunRecorder, get_demo_session, list_demo_sessions
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    sid = str(q.get('session_id') or '').strip()
+    recorder = DemoRunRecorder(dbs['demo_runs'])
+    chain = recorder.verify_ledger_chain()
+    if sid:
+        sess = get_demo_session(sid, db_path=dbs['demo_runs'])
+        return {'schema': 'lunheng.demo-sessions.v8', 'found': sess is not None, 'session': sess, 'ledger_chain': chain}
+    limit = max(1, min(100, int(q.get('limit', 20))))
+    mode_filter = str(q.get('execution_mode') or '').strip() or None
+    sessions = list_demo_sessions(limit=limit, execution_mode=mode_filter, db_path=dbs['demo_runs'])
+    return {'schema': 'lunheng.demo-sessions.v8', 'total_sessions': len(sessions), 'sessions': sessions, 'ledger_chain': chain}
+
+
+def handle_v8_benchmarks_v3_get() -> dict[str, Any]:
+    """Return latest persisted V8 Round 3 Benchmark V3 receipt and live error analysis summary."""
+    from prototype.v8_benchmark_v3 import DEFAULT_BENCHMARK_RECEIPT_PATH, DEFAULT_ERROR_ANALYSIS_PATH
+
+    receipt = _load_json_safe(DEFAULT_BENCHMARK_RECEIPT_PATH)
+    err_analysis = _load_json_safe(DEFAULT_ERROR_ANALYSIS_PATH)
+    return {
+        'schema': 'lunheng.v8-round3-benchmark-view.v8',
+        'benchmark_receipt_available': receipt is not None,
+        'error_analysis_available': err_analysis is not None,
+        'benchmark_receipt': receipt,
+        'error_analysis': err_analysis,
+    }
+
+
+def handle_v8_benchmarks_v3_run(data: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Run V8 Round 3 real workflow + 12 adversarial benchmark (and optional active error analysis)."""
+    from prototype.v8_benchmark_v3 import (
+        DEFAULT_BENCHMARK_RECEIPT_PATH,
+        DEFAULT_ERROR_ANALYSIS_PATH,
+        run_v8_benchmark_v3,
+    )
+
+    payload = data if isinstance(data, dict) else {}
+    write_flag = bool(payload.get('write_receipt', False))
+    return run_v8_benchmark_v3(
+        write_receipt_path=DEFAULT_BENCHMARK_RECEIPT_PATH if write_flag else None,
+        write_error_analysis_path=DEFAULT_ERROR_ANALYSIS_PATH if write_flag else None,
+        include_error_analysis=bool(payload.get('include_error_analysis', False)),
+    )
+
+
 __all__ = [
     'V8_API_SCHEMA',
     'handle_v8_open_research_provenance',
@@ -1936,4 +2147,12 @@ __all__ = [
     'handle_v8_workspace_readiness',
     'handle_v8_workspace_explain',
     'handle_v8_workspace_pipeline',
+    'handle_v8_workspace_public_papers',
+    'handle_v8_trace_explorer',
+    'handle_v8_trace_judgment_panel',
+    'handle_v8_trace_efficiency',
+    'handle_v8_trace_demo_12act',
+    'handle_v8_trace_demo_sessions',
+    'handle_v8_benchmarks_v3_get',
+    'handle_v8_benchmarks_v3_run',
 ]
