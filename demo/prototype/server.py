@@ -305,6 +305,18 @@ class Handler(BaseHTTPRequestHandler):
             if not pid:
                 return self.send_payload(400, {'error': '缺少 project_id 参数'})
             return self.send_payload(200, self.server.project_knowledge_store.get_project_knowledge_overview(pid))
+        if route == '/api/v8/open-research/provenance':
+            from prototype.v8_api_bridge import handle_v8_open_research_provenance
+            qs = parse_qs(urlsplit(self.path).query)
+            query = {k: v[0] for k, v in qs.items() if v}
+            cache_db = self.server.project_store.path.parent / 'open_research_cache.sqlite3'
+            return self.send_payload(200, handle_v8_open_research_provenance(query, cache_db_path=cache_db))
+        if route == '/api/v8/figures/v2/fixtures':
+            from prototype.v8_api_bridge import handle_v8_figures_v2_fixtures
+            return self.send_payload(200, handle_v8_figures_v2_fixtures())
+        if route == '/api/v8/benchmarks/overview':
+            from prototype.v8_api_bridge import handle_v8_benchmarks_overview
+            return self.send_payload(200, handle_v8_benchmarks_overview())
         if route == '/api/fixtures':
             from prototype.ecosystem_telemetry import list_fixtures
             return self.send_payload(200, {'fixtures': list_fixtures()})
@@ -486,15 +498,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan','/api/v7/figures/analyze','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/cross-check','/api/v7/project-space/memory','/api/v7/benchmark/run'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan','/api/v7/figures/analyze','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/cross-check','/api/v7/project-space/memory','/api/v7/benchmark/run','/api/v8/open-research/fetch','/api/v8/figures/v2/analyze','/api/v8/evidence-network/v2','/api/v8/benchmarks/run'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
             length = int(self.headers.get('Content-Length', '0'))
-            limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope','/api/v7/figures/analyze') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
+            limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope','/api/v7/figures/analyze','/api/v8/figures/v2/analyze') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
             if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence','/api/v6/evidence-invalidation','/api/v7/project-space/cross-check'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/memory','/api/v7/benchmark/run'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/memory','/api/v7/benchmark/run','/api/v8/open-research/fetch','/api/v8/evidence-network/v2','/api/v8/benchmarks/run'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -1013,6 +1025,23 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/v7/benchmark/run':
                 from prototype.v7_api_bridge import handle_v7_benchmark_run
                 return self.send_payload(200, handle_v7_benchmark_run(data, benchmark_store=self.server.v6_benchmark_store))
+            if route == '/api/v8/open-research/fetch':
+                from prototype.open_research_provenance import SecurityPolicyError
+                from prototype.v8_api_bridge import handle_v8_open_research_fetch
+                cache_db = self.server.project_store.path.parent / 'open_research_cache.sqlite3'
+                try:
+                    return self.send_payload(200, handle_v8_open_research_fetch(data, cache_db_path=cache_db))
+                except SecurityPolicyError as exc:
+                    return self.send_payload(403, {'error': str(exc), 'code': getattr(exc, 'code', 'security_policy_blocked')})
+            if route == '/api/v8/figures/v2/analyze':
+                from prototype.v8_api_bridge import handle_v8_figures_v2_analyze
+                return self.send_payload(200, handle_v8_figures_v2_analyze(data))
+            if route == '/api/v8/evidence-network/v2':
+                from prototype.v8_api_bridge import handle_v8_evidence_network_v2
+                return self.send_payload(200, handle_v8_evidence_network_v2(data))
+            if route == '/api/v8/benchmarks/run':
+                from prototype.v8_api_bridge import handle_v8_benchmarks_run
+                return self.send_payload(200, handle_v8_benchmarks_run(data))
             if route == '/api/archive-search':
                 from prototype.archive_search import search_archives
                 if not self.server.archive_search_lock.acquire(blocking=False):

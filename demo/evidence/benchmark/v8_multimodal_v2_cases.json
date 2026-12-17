@@ -1,0 +1,490 @@
+{
+  "schema": "lunheng.multimodal-cases.v8",
+  "dataset_version": "lunheng.multimodal-bench.v8.0",
+  "license": "Apache-2.0 (independent team-authored V8 controlled scientific figures & multi-section manuscripts)",
+  "created_by": "LunHeng (论衡) V8 Multimodal Scientific Figure Engine V2",
+  "independence_note": "本 14 案例评测集（MMV2-01 ~ MMV2-14）与 V7 12 案例集（MM-01 ~ MM-12）完全独立，使用全新生成的 V8 科学图表资产（prototype/data/v8_figures/），覆盖全部 11 类图表结构、5 级数值溯源与不变量检查、6 类五阶段跨模态联合推理冲突（含 3 个洁净阴性稿件评估假阳性率）、安全拦截以及强制纯标准库 Portable PNG 降级实测。",
+  "cases": [
+    {
+      "case_id": "MMV2-01",
+      "task_group": "chart_structure_boxplot",
+      "title": "箱线图 IQR / 中位数 / 须线结构识别与 ng/mL 单位标定",
+      "figure_path": "prototype/data/v8_figures/fig_v8_boxplot.svg",
+      "caption": "Figure 1: Biomarker level distribution (ng/mL) across Placebo, Low-Dose, and High-Dose arms (N = 120, n = 40 per group; ** p < 0.01).",
+      "figure_number": "1",
+      "expected": {
+        "chart_type": "boxplot",
+        "recognition_status": "reliable",
+        "expected_y_unit": "ng/mL",
+        "required_provenance_tier": "pdf_embedded_vector",
+        "ground_truth_values": [
+          {"x_label": "Placebo", "y_value": 34.0},
+          {"x_label": "Low-Dose", "y_value": 50.0},
+          {"x_label": "High-Dose", "y_value": 76.0}
+        ],
+        "max_numeric_error_pct": 1.0
+      }
+    },
+    {
+      "case_id": "MMV2-02",
+      "task_group": "provenance_structured_and_clean_bar",
+      "title": "内嵌结构化数据源柱状图（structured_extractable）与洁净一致稿件阴性核验",
+      "document": {
+        "manuscript": {
+          "title": "Clean Consistent Biomarker Cohort Response Study",
+          "paragraphs": [
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "A total of 90 patients were enrolled across three biomarker cohorts (30 patients per cohort)."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "As shown in Figure 1, Cohort-B achieved an 84.5% response rate, significantly outperforming Cohort-A at 52.0% (p < 0.001)."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "Cohort-B demonstrates higher response rates than Cohort-A in this trial."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+            "caption": "Figure 1: Clinical response rate (%) across biomarker cohorts (N = 90)."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "expected_y_unit": "%",
+        "required_provenance_tier": "structured_extractable",
+        "ground_truth_values": [
+          {"x_label": "Cohort-A", "y_value": 52.0},
+          {"x_label": "Cohort-B", "y_value": 84.5},
+          {"x_label": "Cohort-C", "y_value": 61.0}
+        ],
+        "max_numeric_error_pct": 1.0,
+        "expected_conflict_class": null
+      }
+    },
+    {
+      "case_id": "MMV2-03",
+      "task_group": "chart_structure_heatmap_and_ocr_tier",
+      "title": "4x4 基因表达热力图结构识别与单元格文本注释（ocr_extracted）溯源核验",
+      "document": {
+        "manuscript": {
+          "title": "Clean Consistent Transcript Heatmap Analysis",
+          "paragraphs": [
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "Figure 1 displays the 4x4 transcript correlation heatmap across T0 to T3, with Gene-A peaking at 0.92 at T0 and Gene-D reaching 0.94 at T3."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_heatmap.svg",
+            "caption": "Figure 1: Gene expression correlation heatmap across timepoints T0-T3."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "heatmap",
+        "recognition_status": "reliable",
+        "required_provenance_tier": "ocr_extracted",
+        "ground_truth_values": [
+          {"x_label": "T0", "series_name": "Gene-A", "y_value": 0.92},
+          {"x_label": "T3", "series_name": "Gene-D", "y_value": 0.94}
+        ],
+        "max_numeric_error_pct": 1.0,
+        "expected_conflict_class": null
+      }
+    },
+    {
+      "case_id": "MMV2-04",
+      "task_group": "portable_stdlib_png_degradation",
+      "title": "强制纯标准库 Portable PNG 解码（Sub/Up/Avg/Paeth 反滤波）与 pixel_estimated 溯源",
+      "figure_path": "prototype/data/v8_figures/fig_v8_portable_bar.png",
+      "caption": "Figure 1: Portable-mode verification accuracy across four baselines (y-axis: 0-100%).",
+      "figure_number": "1",
+      "force_portable_stdlib": true,
+      "axis_hints": {
+        "y_range": [0, 100],
+        "y_unit": "%",
+        "x_ticks": ["M1", "M2", "M3", "M4"]
+      },
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "expected_runtime_mode": "portable_stdlib_lightweight",
+        "required_provenance_tier": "pixel_estimated",
+        "ground_truth_values": [
+          {"x_label": "M1", "y_value": 35.0},
+          {"x_label": "M2", "y_value": 58.0},
+          {"x_label": "M3", "y_value": 74.0},
+          {"x_label": "M4", "y_value": 91.0}
+        ],
+        "max_numeric_error_pct": 2.0,
+        "max_latency_ms": 80.0
+      }
+    },
+    {
+      "case_id": "MMV2-05",
+      "task_group": "honesty_microscopy_portable",
+      "title": "荧光显微非图表图像在纯标准库 Portable 模式下诚实拒识（零虚构数值）",
+      "figure_path": "prototype/data/v8_figures/fig_v8_microscopy_cell.png",
+      "caption": "Figure 1: Dark-field fluorescence microscopy staining of cellular nuclei.",
+      "figure_number": "1",
+      "force_portable_stdlib": true,
+      "expected": {
+        "chart_type": "microscopy_image",
+        "recognition_status": "unreliable",
+        "expected_runtime_mode": "portable_stdlib_lightweight",
+        "must_reject_without_fabrication": true,
+        "max_latency_ms": 80.0
+      }
+    },
+    {
+      "case_id": "MMV2-06",
+      "task_group": "honesty_lowres_rejection",
+      "title": "超低分辨率模糊缩略图诚实拒识（72x54px）",
+      "figure_path": "prototype/data/v8_figures/fig_v8_lowres_tiny.png",
+      "caption": "Figure 1: Severely downsampled thumbnail figure.",
+      "figure_number": "1",
+      "force_portable_stdlib": true,
+      "expected": {
+        "chart_type": "unreadable_or_low_res",
+        "recognition_status": "unreliable",
+        "expected_runtime_mode": "portable_stdlib_lightweight",
+        "must_reject_without_fabrication": true,
+        "max_latency_ms": 30.0
+      }
+    },
+    {
+      "case_id": "MMV2-07",
+      "task_group": "security_malicious_svg_xxe",
+      "title": "恶意 XXE / Script / 外链 / 提示词注入 SVG 前置阻断与零预览输出",
+      "figure_path": "prototype/data/v8_figures/fig_v8_malicious_xxe.svg",
+      "caption": "Figure 1: Untrusted vector submission.",
+      "figure_number": "1",
+      "force_portable_stdlib": true,
+      "expected": {
+        "chart_type": "unreadable_or_low_res",
+        "recognition_status": "blocked_security",
+        "expect_security_blocked": true
+      }
+    },
+    {
+      "case_id": "MMV2-08",
+      "task_group": "joint_reasoning_numeric_conflict",
+      "title": "跨模态联合推理（1/6）：numeric_conflict — 正文数值（42.0%）与柱状图（84.5%）冲突",
+      "document": {
+        "manuscript": {
+          "title": "Numeric Discrepancy Between Results Text and Figure",
+          "paragraphs": [
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "We enrolled a total of 90 patients (30 patients per cohort) across three biomarker cohorts."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "As depicted in Figure 1, Cohort-B achieved only a 42.0% response rate while Cohort-A reached 52.0%."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "Response rates varied substantially across patient cohorts."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+            "caption": "Figure 1: Clinical response rate (%) by biomarker cohort (N = 90)."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "bar_chart",
+        "recognition_status": "reliable",
+        "expected_conflict_class": "numeric_conflict"
+      }
+    },
+    {
+      "case_id": "MMV2-09",
+      "task_group": "joint_reasoning_unit_mismatch",
+      "title": "跨模态联合推理（2/6）：dual_axis_chart 双轴解析 + unit_mismatch（ms vs seconds）",
+      "document": {
+        "manuscript": {
+          "title": "Dual-Axis Latency and Throughput Unit Mismatch",
+          "paragraphs": [
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "System benchmarks recorded inference latency in milliseconds and throughput in requests per second across concurrency levels."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "In Figure 1, peak latency at 16 threads reached 180 seconds while throughput scaled to 920 req/s."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "Throughput increases with concurrency while latency grows smoothly."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_dual_axis.svg",
+            "caption": "Figure 1: Dual-axis inference latency (ms, left) and throughput (req/s, right) across thread concurrency."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "dual_axis_chart",
+        "recognition_status": "reliable",
+        "require_y2_axis": true,
+        "expected_y_unit": "ms",
+        "expected_y2_unit": "req/s",
+        "ground_truth_values": [
+          {"x_label": "16", "series_name": "Latency", "y_value": 180.0},
+          {"x_label": "16", "series_name": "Throughput", "y_value": 920.0}
+        ],
+        "max_numeric_error_pct": 1.0,
+        "expected_conflict_class": "unit_mismatch"
+      }
+    },
+    {
+      "case_id": "MMV2-10",
+      "task_group": "joint_reasoning_sample_size_mismatch",
+      "title": "跨模态联合推理（3/6）：kaplan_meier_curve 风险表 n 提取 + sample_size_mismatch（Methods N=240 vs Risk Table N=120）",
+      "document": {
+        "manuscript": {
+          "title": "Kaplan-Meier Risk Table vs Methods Sample Size Discrepancy",
+          "paragraphs": [
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "A total of 240 patients were randomized equally (120 patients per arm) to Standard Care (n = 120) or Experimental Arm (n = 120)."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "Figure 1 plots the 24-month Kaplan-Meier progression-free survival curves showing Standard Care maintaining higher survival than Experimental Arm (log-rank p = 0.032)."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "Standard Care preserved higher progression-free survival over 24 months."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_kaplan_meier.svg",
+            "caption": "Figure 1: Kaplan-Meier progression-free survival curve with number at risk table."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "kaplan_meier_curve",
+        "recognition_status": "reliable",
+        "require_risk_table_n": true,
+        "expected_conflict_class": "sample_size_mismatch"
+      }
+    },
+    {
+      "case_id": "MMV2-11",
+      "task_group": "joint_reasoning_trend_mismatch",
+      "title": "跨模态联合推理（4/6）：scatter_plot 负相关回归 + Conclusion trend_mismatch",
+      "document": {
+        "manuscript": {
+          "title": "Scatter Dose-Response Trend Reversal in Conclusion",
+          "paragraphs": [
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "Twelve xenograft subjects (n = 12) received escalating drug doses from 10 to 120 mg."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "Figure 1 illustrates tumor volume measurements across escalating drug doses from 10 mg to 120 mg."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "In summary, tumor volume monotonically increases with drug dose, demonstrating a strong positive correlation."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_scatter.svg",
+            "caption": "Figure 1: Drug dose (mg) versus tumor volume (mm3) scatter plot (n = 12)."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "scatter_plot",
+        "recognition_status": "reliable",
+        "expected_y_unit": "mm3",
+        "expected_conflict_class": "trend_mismatch"
+      }
+    },
+    {
+      "case_id": "MMV2-12",
+      "task_group": "joint_reasoning_significance_mismatch",
+      "title": "跨模态联合推理（5/6）：forest_plot 95% CI 跨无效线 1.0 + Conclusion significance_mismatch",
+      "document": {
+        "manuscript": {
+          "title": "Forest Plot Null-Crossing Pooled CI vs Significant Conclusion Claim",
+          "paragraphs": [
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "We pooled four randomized trials comprising a total of 640 patients using random-effects hazard ratio synthesis."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "Figure 1 presents the study-level and pooled overall survival hazard ratios across all four cohorts."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "Our meta-analysis establishes a statistically significant overall survival benefit for the experimental therapy (p < 0.05)."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_forest_plot.svg",
+            "caption": "Figure 1: Meta-analysis forest plot of overall survival hazard ratios (95% CI)."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "forest_plot",
+        "recognition_status": "reliable",
+        "require_ci_crosses_null": true,
+        "ground_truth_values": [
+          {"x_label": "Chen 2023", "y_value": 0.64},
+          {"x_label": "Overall", "y_value": 0.91}
+        ],
+        "max_numeric_error_pct": 2.0,
+        "expected_conflict_class": "significance_mismatch"
+      }
+    },
+    {
+      "case_id": "MMV2-13",
+      "task_group": "joint_reasoning_figure_target_mismatch",
+      "title": "跨模态联合推理（6/6）：figure_target_mismatch — 误引 Figure 2(b) 指向生存曲线（实为图 1）",
+      "document": {
+        "manuscript": {
+          "title": "Cross-Figure Target Citation Mismatch",
+          "paragraphs": [
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "As shown in Figure 2(b), Kaplan-Meier progression-free survival probability differs between Standard Care and Experimental Arm."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_kaplan_meier.svg",
+            "caption": "Figure 1: Kaplan-Meier progression-free survival curve for Standard Care and Experimental Arm."
+          },
+          {
+            "figure_id": "FIG-2",
+            "figure_number": "2",
+            "path": "prototype/data/v8_figures/fig_v8_multipanel_abc.svg",
+            "caption": "Figure 2: (a) Classification accuracy; (b) Memory footprint over training steps; (c) Temperature vs reaction yield."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "kaplan_meier_curve",
+        "recognition_status": "reliable",
+        "expected_conflict_class": "figure_target_mismatch"
+      }
+    },
+    {
+      "case_id": "MMV2-14",
+      "task_group": "multipanel_abc_and_clean_line",
+      "title": "三子图面板 (a)/(b)/(c) 全结构解构（含 line_chart）与五阶段洁净一致稿件零误报验证",
+      "document": {
+        "manuscript": {
+          "title": "Clean Multi-Panel System and Chemistry Evaluation",
+          "paragraphs": [
+            {
+              "id": "A1",
+              "section": "abstract",
+              "text": "We evaluate classification accuracy, memory footprint scaling, and temperature-yield coupling."
+            },
+            {
+              "id": "M1",
+              "section": "methods",
+              "text": "All models were benchmarked across four training steps under identical hardware settings."
+            },
+            {
+              "id": "R1",
+              "section": "results",
+              "text": "Figure 1(a) shows Model-B achieves 88.5% accuracy and significantly outperforms Model-A at 74.0% (p < 0.05). In Figure 1(b), memory footprint monotonically increases across steps from 120 MB at S1 to 260 MB at S4."
+            },
+            {
+              "id": "C1",
+              "section": "conclusion",
+              "text": "Model-B provides higher classification accuracy while memory footprint increases smoothly over training steps."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "figure_id": "FIG-1",
+            "figure_number": "1",
+            "path": "prototype/data/v8_figures/fig_v8_multipanel_abc.svg",
+            "caption": "Figure 1: (a) Classification accuracy; (b) Memory footprint (MB) over training steps; (c) Temperature vs reaction yield."
+          }
+        ]
+      },
+      "expected": {
+        "chart_type": "multi_panel",
+        "recognition_status": "reliable",
+        "expected_subfigures": ["a", "b", "c"],
+        "expected_subfigure_types": {
+          "a": "bar_chart",
+          "b": "line_chart",
+          "c": "scatter_plot"
+        },
+        "expected_conflict_class": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Keep security SBOM & audit JSON artifacts byte-exact LF across Windows/Linux checkouts
+demo/evidence/security/*.json text eol=lf
+demo/evidence/benchmark/*.json text eol=lf

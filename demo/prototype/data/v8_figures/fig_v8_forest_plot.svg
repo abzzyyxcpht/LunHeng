@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460">
+  <rect x="0" y="0" width="860" height="460" fill="#ffffff"/>
+  <text x="430" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Forest Plot: Overall Survival Hazard Ratio (N = 640)</text>
+  <line x1="200" y1="70" x2="200" y2="380" stroke="#111111" stroke-width="1.8"/>
+  <line x1="200" y1="380" x2="580" y2="380" stroke="#111111" stroke-width="2"/>
+  <line class="null-line" x1="400" y1="70" x2="400" y2="380" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="220.0" y1="380" x2="220.0" y2="386" stroke="#111111" stroke-width="1.5"/>
+  <text x="220.0" y="404" text-anchor="middle" font-size="12" fill="#111111">0.25</text>
+  <line x1="310.0" y1="380" x2="310.0" y2="386" stroke="#111111" stroke-width="1.5"/>
+  <text x="310.0" y="404" text-anchor="middle" font-size="12" fill="#111111">0.5</text>
+  <line x1="400.0" y1="380" x2="400.0" y2="386" stroke="#111111" stroke-width="1.5"/>
+  <text x="400.0" y="404" text-anchor="middle" font-size="12" fill="#111111">1.0</text>
+  <line x1="490.0" y1="380" x2="490.0" y2="386" stroke="#111111" stroke-width="1.5"/>
+  <text x="490.0" y="404" text-anchor="middle" font-size="12" fill="#111111">2.0</text>
+  <line x1="580.0" y1="380" x2="580.0" y2="386" stroke="#111111" stroke-width="1.5"/>
+  <text x="580.0" y="404" text-anchor="middle" font-size="12" fill="#111111">4.0</text>
+  <text x="390" y="436" text-anchor="middle" font-size="14" fill="#111111">Hazard Ratio (95% CI)</text>
+  <text x="115" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">Study</text>
+  <text x="720" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">HR (95% CI)</text>
+  <text x="188" y="124" text-anchor="end" font-size="12" fill="#111111">Smith 2022</text>
+  <line class="forest-ci" x1="335.82" y1="120" x2="412.38" y2="120" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect class="forest-point" x="368.23" y="114" width="12" height="12" fill="#2563eb"/>
+  <text x="600" y="124" font-size="11.5" fill="#111111">HR = 0.82 (95% CI: 0.61-1.10)</text>
+  <text x="188" y="179" text-anchor="end" font-size="12" fill="#111111">Chen 2023</text>
+  <line class="forest-ci" x1="304.7" y1="175" x2="378.9" y2="175" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect class="forest-point" x="336.05" y="169" width="12" height="12" fill="#2563eb"/>
+  <text x="600" y="179" font-size="11.5" fill="#111111">HR = 0.64 (95% CI: 0.48-0.85) *</text>
+  <text x="188" y="234" text-anchor="end" font-size="12" fill="#111111">Patel 2024</text>
+  <line class="forest-ci" x1="377.36" y1="230" x2="442.76" y2="230" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect class="forest-point" x="403.99" y="224" width="12" height="12" fill="#2563eb"/>
+  <text x="600" y="234" font-size="11.5" fill="#111111">HR = 1.08 (95% CI: 0.84-1.39)</text>
+  <text x="188" y="289" text-anchor="end" font-size="12" fill="#111111">Lee 2025</text>
+  <line class="forest-ci" x1="357.35" y1="285" x2="432.05" y2="285" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect class="forest-point" x="388.70" y="279" width="12" height="12" fill="#2563eb"/>
+  <text x="600" y="289" font-size="11.5" fill="#111111">HR = 0.96 (95% CI: 0.72-1.28)</text>
+  <text x="188" y="346" text-anchor="end" font-size="12.5" font-weight="bold" fill="#111111">Overall</text>
+  <line class="forest-ci" x1="360.9" y1="342" x2="414.71" y2="342" stroke="#dc2626" stroke-width="2.2"/>
+  <polygon class="forest-diamond" points="360.9,342 387.75,333 414.71,342 387.75,351" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+  <text x="600" y="346" font-size="11.5" font-weight="bold" fill="#111111">HR = 0.91 (95% CI: 0.74-1.12), p = 0.38, ns</text>
+</svg>

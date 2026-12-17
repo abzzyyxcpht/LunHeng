@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const ROUTES = Object.freeze(['review','evidence','counter','changes','workflow','history','about','graph','overview','ecosystem','settings']);
-const ROUTE_LABELS = Object.freeze({review:'证据预审',evidence:'联网与模型',counter:'全文反证',changes:'修订对照',workflow:'作者复核任务',history:'复审记录',about:'使用说明',graph:'证据图谱',overview:'质量总览',ecosystem:'openJiuwen 生态',settings:'显示设置'});
+const ROUTES = Object.freeze(['review','evidence','counter','changes','workflow','history','about','graph','overview','ecosystem','research-v8','settings']);
+const ROUTE_LABELS = Object.freeze({review:'证据预审',evidence:'联网与模型',counter:'全文反证',changes:'修订对照',workflow:'作者复核任务',history:'复审记录',about:'使用说明',graph:'证据图谱',overview:'质量总览',ecosystem:'openJiuwen 生态','research-v8':'V8 科研引擎',settings:'显示设置'});
 const tabScroll = Object.create(null);
 let workspaceEpoch = 0;
 const nextWorkspaceEpoch = () => ++workspaceEpoch;

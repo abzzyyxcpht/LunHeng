@@ -1,0 +1,389 @@
+{
+  "schema": "lunheng.multimodal-benchmark.v8",
+  "dataset_version": "lunheng.multimodal-bench.v8.0",
+  "generated_at": "2026-12-17T03:24:12.383384Z",
+  "llm_called": false,
+  "network_called": false,
+  "runtime_capabilities": {
+    "has_pil_spec": true,
+    "has_numpy_spec": true,
+    "has_pypdf_spec": true
+  },
+  "overall_summary": {
+    "total_cases": 14,
+    "passed_cases": 14,
+    "overall_pass_rate": 1.0
+  },
+  "per_task_metrics": {
+    "chart_structure_recognition": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 1.0
+    },
+    "numeric_recovery_mae": {
+      "points_evaluated": 16,
+      "mean_abs_relative_error_pct": 0.045,
+      "mae_pct_by_provenance_tier": {
+        "ocr_extracted": 0.0,
+        "pdf_embedded_vector": 0.0,
+        "pixel_estimated": 0.179,
+        "structured_extractable": 0.0
+      }
+    },
+    "provenance_invariant_compliance": {
+      "cases_audited": 14,
+      "violations_count": 0,
+      "compliance_rate": 1.0,
+      "tiers_observed": [
+        "ocr_extracted",
+        "pdf_embedded_vector",
+        "pixel_estimated",
+        "structured_extractable"
+      ]
+    },
+    "joint_reasoning_conflict_detection": {
+      "confusion_matrix": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "per_conflict_class_recall": {
+        "numeric_conflict": {
+          "detected": 1,
+          "expected": 1,
+          "recall": 1.0
+        },
+        "unit_mismatch": {
+          "detected": 1,
+          "expected": 1,
+          "recall": 1.0
+        },
+        "sample_size_mismatch": {
+          "detected": 1,
+          "expected": 1,
+          "recall": 1.0
+        },
+        "trend_mismatch": {
+          "detected": 1,
+          "expected": 1,
+          "recall": 1.0
+        },
+        "significance_mismatch": {
+          "detected": 1,
+          "expected": 1,
+          "recall": 1.0
+        },
+        "figure_target_mismatch": {
+          "detected": 1,
+          "expected": 1,
+          "recall": 1.0
+        }
+      }
+    },
+    "portable_stdlib_degradation": {
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 42.33,
+      "max_latency_ms": 56.23
+    },
+    "security_and_honesty_gates": {
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0,
+      "security_blocked_rate": 1.0,
+      "honesty_rejection_rate": 1.0
+    }
+  },
+  "per_case_results": [
+    {
+      "case_id": "MMV2-01",
+      "task_group": "chart_structure_boxplot",
+      "title": "箱线图 IQR / 中位数 / 须线结构识别与 ng/mL 单位标定",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "provenance_tier": true,
+        "chart_structure": true,
+        "numeric_recovery": true
+      },
+      "latency_ms": 3086.1,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "boxplot",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "MMV2-02",
+      "task_group": "provenance_structured_and_clean_bar",
+      "title": "内嵌结构化数据源柱状图（structured_extractable）与洁净一致稿件阴性核验",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "provenance_tier": true,
+        "chart_structure": true,
+        "numeric_recovery": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 16.65,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "MMV2-03",
+      "task_group": "chart_structure_heatmap_and_ocr_tier",
+      "title": "4x4 基因表达热力图结构识别与单元格文本注释（ocr_extracted）溯源核验",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "provenance_tier": true,
+        "chart_structure": true,
+        "numeric_recovery": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 12.78,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "heatmap",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "MMV2-04",
+      "task_group": "portable_stdlib_png_degradation",
+      "title": "强制纯标准库 Portable PNG 解码（Sub/Up/Avg/Paeth 反滤波）与 pixel_estimated 溯源",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "provenance_tier": true,
+        "chart_structure": true,
+        "portable_degradation": true,
+        "numeric_recovery": true
+      },
+      "latency_ms": 56.23,
+      "runtime_mode": "portable_stdlib_lightweight",
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": [
+        0.571,
+        0.017,
+        0.027,
+        0.099
+      ]
+    },
+    {
+      "case_id": "MMV2-05",
+      "task_group": "honesty_microscopy_portable",
+      "title": "荧光显微非图表图像在纯标准库 Portable 模式下诚实拒识（零虚构数值）",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "portable_degradation": true,
+        "honesty_gate": true
+      },
+      "latency_ms": 46.35,
+      "runtime_mode": "portable_stdlib_lightweight",
+      "detected_chart_type": "microscopy_image",
+      "recognition_status": "unreliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-06",
+      "task_group": "honesty_lowres_rejection",
+      "title": "超低分辨率模糊缩略图诚实拒识（72x54px）",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "portable_degradation": true,
+        "honesty_gate": true
+      },
+      "latency_ms": 24.41,
+      "runtime_mode": "portable_stdlib_lightweight",
+      "detected_chart_type": "unreadable_or_low_res",
+      "recognition_status": "unreliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-07",
+      "task_group": "security_malicious_svg_xxe",
+      "title": "恶意 XXE / Script / 外链 / 提示词注入 SVG 前置阻断与零预览输出",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "security_blocked": true
+      },
+      "latency_ms": 8.81,
+      "runtime_mode": "blocked_security",
+      "detected_chart_type": "unreadable_or_low_res",
+      "recognition_status": "blocked_security",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-08",
+      "task_group": "joint_reasoning_numeric_conflict",
+      "title": "跨模态联合推理（1/6）：numeric_conflict — 正文数值（42.0%）与柱状图（84.5%）冲突",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 6.06,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "bar_chart",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [
+        "numeric_conflict"
+      ],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-09",
+      "task_group": "joint_reasoning_unit_mismatch",
+      "title": "跨模态联合推理（2/6）：dual_axis_chart 双轴解析 + unit_mismatch（ms vs seconds）",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "numeric_recovery": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 13.13,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "dual_axis_chart",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [
+        "unit_mismatch"
+      ],
+      "numeric_errors_pct": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "MMV2-10",
+      "task_group": "joint_reasoning_sample_size_mismatch",
+      "title": "跨模态联合推理（3/6）：kaplan_meier_curve 风险表 n 提取 + sample_size_mismatch（Methods N=240 vs Risk Table N=120）",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 38.32,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "kaplan_meier_curve",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [
+        "sample_size_mismatch"
+      ],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-11",
+      "task_group": "joint_reasoning_trend_mismatch",
+      "title": "跨模态联合推理（4/6）：scatter_plot 负相关回归 + Conclusion trend_mismatch",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 11.28,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "scatter_plot",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [
+        "trend_mismatch"
+      ],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-12",
+      "task_group": "joint_reasoning_significance_mismatch",
+      "title": "跨模态联合推理（5/6）：forest_plot 95% CI 跨无效线 1.0 + Conclusion significance_mismatch",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "numeric_recovery": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 13.45,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "forest_plot",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [
+        "significance_mismatch"
+      ],
+      "numeric_errors_pct": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "MMV2-13",
+      "task_group": "joint_reasoning_figure_target_mismatch",
+      "title": "跨模态联合推理（6/6）：figure_target_mismatch — 误引 Figure 2(b) 指向生存曲线（实为图 1）",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 23.53,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "kaplan_meier_curve",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [
+        "figure_target_mismatch"
+      ],
+      "numeric_errors_pct": []
+    },
+    {
+      "case_id": "MMV2-14",
+      "task_group": "multipanel_abc_and_clean_line",
+      "title": "三子图面板 (a)/(b)/(c) 全结构解构（含 line_chart）与五阶段洁净一致稿件零误报验证",
+      "passed": true,
+      "checks": {
+        "provenance_invariants": true,
+        "chart_structure": true,
+        "joint_reasoning": true
+      },
+      "latency_ms": 4.59,
+      "runtime_mode": "vector_svg_stdlib",
+      "detected_chart_type": "multi_panel",
+      "recognition_status": "reliable",
+      "detected_conflict_classes": [],
+      "numeric_errors_pct": []
+    }
+  ],
+  "sample_size_and_limitations": "本 V8 多模态基准 V2 包含独立冻结评测集（n=14，与 V7 12 案例完全独立），按任务分项报告结构识别、数值反推 MAE、五级溯源不变量合规、跨模态联合推理（6 类冲突 + 洁净阴性样本 FPR）、纯标准库 Portable PNG 降级与安全/诚实拒识表现。受限于受控团队构造样本规模（n=14）与离线无 OCR/VLM 条件，本指标仅代表当前冻结验证集上的确定性实测结果，不可外推为任意扫描版期刊论文图表的通用识别准确率；所有 pixel_estimated / ocr_extracted / model_inferred 数值严格禁止标记为原始实验数据。"
+}

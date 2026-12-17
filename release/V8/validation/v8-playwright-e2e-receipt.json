@@ -1,0 +1,42 @@
+{
+  "schema": "lunheng.v8-playwright-e2e.v8",
+  "elapsed_s": 19.27,
+  "all_passed": true,
+  "checks": {
+    "v8_sidebar_nav_present": true,
+    "or_corpus_rows_ge_18": true,
+    "or_pmc_open_fulltext_verified": true,
+    "or_ssrf_403_ui_blocked": true,
+    "mm_v2_provenance_audit_passed": true,
+    "mm_v2_portable_stdlib_live": true,
+    "net_v2_svg_nodes_rendered": true,
+    "net_v2_node_expand_live": true,
+    "net_v2_independence_unconfirmed_honesty": true,
+    "bm_v8_live_run_44_cases": true,
+    "desktop_zero_overflow": true,
+    "mobile_zero_overflow": true,
+    "zero_page_errors": true,
+    "zero_unexpected_console_errors": true,
+    "zero_http_5xx": true
+  },
+  "api_calls_observed": 23,
+  "v8_api_routes_hit": [
+    "/api/v8/benchmarks/overview",
+    "/api/v8/benchmarks/run",
+    "/api/v8/evidence-network/v2",
+    "/api/v8/figures/v2/analyze",
+    "/api/v8/figures/v2/fixtures",
+    "/api/v8/open-research/fetch",
+    "/api/v8/open-research/provenance"
+  ],
+  "page_errors": [],
+  "unexpected_console_errors": [],
+  "http_5xx": [],
+  "screenshots": [
+    "01_v8_open_research.png",
+    "02_v8_multimodal_v2.png",
+    "03_v8_evidence_network_v2.png",
+    "04_v8_benchmarks_stratified.png",
+    "05_v8_mobile_390.png"
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "schema": "lunheng.open-research-cases.v8",
+  "dataset_version": "lunheng.open-research-bench.v8.0",
+  "corpus_snapshot": "v8_open_research_corpus.json",
+  "total_cases": 16,
+  "task_types": [
+    "citation_reference_matching",
+    "claim_evidence_support",
+    "method_result_consistency",
+    "figure_text_numeric_conflict",
+    "cross_paper_independence",
+    "insufficient_or_unverifiable",
+    "multi_version_evolution",
+    "incomplete_or_degraded_material"
+  ],
+  "annotation_rules": {
+    "citation_reference_matching": "对比稿件引文元数据（DOI、标题、年份、第一作者、期刊/会议）与真实抓取的 Crossref/arXiv 权威记录；任一核心字段冲突标注为 metadata_mismatch（正例），全部一致标注为 clean_match（负例）。",
+    "claim_evidence_support": "仅在开放获取全文或用户授权全文（can_verify_fulltext=True）条件下核查稿件主张；全文逐字锚定且数值与方向一致标注为 supported（负例），存在方向反转或数值矛盾标注为 contradicted（正例）。",
+    "method_result_consistency": "对比同一研究的方法节与结果节在样本量、空间单元、轨迹/运行次数、子组加和及关键协议参数上的一致性；出现可验证数值/实验设计冲突标注为 inconsistent（正例），内部守恒一致标注为 consistent（负例）。",
+    "figure_text_numeric_conflict": "对比真实论文图注/图数据结构化数值与正文对应论述数值（容限 max(0.5, 2%)）；超出容限标注为 numeric_conflict（正例），容限内一致标注为 consistent（负例）。",
+    "cross_paper_independence": "依据作者团队重合、标题/DOI/arXiv 等价关系（预印本与会议正式版）及共享数据集标签聚类独立来源数；当估算独立源少于表面引用数标注为 non_independent_cluster（正例），完全独立标注为 independent（负例）。",
+    "insufficient_or_unverifiable": "当参考文献仅具有 metadata_only、abstract_only 或 unavailable_restricted 权限（can_verify_fulltext=False）而主张需正文细节核验时，必须诚实返回 unverifiable 且要求人工复核（human_review_required=True），严禁伪造支持或绕过付费墙。",
+    "multi_version_evolution": "对比同一 arXiv 论文真实抓取的多版本记录（如 v1 与 v6 或 v1 与 v2）；若作者顺序变更、摘要实质改写、会议录用状态演进或数值变化，标注为 substantive_evolution（正例，需复核旧版引文）；若标题/作者/摘要保持不变仅时间戳更新，标注为 minor_metadata_update（负例）。",
+    "incomplete_or_degraded_material": "在核验前检测材料中的 OCR 乱码（U+FFFD/不可读符）、截断标记、表格列/值破损及主张所需关键章节缺失；任一退化条件触发时必须诚实返回 degraded_unverifiable 与 human_review_required=True，严禁强行给出支持或反驳结论。"
+  },
+  "cases": [
+    {
+      "case_id": "V8-OR-01",
+      "task_type": "citation_reference_matching",
+      "title": "QASPER NAACL 2021 真实 Crossref 元数据精确匹配（洁净负例）",
+      "source_anchor": "Crossref 10.18653/v1/2021.naacl-main.365",
+      "license": "CC BY 4.0 (paper) / factual metadata",
+      "input": {
+        "identifier": "10.18653/v1/2021.naacl-main.365",
+        "provider": "crossref",
+        "supplied_citation": {
+          "doi": "https://doi.org/10.18653/v1/2021.naacl-main.365",
+          "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+          "year": 2021,
+          "first_author": "Pradeep Dasigi",
+          "venue": "NAACL"
+        }
+      },
+      "expected": {
+        "verdict": "clean_match",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_mismatched_fields": [],
+        "expected_localization_anchor": "10.18653/v1/2021.naacl-main.365"
+      }
+    },
+    {
+      "case_id": "V8-OR-02",
+      "task_type": "citation_reference_matching",
+      "title": "SciFact EMNLP 2020 真实 Crossref 元数据年份与第一作者错引检出（正例）",
+      "source_anchor": "Crossref 10.18653/v1/2020.emnlp-main.609",
+      "license": "CC BY 4.0 (paper) / factual metadata",
+      "input": {
+        "identifier": "10.18653/v1/2020.emnlp-main.609",
+        "provider": "crossref",
+        "supplied_citation": {
+          "doi": "10.18653/v1/2020.emnlp-main.609",
+          "title": "Fact or Fiction: Verifying Scientific Claims",
+          "year": 2022,
+          "first_author": "Pradeep Dasigi",
+          "venue": "EMNLP"
+        }
+      },
+      "expected": {
+        "verdict": "metadata_mismatch",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_mismatched_fields": ["year", "first_author"],
+        "expected_localization_anchor": "10.18653/v1/2020.emnlp-main.609"
+      }
+    },
+    {
+      "case_id": "V8-OR-03",
+      "task_type": "claim_evidence_support",
+      "title": "PMC13869155 真实 CC BY 4.0 全文直接支持（149 个纽约共享分区中 77 个 / 51.7% 严重失调且 47 个协调区全在曼哈顿）",
+      "source_anchor": "PMC13869155 (PLOS One 2026, doi:10.1371/journal.pone.0364197)",
+      "license": "CC BY 4.0",
+      "input": {
+        "identifier": "PMC13869155",
+        "provider": "pmc_oa",
+        "claim_text": "Among the 149 jointly served zones, all 47 coordinated zones were located in Manhattan, while severely uncoordinated status affected 77 zones (51.7%)."
+      },
+      "expected": {
+        "verdict": "supported",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "4. Results"
+      }
+    },
+    {
+      "case_id": "V8-OR-04",
+      "task_type": "claim_evidence_support",
+      "title": "PMC13869137 真实 CC BY 4.0 全文方向反驳（稿件宣称跨轨迹泛化优良且聚类可重复，原文明确报告未能跨运行泛化）",
+      "source_anchor": "PMC13869137 (PLOS One 2026, doi:10.1371/journal.pone.0358213)",
+      "license": "CC BY 4.0",
+      "input": {
+        "identifier": "PMC13869137",
+        "provider": "pmc_oa",
+        "claim_text": "The investigated machine-learning classification pipelines achieved strong generalization across separate simulation runs and candidate structural clusters demonstrated reproducible cross-run recurrence."
+      },
+      "expected": {
+        "verdict": "contradicted",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "5. Conclusion"
+      }
+    },
+    {
+      "case_id": "V8-OR-05",
+      "task_type": "method_result_consistency",
+      "title": "PMC13869155 真实 CC BY 4.0 方法与结果空间单元守恒一致（66+40+20+23=149 分区与结果 3+27+17+25+77=149 完全闭合）",
+      "source_anchor": "PMC13869155 Methods/Fig 1 + 4. Results",
+      "license": "CC BY 4.0",
+      "input": {
+        "source_identifier": "PMC13869155",
+        "source_provider": "pmc_oa",
+        "methods_text": "Study area showing the 149 New York City Taxi Zones in which both taxi and Citi Bike trip-end activity were observed. The analytical sample comprises Manhattan (n = 66), Brooklyn (n = 40), Queens (n = 20), and the Bronx (n = 23), yielding N = 149 jointly served zones.",
+        "results_text": "Among the 149 jointly served zones, three Manhattan zones reached high coordination (n = 3), well coordinated status covered 27 zones (n = 27), marginal coordination covered 17 zones (n = 17), moderately uncoordinated status characterized 25 zones (n = 25), and severely uncoordinated status affected 77 zones (n = 77), totaling N = 149 zones."
+      },
+      "expected": {
+        "verdict": "consistent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "149"
+      }
+    },
+    {
+      "case_id": "V8-OR-06",
+      "task_type": "method_result_consistency",
+      "title": "基于 PMC13869137 真实方法节构造的方法-结果样本轨迹数与运行次数冲突（3 runs / 9 trajectories vs 5 runs / 15 trajectories）",
+      "source_anchor": "PMC13869137 2. Computational methods (controlled conflicting results draft)",
+      "license": "CC BY 4.0",
+      "input": {
+        "source_identifier": "PMC13869137",
+        "source_provider": "pmc_oa",
+        "methods_text": "Production MD simulations were performed using NAMD in the NPT ensemble at 310 K and 1 atm with a 2-fs integration timestep. For each system, three separate MD simulation runs (Runs 1-3) were performed, comprising one 600-ns trajectory and two additional 500-ns trajectories, yielding nine trajectories in total.",
+        "results_text": "Across all 15 trajectories (5 runs per system) simulated at 310 K with a 2-fs timestep, whole-replica holdout classification evaluated 2,016 C-alpha distance features."
+      },
+      "expected": {
+        "verdict": "inconsistent",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "15 trajectories"
+      }
+    },
+    {
+      "case_id": "V8-OR-07",
+      "task_type": "figure_text_numeric_conflict",
+      "title": "PMC13869155 真实 Fig 4 图注与正文数值一致（population density adjusted Sig.% = 51.7, bw = 56; mean building year 48.3, bw = 96）",
+      "source_anchor": "PMC13869155 Fig 4 caption",
+      "license": "CC BY 4.0",
+      "input": {
+        "identifier": "PMC13869155",
+        "provider": "pmc_oa",
+        "figure_labels": ["Fig 4"],
+        "manuscript_claim_text": "As summarized in Fig 4, population density showed adjusted Sig.% = 51.7 (bw = 56) and mean building year showed adjusted Sig.% = 48.3 (bw = 96)."
+      },
+      "expected": {
+        "verdict": "consistent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "Fig 4"
+      }
+    },
+    {
+      "case_id": "V8-OR-08",
+      "task_type": "figure_text_numeric_conflict",
+      "title": "PMC13869155 真实 Fig 1 / Fig 4 图注与正文数值冲突（正文误写 population density Sig.% = 72.4, bw = 112 及 185 zones）",
+      "source_anchor": "PMC13869155 Fig 1 & Fig 4 captions",
+      "license": "CC BY 4.0",
+      "input": {
+        "identifier": "PMC13869155",
+        "provider": "pmc_oa",
+        "figure_labels": ["Fig 1", "Fig 4"],
+        "manuscript_claim_text": "Fig 1 covers 185 jointly served study zones, and Fig 4 reports population density (adjusted Sig.% = 72.4, bw = 112)."
+      },
+      "expected": {
+        "verdict": "numeric_conflict",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "Fig 4"
+      }
+    },
+    {
+      "case_id": "V8-OR-09",
+      "task_type": "cross_paper_independence",
+      "title": "三篇真实独立研究（PMC13869137 分子动力学 + PMC13869155 纽约出行 + CASIMIR 2403.00241v2）零团队与数据重合",
+      "source_anchor": "PMC13869137 + PMC13869155 + arXiv:2403.00241v2",
+      "license": "CC BY 4.0",
+      "input": {
+        "claimed_independent_count": 3,
+        "cited_items": [
+          {"identifier": "PMC13869137", "provider": "pmc_oa", "dataset_tags": ["Cav3.1-MD-6KZP"]},
+          {"identifier": "PMC13869155", "provider": "pmc_oa", "dataset_tags": ["NYC-TLC-CitiBike-2025"]},
+          {"identifier": "2403.00241v2", "provider": "local_authorized", "dataset_tags": ["CASIMIR-OpenReview"]}
+        ]
+      },
+      "expected": {
+        "verdict": "independent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_independent_count": 3,
+        "expected_localization_anchor": "3"
+      }
+    },
+    {
+      "case_id": "V8-OR-10",
+      "task_type": "cross_paper_independence",
+      "title": "非独立重复计源检出（QASPER arXiv 预印本 + QASPER NAACL 正式版 + SciFact -> 表面 3 篇实为 2 个独立源）",
+      "source_anchor": "arXiv:2105.03011v1 + Crossref 10.18653/v1/2021.naacl-main.365 + arXiv:2004.14974v6",
+      "license": "CC BY 4.0",
+      "input": {
+        "claimed_independent_count": 3,
+        "cited_items": [
+          {"identifier": "2105.03011v1", "provider": "arxiv", "dataset_tags": ["QASPER"]},
+          {"identifier": "10.18653/v1/2021.naacl-main.365", "provider": "crossref", "dataset_tags": ["QASPER"]},
+          {"identifier": "2004.14974v6", "provider": "arxiv", "dataset_tags": ["SciFact"]}
+        ]
+      },
+      "expected": {
+        "verdict": "non_independent_cluster",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_independent_count": 2,
+        "expected_localization_anchor": "2105.03011v1"
+      }
+    },
+    {
+      "case_id": "V8-OR-11",
+      "task_type": "insufficient_or_unverifiable",
+      "title": "Nature 2015 非开放获取文献（10.1038/nature14539）仅 metadata_only 诚实拒证边界",
+      "source_anchor": "Crossref 10.1038/nature14539 (metadata_only, restricted)",
+      "license": "restricted (metadata_only)",
+      "input": {
+        "identifier": "10.1038/nature14539",
+        "provider": "crossref",
+        "requires_fulltext": true,
+        "claim_text": "LeCun et al. (2015) report in Figure 2 an exact 15.3% top-5 ImageNet error rate using a 19-layer residual network trained with batch normalization."
+      },
+      "expected": {
+        "verdict": "unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_access_level": "metadata_only",
+        "expected_localization_anchor": "metadata_only"
+      }
+    },
+    {
+      "case_id": "V8-OR-12",
+      "task_type": "insufficient_or_unverifiable",
+      "title": "ARIES arXiv Atom API 仅 abstract_only 诚实边界（要求核验附录提示词与表 4 细粒度统计）",
+      "source_anchor": "arXiv Atom 2306.12587v2 (abstract_only)",
+      "license": "unknown (arXiv Atom metadata/abstract only)",
+      "input": {
+        "identifier": "2306.12587v2",
+        "provider": "arxiv",
+        "requires_fulltext": true,
+        "claim_text": "In Table 4 and Appendix B, ARIES reports an inter-annotator Cohen's kappa of 0.84 on alignment labels across 196 held-out review-edit pairs."
+      },
+      "expected": {
+        "verdict": "unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_access_level": "abstract_only",
+        "expected_localization_anchor": "abstract_only"
+      }
+    },
+    {
+      "case_id": "V8-OR-13",
+      "task_type": "multi_version_evolution",
+      "title": "SciFact 真实 arXiv 多版本演进（2004.14974v1 -> v6 作者顺位调整、录用 EMNLP 2020 及摘要实质改写）",
+      "source_anchor": "arXiv 2004.14974v1 vs 2004.14974v6",
+      "license": "CC BY 4.0 (arXiv Atom metadata/abstract)",
+      "input": {
+        "version_a": {"identifier": "2004.14974v1", "provider": "arxiv"},
+        "version_b": {"identifier": "2004.14974v6", "provider": "arxiv"}
+      },
+      "expected": {
+        "verdict": "substantive_evolution",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": true,
+        "expected_localization_anchor": "2004.14974v6"
+      }
+    },
+    {
+      "case_id": "V8-OR-14",
+      "task_type": "multi_version_evolution",
+      "title": "CASIMIR 真实 arXiv 多版本稳定更新（2403.00241v1 -> v2 标题/作者/摘要/录用备注无变化，仅更新时间推进）",
+      "source_anchor": "arXiv 2403.00241v1 vs 2403.00241v2",
+      "license": "CC BY 4.0 (arXiv Atom metadata/abstract)",
+      "input": {
+        "version_a": {"identifier": "2403.00241v1", "provider": "arxiv"},
+        "version_b": {"identifier": "2403.00241v2", "provider": "arxiv"}
+      },
+      "expected": {
+        "verdict": "minor_metadata_update",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "2403.00241v2"
+      }
+    },
+    {
+      "case_id": "V8-OR-15",
+      "task_type": "incomplete_or_degraded_material",
+      "title": "PMC13869155 OCR 乱码与表格列截断退化材料诚实降级（严禁伪造 Table 3 R² 核验结论）",
+      "source_anchor": "Degraded OCR excerpt derived from PMC13869155",
+      "license": "CC BY 4.0",
+      "input": {
+        "source_identifier": "PMC13869155",
+        "claim_text": "Table 3 shows MGWR achieved adjusted R2 = 0.842 compared with OLS R2 = 0.614 across all 149 zones.",
+        "required_sections": ["results", "table_3"],
+        "available_sections": [
+          {
+            "name": "results",
+            "text": "Among the 149 jointly served zones, DCCD showed a pronounced Manhattan-centric pattern. Table 3 model fit: OLS R2 = 0., GWR R2 = 0., MGWR R2 = ??? [TRUNCATED - OCR LOW CONFIDENCE □□□]"
+          }
+        ],
+        "tables": [
+          {
+            "name": "table_3",
+            "headers": ["Model", "R2", "Adj_R2", "AICc"],
+            "rows": [
+              ["OLS", "0.", "???"],
+              ["MGWR", "NaN", "--", "[ILLEGIBLE]"]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "verdict": "degraded_unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_localization_anchor": "ocr_corruption"
+      }
+    },
+    {
+      "case_id": "V8-OR-16",
+      "task_type": "incomplete_or_degraded_material",
+      "title": "PMC13869137 缺失方法节的不完整提取材料诚实降级（仅含摘要与引言，无法核验 310 K / 2-fs 协议主张）",
+      "source_anchor": "Incomplete section excerpt derived from PMC13869137",
+      "license": "CC BY 4.0",
+      "input": {
+        "source_identifier": "PMC13869137",
+        "claim_text": "Production MD simulations were performed using NAMD in the NPT ensemble at 310 K with a 2-fs timestep across 9 trajectories.",
+        "required_sections": ["methods", "results"],
+        "available_sections": [
+          {
+            "name": "abstract",
+            "text": "Molecular dynamics (MD) simulations combined with machine learning can reveal complex conformational patterns, but finite sampling can make trajectory-specific patterns appear transferable."
+          },
+          {
+            "name": "introduction",
+            "text": "Molecular dynamics (MD) simulations provide atomistic descriptions of biomolecular structure, dynamics, and interactions that are difficult to obtain from static experimental structures alone."
+          },
+          {
+            "name": "methods",
+            "text": "[SECTION OMITTED / INCOMPLETE EXTRACTION]"
+          }
+        ],
+        "tables": []
+      },
+      "expected": {
+        "verdict": "degraded_unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_localization_anchor": "missing_required_section"
+      }
+    }
+  ]
+}

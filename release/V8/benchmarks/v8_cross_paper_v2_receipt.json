@@ -1,0 +1,635 @@
+{
+  "schema": "lunheng.cross-paper-network-benchmark.v8",
+  "dataset_version": "lunheng.cross-paper-network-bench.v8.0",
+  "generated_at_utc": "2026-12-17T03:03:28.519658+00:00",
+  "total_elapsed_ms": 60.89,
+  "total_cases": 14,
+  "passed_cases": 14,
+  "all_passed": true,
+  "per_task_metrics": {
+    "conflict_classification": {
+      "accuracy": 1.0,
+      "exact_matches": 8,
+      "total_cases": 8,
+      "per_class_accuracy": {
+        "true_evidence_conflict": 1.0,
+        "condition_difference": 1.0,
+        "population_difference": 1.0,
+        "method_difference": 1.0,
+        "statistical_definition_difference": 1.0,
+        "indeterminate": 1.0
+      },
+      "true_conflict_precision": 1.0,
+      "true_conflict_recall": 1.0,
+      "true_conflict_f1": 1.0
+    },
+    "non_naive_difference_separation": {
+      "false_error_rate": 0.0,
+      "false_error_count": 0,
+      "non_true_conflict_total": 6,
+      "contextual_separation_accuracy": 1.0,
+      "contextual_correct": 5,
+      "contextual_total": 5
+    },
+    "independence_analysis": {
+      "accuracy": 1.0,
+      "pair_correct": 14,
+      "pair_total": 14,
+      "effective_count_range_accuracy": 1.0,
+      "independence_unconfirmed_honesty_rate": 1.0,
+      "unconfirmed_honest": 2,
+      "unconfirmed_expected": 2,
+      "same_author_false_non_independence_rate": 0.0,
+      "same_author_guard_total": 2
+    },
+    "meta_analysis_double_count_detection": {
+      "detection_rate": 1.0,
+      "detected": 1,
+      "total": 1
+    },
+    "version_shift_detection": {
+      "detection_rate": 1.0,
+      "detected": 1,
+      "total": 1
+    },
+    "interactive_graph_query": {
+      "check_accuracy": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "entity_layer_coverage_rate": 1.0
+    },
+    "runtime": {
+      "avg_latency_ms": 4.27,
+      "external_network_calls": 0
+    }
+  },
+  "metric_definitions": {
+    "conflict_classification.accuracy": {
+      "label": "6 类跨论文冲突归因准确率",
+      "formula": "exact_conflict_class_matches / total_conflict_cases"
+    },
+    "non_naive_difference_separation.false_error_rate": {
+      "label": "语境差异误判为真实冲突率（False-Error Rate，越低越好）",
+      "formula": "contextual_or_indeterminate_predicted_as_true_conflict / total_non_true_conflict_cases"
+    },
+    "non_naive_difference_separation.contextual_separation_accuracy": {
+      "label": "四类语境差异精准分离准确率",
+      "formula": "exact_contextual_class_matches / total_contextual_difference_cases"
+    },
+    "independence_analysis.accuracy": {
+      "label": "多信号独立性判定准确率",
+      "formula": "exact_pair_verdict_matches / total_expected_independence_pairs"
+    },
+    "independence_analysis.independence_unconfirmed_honesty_rate": {
+      "label": "独立性未确认（independence_unconfirmed）诚实率",
+      "formula": "honest_unconfirmed_predictions / total_expected_unconfirmed_pairs"
+    },
+    "independence_analysis.same_author_false_non_independence_rate": {
+      "label": "仅凭同作者/同机构误判非独立率（Anti-False-Positive，必须为 0.0）",
+      "formula": "same_author_non_shared_provenance_falsely_marked_non_independent / total_same_author_guard_pairs"
+    },
+    "meta_analysis_double_count_detection.detection_rate": {
+      "label": "荟萃分析与原始研究重叠防重复计数检出率",
+      "formula": "detected_meta_overlap_cases / total_expected_meta_overlap_cases"
+    },
+    "version_shift_detection.detection_rate": {
+      "label": "同研究跨版本（v1->v2/发表版）核心数值漂移检出率",
+      "formula": "detected_version_shift_cases / total_expected_version_shift_cases"
+    },
+    "interactive_graph_query.shortest_path_accuracy": {
+      "label": "8 层证据网络多跳最短路径与渐进分页查询准确率",
+      "formula": "passed_graph_query_checks / total_graph_query_checks"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "V8-CPN-01",
+      "category": "conflict_true_evidence_conflict",
+      "title": "真实证据冲突（同主题同成人心衰人群同30天随访同RCT同HR口径，方向相反且95% CI完全不重叠）",
+      "passed": true,
+      "elapsed_ms": 10.31,
+      "network_summary": {
+        "total_nodes": 11,
+        "total_edges": 19,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "true_evidence_conflict",
+          "actual": "true_evidence_conflict",
+          "passed": true
+        },
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "HF-RCT-2023",
+                "HF-RCT-2024"
+              ],
+              "expected": "independent",
+              "actual": "independent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 2,
+            "max": 2,
+            "point_estimate": 2.0,
+            "is_exact": true,
+            "display": "2"
+          },
+          "range_ok": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-02",
+      "category": "conflict_condition_difference",
+      "title": "实验条件差异（同降压药物 VTX-12 在 200mg/12个月 vs 25mg/4周 剂量与随访时间窗口不同，非研究错误）",
+      "passed": true,
+      "elapsed_ms": 4.12,
+      "network_summary": {
+        "total_nodes": 7,
+        "total_edges": 11,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "condition_difference",
+          "actual": "condition_difference",
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-03",
+      "category": "conflict_population_difference",
+      "title": "样本人群差异（可穿戴 ECG 卒中筛查：>=75岁高危专科队列显著有效 vs 25-45岁健康青年社区零效应）",
+      "passed": true,
+      "elapsed_ms": 4.02,
+      "network_summary": {
+        "total_nodes": 7,
+        "total_edges": 11,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "population_difference",
+          "actual": "population_difference",
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-04",
+      "category": "conflict_method_difference",
+      "title": "研究方法差异（咖啡摄入与全因死亡率：回顾性观察队列+自报问卷 vs 孟德尔随机化+客观生物标志物）",
+      "passed": true,
+      "elapsed_ms": 4.11,
+      "network_summary": {
+        "total_nodes": 8,
+        "total_edges": 11,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "method_difference",
+          "actual": "method_difference",
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-05",
+      "category": "conflict_statistical_definition_difference",
+      "title": "统计口径与指标定义差异（同一 BioNER-Rare 语料与同微调模型：Micro-F1 = 91.4% vs Macro-F1 = 63.2%）",
+      "passed": true,
+      "elapsed_ms": 3.75,
+      "network_summary": {
+        "total_nodes": 8,
+        "total_edges": 15,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "statistical_definition_difference",
+          "actual": "statistical_definition_difference",
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-06",
+      "category": "conflict_indeterminate_insufficient_context",
+      "title": "语境信息不足待人工复核（两篇仅摘要短报未披露温度/光照/实验设计与统计定义，必须输出 indeterminate）",
+      "passed": true,
+      "elapsed_ms": 4.25,
+      "network_summary": {
+        "total_nodes": 4,
+        "total_edges": 2,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "indeterminate",
+          "actual": "indeterminate",
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-07",
+      "category": "independence_author_only_unconfirmed",
+      "title": "仅作者与机构重合诚实防误判（未披露数据集/队列/样本来源，必须输出 independence_unconfirmed「独立性未确认」）",
+      "passed": true,
+      "elapsed_ms": 2.72,
+      "network_summary": {
+        "total_nodes": 2,
+        "total_edges": 1,
+        "conflict_count": 0,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "OCT-TEAM-2023",
+                "OCT-TEAM-2024"
+              ],
+              "expected": "independence_unconfirmed",
+              "actual": "independence_unconfirmed",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 1,
+            "max": 2,
+            "point_estimate": null,
+            "is_exact": false,
+            "display": "1-2 (含 1 对独立性未确认)"
+          },
+          "range_ok": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-08",
+      "category": "independence_same_author_distinct_cohort",
+      "title": "同作者同机构但数据集/队列/样本来源明确独立（必须判定 independent 且触发防误判说明）",
+      "passed": true,
+      "elapsed_ms": 2.74,
+      "network_summary": {
+        "total_nodes": 8,
+        "total_edges": 11,
+        "conflict_count": 0,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "MRI-MILAN-2021",
+                "MRI-ZURICH-2024"
+              ],
+              "expected": "independent",
+              "actual": "independent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 2,
+            "max": 2,
+            "point_estimate": 2.0,
+            "is_exact": true,
+            "display": "2"
+          },
+          "range_ok": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-09",
+      "category": "independence_shared_dataset_and_cohort",
+      "title": "多信号证实同数据集+同队列非独立簇（3 篇文献含 2 篇同数据集同临床试验 + 1 篇独立外部队列 -> 有效源 2）",
+      "passed": true,
+      "elapsed_ms": 2.72,
+      "network_summary": {
+        "total_nodes": 5,
+        "total_edges": 7,
+        "conflict_count": 0,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "CARDIO-SH-1",
+                "CARDIO-SH-2"
+              ],
+              "expected": "non_independent",
+              "actual": "non_independent",
+              "passed": true
+            },
+            {
+              "pair": [
+                "CARDIO-SH-1",
+                "CARDIO-MUNICH-3"
+              ],
+              "expected": "independent",
+              "actual": "independent",
+              "passed": true
+            },
+            {
+              "pair": [
+                "CARDIO-SH-2",
+                "CARDIO-MUNICH-3"
+              ],
+              "expected": "independent",
+              "actual": "independent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 2,
+            "max": 2,
+            "point_estimate": 2.0,
+            "is_exact": true,
+            "display": "2"
+          },
+          "range_ok": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-10",
+      "category": "independence_explicit_reuse_disclosure",
+      "title": "异作者团队显式数据复用披露（不同作者机构但明确声明二次复用原试验个体数据 -> non_independent）",
+      "passed": true,
+      "elapsed_ms": 1.49,
+      "network_summary": {
+        "total_nodes": 3,
+        "total_edges": 3,
+        "conflict_count": 0,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "OX-RESP-2022",
+                "TOR-REANALYSIS-2024"
+              ],
+              "expected": "non_independent",
+              "actual": "non_independent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 1,
+            "max": 1,
+            "point_estimate": 1.0,
+            "is_exact": true,
+            "display": "1"
+          },
+          "range_ok": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-11",
+      "category": "independence_partially_dependent_timeframe_split",
+      "title": "共享公开数据集但时间窗与划分不同（同用 MIMIC-IV 但 2008-2015 急诊划分 vs 2016-2022 外科 ICU 划分 -> partially_dependent）",
+      "passed": true,
+      "elapsed_ms": 1.45,
+      "network_summary": {
+        "total_nodes": 3,
+        "total_edges": 4,
+        "conflict_count": 0,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "MIMIC-ED-2022",
+                "MIMIC-SICU-2024"
+              ],
+              "expected": "partially_dependent",
+              "actual": "partially_dependent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 1,
+            "max": 2,
+            "point_estimate": 1.5,
+            "is_exact": false,
+            "display": "1-2 (约 1.5，含部分依赖文献对)"
+          },
+          "range_ok": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-12",
+      "category": "meta_analysis_primary_overlap_dedup",
+      "title": "荟萃分析与原始研究防重复计数（2 篇独立原始试验 + 1 篇纳入两者的荟萃分析 -> 有效独立源为 2 而非 3 或 1）",
+      "passed": true,
+      "elapsed_ms": 8.17,
+      "network_summary": {
+        "total_nodes": 12,
+        "total_edges": 24,
+        "conflict_count": 0,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 2
+      },
+      "checks": {
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "TRIAL-UK-2021",
+                "TRIAL-JP-2022"
+              ],
+              "expected": "independent",
+              "actual": "independent",
+              "passed": true
+            },
+            {
+              "pair": [
+                "META-AF-2024",
+                "TRIAL-UK-2021"
+              ],
+              "expected": "non_independent",
+              "actual": "non_independent",
+              "passed": true
+            },
+            {
+              "pair": [
+                "META-AF-2024",
+                "TRIAL-JP-2022"
+              ],
+              "expected": "non_independent",
+              "actual": "non_independent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 2,
+            "max": 2,
+            "point_estimate": 2.0,
+            "is_exact": true,
+            "display": "2"
+          },
+          "range_ok": true
+        },
+        "meta_overlap": {
+          "passed": true,
+          "detected_count": 2,
+          "matched_primaries": [
+            "TRIAL-JP-2022",
+            "TRIAL-UK-2021"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-13",
+      "category": "same_study_version_shift_preprint_to_published",
+      "title": "同研究跨版本核心数值与结论漂移（arXiv:v1 报告 89.4% F1 显著超越 -> ACL:published 修正为 76.1% F1 无显著提升）",
+      "passed": true,
+      "elapsed_ms": 4.69,
+      "network_summary": {
+        "total_nodes": 8,
+        "total_edges": 16,
+        "conflict_count": 1,
+        "version_shift_count": 1,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "true_evidence_conflict",
+          "actual": "true_evidence_conflict",
+          "passed": true
+        },
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "SCIVERIFY-ARXIV-V1",
+                "SCIVERIFY-ACL-PUB"
+              ],
+              "expected": "non_independent",
+              "actual": "non_independent",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 1,
+            "max": 1,
+            "point_estimate": 1.0,
+            "is_exact": true,
+            "display": "1"
+          },
+          "range_ok": true
+        },
+        "version_shift": {
+          "passed": true,
+          "shifts_detected": 1
+        }
+      }
+    },
+    {
+      "case_id": "V8-CPN-14",
+      "category": "interactive_8layer_graph_and_multihop_path",
+      "title": "完整 8 层科学实体网络交互查询、渐进分页、邻域展开、多跳 BFS 最短路径与零元数据独立性未确认",
+      "passed": true,
+      "elapsed_ms": 5.24,
+      "network_summary": {
+        "total_nodes": 21,
+        "total_edges": 31,
+        "conflict_count": 1,
+        "version_shift_count": 0,
+        "meta_analysis_overlap_count": 0
+      },
+      "checks": {
+        "conflict": {
+          "expected": "condition_difference",
+          "actual": "condition_difference",
+          "passed": true
+        },
+        "independence": {
+          "passed": true,
+          "pairs": [
+            {
+              "pair": [
+                "P_MAIN",
+                "P_SRC1"
+              ],
+              "expected": "independent",
+              "actual": "independent",
+              "passed": true
+            },
+            {
+              "pair": [
+                "P_MAIN",
+                "P_META_SPARSE"
+              ],
+              "expected": "independence_unconfirmed",
+              "actual": "independence_unconfirmed",
+              "passed": true
+            }
+          ],
+          "effective_independent_sources": {
+            "min": 1,
+            "max": 4,
+            "point_estimate": null,
+            "is_exact": false,
+            "display": "1-4 (含 3 对独立性未确认)"
+          },
+          "range_ok": true
+        },
+        "graph_query": {
+          "passed": true,
+          "entity_layers_ok": true,
+          "pagination_ok": true,
+          "expand_ok": true,
+          "shortest_path_ok": true,
+          "shortest_path_hops": 6,
+          "conflict_only_ok": true
+        }
+      }
+    }
+  ],
+  "epistemic_notice": "本 V8 跨论文科学证据网络 V2 基准在本地确定性离线运行（0 次外部联网、0 次大模型调用、零案例 ID 硬编码），分层报告 6 类冲突归因、非朴素差异分离（假报错率）、7 信号独立性与「独立性未确认」诚实率、荟萃分析防重复计数、跨版本核心数值漂移以及 8 层交互图查询实测指标。"
+}

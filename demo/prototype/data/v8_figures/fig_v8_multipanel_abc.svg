@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="430" viewBox="0 0 1260 430">
+  <rect x="0" y="0" width="1260" height="430" fill="#ffffff"/>
+  <g id="panel-a" data-panel="a">
+    <text x="72" y="46" font-size="15.5" font-weight="bold" fill="#111111">(a) Classification Accuracy</text>
+    <line x1="80" y1="80" x2="80" y2="340" stroke="#111111" stroke-width="2"/>
+    <line x1="80" y1="340" x2="380" y2="340" stroke="#111111" stroke-width="2"/>
+    <text x="70" y="344" text-anchor="end" font-size="11" fill="#111111">0</text>
+    <text x="70" y="214" text-anchor="end" font-size="11" fill="#111111">50</text>
+    <text x="70" y="84" text-anchor="end" font-size="11" fill="#111111">100</text>
+    <text x="26" y="210" text-anchor="middle" font-size="12.5" fill="#111111" transform="rotate(-90 26 210)">Accuracy (%)</text>
+    <text x="165" y="366" text-anchor="middle" font-size="12" fill="#111111">Model-A</text>
+    <text x="295" y="366" text-anchor="middle" font-size="12" fill="#111111">Model-B</text>
+    <rect x="135" y="147.60" width="60" height="192.40" fill="#64748b"/>
+    <rect x="265" y="109.90" width="60" height="230.10" fill="#2563eb"/>
+    <text x="230" y="96" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111111">* (p &lt; 0.05)</text>
+  </g>
+  <g id="panel-b" data-panel="b">
+    <text x="488" y="46" font-size="15.5" font-weight="bold" fill="#111111">(b) Memory Footprint Over Steps</text>
+    <line x1="500" y1="80" x2="500" y2="340" stroke="#111111" stroke-width="2"/>
+    <line x1="500" y1="340" x2="800" y2="340" stroke="#111111" stroke-width="2"/>
+    <text x="490" y="344" text-anchor="end" font-size="11" fill="#111111">0</text>
+    <text x="490" y="214" text-anchor="end" font-size="11" fill="#111111">150</text>
+    <text x="490" y="84" text-anchor="end" font-size="11" fill="#111111">300</text>
+    <text x="444" y="210" text-anchor="middle" font-size="12.5" fill="#111111" transform="rotate(-90 444 210)">Memory (MB)</text>
+    <text x="530" y="366" text-anchor="middle" font-size="12" fill="#111111">S1</text>
+    <text x="610" y="366" text-anchor="middle" font-size="12" fill="#111111">S2</text>
+    <text x="690" y="366" text-anchor="middle" font-size="12" fill="#111111">S3</text>
+    <text x="770" y="366" text-anchor="middle" font-size="12" fill="#111111">S4</text>
+    <text x="650" y="396" text-anchor="middle" font-size="12.5" fill="#111111">Training Step</text>
+    <polyline fill="none" stroke="#16a34a" stroke-width="3" points="530,236.00 610,197.00 690,158.00 770,114.67"/>
+  </g>
+  <g id="panel-c" data-panel="c">
+    <text x="904" y="46" font-size="15.5" font-weight="bold" fill="#111111">(c) Temperature vs Reaction Yield</text>
+    <line x1="920" y1="80" x2="920" y2="340" stroke="#111111" stroke-width="2"/>
+    <line x1="920" y1="340" x2="1220" y2="340" stroke="#111111" stroke-width="2"/>
+    <text x="910" y="344" text-anchor="end" font-size="11" fill="#111111">0</text>
+    <text x="910" y="214" text-anchor="end" font-size="11" fill="#111111">50</text>
+    <text x="910" y="84" text-anchor="end" font-size="11" fill="#111111">100</text>
+    <text x="866" y="210" text-anchor="middle" font-size="12.5" fill="#111111" transform="rotate(-90 866 210)">Yield (%)</text>
+    <text x="950" y="366" text-anchor="middle" font-size="11" fill="#111111">20</text>
+    <text x="1070" y="366" text-anchor="middle" font-size="11" fill="#111111">50</text>
+    <text x="1190" y="366" text-anchor="middle" font-size="11" fill="#111111">80</text>
+    <text x="1070" y="396" text-anchor="middle" font-size="12.5" fill="#111111">Temperature (C)</text>
+    <circle cx="958.0" cy="277.6" r="5" fill="#ea580c"/>
+    <circle cx="990.0" cy="249.0" r="5" fill="#ea580c"/>
+    <circle cx="1022.0" cy="225.6" r="5" fill="#ea580c"/>
+    <circle cx="1054.0" cy="204.8" r="5" fill="#ea580c"/>
+    <circle cx="1090.0" cy="173.6" r="5" fill="#ea580c"/>
+    <circle cx="1122.0" cy="150.2" r="5" fill="#ea580c"/>
+    <circle cx="1154.0" cy="126.8" r="5" fill="#ea580c"/>
+    <circle cx="1182.0" cy="103.4" r="5" fill="#ea580c"/>
+  </g>
+</svg>

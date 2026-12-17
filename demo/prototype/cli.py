@@ -288,6 +288,26 @@ def build_parser():
     v7_sec = commands.add_parser('v7-security', help='执行 V7 12 项多模态与跨文献安全合规自检')
     v7_sec.add_argument('--json', type=Path, help='写出安全自检 JSON 报告')
     v7_sec.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_or = commands.add_parser('v8-open-verify', help='V8 开放科研数据溯源检索与许可核验（默认纯离线缓存/快照）')
+    v8_or.add_argument('identifier', help='DOI、arXiv ID、PMCID 或 OpenAlex W-ID')
+    v8_or.add_argument('--provider', default=None, help='可选指定提供方：crossref/arxiv/pmc_oa/openalex/local_authorized')
+    v8_or.add_argument('--allow-network', action='store_true', help='显式允许按白名单访问开放学术 API（默认纯离线）')
+    v8_or.add_argument('--json', type=Path, help='写出开放科研溯源 JSON 报告')
+    v8_or.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_fig = commands.add_parser('v8-figures-v2', help='V8 多模态科研图表 V2 结构识别、5 级数值溯源与 5 段联合推理')
+    v8_fig.add_argument('source', help='V8 图表路径（SVG/PNG/JPEG/PDF/TIFF）或 V8 样例编号（如 MMV2-03）')
+    v8_fig.add_argument('--portable-stdlib', action='store_true', help='强制使用纯标准库轻量便携光栅解析器')
+    v8_fig.add_argument('--json', type=Path, help='写出 V8 多模态 V2 JSON 报告')
+    v8_fig.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_net = commands.add_parser('v8-evidence-network', help='V8 跨论文科学证据网络 V2（8 层实体、6 类非朴素冲突、7 信号独立性）')
+    v8_net.add_argument('--preset', default='V8-CPN-14', help='V8 多论文网络场景编号（默认 V8-CPN-14）')
+    v8_net.add_argument('--conflict-only', action='store_true', help='仅筛选存在分歧/冲突的证据节点')
+    v8_net.add_argument('--json', type=Path, help='写出 V8 跨论文网络 JSON 报告')
+    v8_net.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_bm = commands.add_parser('v8-benchmark', help='运行 V8 独立分层基准（开放科研 16 例 / 多模态 V2 14 例 / 跨论文网络 V2 14 例）')
+    v8_bm.add_argument('--suite', choices=('all', 'open_research', 'multimodal_v2', 'cross_paper_v2'), default='all', help='选择要执行的 V8 评测套件')
+    v8_bm.add_argument('--json', type=Path, help='写出 V8 基准 JSON 报告')
+    v8_bm.add_argument('--force', action='store_true', help='允许覆盖已有输出')
     return parser
 
 
@@ -332,6 +352,97 @@ def main(argv=None):
                 _write(options.json, json.dumps(sec, ensure_ascii=False, indent=2), options.force, 'V7 安全自检 JSON')
                 print(f'已写出 V7 安全报告：{options.json}')
             return EXIT_CLEAN if sec['all_passed'] else EXIT_CONFIRMED
+        if options.command == 'v8-open-verify':
+            from .open_research_provenance import SecurityPolicyError
+            from .v8_api_bridge import handle_v8_open_research_fetch
+            try:
+                res = handle_v8_open_research_fetch({
+                    'identifier': options.identifier,
+                    'provider': options.provider,
+                    'allow_network': bool(options.allow_network),
+                })
+            except SecurityPolicyError as exc:
+                print(f'安全策略拦截：{exc}', file=sys.stderr)
+                return EXIT_CONFIRMED
+            rec = res['record']
+            prov = res['provenance']
+            print(
+                f"论衡 V8 开放科研溯源：{rec.get('canonical_id')} [{rec.get('provider')}] "
+                f"状态={rec.get('fetch_status')} · 权限={prov.get('access_level')} · 许可={prov.get('license')} "
+                f"· 可全文核验={prov.get('can_verify_fulltext')} · 审计链={res['audit_chain'].get('valid')}"
+            )
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 开放科研溯源 JSON')
+                print(f'已写出 V8 开放科研溯源报告：{options.json}')
+            return EXIT_CLEAN if rec.get('fetch_status') not in ('security_blocked',) else EXIT_CONFIRMED
+        if options.command == 'v8-figures-v2':
+            from .multimodal_figure_v2 import analyze_figure_v2, assert_provenance_invariants
+            from .v8_api_bridge import handle_v8_figures_v2_analyze
+            src = str(options.source)
+            src_path = Path(src)
+            if src_path.is_file():
+                fig = analyze_figure_v2(
+                    src_path,
+                    filename=src_path.name,
+                    force_portable_stdlib=bool(options.portable_stdlib),
+                )
+                violations: list[str] = []
+                try:
+                    assert_provenance_invariants(fig)
+                except ValueError as exc:
+                    violations.append(str(exc))
+                res = {'figures': [fig], 'provenance_invariant_audit': {'passed': not violations, 'violations': violations}}
+            else:
+                payload = {'force_portable_stdlib': bool(options.portable_stdlib)}
+                if src.upper().startswith('MMV2-'):
+                    payload['case_id'] = src
+                else:
+                    payload['fixture_filename'] = src
+                res = handle_v8_figures_v2_analyze(payload)
+            figs = res.get('figures') or []
+            f0 = figs[0] if figs else {}
+            print(
+                f"论衡 V8 多模态图表 V2：{f0.get('filename') or src} · 类型={f0.get('chart_type')} "
+                f"· 状态={f0.get('recognition_status')} · 运行模式={f0.get('runtime_mode')} "
+                f"· 溯源不变量通过={res['provenance_invariant_audit']['passed']}"
+            )
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 多模态图表 V2 JSON')
+                print(f'已写出 V8 多模态 V2 报告：{options.json}')
+            return EXIT_CLEAN if res['provenance_invariant_audit']['passed'] else EXIT_CONFIRMED
+        if options.command == 'v8-evidence-network':
+            from .v8_api_bridge import handle_v8_evidence_network_v2
+            res = handle_v8_evidence_network_v2({
+                'case_id': options.preset,
+                'conflict_only': bool(options.conflict_only),
+            })
+            summ = res.get('summary') or {}
+            indep = res.get('independence_analysis') or {}
+            eff = indep.get('effective_independent_sources') or {}
+            print(
+                f"论衡 V8 跨论文证据网络 V2：{res.get('source_label')} · "
+                f"节点={summ.get('total_nodes', 0)} · 边={summ.get('total_edges', 0)} · "
+                f"冲突归因={summ.get('conflict_count', 0)} · 版本漂移={summ.get('version_shift_count', 0)} · "
+                f"有效独立源={eff.get('display', 'n/a')}"
+            )
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 跨论文证据网络 JSON')
+                print(f'已写出 V8 跨论文证据网络报告：{options.json}')
+            return EXIT_CLEAN
+        if options.command == 'v8-benchmark':
+            from .v8_api_bridge import handle_v8_benchmarks_run
+            res = handle_v8_benchmarks_run({'suite': options.suite})
+            all_ok = True
+            for sid, block in (res.get('results') or {}).items():
+                sm = block.get('summary') or {}
+                ok = bool(sm.get('all_passed', False))
+                all_ok = all_ok and ok
+                print(f"  - [{sid}] {sm.get('passed_cases', 0)}/{sm.get('total_cases', 0)} PASS (pass_rate={sm.get('pass_rate')})")
+            print(f"论衡 V8 独立分层基准执行完成：suite={options.suite} · 耗时={res.get('elapsed_ms')} ms · all_passed={all_ok}")
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 分层基准 JSON')
+                print(f'已写出 V8 分层基准报告：{options.json}')
+            return EXIT_CLEAN if all_ok else EXIT_CONFIRMED
         if options.command == 'v7-figures':
             from .multimodal_figure_engine import analyze_manuscript_figures, extract_figures_from_source
             src_path = Path(options.source)

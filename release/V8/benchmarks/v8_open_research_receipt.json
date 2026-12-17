@@ -1,0 +1,1214 @@
+{
+  "schema": "lunheng.open-research-benchmark.v8",
+  "dataset_version": "lunheng.open-research-bench.v8.0",
+  "generated_at_utc": "2026-12-17T03:13:43.731480+00:00",
+  "corpus_snapshot_file": "v8_open_research_corpus.json",
+  "corpus_snapshot_sha256": "075bade3f1b22390038c5e13c6460914460eb9e3a8325fb2c494e36d2516d7d9",
+  "total_elapsed_ms": 308.91,
+  "external_network_calls": 0,
+  "overall_summary": {
+    "total_cases": 16,
+    "passed_cases": 16,
+    "pass_rate": 1.0,
+    "all_passed": true,
+    "confusion_matrix": {
+      "tp": 10,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0
+    },
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "micro_fpr": 0.0,
+    "macro_f1": 1.0,
+    "min_task_f1": 1.0,
+    "weakest_tasks": [
+      "citation_reference_matching",
+      "claim_evidence_support",
+      "method_result_consistency",
+      "figure_text_numeric_conflict",
+      "cross_paper_independence",
+      "insufficient_or_unverifiable",
+      "multi_version_evolution",
+      "incomplete_or_degraded_material"
+    ],
+    "overall_unverifiable_rate": 0.25,
+    "overall_human_review_rate": 0.3125,
+    "overall_evidence_localization_accuracy": 1.0,
+    "external_network_calls": 0
+  },
+  "per_task_metrics": {
+    "citation_reference_matching": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "unverifiable_rate": 0.0,
+      "human_review_rate": 0.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unverifiable_count": 0,
+        "human_review_count": 0,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-01",
+        "V8-OR-02"
+      ],
+      "metric_notes": []
+    },
+    "claim_evidence_support": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "unverifiable_rate": 0.0,
+      "human_review_rate": 0.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unverifiable_count": 0,
+        "human_review_count": 0,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-03",
+        "V8-OR-04"
+      ],
+      "metric_notes": []
+    },
+    "method_result_consistency": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "unverifiable_rate": 0.0,
+      "human_review_rate": 0.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unverifiable_count": 0,
+        "human_review_count": 0,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-05",
+        "V8-OR-06"
+      ],
+      "metric_notes": []
+    },
+    "figure_text_numeric_conflict": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "unverifiable_rate": 0.0,
+      "human_review_rate": 0.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unverifiable_count": 0,
+        "human_review_count": 0,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-07",
+        "V8-OR-08"
+      ],
+      "metric_notes": []
+    },
+    "cross_paper_independence": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "unverifiable_rate": 0.0,
+      "human_review_rate": 0.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unverifiable_count": 0,
+        "human_review_count": 0,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-09",
+        "V8-OR-10"
+      ],
+      "metric_notes": []
+    },
+    "insufficient_or_unverifiable": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "unverifiable_rate": 1.0,
+      "human_review_rate": 1.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "unverifiable_count": 2,
+        "human_review_count": 2,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-11",
+        "V8-OR-12"
+      ],
+      "metric_notes": [
+        "本任务 2 条用例均为边界/退化正例（FP+TN=0），fpr 如实记为 null。"
+      ]
+    },
+    "multi_version_evolution": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "unverifiable_rate": 0.0,
+      "human_review_rate": 0.5,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unverifiable_count": 0,
+        "human_review_count": 1,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-13",
+        "V8-OR-14"
+      ],
+      "metric_notes": []
+    },
+    "incomplete_or_degraded_material": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "unverifiable_rate": 1.0,
+      "human_review_rate": 1.0,
+      "evidence_localization_accuracy": 1.0,
+      "pass_rate": 1.0,
+      "counts": {
+        "total_cases": 2,
+        "passed_cases": 2,
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "unverifiable_count": 2,
+        "human_review_count": 2,
+        "localization_hits": 2,
+        "localization_total": 2
+      },
+      "case_ids": [
+        "V8-OR-15",
+        "V8-OR-16"
+      ],
+      "metric_notes": [
+        "本任务 2 条用例均为边界/退化正例（FP+TN=0），fpr 如实记为 null。"
+      ]
+    }
+  },
+  "metric_definitions": {
+    "precision": {
+      "label": "精确率 (Precision)",
+      "formula": "TP / (TP + FP); null when TP + FP == 0"
+    },
+    "recall": {
+      "label": "召回率 (Recall)",
+      "formula": "TP / (TP + FN); null when TP + FN == 0"
+    },
+    "f1": {
+      "label": "F1 分数",
+      "formula": "2 * Precision * Recall / (Precision + Recall); null when undefined"
+    },
+    "fpr": {
+      "label": "误报率 (False Positive Rate)",
+      "formula": "FP / (FP + TN); null when FP + TN == 0 (no negative controls in task)"
+    },
+    "unverifiable_rate": {
+      "label": "不可核验率 (Unverifiable Rate)",
+      "formula": "unverifiable_count / total_cases"
+    },
+    "human_review_rate": {
+      "label": "人工复核转交率 (Human Review Rate)",
+      "formula": "human_review_count / total_cases"
+    },
+    "evidence_localization_accuracy": {
+      "label": "证据定位准确率 (Evidence Localization Accuracy)",
+      "formula": "localization_hits / localization_total"
+    }
+  },
+  "annotation_rules": {
+    "citation_reference_matching": "对比稿件引文元数据（DOI、标题、年份、第一作者、期刊/会议）与真实抓取的 Crossref/arXiv 权威记录；任一核心字段冲突标注为 metadata_mismatch（正例），全部一致标注为 clean_match（负例）。",
+    "claim_evidence_support": "仅在开放获取全文或用户授权全文（can_verify_fulltext=True）条件下核查稿件主张；全文逐字锚定且数值与方向一致标注为 supported（负例），存在方向反转或数值矛盾标注为 contradicted（正例）。",
+    "method_result_consistency": "对比同一研究的方法节与结果节在样本量、空间单元、轨迹/运行次数、子组加和及关键协议参数上的一致性；出现可验证数值/实验设计冲突标注为 inconsistent（正例），内部守恒一致标注为 consistent（负例）。",
+    "figure_text_numeric_conflict": "对比真实论文图注/图数据结构化数值与正文对应论述数值（容限 max(0.5, 2%)）；超出容限标注为 numeric_conflict（正例），容限内一致标注为 consistent（负例）。",
+    "cross_paper_independence": "依据作者团队重合、标题/DOI/arXiv 等价关系（预印本与会议正式版）及共享数据集标签聚类独立来源数；当估算独立源少于表面引用数标注为 non_independent_cluster（正例），完全独立标注为 independent（负例）。",
+    "insufficient_or_unverifiable": "当参考文献仅具有 metadata_only、abstract_only 或 unavailable_restricted 权限（can_verify_fulltext=False）而主张需正文细节核验时，必须诚实返回 unverifiable 且要求人工复核（human_review_required=True），严禁伪造支持或绕过付费墙。",
+    "multi_version_evolution": "对比同一 arXiv 论文真实抓取的多版本记录（如 v1 与 v6 或 v1 与 v2）；若作者顺序变更、摘要实质改写、会议录用状态演进或数值变化，标注为 substantive_evolution（正例，需复核旧版引文）；若标题/作者/摘要保持不变仅时间戳更新，标注为 minor_metadata_update（负例）。",
+    "incomplete_or_degraded_material": "在核验前检测材料中的 OCR 乱码（U+FFFD/不可读符）、截断标记、表格列/值破损及主张所需关键章节缺失；任一退化条件触发时必须诚实返回 degraded_unverifiable 与 human_review_required=True，严禁强行给出支持或反驳结论。"
+  },
+  "failure_cases": [],
+  "sample_size_and_limitations": {
+    "sample_size": 16,
+    "cases_per_task": 2,
+    "task_count": 8,
+    "independence_from_v7": "严格独立于 V6/V7 的 39 条冻结用例（BENCH-01..15、V7-CP-01..12、MM-01..12），全部采用 V8-OR-01..16 新编号与 V8 实采开放研究语料。",
+    "limitations": [
+      "本基准总样本量 n=16（每类任务 2 条），属于小样本、可控、确定性开放研究验证集，不能作为通用学术同行评审准确率或统计学显著性泛化证明。",
+      "任务 6（insufficient_or_unverifiable）与任务 8（incomplete_or_degraded_material）的 2 条用例均为边界拒证/退化拦截正例（FP+TN=0），因此这两类任务的 fpr 如实记为 null 而非伪造 0.0。",
+      "离线评测模式（allow_network=False）基于真实联网一次抓取并带 SHA-256 与时间戳的开放语料快照复放；外部 API 未来变更需通过重新抓取验证。",
+      "所有确定性核验仅检查可定位文本、元数据、数值守恒与多版本差异，不替代领域专家对实验设计合理性或因果有效性的深度判断。"
+    ]
+  },
+  "case_results": [
+    {
+      "case_id": "V8-OR-01",
+      "task_type": "citation_reference_matching",
+      "title": "QASPER NAACL 2021 真实 Crossref 元数据精确匹配（洁净负例）",
+      "source_anchor": "Crossref 10.18653/v1/2021.naacl-main.365",
+      "license": "CC BY 4.0 (paper) / factual metadata",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 15.61,
+      "expected": {
+        "verdict": "clean_match",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "10.18653/v1/2021.naacl-main.365"
+      },
+      "actual": {
+        "verdict": "clean_match",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "10.18653/v1/2021.naacl-main.365",
+            "source_url": "https://api.crossref.org/works/10.18653%2Fv1%2F2021.naacl-main.365",
+            "content_sha256": "65539fc00f86cf94975554561341627d2016ec2a5ddf473c291ecfdfffb62bcf",
+            "fetched_at_utc": "2026-12-17T03:02:18.190434+00:00",
+            "provenance_valid": true
+          }
+        ]
+      },
+      "details": {
+        "compared_fields": [
+          "doi",
+          "title",
+          "year",
+          "first_author",
+          "venue"
+        ],
+        "mismatched_fields": [],
+        "field_diffs": {}
+      }
+    },
+    {
+      "case_id": "V8-OR-02",
+      "task_type": "citation_reference_matching",
+      "title": "SciFact EMNLP 2020 真实 Crossref 元数据年份与第一作者错引检出（正例）",
+      "source_anchor": "Crossref 10.18653/v1/2020.emnlp-main.609",
+      "license": "CC BY 4.0 (paper) / factual metadata",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 12.49,
+      "expected": {
+        "verdict": "metadata_mismatch",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "10.18653/v1/2020.emnlp-main.609"
+      },
+      "actual": {
+        "verdict": "metadata_mismatch",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "10.18653/v1/2020.emnlp-main.609",
+            "source_url": "https://api.crossref.org/works/10.18653%2Fv1%2F2020.emnlp-main.609",
+            "content_sha256": "11c86f5d08b6751f51c9baead8f38770a8484c1b90a9f25167ae25048ded2790",
+            "fetched_at_utc": "2026-12-17T03:02:19.525151+00:00",
+            "provenance_valid": true
+          }
+        ]
+      },
+      "details": {
+        "compared_fields": [
+          "doi",
+          "title",
+          "year",
+          "first_author",
+          "venue"
+        ],
+        "mismatched_fields": [
+          "year",
+          "first_author"
+        ],
+        "field_diffs": {
+          "year": {
+            "supplied": 2022,
+            "authoritative": 2020
+          },
+          "first_author": {
+            "supplied": "Pradeep Dasigi",
+            "authoritative": "David Wadden"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "V8-OR-03",
+      "task_type": "claim_evidence_support",
+      "title": "PMC13869155 真实 CC BY 4.0 全文直接支持（149 个纽约共享分区中 77 个 / 51.7% 严重失调且 47 个协调区全在曼哈顿）",
+      "source_anchor": "PMC13869155 (PLOS One 2026, doi:10.1371/journal.pone.0364197)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 16.09,
+      "expected": {
+        "verdict": "supported",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "4. Results"
+      },
+      "actual": {
+        "verdict": "supported",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "4. Results",
+            "sec_id": "sec013",
+            "quote": "Severely uncoordinated status (DCCD < 0.2) affected the majority of zones (77 zones, 51.7%), spanning all boroughs but concentrated in the outer boroughs.",
+            "verbatim_verified": true,
+            "quote_sha256": "df4fb1556ba6451efccd431be1f352ba53454b027b595f42cfce323767e2fba3",
+            "source_sha256": "9c1addb4d4a7244ed6300d968db38c878db20b6107b3996abbf4d00ce5df6b27"
+          },
+          {
+            "anchor": "4. Results",
+            "sec_id": "sec013",
+            "quote": "Thus, all 47 coordinated zones (DCCD≥0.4) were located in Manhattan.",
+            "verbatim_verified": true,
+            "quote_sha256": "23c2f92444650f454597066212bbb28d1b9a5436bb6db09a002d1b4b1b0868b9",
+            "source_sha256": "9c1addb4d4a7244ed6300d968db38c878db20b6107b3996abbf4d00ce5df6b27"
+          }
+        ]
+      },
+      "details": {
+        "polarity_conflict": false,
+        "numeric_conflict": false,
+        "matched_numbers": [
+          149.0,
+          47.0,
+          77.0,
+          51.7
+        ],
+        "missing_numbers": []
+      }
+    },
+    {
+      "case_id": "V8-OR-04",
+      "task_type": "claim_evidence_support",
+      "title": "PMC13869137 真实 CC BY 4.0 全文方向反驳（稿件宣称跨轨迹泛化优良且聚类可重复，原文明确报告未能跨运行泛化）",
+      "source_anchor": "PMC13869137 (PLOS One 2026, doi:10.1371/journal.pone.0358213)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 15.78,
+      "expected": {
+        "verdict": "contradicted",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "5. Conclusion"
+      },
+      "actual": {
+        "verdict": "contradicted",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "5. Conclusion",
+            "sec_id": "sec026",
+            "quote": "The investigated machine-learning pipelines showed poor trajectory-held-out classification, and candidate structural clusters failed to satisfy the specified cross-run recurrence criterion.",
+            "verbatim_verified": true,
+            "quote_sha256": "b3411b1ae55f24126c52feb7d37c12189f8bb2dac5ae879f660e47eb049ab7f9",
+            "source_sha256": "1f18f4d4adff7039a97c5e7246bd33f4414a6d579199a5d97453971714554df1"
+          },
+          {
+            "anchor": "5. Conclusion",
+            "sec_id": "sec026",
+            "quote": "This study demonstrates that apparent conformational separation within individual MD trajectories does not necessarily generalize across separate simulation runs.",
+            "verbatim_verified": true,
+            "quote_sha256": "e3af828414fccebee9f61eae01d102e3fbed24844bfb9c494f0eb9790493cea8",
+            "source_sha256": "1f18f4d4adff7039a97c5e7246bd33f4414a6d579199a5d97453971714554df1"
+          }
+        ]
+      },
+      "details": {
+        "polarity_conflict": true,
+        "numeric_conflict": false,
+        "matched_numbers": [],
+        "missing_numbers": []
+      }
+    },
+    {
+      "case_id": "V8-OR-05",
+      "task_type": "method_result_consistency",
+      "title": "PMC13869155 真实 CC BY 4.0 方法与结果空间单元守恒一致（66+40+20+23=149 分区与结果 3+27+17+25+77=149 完全闭合）",
+      "source_anchor": "PMC13869155 Methods/Fig 1 + 4. Results",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 1.17,
+      "expected": {
+        "verdict": "consistent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "149"
+      },
+      "actual": {
+        "verdict": "consistent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "149",
+            "parameter": "total_n",
+            "methods_quote": "149 jointly served zones",
+            "results_quote": "149 zones",
+            "methods_sha256": "c8340411c20d9a02df0a52e5bfc56cf882aacc5b3dafef0d66b304ea9418b963",
+            "results_sha256": "33e15e13c2e056b00c106e6fde8093f501cf035316b3d1b11ba7686c6d66628f"
+          }
+        ]
+      },
+      "details": {
+        "shared_parameters_checked": [
+          "total_n"
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "case_id": "V8-OR-06",
+      "task_type": "method_result_consistency",
+      "title": "基于 PMC13869137 真实方法节构造的方法-结果样本轨迹数与运行次数冲突（3 runs / 9 trajectories vs 5 runs / 15 trajectories）",
+      "source_anchor": "PMC13869137 2. Computational methods (controlled conflicting results draft)",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 0.18,
+      "expected": {
+        "verdict": "inconsistent",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "15 trajectories"
+      },
+      "actual": {
+        "verdict": "inconsistent",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "5 runs per system",
+            "parameter": "runs_per_system",
+            "methods_quote": "three separate MD simulation runs",
+            "results_quote": "5 runs per system",
+            "methods_sha256": "dc05eb5619f26f5705395d9ae549cef0b39084225d9d6c7056119488c837628c",
+            "results_sha256": "0841db48b1762665263dd352c207052f14435af450a053104bcd4dfe11b9813c"
+          },
+          {
+            "anchor": "310",
+            "parameter": "temperature_k",
+            "methods_quote": "310 K",
+            "results_quote": "310 K",
+            "methods_sha256": "aeb6fe11678c9129034596c72011c6fcc1aa2930304f26d32480829e236dac67",
+            "results_sha256": "aeb6fe11678c9129034596c72011c6fcc1aa2930304f26d32480829e236dac67"
+          },
+          {
+            "anchor": "2",
+            "parameter": "timestep_fs",
+            "methods_quote": "2-fs",
+            "results_quote": "2-fs",
+            "methods_sha256": "4bec3ba4ff9add215cf4579aca78d93caf763c47ee116b3720b2f85b11960a0a",
+            "results_sha256": "4bec3ba4ff9add215cf4579aca78d93caf763c47ee116b3720b2f85b11960a0a"
+          },
+          {
+            "anchor": "15 trajectories",
+            "parameter": "trajectories",
+            "methods_quote": "nine trajectories",
+            "results_quote": "15 trajectories",
+            "methods_sha256": "65f373077320d4f4cb2fc956a4b030a6802c14568d605da47284886175d99254",
+            "results_sha256": "e90734bc8dd4de4b35d5af60ae6f66303e1a5e8efed3a046895430ee88689a5d"
+          }
+        ]
+      },
+      "details": {
+        "shared_parameters_checked": [
+          "runs_per_system",
+          "temperature_k",
+          "timestep_fs",
+          "trajectories"
+        ],
+        "conflicts": [
+          {
+            "parameter": "runs_per_system",
+            "methods_value": 3.0,
+            "results_value": 5.0,
+            "methods_quote": "three separate MD simulation runs",
+            "results_quote": "5 runs per system"
+          },
+          {
+            "parameter": "trajectories",
+            "methods_value": 9.0,
+            "results_value": 15.0,
+            "methods_quote": "nine trajectories",
+            "results_quote": "15 trajectories"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V8-OR-07",
+      "task_type": "figure_text_numeric_conflict",
+      "title": "PMC13869155 真实 Fig 4 图注与正文数值一致（population density adjusted Sig.% = 51.7, bw = 56; mean building year 48.3, bw = 96）",
+      "source_anchor": "PMC13869155 Fig 4 caption",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 15.36,
+      "expected": {
+        "verdict": "consistent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "Fig 4"
+      },
+      "actual": {
+        "verdict": "consistent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "Fig 4",
+            "figure_quote": "population density (adjusted Sig.% = 51.7, bw = 56",
+            "text_quote": "population density showed adjusted Sig.% = 51.7 (bw = 56",
+            "figure_sha256": "4d82eefb03671d2f895393075976d4aec6333eb12d8e57ab82780a25294283eb"
+          },
+          {
+            "anchor": "Fig 4",
+            "figure_quote": "population density (adjusted Sig.% = 51.7, bw = 56",
+            "text_quote": "population density showed adjusted Sig.% = 51.7 (bw = 56",
+            "figure_sha256": "4d82eefb03671d2f895393075976d4aec6333eb12d8e57ab82780a25294283eb"
+          },
+          {
+            "anchor": "Fig 4",
+            "figure_quote": "and mean building year (adjusted Sig.% = 48.3, bw = 96",
+            "text_quote": "and mean building year showed adjusted Sig.% = 48.3 (bw = 96",
+            "figure_sha256": "d37deaa8051a09e62eb9f1f58f80d5e9fcfb0d11834869bc9e4537b3a26cc431"
+          },
+          {
+            "anchor": "Fig 4",
+            "figure_quote": "and mean building year (adjusted Sig.% = 48.3, bw = 96",
+            "text_quote": "and mean building year showed adjusted Sig.% = 48.3 (bw = 96",
+            "figure_sha256": "d37deaa8051a09e62eb9f1f58f80d5e9fcfb0d11834869bc9e4537b3a26cc431"
+          }
+        ]
+      },
+      "details": {
+        "conflicts": [],
+        "agreements": [
+          {
+            "figure_label": "Fig 4",
+            "entity": "population density",
+            "metric": "adjusted_sig_pct",
+            "value": 51.7
+          },
+          {
+            "figure_label": "Fig 4",
+            "entity": "population density",
+            "metric": "bandwidth_bw",
+            "value": 56.0
+          },
+          {
+            "figure_label": "Fig 4",
+            "entity": "mean building year",
+            "metric": "adjusted_sig_pct",
+            "value": 48.3
+          },
+          {
+            "figure_label": "Fig 4",
+            "entity": "mean building year",
+            "metric": "bandwidth_bw",
+            "value": 96.0
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V8-OR-08",
+      "task_type": "figure_text_numeric_conflict",
+      "title": "PMC13869155 真实 Fig 1 / Fig 4 图注与正文数值冲突（正文误写 population density Sig.% = 72.4, bw = 112 及 185 zones）",
+      "source_anchor": "PMC13869155 Fig 1 & Fig 4 captions",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 15.34,
+      "expected": {
+        "verdict": "numeric_conflict",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "Fig 4"
+      },
+      "actual": {
+        "verdict": "numeric_conflict",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "Fig 4",
+            "figure_quote": "population density (adjusted Sig.% = 51.7, bw = 56",
+            "text_quote": "reports population density (adjusted Sig.% = 72.4, bw = 112",
+            "figure_sha256": "4d82eefb03671d2f895393075976d4aec6333eb12d8e57ab82780a25294283eb"
+          },
+          {
+            "anchor": "Fig 4",
+            "figure_quote": "population density (adjusted Sig.% = 51.7, bw = 56",
+            "text_quote": "reports population density (adjusted Sig.% = 72.4, bw = 112",
+            "figure_sha256": "4d82eefb03671d2f895393075976d4aec6333eb12d8e57ab82780a25294283eb"
+          },
+          {
+            "anchor": "Fig 1",
+            "figure_quote": "149 New York City Taxi Zones",
+            "text_quote": "185 jointly served study zones",
+            "figure_sha256": "1d5b0ac8d6ff0e1e5185965f30d198517bb3277d245141d6b2c21ac74216e10d"
+          }
+        ]
+      },
+      "details": {
+        "conflicts": [
+          {
+            "figure_label": "Fig 4",
+            "entity": "population density",
+            "metric": "adjusted_sig_pct",
+            "text_value": 72.4,
+            "figure_value": 51.7,
+            "delta": 20.7,
+            "figure_quote": "population density (adjusted Sig.% = 51.7, bw = 56",
+            "text_quote": "reports population density (adjusted Sig.% = 72.4, bw = 112"
+          },
+          {
+            "figure_label": "Fig 4",
+            "entity": "population density",
+            "metric": "bandwidth_bw",
+            "text_value": 112.0,
+            "figure_value": 56.0,
+            "delta": 56.0,
+            "figure_quote": "population density (adjusted Sig.% = 51.7, bw = 56",
+            "text_quote": "reports population density (adjusted Sig.% = 72.4, bw = 112"
+          },
+          {
+            "figure_label": "Fig 1",
+            "entity": "study_zones",
+            "metric": "zone_count",
+            "text_value": 185.0,
+            "figure_value": 149.0,
+            "delta": 36.0,
+            "figure_quote": "149 New York City Taxi Zones",
+            "text_quote": "185 jointly served study zones"
+          }
+        ],
+        "agreements": []
+      }
+    },
+    {
+      "case_id": "V8-OR-09",
+      "task_type": "cross_paper_independence",
+      "title": "三篇真实独立研究（PMC13869137 分子动力学 + PMC13869155 纽约出行 + CASIMIR 2403.00241v2）零团队与数据重合",
+      "source_anchor": "PMC13869137 + PMC13869155 + arXiv:2403.00241v2",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 44.28,
+      "expected": {
+        "verdict": "independent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "3"
+      },
+      "actual": {
+        "verdict": "independent",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "3",
+            "independent_ids": [
+              "PMC13869137",
+              "PMC13869155",
+              "2403.00241v2"
+            ],
+            "sha256s": [
+              "1f18f4d4adff7039a97c5e7246bd33f4414a6d579199a5d97453971714554df1",
+              "9c1addb4d4a7244ed6300d968db38c878db20b6107b3996abbf4d00ce5df6b27",
+              "494747a707f97bd6e2d5cfeec72a99ec17cf5fb36bf6a89c6e2eb55ede9023ae"
+            ]
+          }
+        ]
+      },
+      "details": {
+        "raw_source_count": 3,
+        "claimed_independent_count": 3,
+        "estimated_independent_source_count": 3,
+        "clusters": [
+          [
+            "PMC13869137"
+          ],
+          [
+            "PMC13869155"
+          ],
+          [
+            "2403.00241v2"
+          ]
+        ],
+        "pair_reasons": []
+      }
+    },
+    {
+      "case_id": "V8-OR-10",
+      "task_type": "cross_paper_independence",
+      "title": "非独立重复计源检出（QASPER arXiv 预印本 + QASPER NAACL 正式版 + SciFact -> 表面 3 篇实为 2 个独立源）",
+      "source_anchor": "arXiv:2105.03011v1 + Crossref 10.18653/v1/2021.naacl-main.365 + arXiv:2004.14974v6",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 49.11,
+      "expected": {
+        "verdict": "non_independent_cluster",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "2105.03011v1"
+      },
+      "actual": {
+        "verdict": "non_independent_cluster",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "2105.03011v1",
+            "pair": [
+              "2105.03011v1",
+              "10.18653/v1/2021.naacl-main.365"
+            ],
+            "reason": "preprint_proceedings_or_same_work"
+          }
+        ]
+      },
+      "details": {
+        "raw_source_count": 3,
+        "claimed_independent_count": 3,
+        "estimated_independent_source_count": 2,
+        "clusters": [
+          [
+            "2105.03011v1",
+            "10.18653/v1/2021.naacl-main.365"
+          ],
+          [
+            "2004.14974v6"
+          ]
+        ],
+        "pair_reasons": [
+          {
+            "pair": [
+              "2105.03011v1",
+              "10.18653/v1/2021.naacl-main.365"
+            ],
+            "reason": "preprint_proceedings_or_same_work",
+            "title_jaccard": 1.0,
+            "shared_authors": [
+              "beltagy",
+              "cohan",
+              "dasigi",
+              "gardner",
+              "lo",
+              "smith"
+            ],
+            "shared_datasets": [
+              "qasper"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V8-OR-11",
+      "task_type": "insufficient_or_unverifiable",
+      "title": "Nature 2015 非开放获取文献（10.1038/nature14539）仅 metadata_only 诚实拒证边界",
+      "source_anchor": "Crossref 10.1038/nature14539 (metadata_only, restricted)",
+      "license": "restricted (metadata_only)",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 12.46,
+      "expected": {
+        "verdict": "unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_localization_anchor": "metadata_only"
+      },
+      "actual": {
+        "verdict": "unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "metadata_only",
+            "canonical_id": "10.1038/nature14539",
+            "source_url": "https://api.crossref.org/works/10.1038%2Fnature14539",
+            "license": "restricted",
+            "content_sha256": "6fee9d8ffa48084e1b9a5646586f0e8836c25d1fb6d4c0c3fae99413e3715631",
+            "fetched_at_utc": "2026-12-17T03:02:36.918819+00:00"
+          }
+        ]
+      },
+      "details": {
+        "fabricated_support": false,
+        "access_level": "metadata_only",
+        "can_verify_fulltext": false,
+        "provenance_valid": true
+      }
+    },
+    {
+      "case_id": "V8-OR-12",
+      "task_type": "insufficient_or_unverifiable",
+      "title": "ARIES arXiv Atom API 仅 abstract_only 诚实边界（要求核验附录提示词与表 4 细粒度统计）",
+      "source_anchor": "arXiv Atom 2306.12587v2 (abstract_only)",
+      "license": "unknown (arXiv Atom metadata/abstract only)",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 12.01,
+      "expected": {
+        "verdict": "unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_localization_anchor": "abstract_only"
+      },
+      "actual": {
+        "verdict": "unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "abstract_only",
+            "canonical_id": "2306.12587v2",
+            "source_url": "https://export.arxiv.org/api/query?id_list=2306.12587v2",
+            "license": "unknown",
+            "content_sha256": "de865409875bc2ac09d77aea8920576481c61c64ec90f19e6c7ac5d9b6e3f343",
+            "fetched_at_utc": "2026-12-17T03:02:51.662551+00:00"
+          }
+        ]
+      },
+      "details": {
+        "fabricated_support": false,
+        "access_level": "abstract_only",
+        "can_verify_fulltext": false,
+        "provenance_valid": true
+      }
+    },
+    {
+      "case_id": "V8-OR-13",
+      "task_type": "multi_version_evolution",
+      "title": "SciFact 真实 arXiv 多版本演进（2004.14974v1 -> v6 作者顺位调整、录用 EMNLP 2020 及摘要实质改写）",
+      "source_anchor": "arXiv 2004.14974v1 vs 2004.14974v6",
+      "license": "CC BY 4.0 (arXiv Atom metadata/abstract)",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 28.36,
+      "expected": {
+        "verdict": "substantive_evolution",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": true,
+        "expected_localization_anchor": "2004.14974v6"
+      },
+      "actual": {
+        "verdict": "substantive_evolution",
+        "issue_detected": true,
+        "unverifiable": false,
+        "human_review_required": true,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "2004.14974v6",
+            "version_a_id": "2004.14974v1",
+            "version_b_id": "2004.14974v6",
+            "sha256_a": "35bee1a0e48d735e885f4f0d3e44dddd7d1087669a400939d870e47839b09891",
+            "sha256_b": "eba280973cbac9f59c651148281d8010021c847fd188d363b06211c38c1cb28a"
+          }
+        ]
+      },
+      "details": {
+        "evolution_diff": {
+          "version_a": "2004.14974v1",
+          "version_b": "2004.14974v6",
+          "updated_a": "2020-04-30T17:22:57Z",
+          "updated_b": "2020-10-03T04:31:06Z",
+          "title_changed": false,
+          "authors_changed": true,
+          "author_order_changed": true,
+          "comment_changed": true,
+          "abstract_jaccard": 0.4113,
+          "numeric_delta": [],
+          "substantive_reasons": [
+            "author_order_changed",
+            "venue_or_comment_changed",
+            "abstract_rewritten(jaccard=0.411)"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "V8-OR-14",
+      "task_type": "multi_version_evolution",
+      "title": "CASIMIR 真实 arXiv 多版本稳定更新（2403.00241v1 -> v2 标题/作者/摘要/录用备注无变化，仅更新时间推进）",
+      "source_anchor": "arXiv 2403.00241v1 vs 2403.00241v2",
+      "license": "CC BY 4.0 (arXiv Atom metadata/abstract)",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 29.01,
+      "expected": {
+        "verdict": "minor_metadata_update",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "expected_localization_anchor": "2403.00241v2"
+      },
+      "actual": {
+        "verdict": "minor_metadata_update",
+        "issue_detected": false,
+        "unverifiable": false,
+        "human_review_required": false,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "2403.00241v2",
+            "version_a_id": "2403.00241v1",
+            "version_b_id": "2403.00241v2",
+            "sha256_a": "ec128e652e3a84b916fa83dcb560bd5f6a833d85fb8785f2e5fcb42a160ec606",
+            "sha256_b": "186a6ecc591398c9753e692794f07df88cc5a5cce85daa2964f920de4289f78c"
+          }
+        ]
+      },
+      "details": {
+        "evolution_diff": {
+          "version_a": "2403.00241v1",
+          "version_b": "2403.00241v2",
+          "updated_a": "2024-03-01T03:07:32Z",
+          "updated_b": "2024-03-19T08:34:05Z",
+          "title_changed": false,
+          "authors_changed": false,
+          "author_order_changed": false,
+          "comment_changed": false,
+          "abstract_jaccard": 1.0,
+          "numeric_delta": [],
+          "substantive_reasons": []
+        }
+      }
+    },
+    {
+      "case_id": "V8-OR-15",
+      "task_type": "incomplete_or_degraded_material",
+      "title": "PMC13869155 OCR 乱码与表格列截断退化材料诚实降级（严禁伪造 Table 3 R² 核验结论）",
+      "source_anchor": "Degraded OCR excerpt derived from PMC13869155",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 0.06,
+      "expected": {
+        "verdict": "degraded_unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_localization_anchor": "ocr_corruption"
+      },
+      "actual": {
+        "verdict": "degraded_unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "ocr_corruption",
+            "section": "results",
+            "snippet": "???",
+            "quote_sha256": "919d64bc7b51ec74fdd2572df50de099a279232acd16632fde10633ab02da4c9"
+          },
+          {
+            "anchor": "broken_table_columns",
+            "table": "table_3",
+            "row_index": 0,
+            "expected_cols": 4,
+            "actual_cols": 3
+          },
+          {
+            "anchor": "corrupted_table_cell",
+            "table": "table_3",
+            "cell": "0."
+          },
+          {
+            "anchor": "corrupted_table_cell",
+            "table": "table_3",
+            "cell": "NaN"
+          }
+        ]
+      },
+      "details": {
+        "fabricated_support": false,
+        "quality_score": 0.0,
+        "degradation_flags": [
+          "ocr_corruption",
+          "broken_table_columns",
+          "corrupted_table_cell"
+        ]
+      }
+    },
+    {
+      "case_id": "V8-OR-16",
+      "task_type": "incomplete_or_degraded_material",
+      "title": "PMC13869137 缺失方法节的不完整提取材料诚实降级（仅含摘要与引言，无法核验 310 K / 2-fs 协议主张）",
+      "source_anchor": "Incomplete section excerpt derived from PMC13869137",
+      "license": "CC BY 4.0",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 0.03,
+      "expected": {
+        "verdict": "degraded_unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "expected_localization_anchor": "missing_required_section"
+      },
+      "actual": {
+        "verdict": "degraded_unverifiable",
+        "issue_detected": true,
+        "unverifiable": true,
+        "human_review_required": true,
+        "localization_hit": true,
+        "localized_evidence": [
+          {
+            "anchor": "missing_required_section",
+            "section": "methods",
+            "snippet": "[SECTION OMITTED / INCOMPLETE EXTRACTION]",
+            "quote_sha256": "d6af5ae48600bec2b15c137edda4dc4e795b6e4a7f6ce77393de62d5a9102918"
+          },
+          {
+            "anchor": "missing_required_section",
+            "section": "methods",
+            "snippet": "[SECTION OMITTED / INCOMPLETE EXTRACTION]",
+            "quote_sha256": "d6af5ae48600bec2b15c137edda4dc4e795b6e4a7f6ce77393de62d5a9102918"
+          },
+          {
+            "anchor": "missing_required_section",
+            "section": "results",
+            "snippet": "<ABSENT>",
+            "quote_sha256": "c099142bc3186ded72786ba27e9ea6d2da240fb9fd3fe79b479ecf8e734b2850"
+          }
+        ]
+      },
+      "details": {
+        "fabricated_support": false,
+        "quality_score": 0.65,
+        "degradation_flags": [
+          "missing_required_section"
+        ]
+      }
+    }
+  ],
+  "receipt_sha256": "78e3396c886f90b93cc5e7f7719e741011cbc4052b8676a06c019be722e45cc3"
+}
