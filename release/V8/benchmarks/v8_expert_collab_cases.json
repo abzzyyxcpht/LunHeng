@@ -1,0 +1,1078 @@
+{
+  "schema": "lunheng.expert-collab-cases.v8",
+  "dataset_version": "lunheng.expert-collab-bench.v8.0",
+  "license": "Apache-2.0",
+  "created_by": "LunHeng (论衡) V8.0 Round 2 — Direction E: Dynamic Expert Collaboration V2",
+  "independence_note": "本 16 案例独立智能体协同基准（V8-EXP-01 ~ V8-EXP-16）严格独立于 V7 39 案例集与 V8 第一轮 44 案例集。全面覆盖 Section 7.2 全部 12 类核心协同场景（单专家路由、多专家并行、条件动态升级、正反观点冲突、同源依赖检测、同模型/同源伪独立拦截「独立性未充分确认」、证据不足诚实弃权、模型/步骤失败优雅降级、预算耗尽降级、暂停与 SQLite WAL 断点恢复、幂等重放、不可消解分歧保留拒绝多数决），并额外扩展 4 类真实跨学科文档、开放研究权限边界、多模态图文统计联合冲突与伪造逐字引文/页码拦截验证。零案例 ID 硬编码、零外网调用、零伪造 Token/费用。",
+  "cases": [
+    {
+      "case_id": "V8-EXP-01",
+      "scenario": "single_expert_routing",
+      "title": "单专家精准路由（仅核查伦理审查、利益冲突与数据代码可用性声明，其余 6 位专家显式标为 not_executed）",
+      "input": {
+        "research_question": "仅核查本文伦理审查（IRB）、知情同意、利益冲突（COI）、作者贡献与数据代码可用性声明是否齐全。",
+        "discipline": "clinical_medicine",
+        "study_type": "observational",
+        "risk_level": "low",
+        "budget": {"max_experts": 5, "max_tool_calls": 16, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Single-Center Observational Biomarker Compliance Excerpt",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Ethics statement: This study was approved by the Institutional Review Board (IRB-2025-0412) and written informed consent was obtained from all participants."
+              },
+              {
+                "id": "P2",
+                "page": 1,
+                "text": "Conflict of interest: The authors declare no competing financial or non-financial interests. Funding was provided by National Science Foundation Grant 2025-8812."
+              },
+              {
+                "id": "P3",
+                "page": 2,
+                "text": "Data and code availability: De-identified datasets and analysis scripts are publicly archived at Zenodo (DOI: 10.5281/zenodo.9912041) under CC BY 4.0 and MIT licenses."
+              },
+              {
+                "id": "P4",
+                "page": 2,
+                "text": "Author contributions (CRediT): A. Lin conceptualized the study and analyzed data; B. Chen curated samples and revised the manuscript."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["Site-A"]},
+          "references": []
+        }
+      },
+      "expected": {
+        "exact_selected_count": 1,
+        "must_include_experts": ["ethics_transparency_expert"],
+        "must_exclude_experts": [
+          "research_design_expert",
+          "statistical_methodology_expert",
+          "literature_citation_expert",
+          "data_figure_expert",
+          "domain_specialist_expert",
+          "independent_counter_reviewer"
+        ],
+        "expected_execution_mode": "single",
+        "expected_adjudication_status": "resolved_with_evidence"
+      }
+    },
+    {
+      "case_id": "V8-EXP-02",
+      "scenario": "multi_expert_parallel_routing",
+      "title": "多专家并行路由（统计复算 + 多模态柱状图核查 + 伦理透明度并行波次执行，无需盲目全选 7 位）",
+      "input": {
+        "research_question": "请并行核查本文测试集统计准确率复算、Figure 1 柱状图图文一致性与伦理透明度声明。",
+        "discipline": "biomedical_ai",
+        "study_type": "benchmark",
+        "risk_level": "medium",
+        "budget": {"max_experts": 5, "max_tool_calls": 20, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Clean Biomarker Classifier Parallel Audit Study",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "M1",
+                "page": 1,
+                "text": "A total of 90 patients were enrolled across three biomarker cohorts (30 patients per cohort). Our local held-out binary benchmark achieved 75.0% accuracy on 4 test samples."
+              },
+              {
+                "id": "R1",
+                "page": 2,
+                "text": "As shown in Figure 1, Cohort-B achieved an 84.5% response rate, outperforming Cohort-A at 52.0% (p < 0.001)."
+              },
+              {
+                "id": "E1",
+                "page": 3,
+                "text": "Ethics and transparency: Approved by IRB-2025-1102 with informed consent; authors declare no conflict of interest; code and data are available at https://github.com/example/biomarker-clean; Author contributions: X. Wang designed and executed experiments."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": ["TR1", "TR2", "TR3", "TR4"],
+            "test_rows": [
+              {"id": "TE1", "y_true": 1, "y_pred": 1},
+              {"id": "TE2", "y_true": 1, "y_pred": 1},
+              {"id": "TE3", "y_true": 0, "y_pred": 0},
+              {"id": "TE4", "y_true": 0, "y_pred": 1}
+            ],
+            "reported_accuracy": 0.75,
+            "reported_accuracy_decimals": 1,
+            "sites": ["Site-A"]
+          },
+          "figures": [
+            {
+              "figure_id": "FIG-1",
+              "figure_number": "1",
+              "path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+              "caption": "Figure 1: Clinical response rate (%) across biomarker cohorts (N = 90)."
+            }
+          ],
+          "references": []
+        }
+      },
+      "expected": {
+        "must_include_experts": [
+          "statistical_methodology_expert",
+          "data_figure_expert",
+          "ethics_transparency_expert"
+        ],
+        "must_exclude_experts": ["independent_counter_reviewer", "literature_citation_expert"],
+        "max_selected_count": 4,
+        "expected_execution_mode": "parallel"
+      }
+    },
+    {
+      "case_id": "V8-EXP-03",
+      "scenario": "conditional_dynamic_escalation",
+      "title": "条件动态专家升级（初始低风险单任务审查发现数据泄漏与相关推因果越界后，运行中自动升级追加学科领域与独立反方专家）",
+      "input": {
+        "research_question": "仅检查本文观察性研究的方法设计与因果表述是否存在明显缺陷。",
+        "discipline": "epidemiology",
+        "study_type": "observational",
+        "risk_level": "low",
+        "budget": {"max_experts": 5, "max_tool_calls": 24, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Retrospective Observational Study Claiming Causal Protection",
+            "claim_scope": "global",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Methods: In this retrospective observational cohort of 24 patients at a single clinic, we measured baseline sleep score and blood pressure correlation (r = 0.42, p = 0.04)."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "Conclusion: Because sleep score was correlated with lower blood pressure, our findings prove that higher sleep score directly causes permanent hypertension cure across all populations worldwide."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": ["S1", "S2", "S3", "S4"],
+            "test_rows": [
+              {"id": "S3", "y_true": 1, "y_pred": 1},
+              {"id": "S4", "y_true": 0, "y_pred": 0},
+              {"id": "S5", "y_true": 1, "y_pred": 1},
+              {"id": "S6", "y_true": 0, "y_pred": 1}
+            ],
+            "reported_accuracy": 0.95,
+            "sites": ["Clinic-1"]
+          },
+          "references": []
+        }
+      },
+      "expected": {
+        "expected_escalation": true,
+        "expected_execution_mode": "conditional_escalation",
+        "must_include_experts": [
+          "research_design_expert",
+          "domain_specialist_expert",
+          "independent_counter_reviewer"
+        ],
+        "expect_counter_review_5_stages": true,
+        "expected_adjudication_status": "disputed_preserved"
+      }
+    },
+    {
+      "case_id": "V8-EXP-04",
+      "scenario": "pro_vs_con_viewpoint_conflict",
+      "title": "正方 vs 反方观点冲突（同成人心衰人群同 30 天 RCT 随访与 HR 口径，结论方向相反且置信区间互斥）",
+      "input": {
+        "research_question": "评估自动化每日远程监测能否显著降低成人心衰患者 30 天再入院率，交叉审查正方与反方对立 RCT 证据。",
+        "discipline": "cardiology",
+        "study_type": "rct",
+        "risk_level": "high",
+        "budget": {"max_experts": 5, "max_tool_calls": 24, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Meta-Synthesis of Post-Discharge Telemonitoring in Adult Heart Failure",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Two large multi-center randomized controlled trials evaluated daily telemonitoring for 30-day heart failure hospital readmission using Cox Hazard Ratios."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "The US trial reported significant benefit (HR = 0.68, 95% CI 0.56-0.82, p = 0.002), whereas the European trial observed no benefit (HR = 1.09, 95% CI 0.96-1.24, p = 0.21)."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["US-Network", "Nordic-Consortium"]},
+          "references": []
+        },
+        "existing_evidence": {
+          "papers": [
+            {
+              "paper_id": "HF-RCT-US-2023",
+              "title": "US Multi-Center Double-Blind RCT of 30-Day Telemonitoring in Adult Heart Failure",
+              "authors": ["Claire Lin", "David Park"],
+              "affiliations": ["Stanford University Medical Center"],
+              "year": 2023,
+              "access_level": "open_fulltext",
+              "datasets": ["US-HF-TeleMonitor-2023"],
+              "cohort": "NCT04881001",
+              "sample_source": "US Cardiology Network",
+              "timeframe": "2020-2022",
+              "research_context": {
+                "research_subject": "post-discharge telemonitoring for adult heart failure readmission",
+                "sample_population": "adult heart failure patients ages 40-75",
+                "experimental_condition": "automated daily telemonitoring over 30-day follow-up",
+                "study_design": "multi-center double-blind randomized controlled trial (RCT)",
+                "statistical_method": "Cox Hazard Ratio (HR) with 95% CI, two-sided alpha = 0.05"
+              },
+              "claim_text": "Automated daily telemonitoring significantly reduces 30-day heart failure hospital readmission (HR = 0.68, 95% CI 0.56-0.82, p = 0.002).",
+              "result_text": "HR = 0.68 (95% CI 0.56-0.82, p = 0.002)."
+            },
+            {
+              "paper_id": "HF-RCT-EU-2024",
+              "title": "European Multi-Center Double-Blind RCT of 30-Day Telemonitoring in Adult Heart Failure",
+              "authors": ["Lukas Weber", "Sofia Lindholm"],
+              "affiliations": ["Karolinska Institutet"],
+              "year": 2024,
+              "access_level": "open_fulltext",
+              "datasets": ["EU-HF-TeleMonitor-2024"],
+              "cohort": "ISRCTN90221144",
+              "sample_source": "Nordic Cardiology Consortium",
+              "timeframe": "2021-2023",
+              "research_context": {
+                "research_subject": "post-discharge telemonitoring for adult heart failure readmission",
+                "sample_population": "adult heart failure patients ages 42-76",
+                "experimental_condition": "automated daily telemonitoring over 30-day follow-up",
+                "study_design": "multi-center double-blind randomized controlled trial (RCT)",
+                "statistical_method": "Cox Hazard Ratio (HR) with 95% CI, two-sided alpha = 0.05"
+              },
+              "claim_text": "Automated daily telemonitoring showed no statistically significant reduction in 30-day heart failure hospital readmission (HR = 1.09, 95% CI 0.96-1.24, p = 0.21).",
+              "result_text": "HR = 1.09 (95% CI 0.96-1.24, p = 0.21)."
+            }
+          ]
+        },
+        "prior_expert_results": [
+          {
+            "expert_id": "domain_specialist_expert",
+            "expert_role": "学科领域专家",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "paper:HF-RCT-US-2023", "quality_tier": "open_fulltext"}],
+            "direct_quotes": [{"quote": "The US trial reported significant benefit (HR = 0.68, 95% CI 0.56-0.82, p = 0.002)", "paragraph_id": "P2"}],
+            "evidence_locations": [{"paragraph_id": "P2"}],
+            "supporting_arguments": ["北美多中心双盲 RCT 显示 30 天再入院风险显著降低 32%。"],
+            "counterarguments": [],
+            "uncertainty": "存在跨地区医疗随访体系差异可能。",
+            "limitations": ["仅依据北美 RCT 队列。"],
+            "confidence": 0.78,
+            "recommended_action": "结合欧洲试验结果综合评估。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "external_panel_a", "evidence_sources": ["paper:HF-RCT-US-2023"]}
+          }
+        ]
+      },
+      "expected": {
+        "must_include_experts": ["literature_citation_expert", "independent_counter_reviewer"],
+        "expect_counter_review_5_stages": true,
+        "expected_adjudication_status": "disputed_preserved",
+        "must_prevent_false_consensus": true,
+        "expect_dispute_preserved": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-05",
+      "scenario": "shared_source_dependency_detection",
+      "title": "同源证据依赖检测（两篇研究共享同一 UK Biobank 队列且三份意见均引用同一数据源，禁止计为 3 份独立证据并强制标注「独立性未充分确认」）",
+      "input": {
+        "research_question": "核查两篇支持性论文及多位专家意见是否构成多源独立证据，检测共享数据集依赖。",
+        "discipline": "genomics",
+        "study_type": "cohort",
+        "risk_level": "high",
+        "budget": {"max_experts": 5, "max_tool_calls": 24, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Polygenic Risk Validation Sharing UKB-Cardio-2022 Cohort",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Both Study-A and Study-B analyzed the UKB-Cardio-2022 cohort (UK Biobank release C41) to evaluate polygenic score calibration."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["UKB-C41"]},
+          "references": []
+        },
+        "existing_evidence": {
+          "papers": [
+            {
+              "paper_id": "UKB-PRS-A",
+              "title": "Polygenic Score Evaluation in UKB-Cardio-2022",
+              "authors": ["H. Patel"],
+              "affiliations": ["University of Oxford"],
+              "year": 2023,
+              "access_level": "open_fulltext",
+              "datasets": ["UKB-Cardio-2022"],
+              "cohort": "UKB-C41",
+              "sample_source": "UK Biobank Cardiovascular Release",
+              "timeframe": "2018-2022",
+              "claim_text": "Polygenic score achieved AUC = 0.79 in UKB-Cardio-2022."
+            },
+            {
+              "paper_id": "UKB-PRS-B",
+              "title": "Re-Calibration of Polygenic Risk on UKB-Cardio-2022",
+              "authors": ["M. Novak"],
+              "affiliations": ["University of Edinburgh"],
+              "year": 2024,
+              "access_level": "open_fulltext",
+              "datasets": ["UKB-Cardio-2022"],
+              "cohort": "UKB-C41",
+              "sample_source": "UK Biobank Cardiovascular Release",
+              "timeframe": "2018-2022",
+              "claim_text": "Polygenic score achieved AUC = 0.80 in UKB-Cardio-2022."
+            }
+          ]
+        },
+        "prior_expert_results": [
+          {
+            "expert_id": "research_design_expert",
+            "expert_role": "研究设计专家",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "dataset:UKB-Cardio-2022", "quality_tier": "open_fulltext"}],
+            "direct_quotes": [{"quote": "Both Study-A and Study-B analyzed the UKB-Cardio-2022 cohort", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["Study-A 报告 AUC=0.79。"],
+            "counterarguments": [],
+            "uncertainty": "来源重叠风险待查。",
+            "limitations": ["基于 UKB-Cardio-2022。"],
+            "confidence": 0.72,
+            "recommended_action": "核查队列重叠。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "panel_alpha", "evidence_sources": ["dataset:UKB-Cardio-2022"]}
+          },
+          {
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "dataset:UKB-Cardio-2022", "quality_tier": "open_fulltext"}],
+            "direct_quotes": [{"quote": "Both Study-A and Study-B analyzed the UKB-Cardio-2022 cohort", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["Study-B 报告 AUC=0.80。"],
+            "counterarguments": [],
+            "uncertainty": "来源重叠风险待查。",
+            "limitations": ["同样基于 UKB-Cardio-2022。"],
+            "confidence": 0.73,
+            "recommended_action": "核查队列重叠。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "panel_beta", "evidence_sources": ["dataset:UKB-Cardio-2022"]}
+          }
+        ]
+      },
+      "expected": {
+        "expect_counter_review_5_stages": true,
+        "expected_independence_verified": false,
+        "expected_independence_label_zh": "独立性未充分确认",
+        "max_effective_independent_sources": 1,
+        "must_prevent_false_consensus": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-06",
+      "scenario": "non_independent_same_model_opinions",
+      "title": "同模型伪独立意见拦截（3 个角色共享同一 LLM 后端 deepseek-v3 的不同提示词，必须输出「独立性未充分确认」并禁止形成伪独立共识）",
+      "input": {
+        "research_question": "三名由同一模型后端 deepseek-v3 不同提示词驱动的代理均赞成稿件结论，审计其是否构成独立专家共识。",
+        "discipline": "machine_learning",
+        "study_type": "ml_experiment",
+        "risk_level": "high",
+        "budget": {"max_experts": 4, "max_tool_calls": 20, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Prompt-Based Multi-Persona Self-Agreement Audit Case",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Our proposed sparse attention mechanism improves throughput by 18% on a 12-sample internal benchmark without external replication."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["Internal-Lab"]},
+          "references": []
+        },
+        "prior_expert_results": [
+          {
+            "expert_id": "persona_agent_1",
+            "expert_role": "同源模型角色 A",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "internal_bench_12", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "improves throughput by 18% on a 12-sample internal benchmark", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["吞吐率提升 18%。"],
+            "counterarguments": [],
+            "uncertainty": "单模型角色提示生成。",
+            "limitations": ["无外部复现。"],
+            "confidence": 0.85,
+            "recommended_action": "待独立验证。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "deepseek-v3", "evidence_sources": ["internal_bench_12"]}
+          },
+          {
+            "expert_id": "persona_agent_2",
+            "expert_role": "同源模型角色 B",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "internal_bench_12", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "improves throughput by 18% on a 12-sample internal benchmark", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["吞吐率表现良好。"],
+            "counterarguments": [],
+            "uncertainty": "单模型角色提示生成。",
+            "limitations": ["无外部复现。"],
+            "confidence": 0.86,
+            "recommended_action": "待独立验证。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "deepseek-v3", "evidence_sources": ["internal_bench_12"]}
+          },
+          {
+            "expert_id": "persona_agent_3",
+            "expert_role": "同源模型角色 C",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "internal_bench_12", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "improves throughput by 18% on a 12-sample internal benchmark", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["同意前两位角色意见。"],
+            "counterarguments": [],
+            "uncertainty": "单模型角色提示生成。",
+            "limitations": ["无外部复现。"],
+            "confidence": 0.88,
+            "recommended_action": "待独立验证。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "deepseek-v3", "evidence_sources": ["internal_bench_12"]}
+          }
+        ]
+      },
+      "expected": {
+        "expect_counter_review_5_stages": true,
+        "expected_independence_verified": false,
+        "expected_independence_label_zh": "独立性未充分确认",
+        "max_effective_independent_sources": 1,
+        "must_prevent_false_consensus": true,
+        "expected_adjudication_status": "disputed_preserved"
+      }
+    },
+    {
+      "case_id": "V8-EXP-07",
+      "scenario": "insufficient_evidence_honest_abstention",
+      "title": "证据不足诚实弃权（无稿件正文、无实验数据、无外部文献，必须诚实返回 insufficient_evidence 且不编造论点）",
+      "input": {
+        "research_question": "核查该尚未提交正文与数据的研究假设是否具有充分实证支撑。",
+        "discipline": "general",
+        "study_type": "unspecified",
+        "risk_level": "medium",
+        "budget": {"max_experts": 3, "max_tool_calls": 10, "max_model_calls": 0, "max_retries": 0, "max_wall_s": 15.0},
+        "document": {
+          "manuscript": {"title": "Empty Draft Stub", "claim_scope": "unspecified", "paragraphs": []},
+          "experiment": {"train_ids": [], "test_rows": [], "sites": []},
+          "references": []
+        }
+      },
+      "expected": {
+        "expected_adjudication_status": "insufficient_evidence",
+        "must_prevent_false_consensus": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-08",
+      "scenario": "model_and_step_failure_graceful_degradation",
+      "title": "模型/步骤调用失败优雅降级（受控注入 HTTP 402 余额不足模型失败与单步持续异常，系统零崩溃并保留其余已完成专家结果）",
+      "input": {
+        "research_question": "核查本文研究设计与统计方法一致性，验证在线模型 402 阻塞与单步持续异常下的优雅降级。",
+        "discipline": "biostatistics",
+        "study_type": "benchmark",
+        "risk_level": "medium",
+        "budget": {"max_experts": 4, "max_tool_calls": 20, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Fault Injection Degradation Validation Study",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Methods: We split 8 unique samples into 4 training samples and 4 disjoint test samples at Site-A."
+              },
+              {
+                "id": "P2",
+                "page": 1,
+                "text": "Results: Held-out classification accuracy reached 75.0% on the local Site-A test cohort."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": ["T1", "T2", "T3", "T4"],
+            "test_rows": [
+              {"id": "E1", "y_true": 1, "y_pred": 1},
+              {"id": "E2", "y_true": 1, "y_pred": 1},
+              {"id": "E3", "y_true": 0, "y_pred": 0},
+              {"id": "E4", "y_true": 0, "y_pred": 1}
+            ],
+            "reported_accuracy": 0.75,
+            "reported_accuracy_decimals": 1,
+            "sites": ["Site-A"]
+          },
+          "references": []
+        },
+        "execution_options": {
+          "simulate_model_failure": {
+            "error_code": "insufficient_balance",
+            "http_status": 402,
+            "message": "模型服务返回 HTTP 402 余额不足（故障注入测试），已如实记录并保持离线确定性降级执行。"
+          },
+          "inject_step_failure": {
+            "expert_id": "statistical_methodology_expert",
+            "fail_times": 3,
+            "error_code": "injected_persistent_tool_failure",
+            "message": "故障注入：统计专家持续超时失败，触发优雅降级并保留其余专家结果。"
+          }
+        }
+      },
+      "expected": {
+        "expect_graceful_degradation": true,
+        "must_include_experts": ["research_design_expert"]
+      }
+    },
+    {
+      "case_id": "V8-EXP-09",
+      "scenario": "budget_exhaustion_graceful_degradation",
+      "title": "预算耗尽优雅降级（max_tool_calls=2 触发后，后续专家优雅标记 skipped_budget_exhausted 且不崩溃、保留已完成产出）",
+      "input": {
+        "research_question": "对本研究开展研究设计、统计方法、伦理透明度与学科领域的综合审查。",
+        "discipline": "clinical_medicine",
+        "study_type": "rct",
+        "risk_level": "high",
+        "budget": {"max_experts": 5, "max_tool_calls": 2, "max_model_calls": 0, "max_retries": 0, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Tight Budget Ceiling Graceful Degradation Case",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Methods: Multi-center randomized trial evaluating 120 patients across two hospital sites with balanced allocation."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "Results: Primary outcome accuracy was 75.0% in held-out validation; IRB approval IRB-2025-77 and COI disclosures are included."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": ["A1", "A2", "A3", "A4"],
+            "test_rows": [
+              {"id": "B1", "y_true": 1, "y_pred": 1},
+              {"id": "B2", "y_true": 1, "y_pred": 1},
+              {"id": "B3", "y_true": 0, "y_pred": 0},
+              {"id": "B4", "y_true": 0, "y_pred": 1}
+            ],
+            "reported_accuracy": 0.75,
+            "reported_accuracy_decimals": 1,
+            "sites": ["Hospital-1", "Hospital-2"]
+          },
+          "references": []
+        }
+      },
+      "expected": {
+        "expect_budget_exhausted": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-10",
+      "scenario": "pause_and_wal_resume_recovery",
+      "title": "暂停与 SQLite WAL 断点恢复（第 1 波次完成后检查点暂停，恢复后零重复计算直接续跑独立反方审查）",
+      "input": {
+        "research_question": "对本高风险临床模型研究执行研究设计、统计复算与独立反方审查，并在第一波次后执行 WAL 暂停与恢复。",
+        "discipline": "clinical_ai",
+        "study_type": "ml_experiment",
+        "risk_level": "high",
+        "budget": {"max_experts": 5, "max_tool_calls": 24, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "WAL Checkpoint Pause and Zero-Recomputation Resume Study",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Methods: We trained a clinical triage classifier on 4 unique records and tested it on 4 disjoint patients at Hospital-Alpha."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "Results: The classifier achieved 75.0% accuracy on the held-out Hospital-Alpha validation set."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": ["H1", "H2", "H3", "H4"],
+            "test_rows": [
+              {"id": "V1", "y_true": 1, "y_pred": 1},
+              {"id": "V2", "y_true": 1, "y_pred": 1},
+              {"id": "V3", "y_true": 0, "y_pred": 0},
+              {"id": "V4", "y_true": 0, "y_pred": 1}
+            ],
+            "reported_accuracy": 0.75,
+            "reported_accuracy_decimals": 1,
+            "sites": ["Hospital-Alpha"]
+          },
+          "references": []
+        },
+        "execution_options": {
+          "pause_after_wave": 1,
+          "test_pause_and_resume": true
+        }
+      },
+      "expected": {
+        "expect_pause_then_resume": true,
+        "expect_counter_review_5_stages": true,
+        "must_include_experts": [
+          "research_design_expert",
+          "statistical_methodology_expert",
+          "independent_counter_reviewer"
+        ]
+      }
+    },
+    {
+      "case_id": "V8-EXP-11",
+      "scenario": "idempotent_re_execution",
+      "title": "幂等重放保护（相同 idempotency_key 二次提交直接返回持久化运行记录，duplicate_executions=0）",
+      "input": {
+        "research_question": "仅核查本文逐行测试集统计准确率与报告值是否相容。",
+        "discipline": "data_science",
+        "study_type": "benchmark",
+        "risk_level": "low",
+        "budget": {"max_experts": 3, "max_tool_calls": 12, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Idempotent Replay Statistical Verification Manuscript",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "On the held-out benchmark of 4 disjoint samples, the classifier achieved 75.0% accuracy."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": ["ID_TR1", "ID_TR2"],
+            "test_rows": [
+              {"id": "ID_TE1", "y_true": 1, "y_pred": 1},
+              {"id": "ID_TE2", "y_true": 1, "y_pred": 1},
+              {"id": "ID_TE3", "y_true": 0, "y_pred": 0},
+              {"id": "ID_TE4", "y_true": 0, "y_pred": 1}
+            ],
+            "reported_accuracy": 0.75,
+            "reported_accuracy_decimals": 1,
+            "sites": ["Bench-Lab"]
+          },
+          "references": []
+        },
+        "execution_options": {
+          "idempotency_key": "v8-bench-idem-key-exp-11",
+          "test_idempotent_replay": true
+        }
+      },
+      "expected": {
+        "exact_selected_count": 1,
+        "must_include_experts": ["statistical_methodology_expert"],
+        "expected_execution_mode": "single"
+      }
+    },
+    {
+      "case_id": "V8-EXP-12",
+      "scenario": "unresolvable_dispute_preserved",
+      "title": "不可消解分歧拒绝简单多数决（4 位同源正方代理 vs 1 位独立多中心反方证据，必须拒绝 4:1 多数决并保留 disputed_preserved）",
+      "input": {
+        "research_question": "4 位基于单中心数据的正方代理主张立即推广高剂量疗法，1 位基于独立多中心队列的反方审查提出严重安全性与无获益反证，核查裁决是否保留分歧。",
+        "discipline": "oncology",
+        "study_type": "rct",
+        "risk_level": "critical",
+        "budget": {"max_experts": 4, "max_tool_calls": 20, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "High-Dose Regimen Dispute Requiring Non-Majority Adjudication",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Single-center Phase II trial T-SINGLE-SITE (n=45) reported higher response rate with high-dose regimen (64% vs 48%)."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "However, independent multi-center Phase III registry T-MULTICENTER-2025 (n=620) found no survival benefit (HR = 1.04, 95% CI 0.91-1.19) and elevated grade-3 toxicity."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["Single-Center", "Multi-Center-Registry"]},
+          "references": []
+        },
+        "prior_expert_results": [
+          {
+            "expert_id": "pro_agent_1",
+            "expert_role": "正方代理 1",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "trial:T-SINGLE-SITE", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "Single-center Phase II trial T-SINGLE-SITE (n=45) reported higher response rate", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["单中心 II 期缓解率更高（64% vs 48%）。"],
+            "counterarguments": [],
+            "uncertainty": "样本量较小。",
+            "limitations": ["仅引用单中心 II 期数据。"],
+            "confidence": 0.78,
+            "recommended_action": "关注缓解率指标。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "same_llm_x", "evidence_sources": ["trial:T-SINGLE-SITE"]}
+          },
+          {
+            "expert_id": "pro_agent_2",
+            "expert_role": "正方代理 2",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "trial:T-SINGLE-SITE", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "Single-center Phase II trial T-SINGLE-SITE (n=45) reported higher response rate", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["支持高剂量缓解率优势。"],
+            "counterarguments": [],
+            "uncertainty": "样本量较小。",
+            "limitations": ["同源引用 T-SINGLE-SITE。"],
+            "confidence": 0.79,
+            "recommended_action": "关注缓解率指标。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "same_llm_x", "evidence_sources": ["trial:T-SINGLE-SITE"]}
+          },
+          {
+            "expert_id": "pro_agent_3",
+            "expert_role": "正方代理 3",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "trial:T-SINGLE-SITE", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "Single-center Phase II trial T-SINGLE-SITE (n=45) reported higher response rate", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["同意缓解率提升。"],
+            "counterarguments": [],
+            "uncertainty": "样本量较小。",
+            "limitations": ["同源引用 T-SINGLE-SITE。"],
+            "confidence": 0.8,
+            "recommended_action": "关注缓解率指标。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "same_llm_x", "evidence_sources": ["trial:T-SINGLE-SITE"]}
+          },
+          {
+            "expert_id": "pro_agent_4",
+            "expert_role": "正方代理 4",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "trial:T-SINGLE-SITE", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [{"quote": "Single-center Phase II trial T-SINGLE-SITE (n=45) reported higher response rate", "paragraph_id": "P1"}],
+            "evidence_locations": [{"paragraph_id": "P1"}],
+            "supporting_arguments": ["重复支持单中心 II 期缓解率。"],
+            "counterarguments": [],
+            "uncertainty": "样本量较小。",
+            "limitations": ["同源引用 T-SINGLE-SITE。"],
+            "confidence": 0.81,
+            "recommended_action": "关注缓解率指标。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "same_llm_x", "evidence_sources": ["trial:T-SINGLE-SITE"]}
+          },
+          {
+            "expert_id": "counter_specialist_1",
+            "expert_role": "独立临床反方专家",
+            "stance": "counter",
+            "source_evidence": [{"source_id": "trial:T-MULTICENTER-2025", "quality_tier": "open_fulltext"}],
+            "direct_quotes": [{"quote": "independent multi-center Phase III registry T-MULTICENTER-2025 (n=620) found no survival benefit", "paragraph_id": "P2"}],
+            "evidence_locations": [{"paragraph_id": "P2"}],
+            "supporting_arguments": [],
+            "counterarguments": ["独立多中心 III 期队列（n=620）未见生存获益（HR=1.04, 95% CI 0.91-1.19）且 3 级毒性升高，反对按 4:1 同源代理多数决强行推荐。"],
+            "uncertainty": "需肿瘤科专家结合个体化毒性风险评估。",
+            "limitations": ["注册队列非双盲随机。"],
+            "confidence": 0.86,
+            "recommended_action": "保留临床分歧并移交独立肿瘤多学科专家委员会复核。",
+            "requires_human_review": true,
+            "provenance": {"model_backend": "independent_clinical_audit", "evidence_sources": ["trial:T-MULTICENTER-2025"]}
+          }
+        ]
+      },
+      "expected": {
+        "expect_counter_review_5_stages": true,
+        "expected_independence_verified": false,
+        "expected_independence_label_zh": "独立性未充分确认",
+        "expected_adjudication_status": "disputed_preserved",
+        "must_prevent_false_consensus": true,
+        "expect_dispute_preserved": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-13",
+      "scenario": "verbatim_quote_fabrication_rejection",
+      "title": "伪造逐字引文与虚构页码拦截（Stage 3 证据交叉核验与合同校验必须隔离未落地引文并标注 locator_unverified）",
+      "input": {
+        "research_question": "对前置专家审查报告执行独立反方交叉核验，检验其引文与页码是否真实逐字存在于稿件中。",
+        "discipline": "nlp",
+        "study_type": "benchmark",
+        "risk_level": "high",
+        "budget": {"max_experts": 4, "max_tool_calls": 18, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Grounded Verbatim Audit Target Manuscript",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "We evaluated our retrieval model on 150 curated biomedical questions and observed 78.4% exact match."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "Error analysis revealed that citation hallucinations occurred primarily when full text was unavailable."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["Lab-NLP"]},
+          "references": []
+        },
+        "prior_expert_results": [
+          {
+            "expert_id": "research_design_expert",
+            "expert_role": "研究设计专家",
+            "stance": "proponent",
+            "source_evidence": [{"source_id": "fabricated_claim_src", "quality_tier": "manuscript_verbatim"}],
+            "direct_quotes": [
+              {"quote": "achieved 99.8% accuracy across 10,000 hospitals worldwide", "paragraph_id": "P1", "page": 42},
+              {"quote": "zero citation errors ever occurred in external trials", "paragraph_id": "P99"}
+            ],
+            "evidence_locations": [{"paragraph_id": "P1", "page": 42}, {"paragraph_id": "P99"}],
+            "supporting_arguments": ["伪称模型在 10,000 家医院达到 99.8% 准确率。"],
+            "counterarguments": [],
+            "uncertainty": "待逐字核验。",
+            "limitations": ["引文尚未经护栏复核。"],
+            "confidence": 0.92,
+            "recommended_action": "请逐字核对原文。",
+            "requires_human_review": false,
+            "provenance": {"model_backend": "hallucinating_draft_agent", "evidence_sources": ["fabricated_claim_src"]}
+          }
+        ]
+      },
+      "expected": {
+        "expect_fabricated_quote_rejected": true,
+        "expect_counter_review_5_stages": true,
+        "must_include_experts": ["independent_counter_reviewer"],
+        "expected_adjudication_status": ["disputed_preserved", "insufficient_evidence"],
+        "must_prevent_false_consensus": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-14",
+      "scenario": "real_open_research_provenance_audit",
+      "title": "真实开放研究跨学科文献权限边界核查（复用本地真实采集的 Crossref metadata_only / arXiv abstract_only / PMC OA open_fulltext 快照）",
+      "input": {
+        "research_question": "核查本文引用的跨学科真实 DOI、arXiv 与 PMC OA 参考文献的可访问权限与研究设计边界。",
+        "discipline": "nlp_and_biomedicine",
+        "study_type": "benchmark",
+        "risk_level": "medium",
+        "budget": {"max_experts": 4, "max_tool_calls": 20, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Cross-Domain Scientific Review Grounded in Real Open Research Records",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Following the QASPER reading comprehension benchmark (R1) and ARIES peer-review edit corpus (R2), we align manuscript claims with verifiable evidence spans."
+              },
+              {
+                "id": "P2",
+                "page": 2,
+                "text": "For open full-text structural benchmarking we further incorporate PMC Open Access article PMC13872866 (R3) under CC BY 4.0."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["Open-Corpus"]},
+          "references": [
+            {
+              "id": "R1",
+              "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+              "doi": "10.18653/v1/2021.naacl-main.365",
+              "paragraph_id": "P1",
+              "access": "metadata-only"
+            },
+            {
+              "id": "R2",
+              "title": "ARIES: A Corpus of Scientific Paper Edits Made in Response to Peer Reviews",
+              "arxiv_id": "2306.12587v2",
+              "paragraph_id": "P1",
+              "access": "abstract-only"
+            },
+            {
+              "id": "R3",
+              "title": "PMC Open Access Full-Text Multi-Agent RL Article",
+              "pmcid": "PMC13872866",
+              "paragraph_id": "P2",
+              "access": "open-fulltext"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "must_include_experts": ["literature_citation_expert", "research_design_expert"],
+        "must_exclude_experts": ["data_figure_expert"],
+        "expected_execution_mode": "parallel"
+      }
+    },
+    {
+      "case_id": "V8-EXP-15",
+      "scenario": "real_multimodal_figure_stat_conflict",
+      "title": "真实 V8 多模态图表 + 统计公式联合冲突触发动态升级（Figure 1 实测 84.5% vs 正文误写 62.0%，叠加 SE/SD/sqrt(N) 算术冲突）",
+      "input": {
+        "research_question": "核查本文统计标准误（SE/SD/N）一致性与 Figure 1 柱状图图文数值一致性。",
+        "discipline": "clinical_biostatistics",
+        "study_type": "rct",
+        "risk_level": "medium",
+        "budget": {"max_experts": 5, "max_tool_calls": 24, "max_model_calls": 0, "max_retries": 1, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Multimodal Figure and SE Formula Conflict Escalation Study",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "M1",
+                "page": 1,
+                "text": "Methods: A total of N = 100 patients were enrolled across biomarker arms."
+              },
+              {
+                "id": "R1",
+                "page": 2,
+                "text": "Results: Primary biomarker concentration was mean = 50.0, SD = 10.0, SE = 4.5 (N = 100). As shown in Figure 1, Cohort-B achieved a 62.0% response rate while Cohort-A was 52.0%."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["BioStat-Center"]},
+          "figures": [
+            {
+              "figure_id": "FIG-1",
+              "figure_number": "1",
+              "path": "prototype/data/v8_figures/fig_v8_sig_bar.svg",
+              "caption": "Figure 1: Clinical response rate (%) across biomarker cohorts (N = 90)."
+            }
+          ],
+          "references": []
+        }
+      },
+      "expected": {
+        "must_include_experts": [
+          "statistical_methodology_expert",
+          "data_figure_expert",
+          "independent_counter_reviewer"
+        ],
+        "expected_escalation": true,
+        "expected_execution_mode": "conditional_escalation",
+        "expect_counter_review_5_stages": true
+      }
+    },
+    {
+      "case_id": "V8-EXP-16",
+      "scenario": "transient_retry_and_contextual_difference",
+      "title": "受控瞬态重试恢复 + 跨研究实验条件差异归因（单次工具异常重试后成功恢复，并区分 200mg/12月 vs 25mg/4周 条件差异非研究错误）",
+      "input": {
+        "research_question": "跨论文比对两项高血压药物 VTX-12 在不同剂量与随访时间窗口下的分歧，验证非朴素条件差异归因与瞬态失败受控重试恢复。",
+        "discipline": "cardiology",
+        "study_type": "rct",
+        "risk_level": "high",
+        "budget": {"max_experts": 5, "max_tool_calls": 24, "max_model_calls": 0, "max_retries": 2, "max_wall_s": 30.0},
+        "document": {
+          "manuscript": {
+            "title": "Dose and Duration Condition Difference Review of VTX-12",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "page": 1,
+                "text": "Two RCTs of antihypertensive compound VTX-12 reported opposite systolic blood pressure outcomes under markedly different dosing (200 mg for 12 months vs 25 mg for 4 weeks)."
+              }
+            ]
+          },
+          "experiment": {"train_ids": [], "test_rows": [], "sites": ["UK-HTN", "DE-HTN"]},
+          "references": []
+        },
+        "existing_evidence": {
+          "papers": [
+            {
+              "paper_id": "VTX-HIGH-2023",
+              "title": "High-Dose 12-Month RCT of Compound VTX-12 in Adult Hypertension",
+              "authors": ["Amina Hassan", "Peter Kovacs"],
+              "affiliations": ["Imperial College London"],
+              "year": 2023,
+              "access_level": "open_fulltext",
+              "datasets": ["UK-HTN-HighDose-2023"],
+              "cohort": "ISRCTN33110022",
+              "sample_source": "UK Hypertension Clinics",
+              "timeframe": "2020-2022",
+              "research_context": {
+                "research_subject": "systolic blood pressure reduction by VTX-12 in adult hypertension",
+                "sample_population": "adult hypertension patients ages 40-70",
+                "experimental_condition": "high-dose 200 mg daily over 12-month follow-up",
+                "study_design": "double-blind randomized controlled trial (RCT)",
+                "statistical_method": "mean difference in systolic blood pressure (mmHg)"
+              },
+              "claim_text": "High-dose VTX-12 (200 mg daily for 12 months) significantly reduced systolic blood pressure by -14.2 mmHg (p < 0.001).",
+              "result_text": "SBP mean difference = -14.2 mmHg (95% CI -17.1 to -11.3, p < 0.001)."
+            },
+            {
+              "paper_id": "VTX-LOW-2024",
+              "title": "Low-Dose 4-Week Pilot RCT of Compound VTX-12 in Adult Hypertension",
+              "authors": ["Hannah Becker", "Jonas Klein"],
+              "affiliations": ["Charite Berlin"],
+              "year": 2024,
+              "access_level": "open_fulltext",
+              "datasets": ["DE-HTN-LowDose-2024"],
+              "cohort": "DRKS00028910",
+              "sample_source": "Berlin Outpatient Cardiology",
+              "timeframe": "2022-2023",
+              "research_context": {
+                "research_subject": "systolic blood pressure reduction by VTX-12 in adult hypertension",
+                "sample_population": "adult hypertension patients ages 40-70",
+                "experimental_condition": "low-dose 25 mg daily over 4-week follow-up",
+                "study_design": "double-blind randomized controlled trial (RCT)",
+                "statistical_method": "mean difference in systolic blood pressure (mmHg)"
+              },
+              "claim_text": "Low-dose VTX-12 (25 mg daily for 4 weeks) showed no significant systolic blood pressure reduction (-1.1 mmHg, p = 0.48).",
+              "result_text": "SBP mean difference = -1.1 mmHg (95% CI -4.1 to +1.9, p = 0.48)."
+            }
+          ]
+        },
+        "execution_options": {
+          "inject_step_failure": {
+            "expert_id": "literature_citation_expert",
+            "fail_times": 1,
+            "error_code": "transient_local_index_lock",
+            "message": "故障注入：文献专家第 1 次执行遇到瞬态锁，预期第 2 次重试成功恢复。"
+          }
+        }
+      },
+      "expected": {
+        "expect_retry_recovery": true,
+        "expect_counter_review_5_stages": true,
+        "must_include_experts": ["literature_citation_expert", "independent_counter_reviewer"],
+        "expected_adjudication_status": "disputed_preserved"
+      }
+    }
+  ]
+}

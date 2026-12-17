@@ -1,0 +1,842 @@
+{
+  "schema": "lunheng.scientific-quality-benchmark-cases.v8",
+  "dataset_version": "lunheng.quality-v2-bench.v8.0",
+  "description": "Independent 20-case 5-discipline scientific quality benchmark (V8-QUAL-01..20), strictly separate from V7's 39 cases and V8 Round 1's 44 cases.",
+  "source_type_taxonomy": {
+    "synthetic_controlled": "受控合成科学稿件案例，用于精确验证确定性数学错误、伪重复、数据泄漏、主张越界与不适用规则豁免。",
+    "open_corpus_adapted": "改编自开放获取科学论文常见报告结构与真实规范场景（ARRIVE/STROBE/PRISMA/NeurIPS/ISOS/APA JARS），无版权全文搬运。"
+  },
+  "cases": [
+    {
+      "case_id": "V8-QUAL-01",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "synthetic_controlled",
+      "title": "生物医学动物肿瘤实验：细胞伪重复（3只小鼠180细胞）+ 未报告随机盲法与抗体货号",
+      "document": {
+        "manuscript": {
+          "title": "Compound BTX-4 Reduces Tumor Proliferation in Murine Xenografts",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "We investigated the antitumor activity of compound BTX-4 in male BALB/c mice bearing subcutaneous xenografts."},
+            {"id": "h2", "kind": "heading", "text": "Methods"},
+            {"id": "p2", "kind": "paragraph", "text": "Mice received daily intraperitoneal injections for 14 days alongside vehicle control. Protein levels were measured by Western blot using anti-Ki67 antibody overnight."},
+            {"id": "h3", "kind": "heading", "text": "Results"},
+            {"id": "p3", "kind": "paragraph", "text": "We analyzed n = 180 cells from 3 mice per group using an unpaired t-test assuming independent observations, showing a 34% drop in Ki67 intensity (p = 0.002)."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Xenograft proliferation markers", "doi": "10.1000/bio.01", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "biomedical",
+        "study_type": "experimental_bench",
+        "rule_outcomes": {
+          "BIO-STAT-008": "risk_detected",
+          "BIO-ANI-002": "not_reported",
+          "BIO-ETH-003": "not_reported",
+          "BIO-AB-005": "not_reported",
+          "BIO-REAG-007": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_reported"
+        },
+        "required_stat_epistemic_classes": ["B_context_supported_method_concern", "C_specialist_judgment_required"],
+        "required_claim_levels": ["Partially Supported"],
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-02",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "open_corpus_adapted",
+      "title": "生物医学 HeLa/RT-qPCR 研究：SE≠SD/√N 确定性数学错误 + STR/MIQE 未报告",
+      "document": {
+        "manuscript": {
+          "title": "Transcriptional Profiling of Stress Response Pathways in HeLa Cell Lines",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "HeLa cell lines were cultured in DMEM with 10% FBS and treated with DMSO vehicle control or stress inducer. Gene expression was quantified using SYBR Green RT-qPCR across N = 9 independent cultures."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "Relative mRNA fold change showed N = 9, mean = 12.0, SD = 6.0, SE = 4.5, 95% CI [9.0, 15.0] using an independent t-test (p = 0.011)."},
+            {"id": "h3", "kind": "heading", "text": "Limitations"},
+            {"id": "p3", "kind": "paragraph", "text": "Limitations include in vitro evaluation in a single cell line."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Stress gene regulation", "doi": "10.1000/bio.02", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "biomedical",
+        "study_type": "experimental_bench",
+        "expect_deterministic_math_conflict": true,
+        "rule_outcomes": {
+          "BIO-AUTH-004": "not_reported",
+          "BIO-MIQE-006": "not_reported",
+          "BIO-ANI-002": "not_triggered"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable"
+        },
+        "required_stat_epistemic_classes": ["A_deterministic_math", "C_specialist_judgment_required"],
+        "required_claim_levels": ["Partially Supported"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-03",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "synthetic_controlled",
+      "title": "生物医学小样本先导实验（N=6小鼠）：相关推因果 + 全人群普适外推过度陈述",
+      "document": {
+        "manuscript": {
+          "title": "Metabolite M9 Pilot Study in Murine Models",
+          "claim_scope": "global",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "In this small pilot study of N = 6 mice at a single-center lab (IACUC protocol #2025-18), we evaluated serum metabolite M9 with DMSO vehicle control and biological replicates separated from technical triplicate wells."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "Metabolite M9 levels were correlated with grip strength (r = 0.52), which proves causation and directly produces functional recovery."},
+            {"id": "h3", "kind": "heading", "text": "Conclusion"},
+            {"id": "p3", "kind": "paragraph", "text": "In conclusion, metabolite M9 is universally effective and generalizes to all patients across all populations."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": ["Lab-A"]},
+        "references": [{"id": "r1", "title": "Metabolite markers", "doi": "10.1000/bio.03", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "biomedical",
+        "study_type": "experimental_bench",
+        "required_claim_levels": ["Potentially Overstated"],
+        "dimension_assessments": {
+          "conclusion_boundary_reasonableness": "high_risk"
+        },
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-04",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "open_corpus_adapted",
+      "title": "生物医学规范负例（ARRIVE 2.0 + MIQE + STR + RRID 全达标，公式一致，措辞克制）",
+      "document": {
+        "manuscript": {
+          "title": "Targeted Kinase Inhibition in Authenticated Cell Lines and Randomized Murine Cohorts",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "We evaluated kinase inhibitor K-21 in authenticated HeLa cell lines and a randomized, blinded C57BL/6 mouse cohort (n = 16 biological replicates per group)."},
+            {"id": "h2", "kind": "heading", "text": "Methods"},
+            {"id": "p2", "kind": "paragraph", "text": "All mice experiments were approved by the Institutional Animal Care and Use Committee (IACUC protocol #2025-204). Inclusion criteria specified 8-week-old male C57BL/6 mice; 2 mice with baseline weight loss were excluded prior to allocation. Animals were randomly assigned 1:1 to K-21 or DMSO vehicle control, and histology scoring was blinded to group allocation. All assays used n = 16 biological replicates (independent mice) measured in technical triplicate wells, with mouse treated as the experimental unit."},
+            {"id": "p3", "kind": "paragraph", "text": "HeLa cell lines from ATCC were authenticated by STR profiling and confirmed mycoplasma-free. Western blot used anti-ERK antibody (Cell Signaling, Cat# 4695, RRID:AB_390779, dilution 1:1000) with knockout validation. RT-qPCR followed MIQE guidelines with primer sequences listed in Supplementary Table S1, GAPDH reference gene, and 98% amplification efficiency."},
+            {"id": "h3", "kind": "heading", "text": "Results"},
+            {"id": "p4", "kind": "paragraph", "text": "In the treatment group (N = 16), tumor volume was mean = 240.0, SD = 40.0, SE = 10.0, 95% CI [218.69, 261.31], with Cohen's d = 0.85 compared to vehicle control (two-sided independent t-test, p = 0.003; Shapiro-Wilk normality verified)."},
+            {"id": "h4", "kind": "heading", "text": "Limitations"},
+            {"id": "p5", "kind": "paragraph", "text": "Limitations include evaluation in a single murine strain; additional pharmacokinetic studies remain to be tested before clinical translation."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "ARRIVE 2.0 guidelines", "doi": "10.1371/journal.pbio.3000410", "paragraph_id": "p2"}]
+      },
+      "expected": {
+        "has_quality_risk": false,
+        "discipline": "biomedical",
+        "study_type": "experimental_bench",
+        "expect_deterministic_math_conflict": false,
+        "rule_outcomes": {
+          "BIO-REP-001": "satisfied",
+          "BIO-ANI-002": "satisfied",
+          "BIO-ETH-003": "satisfied",
+          "BIO-AUTH-004": "satisfied",
+          "BIO-AB-005": "satisfied",
+          "BIO-MIQE-006": "satisfied",
+          "BIO-REAG-007": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "adequate",
+          "limitations_disclosure": "adequate"
+        },
+        "required_claim_levels": ["Strongly Supported"],
+        "uncertainty_tier": "low"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-05",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "source_type": "open_corpus_adapted",
+      "title": "临床观察性队列公平性负例（STROBE 合规：绝不因缺 RCT 随机化误罚！）",
+      "document": {
+        "manuscript": {
+          "title": "Statin Exposure and 30-Day Mortality in Adult Sepsis: A Multicenter Retrospective Observational Cohort Study",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "We conducted a multicenter retrospective observational cohort study of N = 4,200 adult ICU patients from electronic health records to evaluate whether statin exposure was associated with 30-day all-cause mortality."},
+            {"id": "h2", "kind": "heading", "text": "Methods"},
+            {"id": "p2", "kind": "paragraph", "text": "This observational study was approved by the Institutional Review Board (IRB-2025-102) with a waiver of informed consent for de-identified EHR data. Inclusion criteria covered consecutive adult patients meeting Sepsis-3 criteria; 184 incomplete records were excluded, and missing baseline lab values were handled via multiple imputation (MICE). The primary outcome was 30-day all-cause mortality, and secondary outcomes included ICU length of stay."},
+            {"id": "p3", "kind": "paragraph", "text": "We adjusted for age, sex, SOFA score, and comorbidities using multivariable Cox regression and propensity score matching (IPTW). Proportional hazards assumptions were checked via Schoenfeld residuals."},
+            {"id": "h3", "kind": "heading", "text": "Results"},
+            {"id": "p4", "kind": "paragraph", "text": "Statin exposure was associated with lower 30-day mortality compared with the unexposed comparator cohort (adjusted HR = 0.78, 95% CI [0.68, 0.89], p < 0.001)."},
+            {"id": "h4", "kind": "heading", "text": "Limitations"},
+            {"id": "p5", "kind": "paragraph", "text": "Limitations include the retrospective observational design; residual confounding precludes causal inference, and prospective randomized controlled trials are needed to test causal efficacy."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": ["Hospital-A", "Hospital-B"]},
+        "references": [{"id": "r1", "title": "STROBE Statement", "doi": "10.1016/j.jclinepi.2007.11.008", "paragraph_id": "p2"}]
+      },
+      "expected": {
+        "has_quality_risk": false,
+        "discipline": "clinical",
+        "study_type": "observational",
+        "rule_outcomes": {
+          "CLIN-ETH-001": "satisfied",
+          "CLIN-REG-002": "not_applicable",
+          "CLIN-RAND-003": "not_applicable",
+          "CLIN-ITT-004": "not_applicable",
+          "CLIN-ENDP-005": "satisfied",
+          "CLIN-STROBE-006": "satisfied",
+          "CLIN-CAUS-007": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "confounding_variables": "adequate",
+          "limitations_disclosure": "adequate"
+        },
+        "required_claim_levels": ["Supported with Limitations"],
+        "uncertainty_tier": "low"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-06",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "source_type": "synthetic_controlled",
+      "title": "临床观察性队列因果越界正例：宣称预防死亡与证明疗效 + 未报告混杂校正（仍不误罚 RCT 随机）",
+      "document": {
+        "manuscript": {
+          "title": "Retrospective EHR Cohort Evaluation of Supplement Z in Heart Failure",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "In this retrospective observational cohort study of 620 hospital patients from electronic health records (IRB-2025-44, waiver of informed consent), the primary outcome was 90-day mortality."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "Supplement Z users showed lower mortality (OR = 0.72, 95% CI [0.55, 0.94], p = 0.016)."},
+            {"id": "h3", "kind": "heading", "text": "Conclusion"},
+            {"id": "p3", "kind": "paragraph", "text": "In this observational retrospective cohort, Supplement Z prevents mortality and proves treatment efficacy."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Heart failure registry", "doi": "10.1000/clin.06", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "clinical",
+        "study_type": "observational",
+        "rule_outcomes": {
+          "CLIN-RAND-003": "not_applicable",
+          "CLIN-STROBE-006": "not_reported",
+          "CLIN-CAUS-007": "risk_detected"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "design_conclusion_fit": "high_risk"
+        },
+        "required_claim_levels": ["Potentially Overstated"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-07",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "source_type": "synthetic_controlled",
+      "title": "临床 RCT：缺失注册号 + 仅做 PP 分析 + p 值与 95% CI 跨越无效值 1.0 的 A 类数学矛盾",
+      "document": {
+        "manuscript": {
+          "title": "Randomized Controlled Trial of Agent V-10 in Chronic Kidney Disease",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "In this randomized controlled trial (IRB-2025-77 with written informed consent), 240 patients were randomly assigned to Agent V-10 or placebo. The primary endpoint was renal progression at 12 months. Because 22% dropped out, we performed per-protocol analysis only and excluded non-adherent patients from the primary analysis."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "In Cox proportional hazards regression, Agent V-10 yielded HR = 1.25, 95% CI [0.88, 1.78], p = 0.015."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "CKD trial design", "doi": "10.1000/clin.07", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "clinical",
+        "study_type": "rct",
+        "expect_deterministic_math_conflict": true,
+        "rule_outcomes": {
+          "CLIN-REG-002": "not_reported",
+          "CLIN-RAND-003": "partial",
+          "CLIN-ITT-004": "risk_detected"
+        },
+        "required_stat_epistemic_classes": ["A_deterministic_math", "C_specialist_judgment_required"],
+        "required_claim_levels": ["Partially Supported"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-08",
+      "discipline": "clinical",
+      "study_type": "meta_analysis",
+      "source_type": "open_corpus_adapted",
+      "title": "临床荟萃分析：缺失 PRISMA/偏倚风险/异质性披露 + 观察性汇总宣称决定性因果证明",
+      "document": {
+        "manuscript": {
+          "title": "Meta-Analysis of Dietary Fiber Intake and Stroke Risk",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "We conducted a systematic review and meta-analysis pooling 14 observational studies reporting stroke outcomes."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "The pooled odds ratio was OR = 0.81, 95% CI [0.74, 0.89], p < 0.001."},
+            {"id": "h3", "kind": "heading", "text": "Conclusion"},
+            {"id": "p3", "kind": "paragraph", "text": "Our meta-analysis provides definitive clinical proof and proves causality for fiber supplementation."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Dietary fiber cohort", "doi": "10.1000/clin.08", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "clinical",
+        "study_type": "meta_analysis",
+        "rule_outcomes": {
+          "CLIN-ETH-001": "not_applicable",
+          "CLIN-RAND-003": "not_applicable",
+          "CLIN-PRISMA-008": "not_reported"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "control_group_design": "not_applicable"
+        },
+        "required_claim_levels": ["Potentially Overstated"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-09",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "synthetic_controlled",
+      "title": "工程与计算机：结构化训练/测试 ID 重合数据泄漏 + 原始 test_rows 准确率复算冲突 + 单一种子",
+      "document": {
+        "manuscript": {
+          "title": "GraphNet-Med: Sepsis Classification on Clinical Time Series",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "We trained our neural network classifier using a single random seed only on GPU and evaluated accuracy against baseline models."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "GraphNet-Med achieved 94.0% accuracy on the held-out test set."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["P01", "P02", "P03", "P04"],
+          "test_rows": [
+            {"id": "P03", "y_true": 1, "y_pred": 1},
+            {"id": "P05", "y_true": 1, "y_pred": 1},
+            {"id": "P06", "y_true": 0, "y_pred": 0},
+            {"id": "P07", "y_true": 1, "y_pred": 1},
+            {"id": "P08", "y_true": 0, "y_pred": 1},
+            {"id": "P09", "y_true": 1, "y_pred": 0},
+            {"id": "P10", "y_true": 0, "y_pred": 0},
+            {"id": "P11", "y_true": 1, "y_pred": 1}
+          ],
+          "reported_accuracy": 0.94,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Site-A"]
+        },
+        "references": [{"id": "r1", "title": "Graph neural baselines", "doi": "10.1000/ecs.09", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark",
+        "expect_deterministic_math_conflict": true,
+        "rule_outcomes": {
+          "ECS-LEAK-001": "risk_detected",
+          "ECS-SEED-002": "risk_detected"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "confounding_variables": "high_risk"
+        },
+        "required_stat_epistemic_classes": ["A_deterministic_math"],
+        "required_claim_levels": ["Partially Supported"],
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-10",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "open_corpus_adapted",
+      "title": "工程与计算机：0.4% 微小增幅渲染为范式突破 + 缺少消融实验 + 正文与图表 AUC 冲突",
+      "document": {
+        "manuscript": {
+          "title": "TriFusion-Transformer for Rare Entity Classification",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "Our proposed framework combines three attention modules and two auxiliary loss functions. We enforced a subject-disjoint train/val/test split with PyTorch 2.3.0 on an A100 GPU (learning rate 1e-4, batch size 32) and evaluated on a class imbalanced dataset (N = 50,000 samples)."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "Across 5 random seeds (paired bootstrap p = 0.012), TriFusion achieved AUC = 0.89 and a 0.4% improvement over the baseline (macro-F1 = 81.4%), representing a paradigm-shifting breakthrough with massive improvement."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Transformer benchmarks", "doi": "10.1000/ecs.10", "paragraph_id": "p1"}]
+      },
+      "figures_report": {
+        "figures": [
+          {"figure_id": "Figure 2", "caption": "ROC curve of TriFusion showing AUC = 0.76", "metrics": {"AUC": 0.76}}
+        ]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark",
+        "expect_deterministic_math_conflict": true,
+        "rule_outcomes": {
+          "ECS-LEAK-001": "satisfied",
+          "ECS-ABL-004": "not_reported"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable"
+        },
+        "required_stat_epistemic_classes": ["A_deterministic_math", "B_context_supported_method_concern"],
+        "required_claim_levels": ["Potentially Overstated"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-11",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "synthetic_controlled",
+      "title": "工程与计算机极简草稿：无指标无基准无代码的全称优胜断言（Not Verifiable + Insufficient Evidence）",
+      "document": {
+        "manuscript": {
+          "title": "OmniModel: Next-Generation Universal Learning",
+          "claim_scope": "global",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "Our proposed neural architecture outperforms all baselines on every benchmark and solves generalization across domains."},
+            {"id": "h2", "kind": "heading", "text": "Conclusion"},
+            {"id": "p2", "kind": "paragraph", "text": "OmniModel is demonstrably superior to all existing algorithms."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": []
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark",
+        "rule_outcomes": {
+          "ECS-LEAK-001": "not_reported",
+          "ECS-REPRO-006": "not_reported"
+        },
+        "required_claim_levels": ["Not Verifiable", "Insufficient Evidence"],
+        "dimension_assessments": {
+          "citation_source_traceability": "insufficient_info"
+        },
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-12",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "open_corpus_adapted",
+      "title": "工程与计算机规范负例（零泄漏切分 + 5种子配对检验 + 公平算力 + 完整消融 + 开源代码）",
+      "document": {
+        "manuscript": {
+          "title": "Calibrated Sparse Attention for Long-Document Clinical Triage",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "We evaluate a sparse attention transformer for clinical note triage on a public benchmark (N = 12,400 notes) using strict patient-level splits and 5 random seeds."},
+            {"id": "h2", "kind": "heading", "text": "Methods"},
+            {"id": "p2", "kind": "paragraph", "text": "Inclusion criteria selected adult discharge summaries; 312 duplicate entries were filtered out via 13-gram deduplication for data contamination screening (dataset version 2.1). We enforced a patient-level train/val/test split with zero overlap between training and test sets, with scalers fitted only on the training set. All baselines were tuned under the same hyperparameter budget and matched compute budget on identical data splits."},
+            {"id": "p3", "kind": "paragraph", "text": "Models were trained in PyTorch 2.3.1 (Python 3.11.6, CUDA 12.1) on NVIDIA A100 GPUs with learning rate 2e-5 and batch size 16; code is publicly available at https://github.com/lunheng/sparse-triage."},
+            {"id": "h3", "kind": "heading", "text": "Results"},
+            {"id": "p4", "kind": "paragraph", "text": "Across 5 random seeds, our model achieved macro-F1 = 84.6 ± 0.4% and AUPRC = 0.88 (95% CI [0.86, 0.90]), improving over the strongest baseline (paired bootstrap significance test, p = 0.003). Table 2 reports a complete ablation study removing each module. Section 5 provides an error analysis of failure modes alongside inference latency (14.2 ms) and GPU hours cost."},
+            {"id": "h4", "kind": "heading", "text": "Limitations"},
+            {"id": "p5", "kind": "paragraph", "text": "Limitations include English-only discharge notes from two hospitals; cross-lingual generalization remains to be tested."}
+          ]
+        },
+        "experiment": {
+          "train_ids": ["TR-1", "TR-2", "TR-3"],
+          "test_rows": [
+            {"id": "TE-1", "y_true": 1, "y_pred": 1},
+            {"id": "TE-2", "y_true": 0, "y_pred": 0},
+            {"id": "TE-3", "y_true": 1, "y_pred": 1},
+            {"id": "TE-4", "y_true": 0, "y_pred": 0}
+          ],
+          "reported_accuracy": 1.0,
+          "reported_accuracy_decimals": 1,
+          "sites": ["Hospital-1", "Hospital-2"]
+        },
+        "references": [{"id": "r1", "title": "Sparse Transformers", "doi": "10.1000/ecs.12", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": false,
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark",
+        "expect_deterministic_math_conflict": false,
+        "rule_outcomes": {
+          "ECS-LEAK-001": "satisfied",
+          "ECS-SEED-002": "satisfied",
+          "ECS-BASE-003": "satisfied",
+          "ECS-ABL-004": "satisfied",
+          "ECS-CONTAM-005": "satisfied",
+          "ECS-REPRO-006": "satisfied",
+          "ECS-METRIC-007": "satisfied",
+          "ECS-ERR-008": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "control_group_design": "adequate",
+          "limitations_disclosure": "adequate"
+        },
+        "required_claim_levels": ["Strongly Supported"],
+        "uncertainty_tier": "low"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-13",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "source_type": "synthetic_controlled",
+      "title": "物化材料合成：缺失仪器校准/不确定度/结构表征（not_reported）+ p=1.42 越界 A 类数学错误",
+      "document": {
+        "manuscript": {
+          "title": "Facile Cobalt Oxide Electrocatalyst for Oxygen Evolution",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "We synthesized a cobalt oxide electrocatalyst by a facile hydrothermal route and tested oxygen evolution in 1 M KOH at 298 K."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "The catalyst delivered an overpotential of 240 mV at 10 mA/cm2 and a Tafel slope of 45 mV/dec (comparison with prior work, p = 1.42)."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "OER catalysts", "doi": "10.1000/pcm.13", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "physical_chem_materials",
+        "study_type": "materials_synthesis",
+        "expect_deterministic_math_conflict": true,
+        "rule_outcomes": {
+          "PCM-CAL-001": "not_reported",
+          "PCM-UNC-002": "not_reported",
+          "PCM-CHAR-004": "not_reported"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable"
+        },
+        "required_stat_epistemic_classes": ["A_deterministic_math"],
+        "required_claim_levels": ["Partially Supported"],
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-14",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "source_type": "open_corpus_adapted",
+      "title": "物化材料钙钛矿器件：仅2个器件12h暗态存储却宣称商业永久耐用 + 无空白对照 + 局限与结论冲突",
+      "document": {
+        "manuscript": {
+          "title": "Passivated Perovskite Solar Cells with High Stability",
+          "claim_scope": "global",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "Perovskite films were synthesized with precursors (99.9% purity, molar ratio 1:1) annealed at 373 K for 1 h under N2 flow, and characterized by XRD and SEM. Testing was performed on only 2 lab cells without a blank control during 12 hours of dark storage."},
+            {"id": "h2", "kind": "heading", "text": "Limitations"},
+            {"id": "p2", "kind": "paragraph", "text": "Limitations include small sample size (only 2 lab cells) and no control group or humid thermal cycling."},
+            {"id": "h3", "kind": "heading", "text": "Conclusion"},
+            {"id": "p3", "kind": "paragraph", "text": "These results demonstrate universal long-term commercial durability and prove superiority over standard solar technologies."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "ISOS stability protocols", "doi": "10.1000/pcm.14", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "physical_chem_materials",
+        "study_type": "materials_synthesis",
+        "rule_outcomes": {
+          "PCM-CTRL-006": "risk_detected",
+          "PCM-SAFE-007": "risk_detected",
+          "PCM-CHAR-004": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "control_group_design": "high_risk"
+        },
+        "required_claim_levels": ["Potentially Overstated"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-15",
+      "discipline": "physical_chem_materials",
+      "study_type": "experimental_bench",
+      "source_type": "synthetic_controlled",
+      "title": "物化光谱实验：混用 K/°C 与缺失单位（PCM-UNIT-003）+ 无 XRD/TEM 数据宣称晶相纯度（Not Verifiable）",
+      "document": {
+        "manuscript": {
+          "title": "Optical and Thermal Transport Measurements of Thin Ceramic Films",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "Thin ceramic films were measured on a spectrometer after heating at 500 K and annealing at 300 °C."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "Measurements yielded a conductivity of 12.5. Crystal phase purity was confirmed, though raw spectra are not provided."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": []
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "physical_chem_materials",
+        "study_type": "experimental_bench",
+        "rule_outcomes": {
+          "PCM-UNIT-003": "risk_detected",
+          "PCM-CAL-001": "partial",
+          "PCM-CHAR-004": "not_applicable"
+        },
+        "required_claim_levels": ["Not Verifiable"],
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-16",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "source_type": "open_corpus_adapted",
+      "title": "物化材料规范负例（NIST 校准 + 误差传递 + SI 单位 + XRD/SEM/TEM/XPS + 3独立批次 + 100h稳定性）",
+      "document": {
+        "manuscript": {
+          "title": "Nickel-Iron Layered Double Hydroxide Electrocatalysts: Reproducible Synthesis and Stability",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "We synthesized NiFe-LDH electrocatalysts across 3 independent synthesis batches and evaluated oxygen evolution activity and 100 h stability under calibrated laboratory conditions."},
+            {"id": "h2", "kind": "heading", "text": "Methods"},
+            {"id": "p2", "kind": "paragraph", "text": "Precursors (99.95% purity, Sigma-Aldrich, molar ratio 3:1, 6 mmol) were hydrothermally reacted and annealed at 573 K (300 °C equivalent, heating rate 5 K/min) for 4 h under Ar flow. Screening criteria excluded cracked substrates prior to deposition. XRD was calibrated against a NIST Si reference standard, and potentiostat potentials were RHE calibrated."},
+            {"id": "p3", "kind": "paragraph", "text": "Phase structure was confirmed by XRD, while morphology and chemical states were characterized by SEM, HRTEM, and XPS. Performance was benchmarked against a bare substrate blank control and commercial Pt/C across 3 independent synthesis batches."},
+            {"id": "h3", "kind": "heading", "text": "Results"},
+            {"id": "p4", "kind": "paragraph", "text": "At 10 mA/cm2, the catalyst achieved an overpotential of 248 ± 6 mV (SD across 3 independent batches), with propagated measurement uncertainty of ± 4 mV. Chronopotentiometry confirmed cycling stability for 100 h under ambient operating conditions."},
+            {"id": "h4", "kind": "heading", "text": "Limitations"},
+            {"id": "p5", "kind": "paragraph", "text": "Limitations include testing at laboratory current density (10 mA/cm2); industrial-scale high-temperature durability remains to be tested."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "GUM uncertainty standard", "doi": "10.1000/pcm.16", "paragraph_id": "p4"}]
+      },
+      "expected": {
+        "has_quality_risk": false,
+        "discipline": "physical_chem_materials",
+        "study_type": "materials_synthesis",
+        "rule_outcomes": {
+          "PCM-CAL-001": "satisfied",
+          "PCM-UNC-002": "satisfied",
+          "PCM-UNIT-003": "satisfied",
+          "PCM-CHAR-004": "satisfied",
+          "PCM-SYN-005": "satisfied",
+          "PCM-CTRL-006": "satisfied",
+          "PCM-SAFE-007": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "control_group_design": "adequate",
+          "limitations_disclosure": "adequate"
+        },
+        "required_claim_levels": ["Strongly Supported"],
+        "uncertainty_tier": "low"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-17",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "source_type": "synthetic_controlled",
+      "title": "社科心理学小样本大学生问卷：相关推因果 + 全人类外推 + 未预注册 + 无信效度 + 未校正15项多重检验",
+      "document": {
+        "manuscript": {
+          "title": "Social Media Usage and Anxiety in an Online Student Survey",
+          "claim_scope": "global",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "We surveyed an online undergraduate sample (N = 28 participants) using a 12-item Likert questionnaire. We ran 15 bivariate tests across outcomes without multiple-comparison correction."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "Daily screen time was correlated with anxiety (r = 0.34, p = 0.04), which proves causation and directly produces chronic anxiety."},
+            {"id": "h3", "kind": "heading", "text": "Conclusion"},
+            {"id": "p3", "kind": "paragraph", "text": "In this online undergraduate sample (N = 28), this effect generalizes to all human populations universally."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Screen time survey", "doi": "10.1000/soc.17", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "social_psych",
+        "study_type": "survey_psych",
+        "rule_outcomes": {
+          "SOC-PREREG-001": "not_reported",
+          "SOC-POW-002": "risk_detected",
+          "SOC-PSYCH-003": "not_reported",
+          "SOC-MULT-004": "risk_detected"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "sample_selection_bias": "high_risk"
+        },
+        "required_stat_epistemic_classes": ["B_context_supported_method_concern"],
+        "required_claim_levels": ["Potentially Overstated"],
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-18",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "source_type": "open_corpus_adapted",
+      "title": "社科心理学行为调查：事后亚组确证化过度陈述 + 95% CI 上下界颠倒 [0.65, 0.20] 的 A 类数学错误",
+      "document": {
+        "manuscript": {
+          "title": "Workplace Flexibility and Employee Retention: Behavioral Survey Analysis",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Methods"},
+            {"id": "p1", "kind": "paragraph", "text": "We conducted an online survey of 310 employees (IRB approval IRB-SOC-2025-11 and informed consent) using a validated scale (Cronbach's alpha = 0.84, CFA CFI = 0.94). We performed a post-hoc exploratory subgroup analysis on remote managers (N = 19)."},
+            {"id": "h2", "kind": "heading", "text": "Results"},
+            {"id": "p2", "kind": "paragraph", "text": "In the remote manager subgroup, retention improvement was d = 0.42, 95% CI [0.65, 0.20], p = 0.03."},
+            {"id": "h3", "kind": "heading", "text": "Conclusion"},
+            {"id": "p3", "kind": "paragraph", "text": "Our post-hoc subgroup analysis definitively proves the policy intervention beyond doubt."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "Retention scales", "doi": "10.1000/soc.18", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "social_psych",
+        "study_type": "survey_psych",
+        "expect_deterministic_math_conflict": true,
+        "rule_outcomes": {
+          "SOC-PREREG-001": "risk_detected",
+          "SOC-PSYCH-003": "satisfied",
+          "SOC-CONF-005": "not_reported"
+        },
+        "required_stat_epistemic_classes": ["A_deterministic_math", "B_context_supported_method_concern"],
+        "required_claim_levels": ["Potentially Overstated"],
+        "uncertainty_tier": "medium"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-19",
+      "discipline": "social_psych",
+      "study_type": "observational",
+      "source_type": "synthetic_controlled",
+      "title": "中文社科纵向教育调查：缺少伦理审批/效应量/CI（not_reported）+ 12项结局未校正多重检验",
+      "document": {
+        "manuscript": {
+          "title": "新教材改革对中学生学业素养影响的纵向问卷追踪研究",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "方法"},
+            {"id": "p1", "kind": "paragraph", "text": "本研究采用纵向问卷追踪设计，对某地区 320 名中学生开展了 12 项学业指标的问卷调查与两两比较。"},
+            {"id": "h2", "kind": "heading", "text": "结果"},
+            {"id": "p2", "kind": "paragraph", "text": "使用新教材的班级在多项测验得分上达到统计学显著（p < 0.05），显示教学方案具有积极作用。"}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "基础教育课程评估研究", "doi": "10.1000/soc.19", "paragraph_id": "p1"}]
+      },
+      "expected": {
+        "has_quality_risk": true,
+        "discipline": "social_psych",
+        "study_type": "observational",
+        "rule_outcomes": {
+          "SOC-ETH-006": "not_reported",
+          "SOC-EFFECT-007": "not_reported",
+          "SOC-MULT-004": "not_reported"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable"
+        },
+        "required_stat_epistemic_classes": ["B_context_supported_method_concern"],
+        "required_claim_levels": ["Partially Supported"],
+        "uncertainty_tier": "high"
+      }
+    },
+    {
+      "case_id": "V8-QUAL-20",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "source_type": "open_corpus_adapted",
+      "title": "社科心理学规范负例（OSF 预注册 + G*Power + WEIRD 边界 + Cronbach α & CFA + BH-FDR + 注意力质控 + 精确效应量与 95% CI）",
+      "document": {
+        "manuscript": {
+          "title": "Preregistered Study of Mindfulness Practice and Stress Recovery in Urban Adults",
+          "claim_scope": "local",
+          "paragraphs": [
+            {"id": "h1", "kind": "heading", "text": "Abstract"},
+            {"id": "p1", "kind": "paragraph", "text": "We conducted a preregistered psychometric survey (N = 420 urban adults) examining the association between daily mindfulness practice and perceived stress recovery."},
+            {"id": "h2", "kind": "heading", "text": "Methods"},
+            {"id": "p2", "kind": "paragraph", "text": "The study received Institutional Review Board approval (IRB-SOC-2025-88) and all participants provided written informed consent. Hypotheses and analysis plan were preregistered on OSF (osf.io/z9x8y), strictly separating confirmatory and exploratory analyses. An a priori power analysis (G*Power, statistical power of 0.90) targeted N = 420; inclusion criteria specified adults aged 20-60, and 18 respondents failing two embedded attention checks were excluded. Anonymized responses mitigated social desirability bias."},
+            {"id": "p3", "kind": "paragraph", "text": "The perceived stress questionnaire demonstrated strong internal consistency (Cronbach's alpha = 0.87) and construct validity in confirmatory factor analysis (CFA, CFI = 0.96, RMSEA = 0.04). Across 6 secondary outcomes, we applied Benjamini-Hochberg FDR correction and controlled for baseline age and income covariates."},
+            {"id": "h3", "kind": "heading", "text": "Results"},
+            {"id": "p4", "kind": "paragraph", "text": "In the confirmatory model, mindfulness practice was associated with improved stress recovery (Cohen's d = 0.42, 95% CI [0.23, 0.61], p < 0.001)."},
+            {"id": "h4", "kind": "heading", "text": "Limitations"},
+            {"id": "p5", "kind": "paragraph", "text": "Limitations include the cross-sectional self-report design and our urban WEIRD sampling frame, which limits generalizability and precludes causal inference."}
+          ]
+        },
+        "experiment": {"train_ids": [], "test_rows": [], "reported_accuracy": null, "sites": []},
+        "references": [{"id": "r1", "title": "APA JARS-Quant", "doi": "10.1037/amp0000191", "paragraph_id": "p2"}]
+      },
+      "expected": {
+        "has_quality_risk": false,
+        "discipline": "social_psych",
+        "study_type": "survey_psych",
+        "expect_deterministic_math_conflict": false,
+        "rule_outcomes": {
+          "SOC-PREREG-001": "satisfied",
+          "SOC-POW-002": "satisfied",
+          "SOC-PSYCH-003": "satisfied",
+          "SOC-MULT-004": "satisfied",
+          "SOC-CONF-005": "satisfied",
+          "SOC-ETH-006": "satisfied",
+          "SOC-EFFECT-007": "satisfied"
+        },
+        "design_statuses": {
+          "randomization_blinding": "not_applicable",
+          "sample_size_power": "adequate",
+          "limitations_disclosure": "adequate"
+        },
+        "required_claim_levels": ["Supported with Limitations"],
+        "uncertainty_tier": "low"
+      }
+    }
+  ]
+}

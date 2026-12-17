@@ -911,34 +911,25 @@
     `;
   }
 
-  function render() {
-    const root = byId(ROOT_ID);
-    if (!root) return;
-
+  function mountShell(root) {
+    if (root.querySelector('.v8-shell')) return;
     const tabs = [
       {id: 'open_research', label: '开放科研溯源验证', icon: ICO.globe},
       {id: 'multimodal_v2', label: '多模态图表 V2 与联合推理', icon: ICO.chart},
       {id: 'evidence_network_v2', label: '跨论文证据网络 V2 图谱', icon: ICO.network},
       {id: 'benchmarks_v8', label: 'V8 独立分任务基准', icon: ICO.bench},
     ];
-
-    let body = '';
-    if (v8State.activeSubtab === 'open_research') body = renderOpenResearchTab();
-    else if (v8State.activeSubtab === 'multimodal_v2') body = renderMultimodalV2Tab();
-    else if (v8State.activeSubtab === 'evidence_network_v2') body = renderEvidenceNetworkV2Tab();
-    else body = renderBenchmarksV8Tab();
-
     root.innerHTML = `
       <div class="v8-shell">
         <header class="v8-hero">
           <div class="v8-hero-copy">
-            <div class="v8-eyebrow">${ICO.shield} LunHeng V8.0 Next Generation · Round 1</div>
+            <div class="v8-eyebrow">${ICO.shield} LunHeng V8.0 Next Generation · 开放科研与跨论文引擎</div>
             <h1 class="v8-hero-title">可信开放科研证据与多模态跨论文研究引擎</h1>
             <p class="v8-hero-sub">在完整保护 V7.0.0 封版能力之上，提供开放学术数据许可溯源、11 类科研图表五级溯源与五段联合推理、8 层跨论文证据网络（区分真实冲突与研究语境差异）及独立分层评测基准。</p>
           </div>
           <div class="v8-hero-badges">
             <span class="v8-pill tone-success">默认纯离线 · 0 静默外联</span>
-            <span class="v8-pill tone-accent">V8 独立 44 例分层评测</span>
+            <span class="v8-pill tone-accent">V8 独立分层评测</span>
             <span class="v8-pill">V7.0.0 封版零篡改</span>
           </div>
         </header>
@@ -947,117 +938,122 @@
           ${tabs.map(t => `<button type="button" role="tab" aria-selected="${v8State.activeSubtab === t.id}" class="v8-subtab ${v8State.activeSubtab === t.id ? 'active' : ''}" data-v8-subtab="${esc(t.id)}">${t.icon}<span>${esc(t.label)}</span></button>`).join('')}
         </nav>
 
-        <div class="v8-panel-slot">${body}</div>
+        <div class="v8-panel-slot"></div>
       </div>
     `;
-
-    bindEvents(root);
+    bindDelegatedEvents(root);
   }
 
-  function bindEvents(root) {
+  function render() {
+    const root = byId(ROOT_ID);
+    if (!root) return;
+    mountShell(root);
+
+    // Update tab bar state in-place (zero DOM node destruction / zero click flicker)
     root.querySelectorAll('[data-v8-subtab]').forEach(btn => {
-      btn.onclick = () => {
-        const next = btn.dataset.v8Subtab;
-        if (!next) return;
+      const isAct = btn.dataset.v8Subtab === v8State.activeSubtab;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    const slot = root.querySelector('.v8-panel-slot');
+    if (!slot) return;
+
+    const focusedId = document.activeElement && slot.contains(document.activeElement) ? document.activeElement.id : '';
+    let body = '';
+    if (v8State.activeSubtab === 'open_research') body = renderOpenResearchTab();
+    else if (v8State.activeSubtab === 'multimodal_v2') body = renderMultimodalV2Tab();
+    else if (v8State.activeSubtab === 'evidence_network_v2') body = renderEvidenceNetworkV2Tab();
+    else body = renderBenchmarksV8Tab();
+
+    slot.innerHTML = body;
+    if (focusedId) {
+      const el = byId(focusedId);
+      if (el && typeof el.focus === 'function') {
+        try { el.focus({preventScroll: true}); } catch (_) {}
+      }
+    }
+  }
+
+  function bindDelegatedEvents(root) {
+    if (root.dataset.v8Delegated === '1') return;
+    root.dataset.v8Delegated = '1';
+
+    root.addEventListener('click', ev => {
+      const subBtn = ev.target.closest('[data-v8-subtab]');
+      if (subBtn) {
+        const next = subBtn.dataset.v8Subtab;
+        if (!next || next === v8State.activeSubtab) return;
         v8State.activeSubtab = next;
         ensureSubtabLoaded(next);
         render();
-      };
-    });
-
-    // Direction A events
-    const orIdInput = byId('v8-or-id-input');
-    if (orIdInput) orIdInput.oninput = () => { v8State.orFetchId = orIdInput.value; };
-    const orProvSel = byId('v8-or-provider-sel');
-    if (orProvSel) orProvSel.onchange = () => { v8State.orFetchProvider = orProvSel.value; };
-    const orAllowNet = byId('v8-or-allow-net');
-    if (orAllowNet) orAllowNet.onchange = () => { v8State.orAllowNetwork = orAllowNet.checked; };
-    const orFetchBtn = byId('v8-or-fetch-btn');
-    if (orFetchBtn) orFetchBtn.onclick = runOpenResearchFetch;
-    const orRefreshBtn = byId('v8-or-refresh-btn');
-    if (orRefreshBtn) orRefreshBtn.onclick = loadOpenResearchProvenance;
-    const orFilterProv = byId('v8-or-filter-prov');
-    if (orFilterProv) orFilterProv.onchange = () => { v8State.orProviderFilter = orFilterProv.value; loadOpenResearchProvenance(); };
-    const orFilterAcc = byId('v8-or-filter-acc');
-    if (orFilterAcc) orFilterAcc.onchange = () => { v8State.orAccessFilter = orFilterAcc.value; loadOpenResearchProvenance(); };
-    root.querySelectorAll('[data-v8-sample-id]').forEach(btn => {
-      btn.onclick = () => {
-        v8State.orFetchId = btn.dataset.v8SampleId || '';
+        return;
+      }
+      const sampleBtn = ev.target.closest('[data-v8-sample-id]');
+      if (sampleBtn) {
+        v8State.orFetchId = sampleBtn.dataset.v8SampleId || '';
         runOpenResearchFetch();
-      };
-    });
-
-    // Direction B events
-    const mmCaseSel = byId('v8-mm-case-sel');
-    if (mmCaseSel) mmCaseSel.onchange = () => { v8State.mmSelectedCaseId = mmCaseSel.value; };
-    const mmPortable = byId('v8-mm-portable');
-    if (mmPortable) mmPortable.onchange = () => { v8State.mmForcePortable = mmPortable.checked; };
-    const mmRunBtn = byId('v8-mm-run-btn');
-    if (mmRunBtn) mmRunBtn.onclick = () => runMultimodalAnalyze();
-    const mmUpload = byId('v8-mm-upload');
-    if (mmUpload) mmUpload.onchange = () => { if (mmUpload.files?.[0]) handleFigureUpload(mmUpload.files[0]); };
-
-    // Direction C events
-    const netPreset = byId('v8-net-preset-sel');
-    if (netPreset) netPreset.onchange = () => {
-      v8State.netPreset = netPreset.value;
-      v8State.netOffset = 0;
-      v8State.netSelectedNodeId = '';
-      v8State.netPathFrom = '';
-      v8State.netPathTo = '';
-      loadEvidenceNetworkV2();
-    };
-    const netConflict = byId('v8-net-conflict-only');
-    if (netConflict) netConflict.onchange = () => {
-      v8State.netConflictOnly = netConflict.checked;
-      v8State.netOffset = 0;
-      loadEvidenceNetworkV2();
-    };
-    const netReload = byId('v8-net-reload-btn');
-    if (netReload) netReload.onclick = loadEvidenceNetworkV2;
-    root.querySelectorAll('[data-v8-entity-filter]').forEach(btn => {
-      btn.onclick = () => {
-        const et = btn.dataset.v8EntityFilter;
+        return;
+      }
+      const entityBtn = ev.target.closest('[data-v8-entity-filter]');
+      if (entityBtn) {
+        const et = entityBtn.dataset.v8EntityFilter;
         if (!et) return;
         const idx = v8State.netNodeTypes.indexOf(et);
         if (idx >= 0) v8State.netNodeTypes.splice(idx, 1);
         else v8State.netNodeTypes.push(et);
         v8State.netOffset = 0;
         loadEvidenceNetworkV2();
-      };
-    });
-    const clearFilt = byId('v8-net-clear-filters');
-    if (clearFilt) clearFilt.onclick = () => {
-      v8State.netNodeTypes = [];
-      v8State.netOffset = 0;
-      loadEvidenceNetworkV2();
-    };
-    root.querySelectorAll('[data-v8-node-id]').forEach(g => {
-      g.onclick = () => {
-        v8State.netSelectedNodeId = g.dataset.v8NodeId || '';
+        return;
+      }
+      const graphNode = ev.target.closest('[data-v8-node-id]');
+      if (graphNode) {
+        v8State.netSelectedNodeId = graphNode.dataset.v8NodeId || '';
         loadEvidenceNetworkV2();
-      };
+        return;
+      }
+      const suiteBtn = ev.target.closest('[data-v8-run-suite]');
+      if (suiteBtn) {
+        runV8Benchmark(suiteBtn.dataset.v8RunSuite || 'all');
+        return;
+      }
+      const btn = ev.target.closest('button');
+      if (!btn) return;
+      if (btn.id === 'v8-or-fetch-btn') { runOpenResearchFetch(); return; }
+      if (btn.id === 'v8-or-refresh-btn') { loadOpenResearchProvenance(); return; }
+      if (btn.id === 'v8-mm-run-btn') { runMultimodalAnalyze(); return; }
+      if (btn.id === 'v8-net-reload-btn' || btn.id === 'v8-net-trace-btn') { loadEvidenceNetworkV2(); return; }
+      if (btn.id === 'v8-net-clear-filters') { v8State.netNodeTypes = []; v8State.netOffset = 0; loadEvidenceNetworkV2(); return; }
+      if (btn.id === 'v8-net-prev') { v8State.netOffset = Math.max(0, v8State.netOffset - v8State.netLimit); loadEvidenceNetworkV2(); return; }
+      if (btn.id === 'v8-net-next') { v8State.netOffset += v8State.netLimit; loadEvidenceNetworkV2(); return; }
     });
-    const pathFrom = byId('v8-net-path-from');
-    if (pathFrom) pathFrom.onchange = () => { v8State.netPathFrom = pathFrom.value; };
-    const pathTo = byId('v8-net-path-to');
-    if (pathTo) pathTo.onchange = () => { v8State.netPathTo = pathTo.value; };
-    const traceBtn = byId('v8-net-trace-btn');
-    if (traceBtn) traceBtn.onclick = loadEvidenceNetworkV2;
-    const prevBtn = byId('v8-net-prev');
-    if (prevBtn) prevBtn.onclick = () => {
-      v8State.netOffset = Math.max(0, v8State.netOffset - v8State.netLimit);
-      loadEvidenceNetworkV2();
-    };
-    const nextBtn = byId('v8-net-next');
-    if (nextBtn) nextBtn.onclick = () => {
-      v8State.netOffset += v8State.netLimit;
-      loadEvidenceNetworkV2();
-    };
 
-    // Benchmarks events
-    root.querySelectorAll('[data-v8-run-suite]').forEach(btn => {
-      btn.onclick = () => runV8Benchmark(btn.dataset.v8RunSuite || 'all');
+    root.addEventListener('input', ev => {
+      if (ev.target.id === 'v8-or-id-input') v8State.orFetchId = ev.target.value;
+    });
+
+    root.addEventListener('change', ev => {
+      const t = ev.target;
+      if (t.id === 'v8-or-provider-sel') v8State.orFetchProvider = t.value;
+      else if (t.id === 'v8-or-allow-net') v8State.orAllowNetwork = t.checked;
+      else if (t.id === 'v8-or-filter-prov') { v8State.orProviderFilter = t.value; loadOpenResearchProvenance(); }
+      else if (t.id === 'v8-or-filter-acc') { v8State.orAccessFilter = t.value; loadOpenResearchProvenance(); }
+      else if (t.id === 'v8-mm-case-sel') v8State.mmSelectedCaseId = t.value;
+      else if (t.id === 'v8-mm-portable') v8State.mmForcePortable = t.checked;
+      else if (t.id === 'v8-mm-upload' && t.files?.[0]) handleFigureUpload(t.files[0]);
+      else if (t.id === 'v8-net-preset-sel') {
+        v8State.netPreset = t.value;
+        v8State.netOffset = 0;
+        v8State.netSelectedNodeId = '';
+        v8State.netPathFrom = '';
+        v8State.netPathTo = '';
+        loadEvidenceNetworkV2();
+      } else if (t.id === 'v8-net-conflict-only') {
+        v8State.netConflictOnly = t.checked;
+        v8State.netOffset = 0;
+        loadEvidenceNetworkV2();
+      } else if (t.id === 'v8-net-path-from') v8State.netPathFrom = t.value;
+      else if (t.id === 'v8-net-path-to') v8State.netPathTo = t.value;
     });
   }
 

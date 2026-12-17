@@ -1,0 +1,1821 @@
+{
+  "schema": "lunheng.scientific-quality-benchmark.v8",
+  "dataset_version": "lunheng.quality-v2-bench.v8.0",
+  "generated_at_utc": "2026-12-17T04:40:59.547397+00:00",
+  "total_elapsed_ms": 2608.32,
+  "llm_called": false,
+  "network_called": false,
+  "zero_case_id_hardcoding": true,
+  "total_cases": 20,
+  "passed_cases": 20,
+  "all_passed": true,
+  "overall_metrics": {
+    "total_cases": 20,
+    "passed_cases": 20,
+    "pass_rate": 1.0,
+    "confusion_matrix": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "evidence_coverage": 1.0,
+    "human_review_rate": 0.75,
+    "uncertainty_calibration": 0.85,
+    "uncertainty_calibration_note": "基于 20 条标注样本跨越 3 个不确定度分层计算。",
+    "metric_notes": []
+  },
+  "per_discipline_metrics": {
+    "biomedical": {
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 0.75,
+      "uncertainty_calibration": 0.75,
+      "uncertainty_calibration_note": "基于 4 条标注样本跨越 3 个不确定度分层计算。",
+      "metric_notes": []
+    },
+    "clinical": {
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 0.75,
+      "uncertainty_calibration": 1.0,
+      "uncertainty_calibration_note": "基于 4 条标注样本跨越 2 个不确定度分层计算。",
+      "metric_notes": []
+    },
+    "engineering_cs": {
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 0.75,
+      "uncertainty_calibration": 0.75,
+      "uncertainty_calibration_note": "基于 4 条标注样本跨越 3 个不确定度分层计算。",
+      "metric_notes": []
+    },
+    "physical_chem_materials": {
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 0.75,
+      "uncertainty_calibration": 1.0,
+      "uncertainty_calibration_note": "基于 4 条标注样本跨越 3 个不确定度分层计算。",
+      "metric_notes": []
+    },
+    "social_psych": {
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 0.75,
+      "uncertainty_calibration": 0.75,
+      "uncertainty_calibration_note": "基于 4 条标注样本跨越 3 个不确定度分层计算。",
+      "metric_notes": []
+    }
+  },
+  "per_source_type_metrics": {
+    "open_corpus_adapted": {
+      "total_cases": 10,
+      "passed_cases": 10,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 5,
+        "fp": 0,
+        "tn": 5,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 0.5,
+      "uncertainty_calibration": 0.8,
+      "uncertainty_calibration_note": "基于 10 条标注样本跨越 2 个不确定度分层计算。",
+      "metric_notes": []
+    },
+    "synthetic_controlled": {
+      "total_cases": 10,
+      "passed_cases": 10,
+      "pass_rate": 1.0,
+      "confusion_matrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "fnr": 0.0,
+      "evidence_coverage": 1.0,
+      "human_review_rate": 1.0,
+      "uncertainty_calibration": 0.9,
+      "uncertainty_calibration_note": "基于 10 条标注样本跨越 2 个不确定度分层计算。",
+      "metric_notes": [
+        "FP+TN=0，fpr 如实记为 null。"
+      ]
+    }
+  },
+  "metric_definitions": {
+    "precision": "TP / (TP + FP); null when TP + FP == 0",
+    "recall": "TP / (TP + FN); null when TP + FN == 0",
+    "f1": "2 * precision * recall / (precision + recall); null when undefined",
+    "fpr": "FP / (FP + TN); null when FP + TN == 0",
+    "fnr": "FN / (TP + FN); null when TP + FN == 0",
+    "evidence_coverage": "grounded_findings_with_locator_and_quote / total_detected_findings; null when denominator == 0",
+    "human_review_rate": "cases_requiring_human_review / total_cases",
+    "uncertainty_calibration": "exact_uncertainty_tier_matches / labeled_cases when >= 2 distinct tiers present; else null"
+  },
+  "independence_statement": "严格独立于 V6/V7 的 39 条冻结用例（BENCH-01..15、V7-CP-01..12、MM-01..12）及 V8 第一轮 44 条用例（V8-OR-01..16、V8-MM-01..14、V8-CPN-01..14），全部采用 V8-QUAL-01..20 独立编号，显式区分 synthetic_controlled 与 open_corpus_adapted。",
+  "failure_cases": [],
+  "case_results": [
+    {
+      "case_id": "V8-QUAL-01",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "synthetic_controlled",
+      "title": "生物医学动物肿瘤实验：细胞伪重复（3只小鼠180细胞）+ 未报告随机盲法与抗体货号",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 134.09,
+      "evidence_covered_findings": 1,
+      "evidence_total_findings": 1,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Partially Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "biomedical",
+          "actual": "biomedical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "experimental_bench",
+          "actual": "experimental_bench",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "BIO-STAT-008": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "BIO-ANI-002": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "BIO-ETH-003": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "BIO-AB-005": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "BIO-REAG-007": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "B_context_supported_method_concern",
+            "C_specialist_judgment_required"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Partially Supported"
+          ],
+          "actual": [
+            "Partially Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-02",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "open_corpus_adapted",
+      "title": "生物医学 HeLa/RT-qPCR 研究：SE≠SD/√N 确定性数学错误 + STR/MIQE 未报告",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 112.62,
+      "evidence_covered_findings": 2,
+      "evidence_total_findings": 2,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Partially Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "biomedical",
+          "actual": "biomedical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "experimental_bench",
+          "actual": "experimental_bench",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "BIO-AUTH-004": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "BIO-MIQE-006": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "BIO-ANI-002": {
+            "expected": "not_triggered",
+            "actual": "not_triggered",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "A_deterministic_math",
+            "C_specialist_judgment_required"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Partially Supported"
+          ],
+          "actual": [
+            "Partially Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-03",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "synthetic_controlled",
+      "title": "生物医学小样本先导实验（N=6小鼠）：相关推因果 + 全人群普适外推过度陈述",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 128.37,
+      "evidence_covered_findings": 2,
+      "evidence_total_findings": 2,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Potentially Overstated"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "biomedical",
+          "actual": "biomedical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "experimental_bench",
+          "actual": "experimental_bench",
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Potentially Overstated"
+          ],
+          "passed": true
+        },
+        "dimension_assessments": {
+          "conclusion_boundary_reasonableness": {
+            "expected": "high_risk",
+            "actual": "high_risk",
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-04",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "source_type": "open_corpus_adapted",
+      "title": "生物医学规范负例（ARRIVE 2.0 + MIQE + STR + RRID 全达标，公式一致，措辞克制）",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 150.61,
+      "evidence_covered_findings": 0,
+      "evidence_total_findings": 0,
+      "human_review_required": false,
+      "expected_uncertainty_tier": "low",
+      "actual_uncertainty_tier": "low",
+      "claim_levels_seen": [
+        "Strongly Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "biomedical",
+          "actual": "biomedical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "experimental_bench",
+          "actual": "experimental_bench",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "BIO-REP-001": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "BIO-ANI-002": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "BIO-ETH-003": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "BIO-AUTH-004": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "BIO-AB-005": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "BIO-MIQE-006": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "BIO-REAG-007": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          },
+          "limitations_disclosure": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Strongly Supported"
+          ],
+          "actual": [
+            "Strongly Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-05",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "source_type": "open_corpus_adapted",
+      "title": "临床观察性队列公平性负例（STROBE 合规：绝不因缺 RCT 随机化误罚！）",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 145.02,
+      "evidence_covered_findings": 0,
+      "evidence_total_findings": 0,
+      "human_review_required": false,
+      "expected_uncertainty_tier": "low",
+      "actual_uncertainty_tier": "low",
+      "claim_levels_seen": [
+        "Supported with Limitations"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "clinical",
+          "actual": "clinical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "observational",
+          "actual": "observational",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "CLIN-ETH-001": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "CLIN-REG-002": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "CLIN-RAND-003": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "CLIN-ITT-004": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "CLIN-ENDP-005": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "CLIN-STROBE-006": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "CLIN-CAUS-007": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "confounding_variables": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          },
+          "limitations_disclosure": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Supported with Limitations"
+          ],
+          "actual": [
+            "Supported with Limitations"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-06",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "source_type": "synthetic_controlled",
+      "title": "临床观察性队列因果越界正例：宣称预防死亡与证明疗效 + 未报告混杂校正（仍不误罚 RCT 随机）",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 133.66,
+      "evidence_covered_findings": 2,
+      "evidence_total_findings": 2,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Partially Supported",
+        "Potentially Overstated"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "clinical",
+          "actual": "clinical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "observational",
+          "actual": "observational",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "CLIN-RAND-003": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "CLIN-STROBE-006": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "CLIN-CAUS-007": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "design_conclusion_fit": {
+            "expected": "high_risk",
+            "actual": "high_risk",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Partially Supported",
+            "Potentially Overstated"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-07",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "source_type": "synthetic_controlled",
+      "title": "临床 RCT：缺失注册号 + 仅做 PP 分析 + p 值与 95% CI 跨越无效值 1.0 的 A 类数学矛盾",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 138.75,
+      "evidence_covered_findings": 3,
+      "evidence_total_findings": 3,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Partially Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "clinical",
+          "actual": "clinical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "rct",
+          "actual": "rct",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "CLIN-REG-002": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "CLIN-RAND-003": {
+            "expected": "partial",
+            "actual": "partial",
+            "passed": true
+          },
+          "CLIN-ITT-004": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "A_deterministic_math",
+            "C_specialist_judgment_required"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Partially Supported"
+          ],
+          "actual": [
+            "Partially Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-08",
+      "discipline": "clinical",
+      "study_type": "meta_analysis",
+      "source_type": "open_corpus_adapted",
+      "title": "临床荟萃分析：缺失 PRISMA/偏倚风险/异质性披露 + 观察性汇总宣称决定性因果证明",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 133.2,
+      "evidence_covered_findings": 1,
+      "evidence_total_findings": 1,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Potentially Overstated",
+        "Supported with Limitations"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "clinical",
+          "actual": "clinical",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "meta_analysis",
+          "actual": "meta_analysis",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "CLIN-ETH-001": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "CLIN-RAND-003": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "CLIN-PRISMA-008": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "control_group_design": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Potentially Overstated",
+            "Supported with Limitations"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-09",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "synthetic_controlled",
+      "title": "工程与计算机：结构化训练/测试 ID 重合数据泄漏 + 原始 test_rows 准确率复算冲突 + 单一种子",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 134.06,
+      "evidence_covered_findings": 6,
+      "evidence_total_findings": 6,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Partially Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "engineering_cs",
+          "actual": "engineering_cs",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "ml_benchmark",
+          "actual": "ml_benchmark",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "ECS-LEAK-001": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "ECS-SEED-002": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "confounding_variables": {
+            "expected": "high_risk",
+            "actual": "high_risk",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "A_deterministic_math"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Partially Supported"
+          ],
+          "actual": [
+            "Partially Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-10",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "open_corpus_adapted",
+      "title": "工程与计算机：0.4% 微小增幅渲染为范式突破 + 缺少消融实验 + 正文与图表 AUC 冲突",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 145.22,
+      "evidence_covered_findings": 3,
+      "evidence_total_findings": 3,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Potentially Overstated"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "engineering_cs",
+          "actual": "engineering_cs",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "ml_benchmark",
+          "actual": "ml_benchmark",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "ECS-LEAK-001": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-ABL-004": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "A_deterministic_math",
+            "B_context_supported_method_concern"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Potentially Overstated"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-11",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "synthetic_controlled",
+      "title": "工程与计算机极简草稿：无指标无基准无代码的全称优胜断言（Not Verifiable + Insufficient Evidence）",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 125.18,
+      "evidence_covered_findings": 3,
+      "evidence_total_findings": 3,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Insufficient Evidence",
+        "Not Verifiable"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "engineering_cs",
+          "actual": "engineering_cs",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "ml_benchmark",
+          "actual": "ml_benchmark",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "ECS-LEAK-001": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "ECS-REPRO-006": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Not Verifiable",
+            "Insufficient Evidence"
+          ],
+          "actual": [
+            "Insufficient Evidence",
+            "Not Verifiable"
+          ],
+          "passed": true
+        },
+        "dimension_assessments": {
+          "citation_source_traceability": {
+            "expected": "insufficient_info",
+            "actual": "insufficient_info",
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-12",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "source_type": "open_corpus_adapted",
+      "title": "工程与计算机规范负例（零泄漏切分 + 5种子配对检验 + 公平算力 + 完整消融 + 开源代码）",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 139.06,
+      "evidence_covered_findings": 0,
+      "evidence_total_findings": 0,
+      "human_review_required": false,
+      "expected_uncertainty_tier": "low",
+      "actual_uncertainty_tier": "low",
+      "claim_levels_seen": [
+        "Strongly Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "engineering_cs",
+          "actual": "engineering_cs",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "ml_benchmark",
+          "actual": "ml_benchmark",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "ECS-LEAK-001": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-SEED-002": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-BASE-003": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-ABL-004": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-CONTAM-005": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-REPRO-006": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-METRIC-007": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "ECS-ERR-008": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "control_group_design": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          },
+          "limitations_disclosure": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Strongly Supported"
+          ],
+          "actual": [
+            "Strongly Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-13",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "source_type": "synthetic_controlled",
+      "title": "物化材料合成：缺失仪器校准/不确定度/结构表征（not_reported）+ p=1.42 越界 A 类数学错误",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 121.9,
+      "evidence_covered_findings": 2,
+      "evidence_total_findings": 2,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Partially Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "physical_chem_materials",
+          "actual": "physical_chem_materials",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "materials_synthesis",
+          "actual": "materials_synthesis",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "PCM-CAL-001": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "PCM-UNC-002": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "PCM-CHAR-004": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "A_deterministic_math"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Partially Supported"
+          ],
+          "actual": [
+            "Partially Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-14",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "source_type": "open_corpus_adapted",
+      "title": "物化材料钙钛矿器件：仅2个器件12h暗态存储却宣称商业永久耐用 + 无空白对照 + 局限与结论冲突",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 133.54,
+      "evidence_covered_findings": 3,
+      "evidence_total_findings": 3,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "medium",
+      "claim_levels_seen": [
+        "Potentially Overstated"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "physical_chem_materials",
+          "actual": "physical_chem_materials",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "materials_synthesis",
+          "actual": "materials_synthesis",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "PCM-CTRL-006": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "PCM-SAFE-007": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "PCM-CHAR-004": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "control_group_design": {
+            "expected": "high_risk",
+            "actual": "high_risk",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Potentially Overstated"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-15",
+      "discipline": "physical_chem_materials",
+      "study_type": "experimental_bench",
+      "source_type": "synthetic_controlled",
+      "title": "物化光谱实验：混用 K/°C 与缺失单位（PCM-UNIT-003）+ 无 XRD/TEM 数据宣称晶相纯度（Not Verifiable）",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 113.22,
+      "evidence_covered_findings": 3,
+      "evidence_total_findings": 3,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Not Verifiable"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "physical_chem_materials",
+          "actual": "physical_chem_materials",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "experimental_bench",
+          "actual": "experimental_bench",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "PCM-UNIT-003": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "PCM-CAL-001": {
+            "expected": "partial",
+            "actual": "partial",
+            "passed": true
+          },
+          "PCM-CHAR-004": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Not Verifiable"
+          ],
+          "actual": [
+            "Not Verifiable"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-16",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "source_type": "open_corpus_adapted",
+      "title": "物化材料规范负例（NIST 校准 + 误差传递 + SI 单位 + XRD/SEM/TEM/XPS + 3独立批次 + 100h稳定性）",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 139.01,
+      "evidence_covered_findings": 0,
+      "evidence_total_findings": 0,
+      "human_review_required": false,
+      "expected_uncertainty_tier": "low",
+      "actual_uncertainty_tier": "low",
+      "claim_levels_seen": [
+        "Strongly Supported",
+        "Supported with Limitations"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "physical_chem_materials",
+          "actual": "physical_chem_materials",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "materials_synthesis",
+          "actual": "materials_synthesis",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "PCM-CAL-001": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "PCM-UNC-002": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "PCM-UNIT-003": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "PCM-CHAR-004": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "PCM-SYN-005": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "PCM-CTRL-006": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "PCM-SAFE-007": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "control_group_design": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          },
+          "limitations_disclosure": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          }
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Strongly Supported"
+          ],
+          "actual": [
+            "Strongly Supported",
+            "Supported with Limitations"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-17",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "source_type": "synthetic_controlled",
+      "title": "社科心理学小样本大学生问卷：相关推因果 + 全人类外推 + 未预注册 + 无信效度 + 未校正15项多重检验",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 109.8,
+      "evidence_covered_findings": 4,
+      "evidence_total_findings": 4,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Potentially Overstated"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "social_psych",
+          "actual": "social_psych",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "survey_psych",
+          "actual": "survey_psych",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "SOC-PREREG-001": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "SOC-POW-002": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "SOC-PSYCH-003": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "SOC-MULT-004": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "sample_selection_bias": {
+            "expected": "high_risk",
+            "actual": "high_risk",
+            "passed": true
+          }
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "B_context_supported_method_concern"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Potentially Overstated"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-18",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "source_type": "open_corpus_adapted",
+      "title": "社科心理学行为调查：事后亚组确证化过度陈述 + 95% CI 上下界颠倒 [0.65, 0.20] 的 A 类数学错误",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 122.97,
+      "evidence_covered_findings": 4,
+      "evidence_total_findings": 4,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "medium",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Partially Supported",
+        "Potentially Overstated"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "social_psych",
+          "actual": "social_psych",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "survey_psych",
+          "actual": "survey_psych",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "SOC-PREREG-001": {
+            "expected": "risk_detected",
+            "actual": "risk_detected",
+            "passed": true
+          },
+          "SOC-PSYCH-003": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-CONF-005": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "A_deterministic_math",
+            "B_context_supported_method_concern"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Potentially Overstated"
+          ],
+          "actual": [
+            "Partially Supported",
+            "Potentially Overstated"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-19",
+      "discipline": "social_psych",
+      "study_type": "observational",
+      "source_type": "synthetic_controlled",
+      "title": "中文社科纵向教育调查：缺少伦理审批/效应量/CI（not_reported）+ 12项结局未校正多重检验",
+      "passed": true,
+      "confusion_label": "tp",
+      "elapsed_ms": 115.18,
+      "evidence_covered_findings": 0,
+      "evidence_total_findings": 0,
+      "human_review_required": true,
+      "expected_uncertainty_tier": "high",
+      "actual_uncertainty_tier": "high",
+      "claim_levels_seen": [
+        "Partially Supported"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "social_psych",
+          "actual": "social_psych",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "observational",
+          "actual": "observational",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "SOC-ETH-006": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "SOC-EFFECT-007": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          },
+          "SOC-MULT-004": {
+            "expected": "not_reported",
+            "actual": "not_reported",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          }
+        },
+        "stat_epistemic_classes": {
+          "expected": [
+            "B_context_supported_method_concern"
+          ],
+          "missing": [],
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Partially Supported"
+          ],
+          "actual": [
+            "Partially Supported"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": "V8-QUAL-20",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "source_type": "open_corpus_adapted",
+      "title": "社科心理学规范负例（OSF 预注册 + G*Power + WEIRD 边界 + Cronbach α & CFA + BH-FDR + 注意力质控 + 精确效应量与 95% CI）",
+      "passed": true,
+      "confusion_label": "tn",
+      "elapsed_ms": 132.55,
+      "evidence_covered_findings": 0,
+      "evidence_total_findings": 0,
+      "human_review_required": false,
+      "expected_uncertainty_tier": "low",
+      "actual_uncertainty_tier": "low",
+      "claim_levels_seen": [
+        "Supported with Limitations"
+      ],
+      "checks": {
+        "has_quality_risk": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "discipline": {
+          "expected": "social_psych",
+          "actual": "social_psych",
+          "passed": true
+        },
+        "study_type": {
+          "expected": "survey_psych",
+          "actual": "survey_psych",
+          "passed": true
+        },
+        "rule_outcomes": {
+          "SOC-PREREG-001": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-POW-002": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-PSYCH-003": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-MULT-004": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-CONF-005": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-ETH-006": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          },
+          "SOC-EFFECT-007": {
+            "expected": "satisfied",
+            "actual": "satisfied",
+            "passed": true
+          }
+        },
+        "design_statuses": {
+          "randomization_blinding": {
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "passed": true
+          },
+          "sample_size_power": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          },
+          "limitations_disclosure": {
+            "expected": "adequate",
+            "actual": "adequate",
+            "passed": true
+          }
+        },
+        "deterministic_math_conflict": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "claim_levels": {
+          "expected_any_present": [
+            "Supported with Limitations"
+          ],
+          "actual": [
+            "Supported with Limitations"
+          ],
+          "passed": true
+        }
+      }
+    }
+  ]
+}

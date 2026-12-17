@@ -1,0 +1,126 @@
+{
+  "schema": "lunheng.v8-round2-e2e-receipt.v8",
+  "executed_at_utc": "2026-12-17T05:04:44.850074Z",
+  "all_passed": true,
+  "passed_checks": 22,
+  "total_checks": 22,
+  "console_errors_raw": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "unexpected_console_errors": [],
+  "page_errors": [],
+  "http_5xx": [],
+  "screenshots_dir": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-worktree\\release\\V8\\validation\\screenshots_round2",
+  "checks": [
+    {
+      "check": "workspace_v3_initial_real_pipeline",
+      "passed": true,
+      "detail": "tickets=6"
+    },
+    {
+      "check": "reader_v3_ticket_locate_paragraph",
+      "passed": true,
+      "detail": "highlighted_paras=1"
+    },
+    {
+      "check": "reader_v3_realtime_search",
+      "passed": true,
+      "detail": "mark_hits=1"
+    },
+    {
+      "check": "reader_v3_verbal_only_hard_gate",
+      "passed": true,
+      "detail": "硬门禁已验证：仅口头回复未修改正文，6 张工单维持未解决（Resolved=0）。"
+    },
+    {
+      "check": "autosave_draft_persisted",
+      "passed": true,
+      "detail": "localStorage draft key written"
+    },
+    {
+      "check": "revision_impact_graph_rendered",
+      "passed": true,
+      "detail": "Impact graph shown in Reader V3"
+    },
+    {
+      "check": "targeted_recheck_closed_loop",
+      "passed": true,
+      "detail": "定向复核完成（耗时 253.63 ms）：1 张工单已闭环解决，0 张仍需进一步修订。"
+    },
+    {
+      "check": "ticket_v2_model_close_blocked_403",
+      "passed": true,
+      "detail": "权限硬门禁拦截（HTTP 403 / model_cannot_close_ticket）：硬性科研可信度门禁：model 严禁将工单流转至终态 'Resolved'，仅作者本人（"
+    },
+    {
+      "check": "ticket_v2_explainable_decision_card",
+      "passed": true,
+      "detail": "7-field card visible"
+    },
+    {
+      "check": "experts_workspace_honesty_and_adjudication",
+      "passed": true,
+      "detail": "Independence warning + not_executed + majority_vote=false rendered"
+    },
+    {
+      "check": "quality_dashboard_10_dims_and_readiness",
+      "passed": true,
+      "detail": "dim_cards=10, predicts_acceptance=false visible"
+    },
+    {
+      "check": "anti_flicker_persistent_shell_identity",
+      "passed": true,
+      "detail": "Outer .v8w-shell node NEVER destroyed across clicks"
+    },
+    {
+      "check": "global_search_ctrl_shift_f",
+      "passed": true,
+      "detail": "palette.open=True"
+    },
+    {
+      "check": "draft_recovery_after_reload",
+      "passed": true,
+      "detail": "Draft restored after full page reload"
+    },
+    {
+      "check": "viewport_desktop_1440_no_overflow",
+      "passed": true,
+      "detail": "1440x900 overflow=0px"
+    },
+    {
+      "check": "viewport_laptop_1280_no_overflow",
+      "passed": true,
+      "detail": "1280x800 overflow=0px"
+    },
+    {
+      "check": "viewport_tablet_1024_no_overflow",
+      "passed": true,
+      "detail": "1024x768 overflow=0px"
+    },
+    {
+      "check": "viewport_tablet_768_no_overflow",
+      "passed": true,
+      "detail": "768x900 overflow=0px"
+    },
+    {
+      "check": "viewport_mobile_390_no_overflow",
+      "passed": true,
+      "detail": "390x844 overflow=0px"
+    },
+    {
+      "check": "zero_unexpected_console_errors",
+      "passed": true,
+      "detail": "unexpected=0"
+    },
+    {
+      "check": "zero_page_errors",
+      "passed": true,
+      "detail": "page_errors=0"
+    },
+    {
+      "check": "zero_http_5xx",
+      "passed": true,
+      "detail": "http_5xx=0"
+    }
+  ]
+}

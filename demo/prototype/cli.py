@@ -304,10 +304,53 @@ def build_parser():
     v8_net.add_argument('--conflict-only', action='store_true', help='仅筛选存在分歧/冲突的证据节点')
     v8_net.add_argument('--json', type=Path, help='写出 V8 跨论文网络 JSON 报告')
     v8_net.add_argument('--force', action='store_true', help='允许覆盖已有输出')
-    v8_bm = commands.add_parser('v8-benchmark', help='运行 V8 独立分层基准（开放科研 16 例 / 多模态 V2 14 例 / 跨论文网络 V2 14 例）')
-    v8_bm.add_argument('--suite', choices=('all', 'open_research', 'multimodal_v2', 'cross_paper_v2'), default='all', help='选择要执行的 V8 评测套件')
+    v8_bm = commands.add_parser('v8-benchmark', help='运行 V8 独立分层基准（Round 1 44 例 / Round 2 36 例 / 全量 80 例）')
+    v8_bm.add_argument('--suite', choices=('all', 'round1', 'round2', 'all_v8', 'open_research', 'multimodal_v2', 'cross_paper_v2', 'quality_v2', 'expert_collab_v2'), default='all', help='选择要执行的 V8 评测套件')
     v8_bm.add_argument('--json', type=Path, help='写出 V8 基准 JSON 报告')
     v8_bm.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_qa = commands.add_parser('v8-quality-analyze', help='V8 Round 2 深层科研质量智能分析（5 大学科规则包 + 11 项研究设计 + A/B/C 统计 + 6 级主张 + 10 维评估）')
+    v8_qa.add_argument('source', nargs='?', default=None, help='稿件路径（MD/TXT/TEX/DOCX/PDF/JSON），省略则使用内置示例稿')
+    v8_qa.add_argument('--discipline', default=None, help='可选指定学科：biomedical/clinical/engineering_cs/physical_chem_materials/social_psych')
+    v8_qa.add_argument('--study-type', default=None, help='可选指定研究类型')
+    v8_qa.add_argument('--json', type=Path, help='写出质量分析 JSON 报告')
+    v8_qa.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_qr = commands.add_parser('v8-quality-report', help='V8 Round 2 生成结构化与 Markdown 科研质量报告')
+    v8_qr.add_argument('source', nargs='?', default=None, help='稿件路径，省略则使用内置示例稿')
+    v8_qr.add_argument('--discipline', default=None, help='可选指定学科')
+    v8_qr.add_argument('--markdown', type=Path, help='写出 Markdown 报告')
+    v8_qr.add_argument('--json', type=Path, help='写出完整 JSON 报告')
+    v8_qr.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_qrules = commands.add_parser('v8-quality-rules', help='查看 V8 Round 2 五大学科版本化规则包、冲突诊断与候选规则区')
+    v8_qrules.add_argument('--discipline', default=None, help='按学科筛选规则')
+    v8_qrules.add_argument('--candidates', action='store_true', help='同时输出待审签候选规则列表')
+    v8_qrules.add_argument('--json', type=Path, help='写出规则清单 JSON')
+    v8_qrules.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_er = commands.add_parser('v8-expert-route', help='V8 Round 2 动态专家路由与 Kahn DAG 编排计划')
+    v8_er.add_argument('--question', default='评估该稿件的统计一致性、研究设计与结论边界风险', help='研究核查问题')
+    v8_er.add_argument('--issue', default='存在显著性过度断言与样本量统计疑点', help='具体核查议题')
+    v8_er.add_argument('--discipline', default='clinical', help='所属学科')
+    v8_er.add_argument('--risk', default='high', choices=('low', 'medium', 'high', 'critical'), help='风险等级')
+    v8_er.add_argument('--json', type=Path, help='写出专家路由计划 JSON')
+    v8_er.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_ex = commands.add_parser('v8-expert-review', help='V8 Round 2 执行多专家协作审查、独立反证与非多数投票冲突裁决')
+    v8_ex.add_argument('source', nargs='?', default=None, help='稿件路径，省略则使用内置示例稿')
+    v8_ex.add_argument('--issue', default='核查稿件统计推断、结论边界与方法局限性', help='核查议题')
+    v8_ex.add_argument('--discipline', default='clinical', help='所属学科')
+    v8_ex.add_argument('--risk', default='high', choices=('low', 'medium', 'high', 'critical'), help='风险等级')
+    v8_ex.add_argument('--json', type=Path, help='写出专家协作结果 JSON')
+    v8_ex.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_cr = commands.add_parser('v8-counter-review', help='V8 Round 2 五阶段独立反证机制与反伪独立性审计')
+    v8_cr.add_argument('source', nargs='?', default=None, help='稿件路径，省略则使用内置示例稿')
+    v8_cr.add_argument('--issue', default='针对高风险科研结论执行独立反证检索与伪独立性核查', help='反证议题')
+    v8_cr.add_argument('--discipline', default='clinical', help='所属学科')
+    v8_cr.add_argument('--risk', default='high', choices=('low', 'medium', 'high', 'critical'), help='风险等级')
+    v8_cr.add_argument('--json', type=Path, help='写出独立反证结果 JSON')
+    v8_cr.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_et = commands.add_parser('v8-expert-trace', help='查看 V8 Round 2 专家执行轨迹、预算边界与真实模型可用状态')
+    v8_et.add_argument('--run-id', default=None, help='可选指定单次 run_id')
+    v8_et.add_argument('--budget', action='store_true', help='同时输出真实模型可用性与成本遥测')
+    v8_et.add_argument('--json', type=Path, help='写出轨迹与预算 JSON')
+    v8_et.add_argument('--force', action='store_true', help='允许覆盖已有输出')
     return parser
 
 
@@ -443,6 +486,134 @@ def main(argv=None):
                 _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 分层基准 JSON')
                 print(f'已写出 V8 分层基准报告：{options.json}')
             return EXIT_CLEAN if all_ok else EXIT_CONFIRMED
+        if options.command in ('v8-quality-analyze', 'v8-quality-report', 'v8-quality-rules', 'v8-expert-route', 'v8-expert-review', 'v8-counter-review', 'v8-expert-trace'):
+            from .engine import sample_input
+            from . import v8_api_bridge as v8b
+
+            def _load_opt_doc(src_arg):
+                if not src_arg:
+                    return sample_input()
+                p = Path(src_arg)
+                if p.suffix.lower() == '.json' and p.is_file():
+                    raw = json.loads(p.read_text(encoding='utf-8-sig'))
+                    if isinstance(raw, dict) and isinstance(raw.get('manuscript'), dict):
+                        return raw
+                ns = argparse.Namespace(csv=None, title=None, stdin_name=p.name, warnings=[])
+                doc_loaded, _ = load_document(str(src_arg), ns)
+                return doc_loaded
+
+            if options.command == 'v8-quality-analyze':
+                doc = _load_opt_doc(options.source)
+                res = v8b.handle_v8_quality_analyze({
+                    'document': doc,
+                    'discipline': options.discipline,
+                    'study_type': options.study_type,
+                })
+                rs = res.get('rule_summary') or {}
+                dims = (res.get('quality_dimensions') or {}).get('dimensions') or []
+                print(
+                    f"论衡 V8 深层科研质量分析 V2：学科={res.get('discipline')} · 研究类型={res.get('study_type')} · "
+                    f"规则={rs.get('total_active_rules', 0)}（风险={rs.get('risk_detected_count', 0)} / 未报告={rs.get('not_reported_count', 0)}）· "
+                    f"维度={len(dims)} · 耗时={res.get('elapsed_ms')} ms"
+                )
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 质量分析 JSON')
+                    print(f'已写出 V8 质量分析报告：{options.json}')
+                return EXIT_CLEAN
+            if options.command == 'v8-quality-report':
+                doc = _load_opt_doc(options.source)
+                res = v8b.handle_v8_quality_report({'document': doc, 'discipline': options.discipline})
+                md = res.get('markdown') or ''
+                if options.markdown:
+                    _write(options.markdown, md, options.force, 'V8 质量 Markdown 报告')
+                    print(f'已写出 V8 质量 Markdown 报告：{options.markdown}')
+                elif not options.json:
+                    print(md)
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 质量报告 JSON')
+                    print(f'已写出 V8 质量报告 JSON：{options.json}')
+                return EXIT_CLEAN
+            if options.command == 'v8-quality-rules':
+                res = v8b.handle_v8_quality_rules_get({'discipline': options.discipline})
+                if options.candidates:
+                    res['candidates_detail'] = v8b.handle_v8_quality_candidates_get({'discipline': options.discipline})
+                print(
+                    f"论衡 V8 学科规则体系：{len(res.get('disciplines') or [])} 大学科 · "
+                    f"活跃规则={res.get('total_rules', 0)} · 冲突={len(res.get('conflicts') or [])} · "
+                    f"候选区={res.get('candidate_count', 0)}"
+                )
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 规则清单 JSON')
+                    print(f'已写出 V8 规则清单：{options.json}')
+                return EXIT_CLEAN
+            if options.command == 'v8-expert-route':
+                res = v8b.handle_v8_experts_route({
+                    'research_question': options.question,
+                    'issue': options.issue,
+                    'discipline': options.discipline,
+                    'risk_level': options.risk,
+                })
+                ep = res.get('execution_plan') or {}
+                dv = ep.get('dag_validation') or res.get('dag_validation') or {}
+                print(
+                    f"论衡 V8 动态专家路由：模式={ep.get('execution_mode', 'n/a')} · "
+                    f"选中专家={','.join(res.get('selected_experts') or [])} · "
+                    f"反证升级={res.get('counter_review_triggered')} · 环检测={dv.get('valid')}"
+                )
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 专家路由 JSON')
+                    print(f'已写出 V8 专家路由计划：{options.json}')
+                return EXIT_CLEAN
+            if options.command == 'v8-expert-review':
+                doc = _load_opt_doc(options.source)
+                res = v8b.handle_v8_experts_execute({
+                    'document': doc,
+                    'research_question': options.issue,
+                    'issue': options.issue,
+                    'discipline': options.discipline,
+                    'risk_level': options.risk,
+                })
+                adj = res.get('adjudication') or {}
+                print(
+                    f"论衡 V8 动态专家协作：run_id={res.get('run_id')} · 状态={res.get('status')} · "
+                    f"执行专家={len(res.get('expert_outputs') or [])} · "
+                    f"独立性={res.get('independence_label_zh', 'n/a')} · "
+                    f"裁决={adj.get('status', adj.get('adjudication_status', 'n/a'))}（多数投票={adj.get('majority_vote_used')}）"
+                )
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 专家协作 JSON')
+                    print(f'已写出 V8 专家协作报告：{options.json}')
+                return EXIT_CLEAN
+            if options.command == 'v8-counter-review':
+                doc = _load_opt_doc(options.source)
+                res = v8b.handle_v8_experts_counter_review({
+                    'document': doc,
+                    'research_question': options.issue,
+                    'discipline': options.discipline,
+                    'risk_level': options.risk,
+                })
+                indep = res.get('independence_audit') or {}
+                print(
+                    f"论衡 V8 五阶段独立反证：阶段={len(res.get('stages') or [])} · "
+                    f"反证结论={res.get('final_stance', res.get('verdict', 'n/a'))} · "
+                    f"独立性判定={indep.get('independence_label_zh', res.get('independence_label_zh', 'n/a'))}"
+                )
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 独立反证 JSON')
+                    print(f'已写出 V8 独立反证报告：{options.json}')
+                return EXIT_CLEAN
+            if options.command == 'v8-expert-trace':
+                res = v8b.handle_v8_experts_traces({'run_id': options.run_id})
+                if options.budget:
+                    res['budget_and_model_status'] = v8b.handle_v8_experts_budget({'probe_workswarm': '0'})
+                print(
+                    f"论衡 V8 专家轨迹追踪：记录数={res.get('total_runs', 1 if res.get('found') else 0)} · "
+                    f"注册专家契约={len(res.get('contracts') or {})}"
+                )
+                if options.json:
+                    _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 专家轨迹 JSON')
+                    print(f'已写出 V8 专家轨迹报告：{options.json}')
+                return EXIT_CLEAN
         if options.command == 'v7-figures':
             from .multimodal_figure_engine import analyze_manuscript_figures, extract_figures_from_source
             src_path = Path(options.source)

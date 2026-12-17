@@ -620,31 +620,97 @@ def _summarize_cross_paper_v2_receipt(receipt: dict[str, Any] | None) -> dict[st
     }
 
 
+def _summarize_quality_v2_receipt(receipt: dict[str, Any] | None) -> dict[str, Any]:
+    if not receipt:
+        return {'available': False, 'suite_id': 'quality_v2'}
+    ov = receipt.get('overall_metrics') or receipt.get('overall_summary') or {}
+    total = int(receipt.get('total_cases') or ov.get('total_cases') or 20)
+    passed = int(receipt.get('passed_cases') or ov.get('passed_cases') or 0)
+    return {
+        'available': True,
+        'suite_id': 'quality_v2',
+        'round': 'round2',
+        'title': 'V8 Round 2 科研质量基准（5 大学科 × 20 例独立验证）',
+        'dataset_version': receipt.get('dataset_version'),
+        'total_cases': total,
+        'passed_cases': passed,
+        'pass_rate': round(passed / max(1, total), 4),
+        'all_passed': passed == total and total > 0,
+        'precision': ov.get('precision'),
+        'recall': ov.get('recall'),
+        'f1': ov.get('f1'),
+        'fpr': ov.get('fpr'),
+        'fnr': ov.get('fnr'),
+        'evidence_coverage': ov.get('evidence_coverage'),
+        'human_review_rate': ov.get('human_review_rate'),
+        'uncertainty_calibration': ov.get('uncertainty_calibration'),
+        'per_discipline_metrics': receipt.get('per_discipline_metrics') or {},
+        'per_source_type_metrics': receipt.get('per_source_type_metrics') or {},
+    }
+
+
+def _summarize_expert_collab_receipt(receipt: dict[str, Any] | None) -> dict[str, Any]:
+    if not receipt:
+        return {'available': False, 'suite_id': 'expert_collab_v2'}
+    metrics = receipt.get('metrics') or receipt.get('per_task_metrics') or {}
+    total = int(receipt.get('total_cases') or 16)
+    passed = int(receipt.get('passed_cases') or 0)
+    return {
+        'available': True,
+        'suite_id': 'expert_collab_v2',
+        'round': 'round2',
+        'title': 'V8 Round 2 动态专家协作与独立反证基准（16 例独立验证）',
+        'dataset_version': receipt.get('dataset_version'),
+        'total_cases': total,
+        'passed_cases': passed,
+        'pass_rate': round(passed / max(1, total), 4),
+        'all_passed': bool(receipt.get('all_passed', passed == total and total > 0)),
+        'metrics': metrics,
+        'actual_model_calls': receipt.get('actual_model_calls', 0),
+        'actual_tokens': receipt.get('actual_tokens'),
+        'actual_cost_usd': receipt.get('actual_cost_usd'),
+    }
+
+
 def handle_v8_benchmarks_overview() -> dict[str, Any]:
-    """Return latest receipts for all 3 independent V8 Round 1 benchmarks (44 cases, separate from V7)."""
+    """Return latest receipts for V8 Round 1 (44 cases) and V8 Round 2 (36 cases), strictly separate from V7 (39 cases)."""
     or_rec = _load_json_safe(V8_BENCHMARK_DIR / 'v8_open_research_receipt.json')
     mm_rec = _load_json_safe(V8_BENCHMARK_DIR / 'v8_multimodal_v2_receipt.json')
     cp_rec = _load_json_safe(V8_BENCHMARK_DIR / 'v8_cross_paper_v2_receipt.json')
+    q2_rec = _load_json_safe(V8_BENCHMARK_DIR / 'v8_quality_v2_receipt.json')
+    ex_rec = _load_json_safe(V8_BENCHMARK_DIR / 'v8_expert_collab_receipt.json')
 
     suites = {
         'open_research': _summarize_open_research_receipt(or_rec),
         'multimodal_v2': _summarize_multimodal_v2_receipt(mm_rec),
         'cross_paper_v2': _summarize_cross_paper_v2_receipt(cp_rec),
     }
-    total_v8_cases = sum(int(s.get('total_cases', 0)) for s in suites.values() if s.get('available'))
-    total_v8_passed = sum(int(s.get('passed_cases', 0)) for s in suites.values() if s.get('available'))
+    round2_suites = {
+        'quality_v2': _summarize_quality_v2_receipt(q2_rec),
+        'expert_collab_v2': _summarize_expert_collab_receipt(ex_rec),
+    }
+    total_r1_cases = sum(int(s.get('total_cases', 0)) for s in suites.values() if s.get('available'))
+    total_r1_passed = sum(int(s.get('passed_cases', 0)) for s in suites.values() if s.get('available'))
+    total_r2_cases = sum(int(s.get('total_cases', 0)) for s in round2_suites.values() if s.get('available'))
+    total_r2_passed = sum(int(s.get('passed_cases', 0)) for s in round2_suites.values() if s.get('available'))
 
     return {
         'schema': 'lunheng.v8-benchmarks-overview.v8',
         'strictly_separate_from_v7_39_cases': True,
+        'strictly_separate_from_round1_44_cases': True,
         'v7_frozen_baseline_cases': 39,
-        'v8_independent_cases_total': total_v8_cases,
-        'v8_independent_cases_passed': total_v8_passed,
+        'v8_independent_cases_total': total_r1_cases,
+        'v8_independent_cases_passed': total_r1_passed,
+        'v8_round1_cases_total': total_r1_cases,
+        'v8_round1_cases_passed': total_r1_passed,
+        'v8_round2_cases_total': total_r2_cases,
+        'v8_round2_cases_passed': total_r2_passed,
         'suites': suites,
+        'round2_suites': round2_suites,
         'epistemic_notice': (
-            'V8 三个独立基准共 44 条新用例（开放科研 16 条 + 多模态 V2 14 条 + 跨论文网络 V2 14 条），'
-            '与 V7 的 39 条冻结用例严格分离；按子任务分层披露指标，禁止以单一总分掩盖薄弱环节，'
-            '且明确注明小样本受控边界，不作为开放世界通用科研准确率。'
+            'V8 Round 1 独立基准（44 例）与 V8 Round 2 独立基准（36 例：科研质量 20 例 + 专家协作 16 例）'
+            '均与 V7 39 例冻结基准及彼此严格分离，按子任务/学科分层披露指标，绝不以单一总分掩盖短板，'
+            '亦不将受控小样本结果包装为开放世界科研准确率。'
         ),
     }
 
@@ -656,7 +722,7 @@ def handle_v8_benchmarks_run(data: dict[str, Any] | None = None) -> dict[str, An
     t0 = time.perf_counter()
 
     results: dict[str, Any] = {}
-    if suite in ('open_research', 'all'):
+    if suite in ('open_research', 'all', 'round1', 'all_v8'):
         from prototype.open_dataset_benchmark import run_v8_open_research_benchmark
         rec = run_v8_open_research_benchmark(receipt_output_path=None)
         results['open_research'] = {
@@ -666,7 +732,7 @@ def handle_v8_benchmarks_run(data: dict[str, Any] | None = None) -> dict[str, An
             'case_results': rec.get('case_results') or [],
         }
 
-    if suite in ('multimodal_v2', 'all'):
+    if suite in ('multimodal_v2', 'all', 'round1', 'all_v8'):
         from prototype.multimodal_figure_v2 import run_multimodal_benchmark_v2
         rec = run_multimodal_benchmark_v2()
         results['multimodal_v2'] = {
@@ -675,7 +741,7 @@ def handle_v8_benchmarks_run(data: dict[str, Any] | None = None) -> dict[str, An
             'case_results': rec.get('per_case_results') or [],
         }
 
-    if suite in ('cross_paper_v2', 'all'):
+    if suite in ('cross_paper_v2', 'all', 'round1', 'all_v8'):
         from prototype.cross_paper_network_v2 import run_cross_paper_network_benchmark_v2
         rec = run_cross_paper_network_benchmark_v2(write_receipt_path=None)
         results['cross_paper_v2'] = {
@@ -684,8 +750,29 @@ def handle_v8_benchmarks_run(data: dict[str, Any] | None = None) -> dict[str, An
             'case_results': rec.get('case_results') or [],
         }
 
+    if suite in ('quality_v2', 'round2', 'all_v8'):
+        from prototype.scientific_quality_v2 import run_quality_benchmark_v2
+        rec = run_quality_benchmark_v2(write_receipt_path=None)
+        results['quality_v2'] = {
+            'summary': _summarize_quality_v2_receipt(rec),
+            'per_discipline_metrics': rec.get('per_discipline_metrics') or {},
+            'per_source_type_metrics': rec.get('per_source_type_metrics') or {},
+            'case_results': rec.get('case_results') or [],
+        }
+
+    if suite in ('expert_collab_v2', 'round2', 'all_v8'):
+        from prototype.expert_collaboration_v2 import run_expert_collaboration_benchmark_v2
+        rec = run_expert_collaboration_benchmark_v2(write_receipt=False)
+        results['expert_collab_v2'] = {
+            'summary': _summarize_expert_collab_receipt(rec),
+            'metrics': rec.get('metrics') or {},
+            'case_results': rec.get('case_results') or [],
+        }
+
     if not results:
-        raise ValueError('不支持的 V8 评测套件：请指定 open_research、multimodal_v2、cross_paper_v2 或 all')
+        raise ValueError(
+            '不支持的 V8 评测套件：请指定 open_research、multimodal_v2、cross_paper_v2、quality_v2、expert_collab_v2、round2、all 或 all_v8'
+        )
 
     return {
         'schema': 'lunheng.v8-benchmarks-run.v8',
@@ -698,6 +785,1125 @@ def handle_v8_benchmarks_run(data: dict[str, Any] | None = None) -> dict[str, An
     }
 
 
+# ---------------------------------------------------------------------------
+# V8 Round 2 — Direction D: Deep Scientific Quality Engine V2
+# ---------------------------------------------------------------------------
+
+def _resolve_db_paths(storage_dir: Path | None = None) -> dict[str, Path]:
+    base = storage_dir or (DEMO_ROOT / '.local')
+    return {
+        'quality_rules': base / 'v8_quality_rules.sqlite3',
+        'expert_runs': base / 'v8_expert_runs.sqlite3',
+        'workspace_v2': base / 'v8_workspace_v2.sqlite3',
+        'open_research': base / 'open_research_cache.sqlite3',
+    }
+
+
+def _extract_quality_risk_items(analysis: dict[str, Any]) -> list[dict[str, Any]]:
+    """Collect normalized risk findings across rules, statistics, and claim strength from Quality V2."""
+    items: list[dict[str, Any]] = []
+    for ev in (analysis.get('rule_evaluations') or []):
+        if isinstance(ev, dict) and ev.get('status') in ('risk_detected', 'not_reported', 'partial'):
+            locs = ev.get('evidence_locators') or []
+            quotes = ev.get('verbatim_quotes') or []
+            items.append({
+                'rule_id': ev.get('rule_id', ''),
+                'title': ev.get('title_zh') or ev.get('rule_id', ''),
+                'status': ev.get('status', ''),
+                'risk_level': ev.get('risk_level', 'medium'),
+                'paragraph_id': locs[0] if locs else '',
+                'verbatim_quote': (quotes[0].get('quote', '') if quotes and isinstance(quotes[0], dict) else ''),
+                'section': ev.get('discipline', 'quality'),
+                'revision_suggestion': ev.get('remediation_hint', ''),
+                'uncertainty': ev.get('epistemic_class', ''),
+            })
+    stats = analysis.get('statistics') if isinstance(analysis.get('statistics'), dict) else {}
+    for chk in (stats.get('detailed_checks') or []):
+        if isinstance(chk, dict) and chk.get('status') in ('conflict', 'needs_review', 'not_recomputable'):
+            items.append({
+                'rule_id': chk.get('check_id', ''),
+                'title': chk.get('check_type', '统计方法疑点'),
+                'status': chk.get('status', ''),
+                'risk_level': chk.get('severity', 'medium'),
+                'paragraph_id': chk.get('locator', ''),
+                'verbatim_quote': chk.get('detail', ''),
+                'section': 'Statistics',
+                'revision_suggestion': chk.get('action_hint', ''),
+                'uncertainty': chk.get('epistemic_class', ''),
+            })
+    claims = analysis.get('claims') if isinstance(analysis.get('claims'), dict) else {}
+    for cl in (claims.get('claims') or []):
+        if isinstance(cl, dict) and cl.get('strength_level') in ('Potentially Overstated', 'Insufficient Evidence', 'Not Verifiable'):
+            items.append({
+                'rule_id': cl.get('claim_id', ''),
+                'title': f'主张边界风险（{cl.get("strength_level")}）',
+                'status': cl.get('strength_level', ''),
+                'risk_level': 'high' if cl.get('strength_level') == 'Potentially Overstated' else 'medium',
+                'paragraph_id': cl.get('paragraph_id', ''),
+                'verbatim_quote': cl.get('verbatim_quote', ''),
+                'section': 'Claims',
+                'revision_suggestion': cl.get('cautious_suggestion', ''),
+                'uncertainty': 'B_context_supported_method_concern',
+            })
+    return items
+
+
+def handle_v8_quality_analyze(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Run Direction D Deep Scientific Quality Engine V2 and optionally create Ticket V2 entries."""
+    from prototype.quality_rules import QualityRuleStore
+    from prototype.scientific_quality_v2 import analyze_scientific_quality_v2
+    from prototype.ticket_workflow_v2 import TicketWorkflowStoreV2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    doc = data.get('document')
+    if not isinstance(doc, dict) or not isinstance(doc.get('manuscript'), dict):
+        raise ValueError('缺少有效的 document.manuscript 对象')
+
+    dbs = _resolve_db_paths(storage_dir)
+    rule_store = QualityRuleStore(dbs['quality_rules'])
+    result = analyze_scientific_quality_v2(
+        doc,
+        discipline=str(data.get('discipline') or '').strip() or None,
+        study_type=str(data.get('study_type') or '').strip() or None,
+        figures_report=data.get('figures_report') if isinstance(data.get('figures_report'), dict) else None,
+        cross_paper_report=data.get('cross_paper_report') if isinstance(data.get('cross_paper_report'), dict) else None,
+        rule_store=rule_store,
+        rule_version_filter=str(data.get('rule_version_filter') or '').strip() or None,
+        project_id=str(data.get('project_id') or '').strip() or None,
+    )
+
+    if data.get('create_tickets'):
+        pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+        mkey = str(data.get('manuscript_key') or doc.get('manuscript', {}).get('title') or 'current_manuscript')[:120]
+        created = TicketWorkflowStoreV2(dbs['workspace_v2']).create_tickets_from_quality_and_experts(
+            pid,
+            mkey,
+            result,
+            expert_result=data.get('expert_result') if isinstance(data.get('expert_result'), dict) else None,
+        )
+        result['generated_tickets'] = created
+    return result
+
+
+def handle_v8_quality_report(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Build structured & Markdown quality report from an analysis result or fresh document."""
+    from prototype.scientific_quality_v2 import build_quality_report_v2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    analysis = data.get('analysis') if isinstance(data.get('analysis'), dict) else None
+    if analysis is None:
+        analysis = handle_v8_quality_analyze(data, storage_dir=storage_dir)
+    return build_quality_report_v2(analysis)
+
+
+def handle_v8_quality_rules_get(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """List 5+ discipline packs, rules, conflict diagnostics, and execution summaries."""
+    from prototype.quality_rules import QualityRuleStore
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    store = QualityRuleStore(dbs['quality_rules'])
+    disc = str(q.get('discipline') or '').strip() or None
+    study_type = str(q.get('study_type') or '').strip() or None
+    status = str(q.get('status') or '').strip() or None
+    version_filter = str(q.get('version') or '').strip() or None
+    enabled_only = str(q.get('enabled_only') or '').lower() in ('1', 'true', 'yes')
+
+    rules = store.list_rules(
+        discipline=disc,
+        study_type=study_type,
+        status=status,
+        enabled_only=enabled_only,
+        version_filter=version_filter,
+    )
+    disciplines = store.list_disciplines()
+    conflicts = store.detect_rule_conflicts(discipline=disc, include_candidates=False)
+    candidates = store.list_candidates(discipline=disc)
+
+    return {
+        'schema': 'lunheng.quality-rules.v8',
+        'disciplines': disciplines,
+        'total_rules': len(rules),
+        'rules': rules,
+        'conflicts': conflicts,
+        'candidate_count': len(candidates),
+    }
+
+
+def handle_v8_quality_rules_post(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Enable/disable production rules or register an extensible custom discipline."""
+    from prototype.quality_rules import QualityRuleStore
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    store = QualityRuleStore(dbs['quality_rules'])
+    action = str(data.get('action') or 'set_enabled').strip().lower()
+
+    if action == 'register_discipline':
+        disc = store.register_discipline(
+            str(data.get('discipline_id') or ''),
+            str(data.get('label_zh') or ''),
+            label_en=str(data.get('label_en') or ''),
+            description=str(data.get('description') or ''),
+        )
+        return {'schema': 'lunheng.quality-rules.v8', 'action': action, 'discipline': disc}
+
+    if action == 'set_enabled':
+        rule_id = str(data.get('rule_id') or '').strip()
+        if not rule_id:
+            raise ValueError('缺少 rule_id 参数')
+        updated = store.set_rule_enabled(
+            rule_id,
+            bool(data.get('enabled', True)),
+            actor=str(data.get('actor') or 'author'),
+            reason=str(data.get('reason') or ''),
+        )
+        return {'schema': 'lunheng.quality-rules.v8', 'action': action, 'rule': updated}
+
+    raise ValueError(f'不支持的规则管理操作：{action!r}')
+
+
+def handle_v8_quality_rule_versions(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Fetch version history for a specific rule_id or overview of recent rule versions."""
+    from prototype.quality_rules import QualityRuleStore
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    store = QualityRuleStore(dbs['quality_rules'])
+    rule_id = str(q.get('rule_id') or '').strip()
+    if rule_id:
+        versions = store.list_rule_versions(rule_id)
+        return {'schema': 'lunheng.quality-rule-versions.v8', 'rule_id': rule_id, 'versions': versions}
+
+    rules = store.list_rules()
+    summary = [
+        {'rule_id': r['rule_id'], 'discipline': r['discipline'], 'version': r['version'], 'status': r['status'], 'enabled': r['enabled'], 'updated_at': r['updated_at']}
+        for r in rules
+    ]
+    return {'schema': 'lunheng.quality-rule-versions.v8', 'total_rules': len(summary), 'rules': summary}
+
+
+def handle_v8_quality_candidates_get(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """List staged candidate rules awaiting regression testing and author approval."""
+    from prototype.quality_rules import QualityRuleStore
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    store = QualityRuleStore(dbs['quality_rules'])
+    candidates = store.list_candidates(
+        status=str(q.get('status') or '').strip() or None,
+        discipline=str(q.get('discipline') or '').strip() or None,
+    )
+    return {
+        'schema': 'lunheng.quality-rule-candidates.v8',
+        'total_candidates': len(candidates),
+        'candidates': candidates,
+        'governance_notice': '模型提出的候选规则严禁自动投入生产，必须通过回归测试并经作者显式批准后方可生效。',
+    }
+
+
+def handle_v8_quality_candidates_post(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Submit, regress, approve (author-only + regression-passed), or reject candidate rules."""
+    from prototype.quality_rules import QualityRuleStore
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    store = QualityRuleStore(dbs['quality_rules'])
+    action = str(data.get('action') or 'submit').strip().lower()
+
+    if action == 'submit':
+        rule = data.get('rule')
+        if not isinstance(rule, dict):
+            raise ValueError('提交候选规则必须提供 rule 对象')
+        cand = store.submit_candidate_rule(
+            rule,
+            origin=str(data.get('origin') or 'model_proposed'),
+            proposer=str(data.get('proposer') or 'model'),
+            notes=str(data.get('notes') or ''),
+        )
+        return {'schema': 'lunheng.quality-rule-candidates.v8', 'action': action, 'candidate': cand}
+
+    cand_id = str(data.get('candidate_id') or '').strip()
+    if not cand_id:
+        raise ValueError('缺少 candidate_id 参数')
+
+    if action == 'regress':
+        rep = store.run_candidate_regression_tests(cand_id)
+        return {'schema': 'lunheng.quality-rule-candidates.v8', 'action': action, 'regression_report': rep}
+
+    if action == 'approve':
+        promoted = store.approve_candidate_rule(
+            cand_id,
+            reviewer=str(data.get('reviewer') or ''),
+            note=str(data.get('note') or ''),
+        )
+        return {'schema': 'lunheng.quality-rule-candidates.v8', 'action': action, 'rule': promoted}
+
+    if action == 'reject':
+        rejected = store.reject_candidate_rule(
+            cand_id,
+            reviewer=str(data.get('reviewer') or 'author'),
+            note=str(data.get('note') or ''),
+        )
+        return {'schema': 'lunheng.quality-rule-candidates.v8', 'action': action, 'candidate': rejected}
+
+    raise ValueError(f'不支持的候选规则操作：{action!r}')
+
+
+def handle_v8_quality_evidence(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Return grounded evidence & 7-field explainable decision cards for quality analysis findings."""
+    from prototype.research_innovations_v2 import build_explainable_decision_card
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    analysis = data.get('analysis') if isinstance(data.get('analysis'), dict) else None
+    doc = data.get('document') if isinstance(data.get('document'), dict) else None
+    if analysis is None:
+        analysis = handle_v8_quality_analyze(data, storage_dir=storage_dir)
+
+    items = _extract_quality_risk_items(analysis)
+    cards = [
+        build_explainable_decision_card(it, source_kind='quality_finding', document=doc)
+        for it in items[:40]
+        if isinstance(it, dict)
+    ]
+    qdims = analysis.get('quality_dimensions')
+    dim_list = qdims.get('dimensions', []) if isinstance(qdims, dict) else (qdims if isinstance(qdims, list) else [])
+    return {
+        'schema': 'lunheng.quality-evidence.v8',
+        'discipline': analysis.get('discipline'),
+        'study_type': analysis.get('study_type'),
+        'total_evidence_cards': len(cards),
+        'decision_cards': cards,
+        'dimensions': dim_list,
+    }
+
+
+def handle_v8_quality_recheck(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Execute targeted incremental quality recheck on revised manuscript paragraphs."""
+    from prototype.quality_rules import QualityRuleStore
+    from prototype.scientific_quality_v2 import recheck_scientific_quality_v2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    prev = data.get('previous_report')
+    rev_doc = data.get('revised_document')
+    if not isinstance(prev, dict) or not isinstance(rev_doc, dict):
+        raise ValueError('定向质量复核必须提供 previous_report 与 revised_document')
+
+    dbs = _resolve_db_paths(storage_dir)
+    store = QualityRuleStore(dbs['quality_rules'])
+    return recheck_scientific_quality_v2(
+        prev,
+        rev_doc,
+        changed_paragraph_ids=data.get('changed_paragraph_ids') if isinstance(data.get('changed_paragraph_ids'), list) else None,
+        discipline=str(data.get('discipline') or '').strip() or None,
+        study_type=str(data.get('study_type') or '').strip() or None,
+        figures_report=data.get('figures_report') if isinstance(data.get('figures_report'), dict) else None,
+        cross_paper_report=data.get('cross_paper_report') if isinstance(data.get('cross_paper_report'), dict) else None,
+        rule_store=store,
+        project_id=str(data.get('project_id') or '').strip() or None,
+    )
+
+
+# ---------------------------------------------------------------------------
+# V8 Round 2 — Direction E: Dynamic Expert Collaboration V2
+# ---------------------------------------------------------------------------
+
+def handle_v8_experts_route(data: dict[str, Any]) -> dict[str, Any]:
+    from prototype.expert_collaboration_v2 import route_experts_v2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    return route_experts_v2(
+        research_question=str(data.get('research_question') or ''),
+        issue=str(data.get('issue') or ''),
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        discipline=str(data.get('discipline') or 'general'),
+        study_type=str(data.get('study_type') or 'unspecified'),
+        existing_evidence=data.get('existing_evidence'),
+        risk_level=str(data.get('risk_level') or 'medium'),
+        budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+        prior_expert_results=data.get('prior_expert_results') if isinstance(data.get('prior_expert_results'), list) else None,
+    )
+
+
+def handle_v8_experts_execute(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.expert_collaboration_v2 import (
+        execute_expert_collaboration_v2,
+        pause_expert_run_v2,
+        resume_expert_run_v2,
+    )
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    action = str(data.get('action') or 'execute').strip().lower()
+
+    if action == 'pause':
+        run_id = str(data.get('run_id') or '').strip()
+        if not run_id:
+            raise ValueError('暂停专家运行需要提供 run_id')
+        return pause_expert_run_v2(run_id, reason=str(data.get('reason') or 'manual_pause'), db_path=dbs['expert_runs'])
+
+    if action == 'resume':
+        run_id = str(data.get('run_id') or '').strip()
+        if not run_id:
+            raise ValueError('恢复专家运行需要提供 run_id')
+        return resume_expert_run_v2(
+            run_id,
+            document=data.get('document') if isinstance(data.get('document'), dict) else None,
+            existing_evidence=data.get('existing_evidence'),
+            db_path=dbs['expert_runs'],
+        )
+
+    return execute_expert_collaboration_v2(
+        research_question=str(data.get('research_question') or ''),
+        issue=str(data.get('issue') or ''),
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        discipline=str(data.get('discipline') or 'general'),
+        study_type=str(data.get('study_type') or 'unspecified'),
+        existing_evidence=data.get('existing_evidence'),
+        risk_level=str(data.get('risk_level') or 'medium'),
+        budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+        prior_expert_results=data.get('prior_expert_results') if isinstance(data.get('prior_expert_results'), list) else None,
+        idempotency_key=str(data.get('idempotency_key') or '').strip() or None,
+        db_path=dbs['expert_runs'],
+        allow_live_model=bool(data.get('allow_live_model', False)),
+        allow_early_stop=bool(data.get('allow_early_stop', True)),
+        pause_after_wave=data.get('pause_after_wave'),
+        pause_before_expert=data.get('pause_before_expert'),
+    )
+
+
+def handle_v8_experts_counter_review(data: dict[str, Any]) -> dict[str, Any]:
+    from prototype.expert_collaboration_v2 import run_independent_counter_review_v2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    return run_independent_counter_review_v2(
+        task_id=str(data.get('task_id') or ''),
+        research_question=str(data.get('research_question') or data.get('issue') or ''),
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        existing_evidence=data.get('existing_evidence'),
+        initial_expert_outputs=data.get('initial_expert_outputs') if isinstance(data.get('initial_expert_outputs'), list) else None,
+        discipline=str(data.get('discipline') or 'general'),
+        study_type=str(data.get('study_type') or 'unspecified'),
+        risk_level=str(data.get('risk_level') or 'high'),
+    )
+
+
+def handle_v8_experts_adjudicate(data: dict[str, Any]) -> dict[str, Any]:
+    from prototype.expert_collaboration_v2 import adjudicate_expert_conflicts_v2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    outputs = data.get('expert_outputs')
+    if not isinstance(outputs, list):
+        raise ValueError('冲突裁决必须提供 expert_outputs 列表')
+    return adjudicate_expert_conflicts_v2(
+        outputs,
+        counter_review=data.get('counter_review') if isinstance(data.get('counter_review'), dict) else None,
+        independence_audit=data.get('independence_audit') if isinstance(data.get('independence_audit'), dict) else None,
+        conflict_explanations=data.get('conflict_explanations') if isinstance(data.get('conflict_explanations'), list) else None,
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        papers=data.get('papers') if isinstance(data.get('papers'), list) else None,
+    )
+
+
+def handle_v8_experts_traces(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.expert_collaboration_v2 import (
+        get_expert_contracts_v2,
+        get_expert_run_v2,
+        list_expert_runs_v2,
+    )
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    run_id = str(q.get('run_id') or '').strip()
+    if run_id:
+        run = get_expert_run_v2(run_id, db_path=dbs['expert_runs'])
+        return {
+            'schema': 'lunheng.expert-traces.v8',
+            'run_id': run_id,
+            'found': run is not None,
+            'run': run,
+            'contracts': get_expert_contracts_v2(),
+        }
+    limit = max(1, min(100, int(q.get('limit', 25))))
+    runs = list_expert_runs_v2(db_path=dbs['expert_runs'], limit=limit)
+    return {
+        'schema': 'lunheng.expert-traces.v8',
+        'total_runs': len(runs),
+        'runs': runs,
+        'contracts': get_expert_contracts_v2(),
+    }
+
+
+def handle_v8_experts_budget(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.expert_collaboration_v2 import get_expert_budget_and_model_status
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    probe_ws = str(q.get('probe_workswarm', '1')).lower() not in ('0', 'false', 'no')
+    return get_expert_budget_and_model_status(db_path=dbs['expert_runs'], probe_workswarm=probe_ws)
+
+
+# ---------------------------------------------------------------------------
+# V8 Round 2 — Direction F: Ticket V2 + Section 10 Innovations + Full Pipeline
+# ---------------------------------------------------------------------------
+
+def handle_v8_tickets_get(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.ticket_workflow_v2 import (
+        ALLOWED_TRANSITIONS_V2,
+        STATE_LABELS_ZH,
+        TICKET_STATES_V2,
+        TicketWorkflowStoreV2,
+    )
+
+    q = query or {}
+    dbs = _resolve_db_paths(storage_dir)
+    store = TicketWorkflowStoreV2(dbs['workspace_v2'])
+    pid = str(q.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+    tickets = store.list_tickets(
+        pid,
+        status=str(q.get('status') or '').strip() or None,
+        risk_level=str(q.get('risk_level') or '').strip() or None,
+        section=str(q.get('section') or '').strip() or None,
+        manuscript_key=str(q.get('manuscript_key') or '').strip() or None,
+        awaiting_author_only=str(q.get('awaiting_author_only') or '').lower() in ('1', 'true', 'yes'),
+        has_expert_dispute=str(q.get('has_expert_dispute') or '').lower() in ('1', 'true', 'yes'),
+        sort_by=str(q.get('sort_by') or 'risk'),
+    )
+    agg = store.aggregate_and_cluster_tickets(pid)
+    audit_chain = store.verify_ticket_audit_chain(pid)
+    return {
+        'schema': 'lunheng.ticket-workflow.v8',
+        'project_id': pid,
+        'states': list(TICKET_STATES_V2),
+        'state_labels_zh': dict(STATE_LABELS_ZH),
+        'allowed_transitions': {k: list(v) for k, v in ALLOWED_TRANSITIONS_V2.items()},
+        'total_tickets': len(tickets),
+        'tickets': tickets,
+        'aggregation': agg,
+        'audit_chain': audit_chain,
+    }
+
+
+def handle_v8_tickets_post(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.research_innovations_v2 import ResearchDecisionMemoryStore
+    from prototype.ticket_workflow_v2 import TicketWorkflowStoreV2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    dbs = _resolve_db_paths(storage_dir)
+    store = TicketWorkflowStoreV2(dbs['workspace_v2'])
+    action = str(data.get('action') or 'create').strip().lower()
+    pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+
+    if action == 'create':
+        ticket = store.create_ticket(
+            project_id=pid,
+            manuscript_key=str(data.get('manuscript_key') or 'current_manuscript'),
+            title=str(data.get('title') or '').strip() or '未命名科研问题工单',
+            risk_level=str(data.get('risk_level') or 'medium'),
+            status=str(data.get('status') or 'Awaiting Author'),
+            section=str(data.get('section') or 'Body'),
+            paragraph_id=str(data.get('paragraph_id') or ''),
+            verbatim_quote=str(data.get('verbatim_quote') or ''),
+            triggered_rules=data.get('triggered_rules') if isinstance(data.get('triggered_rules'), list) else [],
+            supporting_evidence=data.get('supporting_evidence') if isinstance(data.get('supporting_evidence'), list) else [],
+            counter_evidence=data.get('counter_evidence') if isinstance(data.get('counter_evidence'), list) else [],
+            expert_opinions=data.get('expert_opinions') if isinstance(data.get('expert_opinions'), list) else [],
+            uncertainty=str(data.get('uncertainty') or ''),
+            revision_suggestion=str(data.get('revision_suggestion') or ''),
+            evidence_verification_required=bool(data.get('evidence_verification_required', True)),
+            actor=str(data.get('actor') or 'author'),
+        )
+        return {'schema': 'lunheng.ticket-workflow.v8', 'action': action, 'ticket': ticket, 'audit_chain': store.verify_ticket_audit_chain(pid)}
+
+    tid = str(data.get('ticket_id') or '').strip()
+    if not tid:
+        raise ValueError('缺少 ticket_id 参数')
+
+    if action == 'transition':
+        to_status = str(data.get('to_status') or '').strip()
+        updated = store.transition_ticket(
+            tid,
+            to_status,
+            actor=str(data.get('actor') or 'author'),
+            note=str(data.get('note') or ''),
+            evidence=data.get('evidence'),
+            rejection_evidence=data.get('rejection_evidence'),
+            recheck_receipt=data.get('recheck_receipt') if isinstance(data.get('recheck_receipt'), dict) else None,
+            author_confirmed=bool(data.get('author_confirmed', False)),
+            project_id=pid,
+        )
+        # Record into project-isolated Research Decision Memory on author decision transitions
+        if str(data.get('actor') or 'author') == 'author' and to_status in ('Resolved', 'Rejected with Evidence', 'Deferred'):
+            mem_store = ResearchDecisionMemoryStore(dbs['workspace_v2'])
+            act_map = {
+                'Resolved': ('adopted_revision', 'validated_useful'),
+                'Rejected with Evidence': ('rejected_suggestion', 'false_positive'),
+                'Deferred': ('deferred', 'context_dependent'),
+            }
+            a_act, r_eff = act_map[to_status]
+            fp = mem_store.compute_issue_fingerprint(
+                section=updated.get('section', ''),
+                rule_ids=updated.get('triggered_rules') or [],
+                verbatim_quote=updated.get('verbatim_quote', ''),
+                title=updated.get('title', ''),
+            )
+            mem_store.record_decision(
+                pid,
+                issue_fingerprint=fp,
+                author_action=a_act,
+                rule_ids=updated.get('triggered_rules') or [],
+                ticket_id=tid,
+                adopted_evidence=data.get('rejection_evidence') or data.get('evidence') or updated.get('supporting_evidence') or [],
+                rule_effectiveness=r_eff,
+                rationale=str(data.get('note') or f'Author transitioned ticket to {to_status}'),
+            )
+        return {'schema': 'lunheng.ticket-workflow.v8', 'action': action, 'ticket': updated, 'audit_chain': store.verify_ticket_audit_chain(pid)}
+
+    if action == 'undo':
+        undone = store.undo_last_transition(
+            tid,
+            actor=str(data.get('actor') or 'author'),
+            note=str(data.get('note') or ''),
+            project_id=pid,
+        )
+        return {'schema': 'lunheng.ticket-workflow.v8', 'action': action, 'ticket': undone, 'audit_chain': store.verify_ticket_audit_chain(pid)}
+
+    if action == 'revise_recheck':
+        orig_text = str(data.get('original_text') or '')
+        rev_text = str(data.get('revised_text') or '')
+        author_resp = str(data.get('author_response') or '')
+        author_conf = bool(data.get('author_confirmed', True))
+        revised_doc = data.get('revised_document') if isinstance(data.get('revised_document'), dict) else None
+        prev_quality = data.get('previous_quality_report') if isinstance(data.get('previous_quality_report'), dict) else None
+
+        def _real_recheck(ticket_obj: dict[str, Any], original_str: str, revised_str: str, rev_diff: dict[str, Any]) -> dict[str, Any]:
+            # Verbal-only explanation without substantive textual/evidence revision CANNOT pass!
+            changed = bool(rev_diff.get('has_text_change')) or (revised_str.strip() != original_str.strip() and len(revised_str.strip()) > 0)
+            if not changed:
+                return {
+                    'passed': False,
+                    'evidence_verified': False,
+                    'author_confirmed': author_conf,
+                    'summary': '仅提供口头说明而未提交实质稿件或证据修订，依据科研诚信硬门禁保持未解决状态。',
+                }
+            if revised_doc is not None and prev_quality is not None:
+                from prototype.quality_rules import QualityRuleStore
+                from prototype.scientific_quality_v2 import recheck_scientific_quality_v2
+                q_recheck = recheck_scientific_quality_v2(
+                    prev_quality,
+                    revised_doc,
+                    changed_paragraph_ids=[ticket_obj.get('paragraph_id')] if ticket_obj.get('paragraph_id') else None,
+                    rule_store=QualityRuleStore(dbs['quality_rules']),
+                    project_id=pid,
+                )
+                rc_diff = q_recheck.get('recheck_diff') if isinstance(q_recheck.get('recheck_diff'), dict) else {}
+                rc_scope = q_recheck.get('recheck_scope') if isinstance(q_recheck.get('recheck_scope'), dict) else {}
+                target_rules = set(ticket_obj.get('triggered_rules') or [])
+                persistent_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('persistent_findings') or []) if isinstance(f, dict)}
+                resolved_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('resolved_findings') or []) if isinstance(f, dict)}
+                still_failing = bool(target_rules and (target_rules & persistent_ids))
+                passed = (not still_failing) and (bool(resolved_ids & target_rules) or not target_rules)
+                return {
+                    'passed': passed,
+                    'evidence_verified': passed,
+                    'author_confirmed': author_conf,
+                    'quality_recheck': {
+                        'resolved_count': len(rc_diff.get('resolved_findings') or []),
+                        'persistent_count': len(rc_diff.get('persistent_findings') or []),
+                        're_evaluated_rules': len(rc_scope.get('reevaluated_rule_ids') or []),
+                    },
+                    'summary': '定向科研质量复核通过，修订已消除对应规则风险。' if passed else '定向复核显示原触发规则风险仍存在，请继续补充证据或修订。',
+                }
+            # Direct textual revision verification when standalone ticket paragraph is edited
+            return {
+                'passed': True,
+                'evidence_verified': True,
+                'author_confirmed': author_conf,
+                'summary': '已核验实质正文修订 Diff，待作者确认闭环。',
+            }
+
+        res = store.submit_revision_and_recheck(
+            tid,
+            revised_text=rev_text,
+            original_text=orig_text,
+            author_response=author_resp,
+            recheck_fn=_real_recheck,
+            actor=str(data.get('actor') or 'author'),
+            author_confirmed=author_conf,
+            project_id=pid,
+        )
+        return {'schema': 'lunheng.ticket-workflow.v8', 'action': action, **res, 'audit_chain': store.verify_ticket_audit_chain(pid)}
+
+    raise ValueError(f'不支持的工单 V2 操作：{action!r}')
+
+
+def handle_v8_workspace_memory_get(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.research_innovations_v2 import ResearchDecisionMemoryStore
+
+    q = query or {}
+    pid = str(q.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+    dbs = _resolve_db_paths(storage_dir)
+    store = ResearchDecisionMemoryStore(dbs['workspace_v2'])
+    records = store.query_project_memory(
+        pid,
+        ticket_id=str(q.get('ticket_id') or '').strip() or None,
+        rule_id=str(q.get('rule_id') or '').strip() or None,
+        author_action=str(q.get('author_action') or '').strip() or None,
+        limit=max(1, min(200, int(q.get('limit', 50)))),
+    )
+    summary = store.summarize_project_memory(pid)
+    return {'schema': 'lunheng.research-innovations.v8', 'project_id': pid, 'records': records, 'summary': summary}
+
+
+def handle_v8_workspace_memory_post(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.research_innovations_v2 import ResearchDecisionMemoryStore
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+    dbs = _resolve_db_paths(storage_dir)
+    store = ResearchDecisionMemoryStore(dbs['workspace_v2'])
+    fp = str(data.get('issue_fingerprint') or '').strip() or store.compute_issue_fingerprint(
+        section=str(data.get('section') or ''),
+        rule_ids=data.get('rule_ids'),
+        verbatim_quote=str(data.get('verbatim_quote') or ''),
+        title=str(data.get('title') or ''),
+    )
+    rec = store.record_decision(
+        pid,
+        issue_fingerprint=fp,
+        author_action=str(data.get('author_action') or 'adopted_revision'),
+        rule_ids=data.get('rule_ids'),
+        ticket_id=str(data.get('ticket_id') or ''),
+        adopted_evidence=data.get('adopted_evidence'),
+        rule_effectiveness=str(data.get('rule_effectiveness') or 'validated_useful'),
+        overturned_prior_judgment=bool(data.get('overturned_prior_judgment', False)),
+        rationale=str(data.get('rationale') or ''),
+        external_training_allowed=bool(data.get('external_training_allowed', False)),
+        cross_project_sharing_allowed=bool(data.get('cross_project_sharing_allowed', False)),
+    )
+    return {'schema': 'lunheng.research-innovations.v8', 'record': rec, 'summary': store.summarize_project_memory(pid)}
+
+
+def handle_v8_workspace_impact(data: dict[str, Any]) -> dict[str, Any]:
+    from prototype.research_innovations_v2 import compute_scientific_revision_impact
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    orig = data.get('original_document')
+    rev = data.get('revised_document')
+    if orig is None or rev is None:
+        raise ValueError('计算修订影响图必须提供 original_document 与 revised_document')
+    return compute_scientific_revision_impact(
+        orig,
+        rev,
+        tickets=data.get('tickets') if isinstance(data.get('tickets'), list) else None,
+        quality_report=data.get('quality_report') if isinstance(data.get('quality_report'), dict) else None,
+        expert_result=data.get('expert_result') if isinstance(data.get('expert_result'), dict) else None,
+        figures_report=data.get('figures_report') if isinstance(data.get('figures_report'), dict) else None,
+        evidence_network=data.get('evidence_network') if isinstance(data.get('evidence_network'), dict) else None,
+    )
+
+
+def handle_v8_workspace_readiness(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.research_innovations_v2 import evaluate_submission_readiness_v2
+    from prototype.ticket_workflow_v2 import TicketWorkflowStoreV2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+    pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+    tickets = data.get('tickets') if isinstance(data.get('tickets'), list) else None
+    if tickets is None:
+        dbs = _resolve_db_paths(storage_dir)
+        tickets = TicketWorkflowStoreV2(dbs['workspace_v2']).list_tickets(pid)
+    return evaluate_submission_readiness_v2(
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        quality_report=data.get('quality_report') if isinstance(data.get('quality_report'), dict) else None,
+        tickets=tickets,
+        evidence_sufficiency_summary=data.get('evidence_sufficiency_summary') if isinstance(data.get('evidence_sufficiency_summary'), dict) else None,
+        revision_progress=data.get('revision_progress') if isinstance(data.get('revision_progress'), dict) else None,
+        discipline=str(data.get('discipline') or 'general'),
+        venue_template_id=str(data.get('venue_template_id') or 'generic_preprint_v1'),
+        project_id=pid,
+    )
+
+
+def handle_v8_workspace_explain(data: dict[str, Any]) -> dict[str, Any]:
+    from prototype.research_innovations_v2 import build_explainable_decision_card
+
+    if not isinstance(data, dict) or not isinstance(data.get('item'), dict):
+        raise ValueError('可解释研究决策必须提供 item 对象')
+    return build_explainable_decision_card(
+        data['item'],
+        source_kind=str(data.get('source_kind') or 'auto'),
+        document=data.get('document') if isinstance(data.get('document'), dict) else None,
+        related_memory=data.get('related_memory') if isinstance(data.get('related_memory'), list) else None,
+    )
+
+
+def handle_v8_workspace_pipeline(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Section 6 Full End-to-End Closed Loop:
+    stage='analyze': Document -> Quality V2 -> Dynamic Expert Router & Independent Counter-Review
+                     -> Ticket V2 Hub -> Explainable Decisions -> Readiness -> Evidence Network V2
+    stage='revise_recheck': Original + Revised -> Scientific Revision Impact Graph (Diff + minimal recheck)
+                     -> Targeted Quality V2 Recheck -> Targeted Expert Re-verification -> Ticket V2 Update
+                     -> Updated Evidence Network V2 -> Research Decision Memory -> Readiness & Report.
+    """
+    from prototype.cross_paper_network_v2 import build_evidence_network_v2
+    from prototype.expert_collaboration_v2 import execute_expert_collaboration_v2, get_expert_budget_and_model_status
+    from prototype.quality_rules import QualityRuleStore
+    from prototype.research_innovations_v2 import (
+        ResearchDecisionMemoryStore,
+        build_explainable_decision_card,
+        compute_scientific_revision_impact,
+        evaluate_submission_readiness_v2,
+    )
+    from prototype.scientific_quality_v2 import (
+        analyze_scientific_quality_v2,
+        build_quality_report_v2,
+        recheck_scientific_quality_v2,
+    )
+    from prototype.ticket_workflow_v2 import TicketWorkflowStoreV2
+
+    if not isinstance(data, dict):
+        raise ValueError('请求体必须为 JSON 对象')
+
+    t0 = time.perf_counter()
+    stage = str(data.get('stage') or 'analyze').strip().lower()
+    pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+    venue_id = str(data.get('venue_template_id') or 'generic_preprint_v1')
+    dbs = _resolve_db_paths(storage_dir)
+    rule_store = QualityRuleStore(dbs['quality_rules'])
+    ticket_store = TicketWorkflowStoreV2(dbs['workspace_v2'])
+    mem_store = ResearchDecisionMemoryStore(dbs['workspace_v2'])
+
+    if stage == 'analyze':
+        doc = data.get('document')
+        if not isinstance(doc, dict) or not isinstance(doc.get('manuscript'), dict):
+            raise ValueError('全链路分析需要提供 document.manuscript')
+        mkey = str(data.get('manuscript_key') or doc.get('manuscript', {}).get('title') or 'manuscript')[:120]
+
+        # 1. Direction D: Scientific Quality V2
+        quality = analyze_scientific_quality_v2(
+            doc,
+            discipline=str(data.get('discipline') or '').strip() or None,
+            study_type=str(data.get('study_type') or '').strip() or None,
+            rule_store=rule_store,
+            project_id=pid,
+        )
+        q_findings = _extract_quality_risk_items(quality)
+        high_risks = [f for f in q_findings if f.get('risk_level') in ('high', 'critical')]
+        risk_level = 'high' if high_risks or quality.get('has_substantive_quality_risk') else 'medium'
+
+        # 2. Direction E: Dynamic Expert Router + Independent Counter-Review on high risk
+        top_issue = (
+            high_risks[0].get('title') if high_risks else
+            (q_findings[0].get('title') if q_findings else '全面科研质量与证据核查')
+        )
+        expert_run = execute_expert_collaboration_v2(
+            research_question=str(data.get('research_question') or f'针对稿件《{doc.get("manuscript", {}).get("title", "")}》执行科研质量、统计与结论边界核查'),
+            issue=str(top_issue or ''),
+            document=doc,
+            discipline=str(quality.get('discipline') or 'general'),
+            study_type=str(quality.get('study_type') or 'unspecified'),
+            existing_evidence=q_findings,
+            risk_level=risk_level,
+            budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+            db_path=dbs['expert_runs'],
+            allow_live_model=False,
+        )
+
+        # 3. Direction F: Auto-generate Ticket V2 items
+        ticket_gen = ticket_store.create_tickets_from_quality_and_experts(
+            pid,
+            mkey,
+            quality,
+            expert_result=expert_run,
+            initial_status='Awaiting Author',
+        )
+        all_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
+        aggregation = ticket_store.aggregate_and_cluster_tickets(pid)
+
+        # 4. Explainable Decision Cards (Section 10.4)
+        explain_cards = [
+            build_explainable_decision_card(t, source_kind='ticket', document=doc)
+            for t in all_tickets[:12]
+        ]
+
+        # 5. Cross-Paper Evidence Network V2 (Round 1 reuse)
+        ev_net = build_evidence_network_v2(doc)
+
+        # 6. Submission Readiness Intelligence (Section 10.3)
+        readiness = evaluate_submission_readiness_v2(
+            document=doc,
+            quality_report=quality,
+            tickets=all_tickets,
+            discipline=str(quality.get('discipline') or 'general'),
+            venue_template_id=venue_id,
+            project_id=pid,
+        )
+
+        return {
+            'schema': 'lunheng.v8-round2-pipeline.v8',
+            'stage': 'analyze',
+            'project_id': pid,
+            'manuscript_key': mkey,
+            'elapsed_ms': round((time.perf_counter() - t0) * 1000.0, 2),
+            'quality_analysis': quality,
+            'quality_report': build_quality_report_v2(quality),
+            'expert_collaboration': expert_run,
+            'budget_and_model_status': get_expert_budget_and_model_status(db_path=dbs['expert_runs'], probe_workswarm=False),
+            'tickets_generated': ticket_gen,
+            'tickets': all_tickets,
+            'ticket_aggregation': aggregation,
+            'explainable_decisions': explain_cards,
+            'evidence_network_summary': ev_net.get('summary') or {},
+            'submission_readiness': readiness,
+            'decision_memory_summary': mem_store.summarize_project_memory(pid),
+            'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
+        }
+
+    if stage == 'revise_recheck':
+        orig_doc = data.get('original_document')
+        rev_doc = data.get('revised_document')
+        prev_quality = data.get('previous_quality_report')
+        if not isinstance(orig_doc, dict) or not isinstance(rev_doc, dict):
+            raise ValueError('修订定向复核需要提供 original_document 与 revised_document')
+        if not isinstance(prev_quality, dict):
+            prev_quality = analyze_scientific_quality_v2(orig_doc, rule_store=rule_store, project_id=pid)
+
+        mkey = str(data.get('manuscript_key') or rev_doc.get('manuscript', {}).get('title') or 'manuscript')[:120]
+        existing_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
+
+        # 1. Section 10.2: Scientific Revision Impact Graph & minimal recheck plan
+        impact = compute_scientific_revision_impact(
+            orig_doc,
+            rev_doc,
+            tickets=existing_tickets,
+            quality_report=prev_quality,
+            expert_result=data.get('previous_expert_result') if isinstance(data.get('previous_expert_result'), dict) else None,
+        )
+        changed_pids = [p['paragraph_id'] for p in (impact.get('changed_paragraphs') or []) if isinstance(p, dict) and p.get('paragraph_id')]
+
+        # 2. Targeted Quality V2 Recheck (only impacted rules/sections!)
+        rechecked_quality = recheck_scientific_quality_v2(
+            prev_quality,
+            rev_doc,
+            changed_paragraph_ids=changed_pids,
+            discipline=str(prev_quality.get('discipline') or '').strip() or None,
+            study_type=str(prev_quality.get('study_type') or '').strip() or None,
+            rule_store=rule_store,
+            project_id=pid,
+        )
+
+        # 3. Targeted Expert Re-verification (only if impacted tickets/sections exist)
+        rc_diff = rechecked_quality.get('recheck_diff') if isinstance(rechecked_quality.get('recheck_diff'), dict) else {}
+        rechecked_findings = _extract_quality_risk_items(rechecked_quality)
+        target_issue = f'针对修订段落 {", ".join(changed_pids) or "正文改动"} 执行定向复核'
+        rechecked_experts = execute_expert_collaboration_v2(
+            research_question=target_issue,
+            issue=target_issue,
+            document=rev_doc,
+            discipline=str(rechecked_quality.get('discipline') or 'general'),
+            study_type=str(rechecked_quality.get('study_type') or 'unspecified'),
+            existing_evidence=rechecked_findings,
+            risk_level='high' if (rc_diff.get('persistent_findings') or []) else 'low',
+            budget={'max_experts': 3, 'max_tool_calls': 8, 'max_model_calls': 0, 'max_retries': 1, 'max_wall_s': 20},
+            db_path=dbs['expert_runs'],
+            allow_live_model=False,
+        )
+
+        # 4. Update affected Ticket V2 items ONLY when evidence verified + author confirmed
+        author_confirmed = bool(data.get('author_confirmed', False))
+        author_response = str(data.get('author_response') or '')
+        resolved_rule_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('resolved_findings') or []) if isinstance(f, dict) and (f.get('rule_id') or f.get('id'))}
+        persistent_rule_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('persistent_findings') or []) if isinstance(f, dict) and (f.get('rule_id') or f.get('id'))}
+        orig_para_map = {str(p.get('id')): str(p.get('text') or '') for p in (orig_doc.get('manuscript', {}).get('paragraphs') or []) if isinstance(p, dict)}
+        rev_para_map = {str(p.get('id')): str(p.get('text') or '') for p in (rev_doc.get('manuscript', {}).get('paragraphs') or []) if isinstance(p, dict)}
+
+        updated_tickets: list[dict[str, Any]] = []
+        for tk in existing_tickets:
+            tk_pid = str(tk.get('paragraph_id') or '')
+            tk_rules = set(tk.get('triggered_rules') or [])
+            if tk.get('status') not in ('Awaiting Author', 'Unresolved'):
+                continue
+            # Also evaluate verbal-only attempts if target_ticket_ids specified or any open ticket when no paragraph changed
+            target_ids = set(data.get('target_ticket_ids') or [])
+            touched = (
+                (tk['ticket_id'] in target_ids)
+                or (tk_pid in changed_pids)
+                or bool(tk_rules & resolved_rule_ids)
+                or (not changed_pids and bool(author_response.strip()) and not target_ids)
+            )
+            if not touched:
+                continue
+            orig_txt = orig_para_map.get(tk_pid, tk.get('verbatim_quote') or '')
+            rev_txt = rev_para_map.get(tk_pid, orig_txt)
+            # Only pass if text genuinely changed AND no targeted rule still fails
+            substantive_change = bool(changed_pids) and (orig_txt.strip() != rev_txt.strip() or bool(tk_rules & resolved_rule_ids))
+            still_failing = bool(tk_rules & persistent_rule_ids)
+            passed = substantive_change and (not still_failing)
+
+            def _mk_recheck(ok: bool):
+                return lambda t_obj, orig_s, rev_s, diff_obj: {
+                    'passed': ok,
+                    'evidence_verified': ok,
+                    'author_confirmed': author_confirmed,
+                    'summary': '定向质量复核确认对应问题已解决。' if ok else '定向复核未通过或缺少实质修订证据，保持未解决。',
+                }
+
+            res_tk = ticket_store.submit_revision_and_recheck(
+                tk['ticket_id'],
+                revised_text=rev_txt,
+                original_text=orig_txt,
+                author_response=author_response,
+                recheck_fn=_mk_recheck(passed),
+                actor='author',
+                author_confirmed=author_confirmed,
+                project_id=pid,
+            )
+            updated_tickets.append(res_tk['ticket'])
+
+            # Record author revision outcome in project-isolated Research Decision Memory
+            fp = mem_store.compute_issue_fingerprint(
+                section=tk.get('section', ''),
+                rule_ids=tk.get('triggered_rules') or [],
+                verbatim_quote=tk.get('verbatim_quote', ''),
+                title=tk.get('title', ''),
+            )
+            mem_store.record_decision(
+                pid,
+                issue_fingerprint=fp,
+                author_action='adopted_revision' if res_tk['ticket']['status'] == 'Resolved' else 'overturned_on_recheck',
+                rule_ids=tk.get('triggered_rules') or [],
+                ticket_id=tk['ticket_id'],
+                adopted_evidence=[{'changed_paragraphs': changed_pids, 'recheck_passed': passed}],
+                rule_effectiveness='validated_useful' if passed else 'context_dependent',
+                overturned_prior_judgment=not passed,
+                rationale=author_response or '作者提交修订并执行定向复核',
+            )
+
+        # 5. Update Cross-Paper Evidence Network V2 + Submission Readiness + Final Report
+        updated_ev_net = build_evidence_network_v2(rev_doc)
+        refreshed_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
+        readiness = evaluate_submission_readiness_v2(
+            document=rev_doc,
+            quality_report=rechecked_quality,
+            tickets=refreshed_tickets,
+            revision_progress={
+                'changed_paragraphs': len(changed_pids),
+                'resolved_tickets': sum(1 for t in refreshed_tickets if t.get('status') == 'Resolved'),
+                'total_tickets': len(refreshed_tickets),
+            },
+            discipline=str(rechecked_quality.get('discipline') or 'general'),
+            venue_template_id=venue_id,
+            project_id=pid,
+        )
+
+        return {
+            'schema': 'lunheng.v8-round2-pipeline.v8',
+            'stage': 'revise_recheck',
+            'project_id': pid,
+            'manuscript_key': mkey,
+            'elapsed_ms': round((time.perf_counter() - t0) * 1000.0, 2),
+            'revision_impact': impact,
+            'quality_recheck': rechecked_quality,
+            'quality_report': build_quality_report_v2(rechecked_quality),
+            'expert_recheck': rechecked_experts,
+            'updated_tickets': updated_tickets,
+            'tickets': refreshed_tickets,
+            'evidence_network_summary': updated_ev_net.get('summary') or {},
+            'submission_readiness': readiness,
+            'decision_memory_summary': mem_store.summarize_project_memory(pid),
+            'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
+        }
+
+    raise ValueError(f'不支持的工作流阶段：{stage!r}（仅支持 analyze 或 revise_recheck）')
+
+
 __all__ = [
     'V8_API_SCHEMA',
     'handle_v8_open_research_provenance',
@@ -707,4 +1913,27 @@ __all__ = [
     'handle_v8_evidence_network_v2',
     'handle_v8_benchmarks_overview',
     'handle_v8_benchmarks_run',
+    'handle_v8_quality_analyze',
+    'handle_v8_quality_report',
+    'handle_v8_quality_rules_get',
+    'handle_v8_quality_rules_post',
+    'handle_v8_quality_rule_versions',
+    'handle_v8_quality_candidates_get',
+    'handle_v8_quality_candidates_post',
+    'handle_v8_quality_evidence',
+    'handle_v8_quality_recheck',
+    'handle_v8_experts_route',
+    'handle_v8_experts_execute',
+    'handle_v8_experts_counter_review',
+    'handle_v8_experts_adjudicate',
+    'handle_v8_experts_traces',
+    'handle_v8_experts_budget',
+    'handle_v8_tickets_get',
+    'handle_v8_tickets_post',
+    'handle_v8_workspace_memory_get',
+    'handle_v8_workspace_memory_post',
+    'handle_v8_workspace_impact',
+    'handle_v8_workspace_readiness',
+    'handle_v8_workspace_explain',
+    'handle_v8_workspace_pipeline',
 ]

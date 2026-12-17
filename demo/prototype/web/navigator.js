@@ -188,6 +188,28 @@
       entries.push({...makeEntry('commands', '工作台页面', '页面', button.textContent.trim(), button.dataset.shortcut || '',
         () => showTab(tab), button.dataset.search), recent: 'page/' + tab});
     }
+    if (window.lunhengWorkspaceV3) {
+      action('打开阅读器 V3（双栏同步）', '段落定位 · 选区建单 · 修订 Diff · 定向复核', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.switchTab('reader');
+      });
+      action('打开工单 V2 科研问题中心', '11 态严格状态机 · 聚合依赖 · 作者确认门禁', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.switchTab('tickets');
+      });
+      action('打开动态专家协作与独立反证工作区', '7 类专家 · 5 阶段反方审查 · 非多数投票裁决', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.switchTab('experts');
+      });
+      action('打开科研质量驾驶舱 V2', '5 大学科规则包 · 10 维质量评估 · 投稿就绪智能', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.switchTab('quality');
+      });
+      action('一键运行 V8 Round 2 全链路质检与专家反证', '科研质量分析 → 动态专家路由 → 独立反证 → 工单 V2', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.runFullPipeline();
+      });
+    }
     // The live review and manuscript use different identities after an edit.
     // Historical replies remain in history. Obsolete tickets are never current matches.
     const add = (group, kind, title, detail, run, extra) =>
@@ -422,10 +444,17 @@
   });
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229 ||
-        event.altKey || event.shiftKey || event.ctrlKey === event.metaKey || event.key.toLowerCase() !== 'k' ||
+        event.altKey || event.ctrlKey === event.metaKey ||
         document.querySelector('dialog[open]') || event.target.isContentEditable ||
         event.target.closest?.('input, textarea, select, [role="textbox"], [role="combobox"], [contenteditable]:not([contenteditable="false"])')) return;
-    event.preventDefault(); open();
+    const key = event.key.toLowerCase();
+    if (!event.shiftKey && key === 'k') {
+      event.preventDefault();
+      open();
+    } else if (event.shiftKey && key === 'f') {
+      event.preventDefault();
+      open();
+    }
   });
   window.addEventListener('lunheng:state', () => { if (dialog.open) { rebuild(); render(); } });
 })();

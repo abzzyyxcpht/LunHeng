@@ -1,0 +1,112 @@
+{
+  "schema": "lunheng.v8-round2-demo-receipt.v8",
+  "executed_at_utc": "2026-12-17T05:03:17.162571Z",
+  "elapsed_ms": 5394.92,
+  "all_passed": true,
+  "passed_steps": 13,
+  "total_steps": 13,
+  "llm_calls": 0,
+  "network_calls": 0,
+  "steps": [
+    {
+      "step": 1,
+      "name": "导入科研稿件并解析章节与段落",
+      "status": "PASS",
+      "paragraphs": 4
+    },
+    {
+      "step": 2,
+      "name": "识别学科、研究设计与科研主张",
+      "status": "PASS",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "claims": 3
+    },
+    {
+      "step": 3,
+      "name": "执行深度科研质量审查 V2（10 维 + A/B/C 统计）",
+      "status": "PASS",
+      "dimensions": 10,
+      "risk_rules": 0,
+      "math_conflicts_A": 0
+    },
+    {
+      "step": 4,
+      "name": "动态选择专家并执行独立反证审查",
+      "status": "PASS",
+      "selected_experts": [
+        "research_design_expert",
+        "statistical_methodology_expert",
+        "literature_citation_expert",
+        "domain_specialist_expert",
+        "independent_counter_reviewer"
+      ],
+      "not_executed_count": 2,
+      "independence_label": "独立性未充分确认",
+      "majority_vote_used": false
+    },
+    {
+      "step": 5,
+      "name": "自动生成带证据与可解释决策卡的工单 V2",
+      "status": "PASS",
+      "tickets_created": 6,
+      "explainable_cards": 6
+    },
+    {
+      "step": 6,
+      "name": "在阅读器 V3 定位问题原文段落",
+      "status": "PASS",
+      "ticket_id": "tkt_516f99e86a86",
+      "paragraph_id": ""
+    },
+    {
+      "step": 7,
+      "name": "验证硬门禁：仅口头说明不可关闭工单",
+      "status": "PASS",
+      "verbal_resolved_count": 0
+    },
+    {
+      "step": 8,
+      "name": "作者提交实质修订并生成 Diff 与科学修订影响图",
+      "status": "PASS",
+      "changed_paragraphs": 4,
+      "affected_tickets": 3
+    },
+    {
+      "step": 9,
+      "name": "触发最小必要定向质量复核",
+      "status": "PASS",
+      "resolved_findings": 6,
+      "reevaluated_rules": 4
+    },
+    {
+      "step": 10,
+      "name": "更新工单状态（仅证据核验通过且作者确认后关闭）",
+      "status": "PASS",
+      "resolved_tickets": 3,
+      "total_tickets": 6
+    },
+    {
+      "step": 11,
+      "name": "更新证据网络 V2 与项目级研究决策记忆",
+      "status": "PASS",
+      "evidence_nodes": 11,
+      "decision_memory_count": 10
+    },
+    {
+      "step": 12,
+      "name": "评估投稿就绪智能（严禁预测录用概率）",
+      "status": "PASS",
+      "predicts_acceptance": false,
+      "acceptance_probability": null,
+      "blockers": 2
+    },
+    {
+      "step": 13,
+      "name": "导出可追溯 Markdown 科研质量报告与 SHA-256 审计链",
+      "status": "PASS",
+      "report_markdown_chars": 3739,
+      "audit_chain_valid": true
+    }
+  ]
+}
