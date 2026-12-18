@@ -1,0 +1,67 @@
+{
+  "schema": "lunheng.v8.rc1.independent-verification.v1",
+  "version": "8.0.0-rc.1",
+  "verified_at_utc": "2026-12-18T10:03:28.441313Z",
+  "elapsed_ms": 53540.45,
+  "execution_policy": "single_process_below_normal_priority_zero_cache",
+  "all_passed": true,
+  "checks": {
+    "evaluator_10step_walkthrough": {
+      "health_200": true,
+      "project_created": true,
+      "real_pdf_imported_12p": true,
+      "quality_v2_markdown_report_ok": true,
+      "ticket_v2_created": true,
+      "model_ticket_close_blocked_403": true,
+      "targeted_recheck_200": true,
+      "long_task_recoverable": true,
+      "long_task_wal_resume_zero_dup": true,
+      "long_task_model_approve_blocked_403": true,
+      "long_task_author_completed": true,
+      "honest_online_model_pending": true,
+      "project_tasks_audit_list_ok": true
+    },
+    "runtime_cli_mcp": {
+      "workswarm_available": true,
+      "workswarm_version": "0.2.7",
+      "openjiuwen_swarm_version": "0.1.19",
+      "cli_v8_model_eval_exit_0": true,
+      "cli_honest_pending": true,
+      "mcp_tool_count": 6,
+      "mcp_tools": [
+        "lunheng_check_data_integrity",
+        "lunheng_check_statistics",
+        "lunheng_check_claim_scope",
+        "lunheng_check_references",
+        "lunheng_check_numeric_consistency",
+        "lunheng_compute_facts"
+      ],
+      "cli_online_eval_status_observed": "Pending External API Credentials",
+      "cli_live_calls": 0,
+      "cli_money_spent_usd": 0.0
+    },
+    "benchmark_v4_spot_audit": {
+      "total_cases": 48,
+      "frozen_v3_all_4_intact": true,
+      "zero_case_id_hardcoding": true,
+      "dynamic_id_and_mutation_verified": true,
+      "strict_null_compliant": true
+    },
+    "ui_and_epistemic_audit": {
+      "logo_asset_preserved": true,
+      "six_workspace_tabs_defined": true,
+      "persistent_zero_flicker_shell": true,
+      "no_vintage_parchment_yellow_theme": true,
+      "honest_pending_labels_present_in_ui": true,
+      "no_fake_acceptance_probability_claim": true
+    },
+    "upstream_tool_budget_audit_rail": {
+      "pytest_exit_0": true,
+      "summary": "4 passed, 5 warnings in 7.92s"
+    },
+    "source_freeze": {
+      "demo_source_diff_empty": true,
+      "changed_demo_files": []
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "captured_at_utc": "2026-12-18T09:55:35.483198Z",
+  "read_only": true,
+  "pr_3731": {
+    "number": 3731,
+    "title": "fix(logging): support configurable console_stream (stdout/stderr) in DefaultLogger",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "merged_at": null,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "head_sha": "29a8cfdf73685176874e5fd916d80893901e854a",
+    "updated_at": "2026-12-18T08:21:36Z",
+    "labels": [
+      "ci-failed"
+    ],
+    "comments_count": 7,
+    "review_comments_count": 1
+  },
+  "pr_3729": {
+    "number": 3729,
+    "title": "fix(common/clients): migrate Pydantic v1 inner class Config to ConfigDict",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "merged_at": null,
+    "mergeable": false,
+    "mergeable_state": "dirty",
+    "head_sha": "3fe9b0e65544d3534cf48a457b93b2475b22fac5",
+    "updated_at": "2026-12-18T08:21:36Z",
+    "labels": [
+      "ci-failed",
+      "conflicted"
+    ],
+    "comments_count": 6,
+    "review_comments_count": 0
+  },
+  "pr_3753": {
+    "number": 3753,
+    "title": "fix(common): migrate ConnectorPoolConfig and SessionConfig to Pydantic v2 ConfigDict",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "merged_at": "2026-12-13T09:03:06Z",
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "head_sha": "e426bd455373afc5d0c96a8f4792b3ce7d152fdd",
+    "updated_at": "2026-12-13T09:03:15Z",
+    "labels": [
+      "ci-successful",
+      "merged",
+      "check-successful",
+      "sync-managed"
+    ],
+    "comments_count": 7,
+    "review_comments_count": 0
+  },
+  "pr_3731_comments": [
+    {
+      "id": 7625015437,
+      "user": "CLAassistant",
+      "updated_at": "2026-12-13T04:06:17Z",
+      "body_preview": "[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/openJiuwen-ai/agent-core?pullRequest=3731) <br/>All committers have signed the CLA."
+    },
+    {
+      "id": 7625015469,
+      "user": "CLAassistant",
+      "updated_at": "2026-12-11T15:16:59Z",
+      "body_preview": "[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/openJiuwen-ai/agent-core?pullRequest=3731) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/openJiuwen-ai/agent-core?pullRequest=3731) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/openJiuwen-ai/agent-core?pullRequest=3731) it.</sub>"
+    },
+    {
+      "id": 7625209726,
+      "user": "openjiuwen-ci-bot[bot]",
+      "updated_at": "2026-12-11T15:23:11Z",
+      "body_preview": "Hi @abzzyyxcpht, thanks for your contribution!\n\nThis pull request is currently waiting for the CLA Assistant check to pass before the CI process can continue.\n\nPlease follow the signing link shown by CLA Assistant on this PR. If you have already signed the CLA but the check is still failing, please make sure that all email addresses used in your commits are added to and verified on your GitHub account.\n\nAfter updating your email settings or signing the CLA, please click **Recheck** in the CLA Assistant comment/check so the status can be refreshed.\n\nOnce the CLA Assistant check passes, CI will continue automatically.\n\n<!-- bot1-cla-guidance -->\n"
+    },
+    {
+      "id": 7665661194,
+      "user": "openjiuwen-collaboration-bot[bot]",
+      "updated_at": "2026-12-13T04:09:42Z",
+      "body_preview": "<!-- bot2-ci-writeback -->\nhead_sha: `ddcb0df21cda34f5c1d3e6a56707b40f649c0b7c`\n\n#### 变更摘要\n\n本 PR 为 `openjiuwen/core/common/logging/default/default_impl.py` 中的 `DefaultLogger` 增加了控制台日志输出流的选择能力：新增 `_resolve_console_stream` 方法，在保持默认写入 `sys.stdout`（向后兼容）的前提下，支持将控制台日志路由到 `sys.stderr`，以满足 stdio MCP 服务端和 JSON-IPC worker 需要保持 stdout 为纯 JSON 的场景。同时补充了单元测试覆盖默认值与三种配置方式。\n\n**主要改动**\n\n- **新增控制台流解析方法**: 在 `DefaultLogger` 中新增 `_resolve_console_stream`，按 `console_stream` 配置、`output` 中包含 `\"stderr\"`、`OPENJIUWEN_LOG_STREAM` 环境变量三个来源依次判定，最终默认回退到 `sys.stdout`。\n- **控制台 handler 支持 `stderr` 输出项**: `_setup_logger` 中控制台 handler 的创建条件由仅判断 `\"console\" in output` 扩展为 `\"console\" in output or \"stderr\" in output`，并使用解析得到的流创建 `logging.StreamHandler`。\n- **新增控制台流行为测试**: 在 `tests/unit_tests/core/common/log/test_logger.py` 中新增 `test_console_stream_supports_stderr_for_stdio_ipc`，验证默认 `sys.stdout`、`console_stream` 配置、`output=[\"s"
+    },
+    {
+      "id": 7665661524,
+      "user": "openjiuwen-collaboration-bot[bot]",
+      "updated_at": "2026-12-13T04:11:44Z",
+      "body_preview": "<!-- bot2-ci-writeback -->\nhead_sha: `ddcb0df21cda34f5c1d3e6a56707b40f649c0b7c`\n\n#### 代码审查\n\n## 审查结论\n\n**变更概述**：`DefaultLogger` 新增 `_resolve_console_stream`，允许控制台 handler 按 `console_stream` 配置 / `output` 中的 `stderr` token / `OPENJIUWEN_LOG_STREAM` 环境变量落到 `sys.stderr`，默认仍为 `sys.stdout`；测试文件新增一条覆盖三种路径的用例。\n\n### 发现的问题\n\n| 优先级 | 位置 | 问题 |\n| --- | --- | --- |\n| P2 | `default_impl.py:356-358` | 新增读取的 `console_stream` 配置键未接入日志配置管线：`build_default_logger_config` 用白名单固定字典构造 config 不透传该键，`_DEFAULT_ALLOWED_ROOT_KEYS` 也不允许该键，按 PR 文档配置会在启动阶段抛 `COMMON_LOG_CONFIG_INVALID`（\"unsupported keys: ['console_stream']\"），配置路径实际不可用；新增测试全部直接构造 `DefaultLogger`，绕过了 `LogConfig`，因此该断链不会被发现。 |\n| P3 | `default_impl.py:359-360` | `output` 同时含 `console` 与 `stderr`（如 `[\"console\",\"stderr\",\"file\"]`，默认值就是 `[\"console\",\"file\"]`）时静默退回 `sys.stdout`，且第 396 行只创建一个 handler，用户显式写出的 `stderr` 被无告警忽略，issue #​2708 的流污染在该配置下仍会复现。 |\n| P3 | `def"
+    },
+    {
+      "id": 7665926312,
+      "user": "openjiuwen-collaboration-bot[bot]",
+      "updated_at": "2026-12-13T04:29:13Z",
+      "body_preview": "<!-- bot2-ci-writeback -->\nhead_sha: `ddcb0df21cda34f5c1d3e6a56707b40f649c0b7c`\n\n<table style=\"border-collapse: collapse\">\n    <tr>\n        <th>任务名称</th>\n        <th>结果</th>\n        <th>日志操作</th>\n    </tr>\n    <tr>\n        <th>静态检查</th>\n        <th>&#9989;SUCCESS</th>\n        <th><a href=\"https://www.openlibing.com/apps/entryCheckDashCode/MR_4044d4c5aded4849b66dd8a562537369/2ca5a48fb337a246827febf88960cfa1?projectId=300075&codeHostingPlatformFlag=gitcode\">点此跳转</a></th>\n    </tr>\n    <tr>\n        <th>禁用词扫描</th>\n        <th>&#9989;SUCCESS</th>\n        <th><a href=\"https://gitcode.com/openJiuwen/community/blob/main/security/blacklist.md\">点此跳转</a></th>\n    </tr>\n    <tr>\n        <th>防投毒检查</th>\n        <th>&#9989;SUCCESS</th>\n        <th><a href=\"https://www.openlibing.com/apps/entryCheckNew/poisoningresult/5a8f9fed-a718-45ea-89fc-2fa6dc4b2beb/openJiuwen/agent-core?projectName=openJiuwen&code"
+    },
+    {
+      "id": 7666255861,
+      "user": "openjiuwen-collaboration-bot[bot]",
+      "updated_at": "2026-12-13T04:53:40Z",
+      "body_preview": "<!-- bot2-ci-writeback -->\nhead_sha: `29a8cfdf73685176874e5fd916d80893901e854a`\n\n<table style=\"border-collapse: collapse\">\n    <tr>\n        <th>任务名称</th>\n        <th>结果</th>\n        <th>日志操作</th>\n    </tr>\n    <tr>\n        <th>静态检查</th>\n        <th>&#9989;SUCCESS</th>\n        <th><a href=\"https://www.openlibing.com/apps/entryCheckDashCode/MR_0fe879c7fc1d4eb9b9f1eb754c9b9d8d/3105f1aca2284e907ba53fcfc620f886?projectId=300075&codeHostingPlatformFlag=gitcode\">点此跳转</a></th>\n    </tr>\n    <tr>\n        <th>禁用词扫描</th>\n        <th>&#9989;SUCCESS</th>\n        <th><a href=\"https://gitcode.com/openJiuwen/community/blob/main/security/blacklist.md\">点此跳转</a></th>\n    </tr>\n    <tr>\n        <th>防投毒检查</th>\n        <th>&#9989;SUCCESS</th>\n        <th><a href=\"https://www.openlibing.com/apps/entryCheckNew/poisoningresult/11da5f12-c2dd-4d87-9294-52ee9aef09d7/openJiuwen/agent-core?projectName=openJiuwen&code"
+    }
+  ],
+  "pr_3731_review_comments": [
+    {
+      "id": 4902228033,
+      "user": "openjiuwen-collaboration-bot[bot]",
+      "path": "openjiuwen/core/common/logging/default/default_impl.py",
+      "line": 358,
+      "updated_at": "2026-12-13T04:11:28Z",
+      "body": "<!-- bot2-ci-writeback -->\nhead_sha: `ddcb0df21cda34f5c1d3e6a56707b40f649c0b7c`\n\n🟡 **Medium Priority**\n\n变更点：`_resolve_console_stream` 第 356 行新增 `self.config.get(\"console_stream\")`，并在第 358 行据此决定 stdout/stderr；PR 说明也把它列为「`console_stream: \"stderr\"` in logger config」这一官方用法。\n\n受影响契约：`DefaultLogger` 的 config 并非由用户直接传入，而是由 `LogConfig.get_logger_config` → `build_default_logger_config`（`openjiuwen/core/common/logging/default/config_provider.py:136-180`）以**白名单固定字典**构造：148-173 行只填 `backend/log_file/output/level/structured_output_format/backup_count/max_bytes/format/log_file_pattern/backup_file_pattern`，用户配置里的 `console_stream` 不会被拷贝进来；同时 `LogConfig._normalize_loaded_config`（`log_config.py:97-105`）会先调用 `load_default_backend_config` → `validate_default_backend_config`，其 `unknown_keys = set(logging_config) - _DEFAULT_ALLOWED_ROOT_KEYS`（`config_provider.py:99`），而 `_DEFAULT_ALLOWED_ROOT_KEYS`（42-61 行）里没有 "
+    }
+  ],
+  "pr_3731_ut_report_urls": [
+    "https://openjiuwen-ci.obs.cn-north-4.myhuaweicloud.com/agent-core/ut/4423/unit_test_report.html"
+  ],
+  "ut_report_fetch": {
+    "url": "https://openjiuwen-ci.obs.cn-north-4.myhuaweicloud.com/agent-core/ut/4423/unit_test_report.html",
+    "fetched": true,
+    "failed_snippets": [
+      "ERROR | {&amp;quot;event_id&amp;quot;: &amp;quot;9434c5fa-913a-4596-8fa3-caecd58be6bd&amp;quot;, &amp;quot;event_type&amp;quot;: &amp;quot;add_resource&amp;quot;, &amp;quot;log_level&amp;quot;: &amp;quot;E",
+      "ERROR    runner:resource_manager.py:1465 {&amp;quot;event_id&amp;quot;: &amp;quot;9434c5fa-913a-4596-8fa3-caecd58be6bd&amp;quot;, &amp;quot;event_type&amp;quot;: &amp;quot;add_resource&amp;quot;, &amp;quot",
+      "ERROR&amp;quot;, &amp;quot;timestamp&amp;quot;: &amp;quot;2026-12-13T12:40:13.076118+08:00&amp;quot;, &amp;quot;module_type&amp;quot;: &amp;quot;system&amp;quot;, &amp;quot;module_id&amp;quot;: &amp;quot;r",
+      "ERROR | {&amp;quot;event_id&amp;quot;: &amp;quot;d7fc6449-531b-4ea0-9f35-65074698df67&amp;quot;, &amp;quot;event_type&amp;quot;: &amp;quot;llm_call_error&amp;quot;, &amp;quot;log_level&amp;quot;: &amp;quot",
+      "ERROR&amp;quot;, &amp;quot;timestamp&amp;quot;: &amp;quot;2026-12-13T12:40:14.474114+08:00&amp;quot;, &amp;quot;module_type&amp;quot;: &amp;quot;llm&amp;quot;, &amp;quot;module_id&amp;quot;: &amp;quot;llm&",
+      "ERROR | Failed to stream LLM output: [181001] model call failed, reason: openAI API async stream error: APIConnectionError: Connection error.\\n2026-12-13 12:40:14 | common | default_trace_id | ERROR | Fail",
+      "ERROR | Error in handling message: [181001] model call failed, reason: openAI API async stream error: APIConnectionError: Connection error.\\n2026-12-13 12:40:14 | common | default_trace_id | ERROR | BaseCo",
+      "ERROR    llm:openai_model_client.py:2029 {&amp;quot;event_id&amp;quot;: &amp;quot;d7fc6449-531b-4ea0-9f35-65074698df67&amp;quot;, &amp;quot;event_type&amp;quot;: &amp;quot;llm_call_error&amp;quot;, &amp;qu",
+      "ERROR&amp;quot;, &amp;quot;timestamp&amp;quot;: &amp;quot;2026-12-13T12:40:14.474114+08:00&amp;quot;, &amp;quot;module_type&amp;quot;: &amp;quot;llm&amp;quot;, &amp;quot;module_id&amp;quot;: &amp;quot;llm&"
+    ],
+    "html_bytes_read": 120000
+  },
+  "ut_report_4423_forensics": {
+    "url": "https://openjiuwen-ci.obs.cn-north-4.myhuaweicloud.com/agent-core/ut/4423/unit_test_report.html",
+    "summary": {
+      "total_tests_in_blob": 32051,
+      "failed_count": 1
+    },
+    "failed_tests": [
+      {
+        "test_id": "tests/unit_tests/agent_teams/test_stopped_approval_recovery.py::test_ready_claim_completion_and_cancellation_cleanup[error-0-file_db]",
+        "result": "Failed",
+        "duration": "00:00:04",
+        "log_tail": "]\nINFO     common:tag_manager.py:66 Removed resource. resource_id=approval-recovery-54cd4091916641549146692c67b422fa_leader.sys_operation.shell.execute_cmd, removed_tags=[&#x27;__global__&#x27;]\nINFO     common:tag_manager.py:66 Removed resource. resource_id=approval-recovery-54cd4091916641549146692c67b422fa_leader.sys_operation.shell.execute_cmd_stream, removed_tags=[&#x27;__global__&#x27;]\nINFO     common:tag_manager.py:66 Removed resource. resource_id=approval-recovery-54cd4091916641549146692c67b422fa_leader.sys_operation.shell.execute_cmd_background, removed_tags=[&#x27;__global__&#x27;]\n\n"
+      }
+    ]
+  }
+}
