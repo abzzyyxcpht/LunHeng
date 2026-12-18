@@ -231,6 +231,146 @@ _RE_CAUSAL_NEGATION = re.compile(
     re.I,
 )
 
+# EA-05: Pre-match EN/ZH negation scope window (45 chars / <=6 tokens within same sentence)
+_RE_NEGATION_SCOPE = re.compile(
+    r'(?:\b(?:(?:do|does|did|can|could|may|might|will|would|should)\s+not|'
+    r'cannot|can\'t|don\'t|doesn\'t|didn\'t|won\'t|wouldn\'t|couldn\'t|'
+    r'never|neither|nor|fails?\s+to|failed\s+to|unable\s+to|insufficient\s+to|'
+    r'precludes?|without\s+(?:proving|establishing|showing|implying|claiming)|'
+    r'no\s+evidence\s+(?:that|of)|not\s+(?:necessarily|sufficient\s+to|intended\s+to|meant\s+to|prove|establish|cause|imply))\b|'
+    r'并不|不能|无法|并未|并非|不足以|尚不能|未能|并没有|不可|不代表|难以证明|无法证明|不能证明|不表明|不意味着)',
+    re.I,
+)
+
+# Hedged modal qualifiers before causal phrases (e.g. "can result in", "may lead to", "would cause ... to")
+_RE_HEDGED_MODAL_PREFIX = re.compile(
+    r'(?:\b(?:can|could|may|might|would)\s+(?:also\s+|potentially\s+|sometimes\s+|occasionally\s+)?)$',
+    re.I,
+)
+
+# EA-03: Ethics/consent/compensation boilerplate and conditional clauses excluded from universal overgeneralization
+_RE_ETHICS_BOILERPLATE = re.compile(
+    r'(?:\ball\s+(?:human\s+)?(?:annotators?|raters?|evaluators?|reviewers?|participants?|subjects?|patients?|volunteers?)\s+'
+    r'(?:were\s+|have\s+been\s+|provided\s+|gave\s+|signed\s+)?'
+    r'(?:compensated|paid|consented|informed|recruited|enrolled|screened|instructed|blinded|randomized|written\s+informed\s+consent)\b|'
+    r'\b(?:informed\s+consent|IRB|ethics\s+committee|ethical\s+approval|compensated\s+for\s+their)\b|'
+    r'所有(?:受试者|患者|参与者|标注员)均(?:签署|获得|知情同意|获得报酬))',
+    re.I,
+)
+_RE_CONDITIONAL_ALL_CASES = re.compile(
+    r'\bin\s+all\s+cases\s+(?:when|where|in\s+which|that\s+(?:fail|occur|lack|miss))\b',
+    re.I,
+)
+
+
+def _split_sentences_with_spans(text: str) -> list[tuple[int, int, str]]:
+    """Split text into sentence-level spans (EN/ZH punctuation or paragraph-break line splits)."""
+    if not text:
+        return []
+    spans: list[tuple[int, int, str]] = []
+    start = 0
+    n = len(text)
+    i = 0
+    while i < n:
+        ch = text[i]
+        is_break = False
+        if ch in '。！？；':
+            is_break = True
+        elif ch in '.!?;':
+            # Avoid splitting on decimals (0.05), common abbreviations (e.g., i.e., Fig., et al., vs., Dr., No.)
+            prev_tok = text[max(0, i - 10): i + 1]
+            next_ch = text[i + 1] if i + 1 < n else ''
+            if ch == '.' and (
+                (i > 0 and text[i - 1].isdigit() and next_ch.isdigit())
+                or re.search(r'\b(?:e\.g|i\.e|et\s+al|Fig|Figs|Eq|Tab|vs|Dr|Prof|No|al)\.$', prev_tok, re.I)
+            ):
+                is_break = False
+            elif next_ch in ('', ' ', '\n', '\r', '\t', '"', "'", ')', ']', '”', '’'):
+                is_break = True
+        elif ch == '\n':
+            # Treat double newlines or figure/section line breaks as sentence boundaries in page-merged PDFs
+            if i + 1 < n and text[i + 1] == '\n':
+                is_break = True
+            else:
+                # Check if next line looks like a new heading/caption/label (e.g. Decision:, Claim, Abstract)
+                nxt = text[i + 1: i + 32].lstrip()
+                if re.match(r'^(?:Abstract|Introduction|Methods?|Results?|Discussion|Conclusion|References|Figure\s+\d|Table\s+\d|Decision:|Claim\b|Rationale\b)', nxt):
+                    is_break = True
+        if is_break:
+            seg = text[start: i + 1]
+            if seg.strip():
+                spans.append((start, i + 1, seg))
+            start = i + 1
+        i += 1
+    if start < n and text[start:].strip():
+        spans.append((start, n, text[start:]))
+    return spans or [(0, n, text)]
+
+
+def _has_preceding_negation(
+    text: str,
+    match_start: int,
+    *,
+    window_chars: int = 45,
+    max_en_tokens: int = 6,
+) -> bool:
+    """Check whether an EN/ZH negator appears within 45 chars / <=6 tokens before `match_start` in the same sentence."""
+    prefix = text[max(0, match_start - window_chars): match_start]
+    # Bound window to the current sentence so an earlier sentence's negation never leaks forward
+    boundary = re.search(r'[.!?。！？；;][^.!?。！？；;]*$', prefix)
+    if boundary:
+        prefix = prefix[boundary.start() + 1:]
+    for m_neg in _RE_NEGATION_SCOPE.finditer(prefix):
+        after_neg = prefix[m_neg.end():]
+        en_words = re.findall(r'[A-Za-z0-9\'-]+', after_neg)
+        zh_chars = re.findall(r'[\u4e00-\u9fff]', after_neg)
+        if len(en_words) <= max_en_tokens and len(zh_chars) <= 14:
+            return True
+    return False
+
+
+def _find_non_negated_causal_match(
+    pattern: re.Pattern[str],
+    text: str,
+    *,
+    skip_hedged_modal: bool = False,
+) -> re.Match[str] | None:
+    """Return the first regex match in `text` not negated in its pre-match scope (and optionally not modal-hedged)."""
+    for m in pattern.finditer(text):
+        if _has_preceding_negation(text, m.start()):
+            continue
+        if skip_hedged_modal:
+            pre = text[max(0, m.start() - 28): m.start()]
+            if _RE_HEDGED_MODAL_PREFIX.search(pre):
+                continue
+        return m
+    return None
+
+
+def _find_sentence_window_corr_causal(
+    text: str,
+) -> tuple[re.Match[str], re.Match[str]] | None:
+    """Find a (correlation_match, causal_match) pair within the same or adjacent <=2 sentences (EA-02)."""
+    sent_spans = _split_sentences_with_spans(text)
+    corr_hits: list[tuple[int, int, re.Match[str]]] = []
+    causal_hits: list[tuple[int, int, re.Match[str]]] = []
+    for s_idx, (s_start, _s_end, seg) in enumerate(sent_spans):
+        for mc in _RE_CORR_EVIDENCE.finditer(seg):
+            corr_hits.append((s_idx, s_start + mc.start(), mc))
+        for mk in _RE_CAUSAL_CLAIM.finditer(seg):
+            abs_pos = s_start + mk.start()
+            if _has_preceding_negation(text, abs_pos):
+                continue
+            pre = text[max(0, abs_pos - 28): abs_pos]
+            if _RE_HEDGED_MODAL_PREFIX.search(pre):
+                continue
+            causal_hits.append((s_idx, abs_pos, mk))
+    for k_idx, k_pos, mk in causal_hits:
+        for c_idx, c_pos, mc in corr_hits:
+            if abs(k_idx - c_idx) <= 1 and abs(k_pos - c_pos) <= 350:
+                return mc, mk
+    return None
+
 _RE_CORR_EVIDENCE = re.compile(
     r'(?:\b(?:correlat(?:ion|ed|es|ing)|pearson(?:\'s)?|spearman(?:\'s)?|kendall(?:\'s)?|'
     r'associated\s+with|association\s+between|linked\s+to|link\s+between|co-?occur(?:s|red|rence)?|'
@@ -605,42 +745,55 @@ def analyze_claim_strength(
         sec = para_sections.get(pid, 'body')
         is_conclusion_like = sec in ('abstract', 'discussion', 'results', 'body')
 
-        # 1. correlation_as_causation
-        m_causal = _RE_CAUSAL_CLAIM.search(text)
-        if m_causal and not _RE_CAUSAL_NEGATION.search(text):
-            m_corr_local = _RE_CORR_EVIDENCE.search(text)
-            if m_corr_local:
+        # 1. correlation_as_causation (EA-02 sentence-level window + EA-05 negation scope)
+        if not _RE_CAUSAL_NEGATION.search(text):
+            local_pair = _find_sentence_window_corr_causal(text)
+            if local_pair is not None:
+                m_corr_local, m_causal_local = local_pair
                 add_risk(
                     'correlation_as_causation',
                     'high',
                     p,
                     '同一段落基于相关性/关联分析证据使用了因果性结论措辞，可能超出统计设计的推断边界。',
-                    f'同段 (§{pid}) 检出相关线索「{m_corr_local.group(0)}」与因果断言「{m_causal.group(0)}」。',
+                    f'同段 (§{pid}) 检出相关线索「{m_corr_local.group(0)}」与因果断言「{m_causal_local.group(0)}」。',
                     '建议将因果动词替换为关联性表述（如 "is associated with / correlates with / 与……呈显著相关"），并在讨论中注明尚需干预或随机对照证据以确立因果关系。',
                     {
                         'matched_evidence_cues': [m_corr_local.group(0)],
-                        'matched_claim_cues': [m_causal.group(0)],
+                        'matched_claim_cues': [m_causal_local.group(0)],
                         'related_locators': [pid],
                     },
                 )
-            elif corr_evidence_paras and not rct_paras and sec in ('abstract', 'discussion'):
-                ev_pid, ev_cue = corr_evidence_paras[0]
-                add_risk(
-                    'correlation_as_causation',
-                    'high',
-                    p,
-                    '稿件方法/结果以相关性分析为主，但摘要/结论段落采用了因果性结论措辞。',
-                    f'上游段落 (§{ev_pid}) 报告相关性线索「{ev_cue}」，而 §{pid} 使用因果断言「{m_causal.group(0)}」。',
-                    '建议在摘要与结论中保持与相关性分析一致的克制表述，明确区分“统计关联”与“因果机制”。',
-                    {
-                        'matched_evidence_cues': [ev_cue],
-                        'matched_claim_cues': [m_causal.group(0)],
-                        'related_locators': [ev_pid, pid],
-                    },
+            else:
+                m_causal = _find_non_negated_causal_match(
+                    _RE_CAUSAL_CLAIM, text, skip_hedged_modal=True
                 )
+                if m_causal and corr_evidence_paras and not rct_paras and sec in ('abstract', 'discussion'):
+                    ev_pid, ev_cue = corr_evidence_paras[0]
+                    add_risk(
+                        'correlation_as_causation',
+                        'high',
+                        p,
+                        '稿件方法/结果以相关性分析为主，但摘要/结论段落采用了因果性结论措辞。',
+                        f'上游段落 (§{ev_pid}) 报告相关性线索「{ev_cue}」，而 §{pid} 使用因果断言「{m_causal.group(0)}」。',
+                        '建议在摘要与结论中保持与相关性分析一致的克制表述，明确区分“统计关联”与“因果机制”。',
+                        {
+                            'matched_evidence_cues': [ev_cue],
+                            'matched_claim_cues': [m_causal.group(0)],
+                            'related_locators': [ev_pid, pid],
+                        },
+                    )
 
-        # 2. small_sample_overgeneralization
-        m_univ = _RE_UNIVERSAL_CLAIM.search(text)
+        # 2. small_sample_overgeneralization (EA-03 boilerplate/conditional exclusion & claim-section scoping)
+        m_univ = None
+        for cand_u in _RE_UNIVERSAL_CLAIM.finditer(text):
+            # Exclude ethics/consent/compensation boilerplate around universal quantifier
+            ctx_u = text[max(0, cand_u.start() - 30): min(len(text), cand_u.end() + 90)]
+            if _RE_ETHICS_BOILERPLATE.search(ctx_u):
+                continue
+            if _RE_CONDITIONAL_ALL_CASES.search(text[max(0, cand_u.start() - 5): min(len(text), cand_u.end() + 30)]):
+                continue
+            m_univ = cand_u
+            break
         if m_univ and not _RE_GENERALIZATION_NEGATION.search(text):
             local_ns = _extract_small_n_values(text)
             local_sq = _RE_SMALL_SAMPLE_QUAL.search(text)
@@ -649,11 +802,22 @@ def analyze_claim_strength(
             if local_ns or local_sq:
                 ev_parts.append(f'同段 (§{pid}) 小样本/单中心线索：' + ', '.join(([f'N={n}' for n in local_ns]) + ([local_sq.group(0)] if local_sq else [])))
                 rel_locs.append(pid)
-            elif small_sample_paras:
+            elif small_sample_paras and (
+                sec in ('abstract', 'discussion', 'conclusion', 'body')
+                or bool(re.search(
+                    r'\b(?:therefore|thus|hence|consequently|in\s+conclusion|proves?|cures?|universally|generalizes?\s+to\s+all|broadly\s+generalizable)\b|'
+                    r'因此|综上所述|普遍适用|普适性',
+                    text,
+                    re.I,
+                ))
+            ):
                 sp_pid, sp_cue = small_sample_paras[0]
                 ev_parts.append(f'稿件 §{sp_pid} 报告小样本/单中心特征（{sp_cue}）')
                 rel_locs.extend([sp_pid, pid])
-            if structured_small_cues:
+            if structured_small_cues and (
+                local_ns or local_sq or sec in ('abstract', 'discussion', 'conclusion', 'body')
+                or bool(re.search(r'\b(?:therefore|thus|hence|in\s+conclusion|proves?|cures?|universally)\b|因此|综上所述|普遍适用', text, re.I))
+            ):
                 ev_parts.append('结构化实验记录：' + '；'.join(structured_small_cues))
             if ev_parts:
                 add_risk(
@@ -670,8 +834,8 @@ def analyze_claim_strength(
                     },
                 )
 
-        # 3. observational_causal_language
-        m_interv = _RE_INTERVENTIONAL_CAUSAL.search(text)
+        # 3. observational_causal_language (EA-05 negation scope)
+        m_interv = _find_non_negated_causal_match(_RE_INTERVENTIONAL_CAUSAL, text)
         if m_interv and not _RE_CAUSAL_NEGATION.search(text):
             m_obs_local = _RE_OBSERVATIONAL_DESIGN.search(text)
             if m_obs_local:
@@ -902,15 +1066,47 @@ _RE_STAT_SE = re.compile(
 )
 _RE_STAT_CI95 = re.compile(
     r'(?:95\s*[%％]\s*(?:CI|C\.I\.|confidence\s+interval|置信区间)\s*(?:of|was|is|=|:|：)?\s*'
-    r'[\[(]?\s*(?P<lo>-?\d+(?:\.\d+)?)\s*'
-    r'(?:,|;|to|至|到|–|—|\s-\s|(?<=\d)-(?=-?\d))\s*'
-    r'(?P<hi>-?\d+(?:\.\d+)?)\s*[\])]?)',
+    r'[\[(]?\s*(?P<lo>-?\d+(?:\.\d+)?)\s*(?P<lo_pct>[%％])?\s*'
+    r'(?:,|;|to|至|到|–|—|\s-\s|(?<=\d)-(?=-?\d)|(?<=[%％])\s*-\s*)\s*'
+    r'(?P<hi>-?\d+(?:\.\d+)?)\s*(?P<hi_pct>[%％])?\s*[\])]?)',
     re.I,
 )
+# EA-04: Full scientific notation p-value extraction (10^-3, 10^{-3}, 2.1 x 10^-4, 2.1 × 10^{-4}, 1e-4, 10⁻³)
+_SUPERSCRIPT_DIGIT_MAP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺', '0123456789-+')
 _RE_STAT_PVAL = re.compile(
-    r'(?<![A-Za-z])p(?:\s*-?\s*value)?\s*(?P<op><=|>=|<|>|≤|≥|=)\s*(?P<val>-?\d+(?:\.\d+)?(?:e-?\d+)?)',
+    r'(?<![A-Za-z])p(?:\s*-?\s*value)?\s*(?P<op><=|>=|<|>|≤|≥|=)\s*'
+    r'(?:'
+    r'(?P<mant>-?\d+(?:\.\d+)?)\s*(?:[×xX*]|\\times)\s*10\s*\^\s*\{?\s*(?P<exp1>[+-]?\d+)\s*\}?'
+    r'|(?P<mant_sup>-?\d+(?:\.\d+)?)\s*[×xX*]\s*10(?P<sup1>[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)'
+    r'|10\s*\^\s*\{?\s*(?P<exp2>[+-]?\d+)\s*\}?'
+    r'|10(?P<sup2>[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)'
+    r'|(?P<val>-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)'
+    r')',
     re.I,
 )
+
+
+def _parse_pvalue_match(m: re.Match[str]) -> float | None:
+    """Evaluate matched p-value including caret/LaTeX/superscript/e-notation scientific formats."""
+    gd = m.groupdict()
+    try:
+        if gd.get('mant') is not None and gd.get('exp1') is not None:
+            val = float(gd['mant']) * (10.0 ** int(gd['exp1']))
+            return val if math.isfinite(val) else None
+        if gd.get('mant_sup') is not None and gd.get('sup1') is not None:
+            exp_i = int(gd['sup1'].translate(_SUPERSCRIPT_DIGIT_MAP))
+            val = float(gd['mant_sup']) * (10.0 ** exp_i)
+            return val if math.isfinite(val) else None
+        if gd.get('exp2') is not None:
+            val = 10.0 ** int(gd['exp2'])
+            return val if math.isfinite(val) else None
+        if gd.get('sup2') is not None:
+            exp_i = int(gd['sup2'].translate(_SUPERSCRIPT_DIGIT_MAP))
+            val = 10.0 ** exp_i
+            return val if math.isfinite(val) else None
+        return _safe_float(gd.get('val'))
+    except (ValueError, OverflowError):
+        return None
 _RE_STAT_EFFECT = re.compile(
     r"(?:(?P<kind_d>Cohen'?s?\s*d|(?<![A-Za-z])d)\s*=\s*(?P<val_d>-?\d+(?:\.\d+)?)|"
     r"(?P<kind_r>(?<![A-Za-z])(?:Pearson'?s?\s*|Spearman'?s?\s*)?r)\s*=\s*(?P<val_r>-?\d+(?:\.\d+)?)|"
@@ -945,6 +1141,7 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
                 ns.append(val)
 
     means: list[float] = []
+    mean_spans: list[tuple[int, int, float]] = []
     sds: list[float] = []
     ses: list[float] = []
 
@@ -953,6 +1150,7 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
         sdv = _safe_float(m.group('sd1') or m.group('sd2'))
         if mv is not None:
             means.append(mv)
+            mean_spans.append((m.start(), m.end(), mv))
         if sdv is not None:
             sds.append(sdv)
 
@@ -961,6 +1159,7 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
         sev = _safe_float(m.group('se1') or m.group('se2'))
         if mv is not None:
             means.append(mv)
+            mean_spans.append((m.start(), m.end(), mv))
         if sev is not None:
             ses.append(sev)
 
@@ -969,6 +1168,7 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
         sdv = _safe_float(m.group('sd1') or m.group('sd2'))
         if mv is not None:
             means.append(mv)
+            mean_spans.append((m.start(), m.end(), mv))
         if sdv is not None:
             sds.append(sdv)
 
@@ -976,6 +1176,7 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
         mv = _safe_float(m.group('v1') or m.group('v2'))
         if mv is not None and mv not in means:
             means.append(mv)
+            mean_spans.append((m.start(), m.end(), mv))
 
     for m in _RE_STAT_SD.finditer(text):
         sdv = _safe_float(m.group('v1') or m.group('v2'))
@@ -992,11 +1193,19 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
         lo = _safe_float(m.group('lo'))
         hi = _safe_float(m.group('hi'))
         if lo is not None and hi is not None:
-            cis.append({'lo': lo, 'hi': hi, 'raw': m.group(0).strip(), 'locator': locator})
+            cis.append({
+                'lo': lo,
+                'hi': hi,
+                'raw': m.group(0).strip(),
+                'locator': locator,
+                'is_percent': bool(m.group('lo_pct') or m.group('hi_pct')),
+                'start': m.start(),
+                'end': m.end(),
+            })
 
     pvals: list[dict[str, Any]] = []
     for m in _RE_STAT_PVAL.finditer(text):
-        pv = _safe_float(m.group('val'))
+        pv = _parse_pvalue_match(m)
         if pv is not None:
             pvals.append({'op': m.group('op'), 'value': pv, 'raw': m.group(0).strip(), 'locator': locator})
 
@@ -1027,6 +1236,8 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
                         'is_percent': is_pct,
                         'is_ratio': is_ratio,
                         'locator': locator,
+                        'start': m.start(),
+                        'end': m.end(),
                     })
                 break
 
@@ -1046,6 +1257,7 @@ def _extract_clause_stats(text: str, locator: str) -> dict[str, Any]:
         'text': text,
         'sample_sizes': ns,
         'means': means,
+        'mean_spans': mean_spans,
         'sds': sds,
         'ses': ses,
         'ci_95s': cis,
@@ -1356,17 +1568,82 @@ def audit_statistical_reporting(
                 )
                 continue
 
-            # Point estimate inside CI check (mean or co-reported effect size)
+            # Point estimate inside CI check (EA-09: strictly bind each CI to its preceding point estimate,
+            # within <=25 chars before "(" or "95% CI", NEVER pairing post-CI standardized effects like Cohen's d!)
             point_val: float | None = None
             point_name = ''
             is_linear_mean = False
-            if means:
-                point_val = means[0]
-                point_name = 'mean'
-                is_linear_mean = True
-            elif effects:
-                point_val = effects[0]['value']
-                point_name = effects[0]['metric']
+            u_text = str(u.get('text') or '')
+            ci_start = ci.get('start')
+
+            if u.get('is_table') or not isinstance(ci_start, int):
+                if means:
+                    point_val = means[0]
+                    point_name = 'mean'
+                    is_linear_mean = True
+                elif effects:
+                    point_val = effects[0]['value']
+                    point_name = effects[0]['metric']
+            else:
+                # Walk backwards past whitespace and immediate punctuation "(" / "[" / "," / ";" / ":" before "95% CI"
+                pre_anchor = ci_start
+                while pre_anchor > 0 and u_text[pre_anchor - 1] in ' \t([（,;:：':
+                    pre_anchor -= 1
+                pre_clause_start = 0
+                for b_ch in ('.', '!', '?', '。', '！', '？'):
+                    pos_b = u_text.rfind(b_ch, 0, pre_anchor)
+                    if pos_b >= 0 and not (
+                        b_ch == '.' and pos_b > 0 and u_text[pos_b - 1].isdigit()
+                        and pos_b + 1 < len(u_text) and u_text[pos_b + 1].isdigit()
+                    ):
+                        pre_clause_start = max(pre_clause_start, pos_b + 1)
+
+                # 1) Nearest named effect strictly BEFORE ci_start within <=25 chars of pre_anchor
+                pre_effects = [
+                    ef for ef in effects
+                    if isinstance(ef.get('end'), int)
+                    and pre_clause_start <= ef['start']
+                    and ef['end'] <= ci_start
+                    and (pre_anchor - ef['end']) <= 25
+                ]
+                # 2) Nearest named mean strictly BEFORE ci_start in the same sentence
+                pre_means = [
+                    (ms_s, ms_e, mv) for (ms_s, ms_e, mv) in (u.get('mean_spans') or [])
+                    if pre_clause_start <= ms_s and ms_e <= ci_start
+                ]
+                # 3) Immediate raw-unit / percentage numeric point estimate within <=25 chars before "(" / "95% CI"
+                imm_win_start = max(pre_clause_start, pre_anchor - 25)
+                imm_prefix = u_text[imm_win_start: pre_anchor]
+                m_imm = re.search(
+                    r'(?P<num>-?\d+(?:\.\d+)?)\s*(?:%|％|mmHg|m/s|mg/dL|mg|kg|cm|mm|m|ms|s|min|hours?|days?|weeks?|months?|years?|points?|pts?)?\s*$',
+                    imm_prefix,
+                    re.I,
+                )
+                imm_val: float | None = None
+                if m_imm:
+                    before_num = imm_prefix[: m_imm.start()]
+                    # Exclude dispersion/sample/p-value labels (SD=, SE=, N=, n=, p=, df=)
+                    if not re.search(r'(?:SD|SE|SEM|IQR|df|(?<![A-Za-z])[Nn]|(?<![A-Za-z])p(?:\s*-?\s*value)?)\s*(?:=|:|<|>|≤|≥|of|was|is)?\s*$', before_num, re.I):
+                        imm_val = _safe_float(m_imm.group('num'))
+
+                if pre_effects:
+                    best_ef = max(pre_effects, key=lambda ef: ef['end'])
+                    point_val = best_ef['value']
+                    point_name = best_ef['metric']
+                elif pre_means:
+                    best_m = max(pre_means, key=lambda item: item[1])
+                    # If an immediately preceding different raw value (not SD/SE) sits closer than the mean, prefer it
+                    if imm_val is not None and abs(imm_val - best_m[2]) > 1e-9 and (pre_anchor - best_m[1]) > 25:
+                        point_val = imm_val
+                        point_name = 'point_estimate'
+                    else:
+                        point_val = best_m[2]
+                        point_name = 'mean'
+                        is_linear_mean = True
+                elif imm_val is not None:
+                    point_val = imm_val
+                    point_name = 'point_estimate'
+                # Otherwise: NEVER fall back to any effect size appearing AFTER ci_start (such as post-CI Cohen's d)!
 
             if point_val is not None:
                 tol = 1e-6

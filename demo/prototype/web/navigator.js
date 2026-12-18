@@ -209,6 +209,10 @@
         showTab('workspace-v3');
         window.lunhengWorkspaceV3.switchTab('trace');
       });
+      action('打开长期科研任务中心（9 态 WAL 恢复与主动跟进）', '9 态生命周期 · WAL 零重复恢复 · 主动跟进 · 受治理经验回滚', () => {
+        showTab('workspace-v3');
+        window.lunhengWorkspaceV3.switchTab('tasks');
+      });
       action('一键运行 V8 Round 2 全链路质检与专家反证', '科研质量分析 → 动态专家路由 → 独立反证 → 工单 V2', () => {
         showTab('workspace-v3');
         window.lunhengWorkspaceV3.runFullPipeline();

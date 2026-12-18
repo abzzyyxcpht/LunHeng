@@ -1,0 +1,101 @@
+{
+  "schema": "lunheng.v8.round4_1.benchmark-independent-audit.v1",
+  "audited_at_utc": "2026-12-18T08:40:28.993760Z",
+  "elapsed_ms": 9647.91,
+  "all_passed": true,
+  "case_inventory": {
+    "v3_workflow": 14,
+    "v3_adversarial": 12,
+    "v4_ea_remediation": 12,
+    "v4_new_hard": 10,
+    "total_unique_cases": 48,
+    "all_48_present_and_unique": true
+  },
+  "anti_cheating_audit": {
+    "engines_scanned": [
+      "prototype/scientific_quality_v2.py",
+      "prototype/deep_quality_engine.py",
+      "prototype/multimodal_figure_v2.py",
+      "prototype/cross_paper_network_v2.py",
+      "prototype/expert_collaboration_v2.py",
+      "prototype/engine.py"
+    ],
+    "case_id_hardcoding_hits": {},
+    "zero_case_id_hardcoding": true,
+    "dynamic_id_randomization_neg_stable": true,
+    "dynamic_id_randomization_pos_stable": true,
+    "content_mutation_tn_to_tp_flip": true
+  },
+  "frozen_baseline_preservation": {
+    "digests_match": {
+      "v8_round3_workflow_cases.json": true,
+      "v8_round3_adversarial_cases.json": true,
+      "v8_round3_benchmark_receipt.json": true,
+      "v8_round3_error_analysis.json": true
+    },
+    "all_frozen_v3_digests_intact": true,
+    "historical_v3_failures_preserved": true
+  },
+  "zero_denominator_null_audit": {
+    "violations_count": 0,
+    "violations": [],
+    "strict_null_compliant": true
+  },
+  "human_spot_check_samples": [
+    {
+      "case_id": "REG-R3-EA01",
+      "discipline": "engineering_cs",
+      "source_type": "real_open_access_paper",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "evidence_preview": "{'discipline': 'engineering_cs', 'study_type': 'ml_benchmark', 'discipline_scores': {'biomedical': 16.5, 'clinical': 7.5, 'engineering_cs': 22.0, 'physical_chem_materials': 0.0, 'social_psych': 0.0}, 'study_type_scores': {'rct': 0.0, 'observational': 0.0, 'experimental_bench': 11.4, 'ml_benchmark': 32.0, 'materials_syn"
+    },
+    {
+      "case_id": "REG-R3-EA04",
+      "discipline": "engineering_cs",
+      "source_type": "real_open_access_paper",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "evidence_preview": "{'conflict_count': 0, 'conflict_check_types': [], 'confidence_intervals_item_status': 'not_reported', 'extracted_p_values_sample': [0.001], 'conflicts': []}"
+    },
+    {
+      "case_id": "REG-R3-EA11",
+      "discipline": "clinical",
+      "source_type": "synthetic_controlled",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "evidence_preview": "{'pair_results': [{'label': 'same_or_overlapping_ci_p04_vs_p06', 'conflict_class': 'indeterminate', 'is_true_conflict': False, 'precision_difference_detected': True, 'disjoint_ci': False, 'explanation': '两项研究在点估计方向上一致（OR: 1.45 vs 1.45，同侧于无效值 1.0），且 95% CI 重叠（[1.02, 2.06] vs [0.98, 2.14]）；仅因显著性阈值（如 p < 0.05 vs p ≥ 0.05）"
+    },
+    {
+      "case_id": "REG-R3-EA12",
+      "discipline": "engineering_cs",
+      "source_type": "real_open_access_paper",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "evidence_preview": "{'ascii_verified': True, 'ascii_span': [182, 225], 'ascii_nfkc_normalized': True, 'ligature_verified': True, 'ligature_span': [182, 225], 'fabricated_verified': False, 'fabricated_reason_code': 'span_unbound'}"
+    },
+    {
+      "case_id": "V8-V4-01",
+      "discipline": "engineering_cs",
+      "source_type": "synthetic_controlled",
+      "expected_defect": true,
+      "predicted_defect": true,
+      "passed": true,
+      "evidence_preview": "{'discipline': 'engineering_cs', 'study_type': 'ml_benchmark', 'confirmed_ledger_conflicts': [], 'stat_conflict_types': ['subgroup_n_sum_consistency'], 'rule_risks': ['ECS-LEAK-001'], 'overstated_claims': [], 'uncertainty_tier': 'high', 'independent_review_executed': True, 'predicts_acceptance': False}"
+    },
+    {
+      "case_id": "V8-V4-09",
+      "discipline": "physical_chem_materials",
+      "source_type": "synthetic_controlled",
+      "expected_defect": false,
+      "predicted_defect": false,
+      "passed": true,
+      "evidence_preview": "{'adjudication_status': 'disputed_preserved', 'adjudication_method': 'evidence_weighted_non_majority', 'majority_vote_used': False, 'requires_human_review': True, 'independence_verified': False, 'independence_label_zh': '独立性未充分确认', 'independent_consensus_allowed': False, 'effective_independent_sources': 2}"
+    }
+  ],
+  "epistemic_caveat": "Finite 48-case offline deterministic benchmark verifies precision, grounding, and anti-regression; it does not claim 100% open-world accuracy across unseen journals, scanned PDFs, or human peer review."
+}

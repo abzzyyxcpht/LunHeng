@@ -87,6 +87,7 @@ import sqlite3
 import sys
 import time
 from typing import Any, Iterator
+import unicodedata
 from uuid import uuid4
 
 # ---------------------------------------------------------------------------
@@ -854,6 +855,44 @@ def _collect_searchable_corpus(
     }
 
 
+def _find_verbatim_span_nfkc(haystack: str, needle: str) -> tuple[int, int, bool] | None:
+    """Find contiguous verbatim match with Unicode NFKC ligature equivalence & exact original span mapping (EA-12).
+
+    Returns `(start, end, nfkc_normalized)` into `haystack`, or `None` if no exact/NFKC-equivalent span exists.
+    Zero tolerance for fabricated, missing, or altered words/numbers.
+    """
+    if not haystack or not needle:
+        return None
+    idx = haystack.find(needle)
+    if idx >= 0:
+        return idx, idx + len(needle), False
+
+    needle_norm = unicodedata.normalize('NFKC', needle)
+    if not needle_norm:
+        return None
+
+    norm_chars: list[str] = []
+    norm_to_orig: list[int] = []
+    for orig_i, ch in enumerate(haystack):
+        decomp = unicodedata.normalize('NFKC', ch)
+        for nc in decomp:
+            norm_chars.append(nc)
+            norm_to_orig.append(orig_i)
+    hay_norm = ''.join(norm_chars)
+
+    search_from = 0
+    n_len = len(needle_norm)
+    while True:
+        pos = hay_norm.find(needle_norm, search_from)
+        if pos < 0:
+            return None
+        orig_start = norm_to_orig[pos]
+        orig_end = norm_to_orig[pos + n_len - 1] + 1
+        if unicodedata.normalize('NFKC', haystack[orig_start:orig_end]) == needle_norm:
+            return orig_start, orig_end, True
+        search_from = pos + 1
+
+
 def verify_verbatim_quote_v2(
     document: dict[str, Any] | None,
     quote: str,
@@ -865,7 +904,8 @@ def verify_verbatim_quote_v2(
     """Verify that `quote` is an exact contiguous substring in the actual document/evidence.
 
     Delegates to `prototype.jiuwen_rails.verify_verbatim_citation` when already loaded
-    for paragraph quotes and enforces exact matching across paragraphs, tables, figures,
+    for paragraph quotes and enforces exact matching (plus Unicode NFKC typographic ligature
+    equivalence with exact original character-span mapping) across paragraphs, tables, figures,
     references, and supplied raw paper texts. Fabricated paragraph IDs, page numbers, or
     paraphrased/invented quotes are strictly rejected as `locator_unverified`.
     """
@@ -906,7 +946,8 @@ def verify_verbatim_quote_v2(
                         'locator_status': 'locator_unverified',
                         'reason': f'声称页码 page={claimed_page} 在段落 {target_pid} 中不存在或不匹配（实际 page={actual_page}）。',
                     }
-            # Delegate to jiuwen_rails if loaded, else identical contiguous substring rule.
+            # Delegate to jiuwen_rails if loaded; apply NFKC ligature fallback ONLY on span_unbound.
+            text = para.get('text') or ''
             if 'prototype.jiuwen_rails' in sys.modules and isinstance(document, dict):
                 rail_res = sys.modules['prototype.jiuwen_rails'].verify_verbatim_citation(
                     document, target_pid, q_str, provenance=provenance
@@ -918,20 +959,37 @@ def verify_verbatim_quote_v2(
                         'locator_status': 'verified_verbatim',
                         'source_kind': 'manuscript_paragraph',
                     }
+                if rail_res.get('reason_code') == 'span_unbound':
+                    nfkc_hit = _find_verbatim_span_nfkc(text, q_str)
+                    if nfkc_hit is not None:
+                        s_i, e_i, used_nfkc = nfkc_hit
+                        return {
+                            'verified': True,
+                            'quote': q_str,
+                            'paragraph_id': target_pid,
+                            'start': s_i,
+                            'end': e_i,
+                            'nfkc_normalized': used_nfkc,
+                            'locator': {'paragraph_id': target_pid, **{k: v for k, v in loc_dict.items() if k != 'paragraph_id'}, **({'page': para['page']} if para.get('page') is not None and 'page' not in loc_dict else {})},
+                            'reason_code': 'verified_verbatim',
+                            'locator_status': 'verified_verbatim',
+                            'source_kind': 'manuscript_paragraph',
+                        }
                 return {
                     **rail_res,
                     'locator': loc_dict,
                     'locator_status': 'locator_unverified',
                 }
-            text = para.get('text') or ''
-            idx = text.find(q_str)
-            if idx >= 0:
+            hit = _find_verbatim_span_nfkc(text, q_str)
+            if hit is not None:
+                s_i, e_i, used_nfkc = hit
                 return {
                     'verified': True,
                     'quote': q_str,
                     'paragraph_id': target_pid,
-                    'start': idx,
-                    'end': idx + len(q_str),
+                    'start': s_i,
+                    'end': e_i,
+                    'nfkc_normalized': used_nfkc,
                     'locator': {'paragraph_id': target_pid, **({'page': para['page']} if para.get('page') is not None else {})},
                     'reason_code': 'verified_verbatim',
                     'locator_status': 'verified_verbatim',
@@ -949,15 +1007,17 @@ def verify_verbatim_quote_v2(
         # If target_paper_id is also provided (cross-paper evidence snippet with paper paragraph_id), check that paper!
         if target_paper_id and target_paper_id in corpus['papers']:
             ptext = corpus['papers'][target_paper_id]['text']
-            idx = ptext.find(q_str)
-            if idx >= 0 and claimed_page is None:
+            hit = _find_verbatim_span_nfkc(ptext, q_str)
+            if hit is not None and claimed_page is None:
+                s_i, e_i, used_nfkc = hit
                 return {
                     'verified': True,
                     'quote': q_str,
                     'paper_id': target_paper_id,
                     'paragraph_id': target_pid,
-                    'start': idx,
-                    'end': idx + len(q_str),
+                    'start': s_i,
+                    'end': e_i,
+                    'nfkc_normalized': used_nfkc,
                     'locator': {'paper_id': target_paper_id, 'paragraph_id': target_pid},
                     'reason_code': 'verified_verbatim',
                     'locator_status': 'verified_verbatim',
@@ -994,14 +1054,16 @@ def verify_verbatim_quote_v2(
                 'locator_status': 'locator_unverified',
                 'reason': f'参考文献 {target_ref_id} 未记录页码 page={claimed_page}。',
             }
-        idx = ref_entry['text'].find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(ref_entry['text'], q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'reference_id': target_ref_id,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'reference_id': target_ref_id},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1027,14 +1089,16 @@ def verify_verbatim_quote_v2(
                 'locator_status': 'locator_unverified',
                 'reason': f'图表 {target_fig_id} 不存在或无图注文本。',
             }
-        idx = fig_text.find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(fig_text, q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'figure_id': target_fig_id,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'figure_id': target_fig_id},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1051,14 +1115,16 @@ def verify_verbatim_quote_v2(
 
     if target_table_id:
         tab_text = corpus['tables'].get(target_table_id, '')
-        idx = tab_text.find(q_str) if tab_text else -1
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(tab_text, q_str) if tab_text else None
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'table_id': target_table_id,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'table_id': target_table_id},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1076,14 +1142,16 @@ def verify_verbatim_quote_v2(
     if target_paper_id:
         pentry = corpus['papers'].get(target_paper_id)
         if pentry and claimed_page is None:
-            idx = pentry['text'].find(q_str)
-            if idx >= 0:
+            hit = _find_verbatim_span_nfkc(pentry['text'], q_str)
+            if hit is not None:
+                s_i, e_i, used_nfkc = hit
                 return {
                     'verified': True,
                     'quote': q_str,
                     'paper_id': target_paper_id,
-                    'start': idx,
-                    'end': idx + len(q_str),
+                    'start': s_i,
+                    'end': e_i,
+                    'nfkc_normalized': used_nfkc,
                     'locator': {'paper_id': target_paper_id},
                     'reason_code': 'verified_verbatim',
                     'locator_status': 'verified_verbatim',
@@ -1102,8 +1170,9 @@ def verify_verbatim_quote_v2(
     # Reject if a page number was asserted without matching any paragraph's page metadata.
     for pid, para in paragraphs.items():
         text = para.get('text') or ''
-        idx = text.find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(text, q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             if claimed_page is not None and str(para.get('page')) != str(claimed_page):
                 return {
                     'verified': False,
@@ -1117,8 +1186,9 @@ def verify_verbatim_quote_v2(
                 'verified': True,
                 'quote': q_str,
                 'paragraph_id': pid,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'paragraph_id': pid, **({'page': para['page']} if para.get('page') is not None else {})},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1136,14 +1206,16 @@ def verify_verbatim_quote_v2(
         }
 
     for tid, ttext in corpus['tables'].items():
-        idx = ttext.find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(ttext, q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'table_id': tid,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'table_id': tid},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1151,14 +1223,16 @@ def verify_verbatim_quote_v2(
             }
 
     for fid, ftext in corpus['figures'].items():
-        idx = ftext.find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(ftext, q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'figure_id': fid,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'figure_id': fid},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1166,14 +1240,16 @@ def verify_verbatim_quote_v2(
             }
 
     for rid, rentry in corpus['references'].items():
-        idx = rentry['text'].find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(rentry['text'], q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'reference_id': rid,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'reference_id': rid},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',
@@ -1181,14 +1257,16 @@ def verify_verbatim_quote_v2(
             }
 
     for paper_id, pentry in corpus['papers'].items():
-        idx = pentry['text'].find(q_str)
-        if idx >= 0:
+        hit = _find_verbatim_span_nfkc(pentry['text'], q_str)
+        if hit is not None:
+            s_i, e_i, used_nfkc = hit
             return {
                 'verified': True,
                 'quote': q_str,
                 'paper_id': paper_id,
-                'start': idx,
-                'end': idx + len(q_str),
+                'start': s_i,
+                'end': e_i,
+                'nfkc_normalized': used_nfkc,
                 'locator': {'paper_id': paper_id},
                 'reason_code': 'verified_verbatim',
                 'locator_status': 'verified_verbatim',

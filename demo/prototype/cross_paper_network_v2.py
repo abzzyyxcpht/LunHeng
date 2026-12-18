@@ -500,8 +500,8 @@ def extract_research_context(
 # Quantitative, CI, P-Value, and Polarity Extraction
 # ---------------------------------------------------------------------------
 _RATIO_CI_RE = re.compile(
-    r'\b(?P<measure>a?(?:HR|OR|RR)|SMD)\s*[:=]\s*(?P<val>-?\d+(?:\.\d+)?)'
-    r'(?:\s*,?\s*\(?\s*(?P<ci_pct>\d{2})%\s*(?i:CI)\s*[:=]?\s*(?P<lo>-?\d+(?:\.\d+)?)\s*(?:[-–—~]|(?i:to))\s*(?P<hi>-?\d+(?:\.\d+)?)\s*\)?)?'
+    r'\b(?P<measure>a?(?:HR|OR|RR)|SMD|MD|(?i:mean\s+difference))\s*[:=]\s*(?P<val>-?\d+(?:\.\d+)?)'
+    r'(?:\s*,?\s*\(?\s*(?P<ci_pct>\d{2})%\s*(?i:CI)\s*[:=]?\s*(?P<lo>-?\d+(?:\.\d+)?)\s*(?:[-–—~]|(?i:to)|,)\s*(?P<hi>-?\d+(?:\.\d+)?)\s*\)?)?'
 )
 _STANDALONE_CI_RE = re.compile(
     r'(?P<ci_pct>\d{2})%\s*CI\s*[:=]?\s*[\[(]?\s*(?P<lo>-?\d+(?:\.\d+)?)\s*(?:[-–—~]|to|,)\s*(?P<hi>-?\d+(?:\.\d+)?)\s*[\])]?',
@@ -613,7 +613,8 @@ def _extract_effect_profile(study: dict[str, Any]) -> dict[str, Any]:
 
     m_ratio = _RATIO_CI_RE.search(text)
     if m_ratio:
-        ratio_measure = m_ratio.group('measure').upper().lstrip('A')
+        raw_meas = re.sub(r'\s+', ' ', m_ratio.group('measure')).strip().upper()
+        ratio_measure = 'MD' if raw_meas == 'MEAN DIFFERENCE' else raw_meas.lstrip('A')
         ratio_val = float(m_ratio.group('val'))
         if m_ratio.group('lo') and m_ratio.group('hi'):
             ci_low = ci_low if ci_low is not None else float(m_ratio.group('lo'))
@@ -1804,6 +1805,65 @@ def classify_cross_paper_conflict(
             'review_advice': '请人工核查两篇文献的原始受试群体、实验条件、研究设计与统计口径，切勿草率判定为研究错误。',
             'epistemic_notice': DIFFERENT_RESULTS_NOTICE,
         }
+
+    # EA-11 guard: Before declaring positive-vs-null (or negative-vs-null) a true_evidence_conflict,
+    # check whether both studies report same-direction point estimates (OR/HR/RR/MD/SMD) with overlapping
+    # 95% CIs (p-value dichotomania / sample-size precision difference rather than real contradiction).
+    dir_pair = {eff_a['direction'], eff_b['direction']}
+    if (
+        dir_pair in ({'positive', 'null'}, {'negative', 'null'})
+        and not divergence['disjoint_ci']
+        and not divergence['numeric_divergence']
+        and not (version_shift['detected'] and version_shift.get('headline_changed'))
+        and eff_a['ci_low'] is not None and eff_a['ci_high'] is not None
+        and eff_b['ci_low'] is not None and eff_b['ci_high'] is not None
+    ):
+        est_a = eff_a['ratio_value'] if eff_a['ratio_value'] is not None else eff_a['metric_value']
+        est_b = eff_b['ratio_value'] if eff_b['ratio_value'] is not None else eff_b['metric_value']
+        if est_a is not None and est_b is not None:
+            is_ratio_m = (
+                eff_a.get('ratio_measure') in ('OR', 'HR', 'RR')
+                or eff_b.get('ratio_measure') in ('OR', 'HR', 'RR')
+                or eff_a.get('metric_unit') in ('or', 'hr', 'rr')
+                or eff_b.get('metric_unit') in ('or', 'hr', 'rr')
+            )
+            null_v = 1.0 if is_ratio_m else 0.0
+            same_dir = (est_a - null_v) * (est_b - null_v) > 0
+            cis_overlap = min(eff_a['ci_high'], eff_b['ci_high']) >= max(eff_a['ci_low'], eff_b['ci_low'])
+            if same_dir and cis_overlap:
+                meas_lbl = eff_a.get('ratio_measure') or eff_b.get('ratio_measure') or 'estimate'
+                return {
+                    'schema': SCHEMA_NETWORK_V2,
+                    'study_a_id': pid_a,
+                    'study_b_id': pid_b,
+                    'conflict_class': 'indeterminate',
+                    'conflict_label_zh': CONFLICT_CLASS_LABELS_ZH['indeterminate'],
+                    'edge_type': None,
+                    'is_divergent': False,
+                    'is_true_conflict': False,
+                    'is_research_error': False,
+                    'precision_difference_detected': True,
+                    'human_review_required': True,
+                    'divergence': divergence,
+                    'detected_differences': [],
+                    'secondary_differences': [],
+                    'compatible_dimensions': compatible_dimensions,
+                    'missing_context_dimensions': insufficient_dimensions,
+                    'same_study_version_shift': version_shift,
+                    'meta_analysis_primary_overlap': meta_overlap,
+                    'jump_coordinates': jump_coordinates,
+                    'paper_id': pid_a,
+                    'paragraph_id': jump_coordinates['study_a']['paragraph_id'],
+                    'ticket_hint': jump_coordinates['study_a']['ticket_hint'],
+                    'explanation': (
+                        f'两项研究在点估计方向上一致（{meas_lbl}: {est_a} vs {est_b}，同侧于无效值 {null_v}），'
+                        f'且 95% CI 重叠（[{eff_a["ci_low"]}, {eff_a["ci_high"]}] vs [{eff_b["ci_low"]}, {eff_b["ci_high"]}]）；'
+                        '仅因显著性阈值（如 p < 0.05 vs p ≥ 0.05）二分法造成表观“显著 vs 不显著”差异，'
+                        '反映样本量/统计精度差异而非真实证据冲突，归类为 indeterminate 并建议结合效应量与合并估计复核。'
+                    ),
+                    'review_advice': '请勿仅凭 p=0.05 阈值二分法将同方向、置信区间重叠的两项研究判为真实冲突；建议检查样本量与统计效能。',
+                    'epistemic_notice': DIFFERENT_RESULTS_NOTICE,
+                }
 
     # Genuine scientific evidence conflict: same subject, compatible context, opposing direction or incompatible numerics
     conflict_reason_bits: list[str] = []

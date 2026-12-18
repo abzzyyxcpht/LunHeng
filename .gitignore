@@ -49,3 +49,7 @@ _render_demo/
 
 # portability alias
 /LunHeng-Portable/
+
+# ---- V8 Round 4 Windows 大二进制发行物（本地交付并由 SHA256SUMS.txt 校验，作为 GitHub Release Assets 分发）----
+release/V8-Round4/windows_release/*.zip
+release/V8-Round4/windows_release/*.exe

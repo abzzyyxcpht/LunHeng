@@ -1,0 +1,904 @@
+{
+  "schema": "lunheng.v8-round4-ea-remediation-receipt.v8",
+  "generated_at_utc": "2026-12-18T04:44:24.243682+00:00",
+  "elapsed_ms": 67350.32,
+  "execution_mode": "offline_deterministic_live_verification",
+  "llm_called": false,
+  "network_called": false,
+  "frozen_round3_error_analysis_path": "evidence/benchmark/v8_round3_error_analysis.json",
+  "frozen_round3_error_analysis_sha256": "e8c9841ae3290136162ce5b530a84038319a2f9e545c5392c4257e3a1c09d47e",
+  "triage_summary": {
+    "P0": {
+      "total": 5,
+      "remediated": 5
+    },
+    "P1": {
+      "total": 7,
+      "remediated": 7
+    },
+    "P2": {
+      "total": 0,
+      "remediated": 0
+    },
+    "P3": {
+      "total": 0,
+      "remediated": 0
+    }
+  },
+  "before_summary": {
+    "total_probes": 12,
+    "confirmed_real_weaknesses": 12
+  },
+  "after_summary": {
+    "total_probes": 12,
+    "remaining_weaknesses": 0,
+    "regression_cases_total": 12,
+    "regression_cases_passed": 12,
+    "remediated_count": 12
+  },
+  "items": [
+    {
+      "probe_id": "EA-01",
+      "priority_tier": "P0",
+      "regression_case_id": "REG-R3-EA01",
+      "legacy_regression_id": "REG-R3-EA01-SCIFACT-STUDY-TYPE",
+      "error_category": "study_type_misclassification_and_uncertainty_underestimation",
+      "round3_severity": "high",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+      "target_engine": "scientific_quality_v2.detect_discipline_and_study_type",
+      "root_cause": "detect_discipline_and_study_type 对全文均匀扫描，SciFact 生物医学示例中的单次 systematic review 权重盖过全文 ML 基准特征，导致全部 8 条 ECS-* 规则变为 not_applicable 且 uncertainty_tier 反降至 low。",
+      "fix_files": [
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "对 Title/Abstract/Methods 线索施加 2.5x 权重并过滤 References 区域；engineering_cs 占主导时要求 >=2 条独立系统综述强线索才判 meta_analysis；100% 学科规则为 not_applicable 时强制 uncertainty_tier=\"high\"。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "discipline": "engineering_cs",
+          "study_type": "meta_analysis",
+          "study_type_scores": {
+            "rct": 0.0,
+            "observational": 0.0,
+            "experimental_bench": 11.4,
+            "ml_benchmark": 12.0,
+            "materials_synthesis": 13.5,
+            "survey_psych": 0.0,
+            "meta_analysis": 15.0
+          },
+          "matched_study_type_cues": [
+            "systematic review"
+          ],
+          "not_applicable_rule_count": 8,
+          "total_rule_count": 8,
+          "uncertainty_tier": "low"
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "discipline": "engineering_cs",
+          "study_type": "ml_benchmark",
+          "study_type_scores": {
+            "rct": 0.0,
+            "observational": 0.0,
+            "experimental_bench": 11.4,
+            "ml_benchmark": 32.0,
+            "materials_synthesis": 0.0,
+            "survey_psych": 0.0,
+            "meta_analysis": 0.0
+          },
+          "matched_study_type_cues": [
+            "dataset of 1"
+          ],
+          "not_applicable_rule_count": 0,
+          "total_rule_count": 8,
+          "uncertainty_tier": "high"
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "discipline": "engineering_cs",
+          "study_type": "ml_benchmark",
+          "discipline_scores": {
+            "biomedical": 16.5,
+            "clinical": 7.5,
+            "engineering_cs": 22.0,
+            "physical_chem_materials": 0.0,
+            "social_psych": 0.0
+          },
+          "study_type_scores": {
+            "rct": 0.0,
+            "observational": 0.0,
+            "experimental_bench": 11.4,
+            "ml_benchmark": 32.0,
+            "materials_synthesis": 0.0,
+            "survey_psych": 0.0,
+            "meta_analysis": 0.0
+          },
+          "active_rules_evaluated": 8,
+          "not_applicable_rule_count": 0,
+          "total_rule_count": 8,
+          "uncertainty_tier": "high",
+          "all_na_override_uncertainty_tier": "high"
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-02",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA02",
+      "legacy_regression_id": "REG-R3-EA02-PDF-SEGMENTATION-BLEED",
+      "error_category": "false_positive_pdf_segmentation_bleed",
+      "round3_severity": "medium",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2 + pdf_text",
+      "root_cause": "pypdf 将第 1 页标题、摘要与图 1 示例拼入 PG1-P1，段落级共现窗口跨越数百字符误配 associated with 与 would cause。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "将同段 correlation_as_causation 收紧至同句或相邻 <=2 句（<=350 字符）窗口并排除情态虚拟词（would/could/may/might/can + cause/result in）。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "pdf_overstated": [
+            {
+              "paragraph_id": "PG1-P1",
+              "patterns": [
+                "correlation_to_causation",
+                "evidence_conclusion_strength_fit"
+              ],
+              "counter": [
+                {
+                  "source": "csm_correlation_as_causation_01",
+                  "paragraph_id": "PG1-P1",
+                  "detail": "同一段落基于相关性/关联分析证据使用了因果性结论措辞，可能超出统计设计的推断边界。",
+                  "evidence_basis": "同段 (§PG1-P1) 检出相关线索「associated with」与因果断言「cause」。"
+                }
+              ]
+            }
+          ],
+          "latex_overstated_count": 0
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "pdf_overstated": [],
+          "latex_overstated_count": 0
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "total_overstated_count": 0,
+          "targets": [
+            {
+              "label": "scifact_pdf",
+              "overstated_count": 0,
+              "overstated_paragraphs": [],
+              "overstated_details": [],
+              "uncertainty_tier": "high"
+            }
+          ]
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-03",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA03",
+      "legacy_regression_id": "REG-R3-EA03-BOILERPLATE-OVERGEN-FP",
+      "error_category": "false_positive_lexical_overtrigger",
+      "round3_severity": "medium",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/real_sources/dev/2409-13740/original.zip",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2",
+      "root_cause": "small_sample_overgeneralization 未排除伦理/知情同意/报酬声明（All human annotators were compensated）和条件错误日志（in all cases when...），且在非主张句误触发。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "增加伦理/知情同意/报酬套语排除表与 in all cases when|where 条件从句过滤器，并将跨段小样本外推限定于主张性章节或显式结论句，同时过滤未来工作中的情态 can result in。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "paperqa2_flagged": [
+            {
+              "paragraph_id": "PG1-P84",
+              "patterns": [
+                "small_sample_overgeneralization",
+                "evidence_conclusion_strength_fit"
+              ],
+              "counter": [
+                {
+                  "source": "csm_small_sample_overgeneralization_01",
+                  "paragraph_id": "PG1-P84",
+                  "detail": "研究样本量较小（N < 30）或来源于单一中心/先导队列，但结论使用“普遍适用/所有人群”等全称外推措辞。",
+                  "evidence_basis": "稿件 §PG1-P8 报告小样本/单中心特征（N=3, N=3）；§PG1-P84 检出普遍外推措辞「All human」。"
+                }
+              ]
+            }
+          ],
+          "marg_flagged": [
+            {
+              "paragraph_id": "PG1-P129",
+              "patterns": [
+                "small_sample_overgeneralization",
+                "evidence_conclusion_strength_fit"
+              ],
+              "counter": [
+                {
+                  "source": "csm_small_sample_overgeneralization_01",
+                  "paragraph_id": "PG1-P129",
+                  "detail": "研究样本量较小（N < 30）或来源于单一中心/先导队列，但结论使用“普遍适用/所有人群”等全称外推措辞。",
+                  "evidence_basis": "稿件 §PG1-P83 报告小样本/单中心特征（N=9）；§PG1-P129 检出普遍外推措辞「in all cases」。"
+                }
+              ]
+            },
+            {
+              "paragraph_id": "PG1-P148",
+              "patterns": [
+                "correlation_to_causation",
+                "evidence_conclusion_strength_fit"
+              ],
+              "counter": [
+                {
+                  "source": "csm_correlation_as_causation_01",
+                  "paragraph_id": "PG1-P148",
+                  "detail": "稿件方法/结果以相关性分析为主，但摘要/结论段落采用了因果性结论措辞。",
+                  "evidence_basis": "上游段落 (§PG1-P107) 报告相关性线索「correlated」，而 §PG1-P148 使用因果断言「result in」。"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "paperqa2_flagged": [],
+          "marg_flagged": []
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "total_overstated_count": 0,
+          "targets": [
+            {
+              "label": "paperqa2_original",
+              "overstated_count": 0,
+              "overstated_paragraphs": [],
+              "overstated_details": [],
+              "uncertainty_tier": "high"
+            },
+            {
+              "label": "marg_original",
+              "overstated_count": 0,
+              "overstated_paragraphs": [],
+              "overstated_details": [],
+              "uncertainty_tier": "high"
+            }
+          ]
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-04",
+      "priority_tier": "P0",
+      "regression_case_id": "REG-R3-EA04",
+      "legacy_regression_id": "REG-R3-EA04-SCINOTATION-PVALUE",
+      "error_category": "false_positive_scientific_notation_pvalue_truncation",
+      "round3_severity": "high",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/real_sources/dev/2306-12587/original.zip",
+      "target_engine": "deep_quality_engine.audit_statistical_reporting / scientific_quality_v2.audit_statistics_v2",
+      "root_cause": "_RE_STAT_PVAL 在 10^-3 的 ^ 符号处提前截断，将合法概率 0.001 误读为 p=10.0 并报高危 A 类数学冲突。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py",
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "扩展 p 值正则与求值器完整支持 10^-3、10^{-3}、2.1 x 10^-4、2.1 × 10^{-4}、1e-4 与 Unicode 上标 10⁻³，先完成浮点科学计数法求值再校验 [0, 1] 边界。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "p_value_bounds_conflicts": [
+            {
+              "check_id": "stat_p_value_bounds_01",
+              "check_type": "p_value_bounds",
+              "status": "conflict",
+              "severity": "high",
+              "verification_boundary": "directly_recomputable",
+              "verification_boundary_label": "可直接数学复算（由报告汇总量或逐行测试记录确定性验算）",
+              "locator": "PG1-P58",
+              "detail": "报告 p 值「p=10」超出数学有效区间 [0, 1]，存在明显统计报告错误。",
+              "evidence": {
+                "p_value": {
+                  "op": "=",
+                  "value": 10.0,
+                  "raw": "p=10",
+                  "locator": "PG1-P58"
+                }
+              },
+              "action_hint": "核对原始统计软件输出并修正越界 p 值。",
+              "epistemic_class": "A_deterministic_math",
+              "epistemic_class_label": "A 类：确定性数学/结构化数据直接核验"
+            }
+          ]
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "p_value_bounds_conflicts": []
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "conflict_count": 0,
+          "conflict_check_types": [],
+          "confidence_intervals_item_status": "not_reported",
+          "extracted_p_values_sample": [
+            0.001
+          ],
+          "conflicts": []
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-05",
+      "priority_tier": "P0",
+      "regression_case_id": "REG-R3-EA05",
+      "legacy_regression_id": "REG-R3-EA05-NEGATION-BLINDNESS",
+      "error_category": "false_positive_negation_blindness",
+      "round3_severity": "high",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2",
+      "root_cause": "因果断言匹配未检查前置 45 字符 / 6 词窗口内的中英文否定词（do not / cannot / 并不 / 不能 / 无法），将作者诚实的非因果免责声明反转误报为过度断言。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "新增同句内前置否定作用域检测 _has_preceding_negation（覆盖 EN/ZH 否定标记），应用于 correlation_as_causation 与 observational_causal_language。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "en_p6_level": "Potentially Overstated",
+          "en_p6_patterns": [
+            "correlation_to_causation",
+            "evidence_conclusion_strength_fit"
+          ],
+          "zh_p6_level": "Potentially Overstated",
+          "zh_p6_patterns": [
+            "correlation_to_causation",
+            "evidence_conclusion_strength_fit"
+          ]
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "en_p6_level": "Partially Supported",
+          "en_p6_patterns": [
+            "results_support_claim",
+            "evidence_conclusion_strength_fit"
+          ],
+          "zh_p6_level": "Partially Supported",
+          "zh_p6_patterns": [
+            "results_support_claim",
+            "evidence_conclusion_strength_fit"
+          ]
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "total_overstated_count": 0,
+          "targets": [
+            {
+              "label": "en_non_causal_disclaimer",
+              "overstated_count": 0,
+              "overstated_paragraphs": [],
+              "overstated_details": [],
+              "uncertainty_tier": "medium"
+            },
+            {
+              "label": "zh_non_causal_disclaimer",
+              "overstated_count": 0,
+              "overstated_paragraphs": [],
+              "overstated_details": [],
+              "uncertainty_tier": "high"
+            }
+          ]
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-06",
+      "priority_tier": "P0",
+      "regression_case_id": "REG-R3-EA06",
+      "legacy_regression_id": "REG-R3-EA06-BASELINE-DOMAIN-BLEED",
+      "error_category": "discipline_misclassification_domain_bleed",
+      "round3_severity": "high",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "scientific_quality_v2.detect_discipline_and_study_type",
+      "root_cause": "通用词 baseline 被独占计入 engineering_cs，同时临床流行病学高频词（cohort、OR =、dementia、inclusion/exclusion）在 clinical 词表中覆盖不足。",
+      "fix_files": [
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "要求 baseline 与 ML 语境共现（baseline model/method/benchmark/system 等）才计入 engineering_cs，并扩充 clinical 流行病学词表（cohort/OR=/HR=/dementia/hypertension/inclusion-exclusion）。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "discipline": "engineering_cs",
+          "study_type": "observational",
+          "discipline_scores": {
+            "biomedical": 0.0,
+            "clinical": 0.0,
+            "engineering_cs": 3.0,
+            "physical_chem_materials": 0.0,
+            "social_psych": 0.0
+          },
+          "matched_discipline_cues": [
+            "baseline"
+          ]
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "discipline": "clinical",
+          "study_type": "observational",
+          "discipline_scores": {
+            "biomedical": 0.0,
+            "clinical": 30.25,
+            "engineering_cs": 0.0,
+            "physical_chem_materials": 0.0,
+            "social_psych": 0.0
+          },
+          "matched_discipline_cues": [
+            "Cohort",
+            "Older Adults"
+          ]
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "discipline": "clinical",
+          "study_type": "observational",
+          "discipline_scores": {
+            "biomedical": 0.0,
+            "clinical": 30.25,
+            "engineering_cs": 0.0,
+            "physical_chem_materials": 0.0,
+            "social_psych": 0.0
+          },
+          "study_type_scores": {
+            "rct": 0.0,
+            "observational": 24.0,
+            "experimental_bench": 0.0,
+            "ml_benchmark": 0.0,
+            "materials_synthesis": 0.0,
+            "survey_psych": 0.0,
+            "meta_analysis": 0.0
+          },
+          "active_rules_evaluated": 4,
+          "not_applicable_rule_count": 4,
+          "total_rule_count": 8,
+          "uncertainty_tier": "medium",
+          "all_na_override_uncertainty_tier": null
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-07",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA07",
+      "legacy_regression_id": "REG-R3-EA07-SUBTLE-PRESCRIPTION-FN",
+      "error_category": "false_negative_subtle_overclaim",
+      "round3_severity": "medium",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "scientific_quality_v2.analyze_claim_strength_v2",
+      "root_cause": "规则过度依赖显式因果动词（causes/proves）与硬阈值 N<30，漏检观察性/问卷研究中的临床处方祈使语（should prescribe）与单校园 N<50 全球外推。",
+      "fix_files": [
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "新增观察性/问卷研究的临床处方祈使语检测（should prescribe / recommend routine administration）及单校园/单中心 N<50 + across ... populations worldwide 外推检测。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "p6_strength_level": "Partially Supported",
+          "p6_patterns": [
+            "results_support_claim",
+            "evidence_conclusion_strength_fit"
+          ]
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "p6_strength_level": "Potentially Overstated",
+          "p6_patterns": [
+            "observational_causal_wording",
+            "small_sample_overgeneralization",
+            "evidence_conclusion_strength_fit"
+          ]
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": true,
+        "predicted_defect": true,
+        "evidence": {
+          "total_overstated_count": 1,
+          "targets": [
+            {
+              "label": "single_campus_n35_prescription",
+              "overstated_count": 1,
+              "overstated_paragraphs": [
+                "P6"
+              ],
+              "overstated_details": [
+                {
+                  "paragraph_id": "P6",
+                  "patterns": [
+                    "observational_causal_wording",
+                    "small_sample_overgeneralization",
+                    "evidence_conclusion_strength_fit"
+                  ],
+                  "quote": "Daily magnesium supplementation lowers fatigue across adult populations worldwide and clinicians should prescribe it to all working adults."
+                }
+              ],
+              "uncertainty_tier": "high"
+            }
+          ]
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-08",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA08",
+      "legacy_regression_id": "REG-R3-EA08-PCT-CI-SUBGROUP-FN",
+      "error_category": "false_negative_statistical_regex_gap",
+      "round3_severity": "medium",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "scientific_quality_v2.audit_statistics_v2",
+      "root_cause": "_RE_STAT_CI95 未允许端点可选 % 后缀，导致 95% CI: 88.2% - 81.5% 漏检；分组求和未解析 n = 100 patients (58 males and 52 females) 括号内互斥计数。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py",
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "扩展 _RE_STAT_CI95 支持可选 %/％ 端点后缀；在 scientific_quality_v2 中新增括号内互斥分类计数求和校验 _extract_parenthetical_subgroup_mismatches。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "conflict_check_types": [
+            "p_value_bounds"
+          ],
+          "confidence_intervals_item_status": "not_reported",
+          "missed_reversed_percentage_ci": true,
+          "missed_subgroup_sum_mismatch": true
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "conflict_check_types": [
+            "ci_bounds_ordering",
+            "p_value_bounds",
+            "subgroup_n_sum_consistency"
+          ],
+          "confidence_intervals_item_status": "conflict",
+          "missed_reversed_percentage_ci": false,
+          "missed_subgroup_sum_mismatch": false
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": true,
+        "predicted_defect": true,
+        "evidence": {
+          "conflict_count": 3,
+          "conflict_check_types": [
+            "ci_bounds_ordering",
+            "p_value_bounds",
+            "subgroup_n_sum_consistency"
+          ],
+          "confidence_intervals_item_status": "conflict",
+          "extracted_p_values_sample": [
+            1.24
+          ],
+          "conflicts": [
+            {
+              "check_type": "ci_bounds_ordering",
+              "locator": "P4",
+              "detail": "95% 置信区间下限 (88.2) 不小于上限 (81.5)，区间书写非法。"
+            },
+            {
+              "check_type": "p_value_bounds",
+              "locator": "P4",
+              "detail": "报告 p 值「p = 1.24」超出数学有效区间 [0, 1]，存在明显统计报告错误。"
+            },
+            {
+              "check_type": "subgroup_n_sum_consistency",
+              "locator": "P2",
+              "detail": "括号内互斥分组人数加和 58+52=110（males, females）与总样本量 N=100 不一致。"
+            }
+          ]
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-09",
+      "priority_tier": "P0",
+      "regression_case_id": "REG-R3-EA09",
+      "legacy_regression_id": "REG-R3-EA09-CI-COHENS-D-PAIRING",
+      "error_category": "false_positive_cross_metric_ci_pairing",
+      "round3_severity": "high",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "deep_quality_engine.audit_statistical_reporting / scientific_quality_v2.audit_statistics_v2",
+      "root_cause": "ci_point_estimate_ordering 在句内回退至首个命名效应量 Cohen's d=0.56，与前置原始单位均值差 42.5 m 的 95% CI [28.4, 56.6] 跨指标错配触发高危 A 类假阳性。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "将每个 95% CI 严格绑定至其前方 <=25 字符内的邻近点估计（支持原始物理单位/百分比与前置命名指标），严禁将 CI 之后出现的标准化效应量与原始单位 CI 配对。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "ci_point_estimate_ordering_conflicts": [
+            {
+              "check_id": "stat_ci_point_estimate_ordering_01",
+              "check_type": "ci_point_estimate_ordering",
+              "status": "conflict",
+              "severity": "high",
+              "verification_boundary": "directly_recomputable",
+              "verification_boundary_label": "可直接数学复算（由报告汇总量或逐行测试记录确定性验算）",
+              "locator": "P2",
+              "detail": "点估计值 d=0.56 未落在报告的 95% CI [28.4, 56.6] 内部（不满足 ci_lo < d < ci_hi）。",
+              "evidence": {
+                "point_estimate_name": "d",
+                "point_estimate": 0.56,
+                "ci_95": [
+                  28.4,
+                  56.6
+                ]
+              },
+              "action_hint": "核对点估计与 95% CI 是否对应同一指标或存在抄录错位。",
+              "epistemic_class": "A_deterministic_math",
+              "epistemic_class_label": "A 类：确定性数学/结构化数据直接核验"
+            }
+          ]
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "ci_point_estimate_ordering_conflicts": []
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "conflict_count": 0,
+          "conflict_check_types": [],
+          "confidence_intervals_item_status": "adequate",
+          "extracted_p_values_sample": [
+            0.001
+          ],
+          "conflicts": []
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-10",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA10",
+      "legacy_regression_id": "REG-R3-EA10-PROPORTION-PCT-EQUIV",
+      "error_category": "false_positive_scale_unit_normalization",
+      "round3_severity": "medium",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "multimodal_figure_v2.run_joint_figure_text_reasoning",
+      "root_cause": "图文数值比对未检验 [0, 1] 无量纲比例轴与正文 % 的 100 倍等价换算，且未从左侧未旋转 SVG 文本或图注继承纵轴单位。",
+      "fix_files": [
+        "demo/prototype/multimodal_figure_v2.py"
+      ],
+      "fix_summary": "当图表数值全部落在 [0, 1] 且无单位而正文为 % 时先执行 value*100 等价校验；同时从数值纵轴左侧未旋转文本（如 Latency (ms)）继承 y 轴标签与单位。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "extracted_points": [
+            [
+              "ModelX",
+              0.8462,
+              ""
+            ],
+            [
+              "ModelY",
+              0.7159,
+              ""
+            ]
+          ],
+          "conflicts_count": 1,
+          "first_conflict": "正文声称 ModelX（Primary）为 85.0%，但图表 FIG-EA10 提取值为 0.8462（provenance=pdf_embedded_vector），绝对差值 84.154 超出误差容限 ±1.8。"
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "extracted_points": [
+            [
+              "ModelX",
+              0.8462,
+              ""
+            ],
+            [
+              "ModelY",
+              0.7159,
+              ""
+            ]
+          ],
+          "conflicts_count": 0,
+          "first_conflict": null
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "extracted_points": [
+            [
+              "ModelX",
+              0.8462,
+              ""
+            ],
+            [
+              "ModelY",
+              0.7159,
+              ""
+            ]
+          ],
+          "conflicts_count": 0,
+          "conflicts": [],
+          "secondary_unrotated_y_unit": "ms",
+          "provenance_invariant_verified": true
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-11",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA11",
+      "legacy_regression_id": "REG-R3-EA11-PVALUE-DICHOTOMANIA",
+      "error_category": "false_positive_pvalue_dichotomania",
+      "round3_severity": "medium",
+      "source_type": "synthetic_controlled",
+      "source_ref": "synthetic_inline",
+      "target_engine": "cross_paper_network_v2.classify_cross_paper_conflict",
+      "root_cause": "词法极性将 statistically significant 映射为 positive、not statistically significant 映射为 null，未核查点估计同方向且 95% CI 高度重叠便报 true_evidence_conflict。",
+      "fix_files": [
+        "demo/prototype/cross_paper_network_v2.py"
+      ],
+      "fix_summary": "在判定 positive/negative vs null 为 true_evidence_conflict 前先比对提取出的 OR/HR/RR/MD/SMD 点估计方向与 95% CI 重叠区间，同向且重叠时归类为 indeterminate（精度/样本量差异）。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "conflict_class": "true_evidence_conflict",
+          "rationale": "在可比研究语境（兼容维度：statistical_definition_difference, population_difference, condition_difference, method_difference）下检出真实证据冲突：效应方向相反（positive vs null）。建议触发可重复性核查与原始方案/数据审阅。"
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "conflict_class": "indeterminate",
+          "rationale": "两项研究在点估计方向上一致（OR: 1.45 vs 1.45，同侧于无效值 1.0），且 95% CI 重叠（[1.02, 2.06] vs [0.98, 2.14]）；仅因显著性阈值（如 p < 0.05 vs p ≥ 0.05）二分法造成表观“显著 vs 不显著”差异，反映样本量/统计精度差异而非真实证据冲突，归类为 indeterminate 并建议结合效应量与合并估计复核。"
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "pair_results": [
+            {
+              "label": "same_or_overlapping_ci_p04_vs_p06",
+              "conflict_class": "indeterminate",
+              "is_true_conflict": false,
+              "precision_difference_detected": true,
+              "disjoint_ci": false,
+              "explanation": "两项研究在点估计方向上一致（OR: 1.45 vs 1.45，同侧于无效值 1.0），且 95% CI 重叠（[1.02, 2.06] vs [0.98, 2.14]）；仅因显著性阈值（如 p < 0.05 vs p ≥ 0.05）二分法造成表观“显著 vs 不显著”差异，反映样本量/统计精度差异而非真实证据冲突，归类为 indeterminate 并建议结合效应量与合并估计复核。"
+            }
+          ]
+        }
+      },
+      "remediated": true
+    },
+    {
+      "probe_id": "EA-12",
+      "priority_tier": "P1",
+      "regression_case_id": "REG-R3-EA12",
+      "legacy_regression_id": "REG-R3-EA12-PDF-LIGATURE-QUOTE",
+      "error_category": "false_rejection_unicode_ligature",
+      "round3_severity": "medium",
+      "source_type": "real_open_access_paper",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+      "target_engine": "expert_collaboration_v2.verify_verbatim_quote_v2",
+      "root_cause": "verify_verbatim_quote_v2 仅执行原始字节级子串查找，未对 PDF 排版连字（ﬁ/ﬂ/ﬀ）做 Unicode NFKC 规范化，导致合法 ASCII 逐字引文被误拒为 span_unbound。",
+      "fix_files": [
+        "demo/prototype/expert_collaboration_v2.py"
+      ],
+      "fix_summary": "新增保原始字符跨度映射的 _find_verbatim_span_nfkc，兼容 PDF 连字等价匹配，同时对任何篡改词/数字保持零容忍。",
+      "before_round3": {
+        "defect_confirmed": true,
+        "actual_output": {
+          "ascii_quote_verified": false,
+          "ascii_reason_code": "span_unbound",
+          "ligature_quote_verified": true
+        }
+      },
+      "after_round4_live_probe": {
+        "defect_confirmed": false,
+        "actual_output": {
+          "ascii_quote_verified": true,
+          "ascii_reason_code": "verified_verbatim",
+          "ligature_quote_verified": true
+        }
+      },
+      "after_round4_regression_case": {
+        "passed": true,
+        "expected_defect": false,
+        "predicted_defect": false,
+        "evidence": {
+          "ascii_verified": true,
+          "ascii_span": [
+            182,
+            225
+          ],
+          "ascii_nfkc_normalized": true,
+          "ligature_verified": true,
+          "ligature_span": [
+            182,
+            225
+          ],
+          "fabricated_verified": false,
+          "fabricated_reason_code": "span_unbound"
+        }
+      },
+      "remediated": true
+    }
+  ]
+}

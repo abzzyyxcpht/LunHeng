@@ -1,0 +1,108 @@
+{
+  "schema": "lunheng.v8-round4-e2e-receipt.v1",
+  "generated_at_utc": "2026-12-18T04:48:44.882246Z",
+  "all_passed": true,
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "check": "workspace_v3_6_tabs_booted",
+      "passed": true,
+      "detail": "tab_count=6"
+    },
+    {
+      "check": "reader_v3_real_qasper_long_paper",
+      "passed": true,
+      "detail": "paragraphs=12"
+    },
+    {
+      "check": "reader_v3_diff_and_verbal_gate",
+      "passed": true,
+      "detail": "硬门禁已验证：仅口头回复未修改正文，9 张工单维持未解决（Resolved=0）。"
+    },
+    {
+      "check": "ticket_v2_403_and_10elem_panel",
+      "passed": true,
+      "detail": "403 gate & 10-element auditable panel verified"
+    },
+    {
+      "check": "agent_trace_and_12act_demo",
+      "passed": true,
+      "detail": "12/12 PASS + WAL ledger valid"
+    },
+    {
+      "check": "tasks_v4_interrupt_recoverable_and_followup",
+      "passed": true,
+      "detail": "recoverable task persisted, state-driven followups=31"
+    },
+    {
+      "check": "tasks_v4_wal_zero_duplicate_resume",
+      "passed": true,
+      "detail": "status=awaiting_human, duplicate_executions=0"
+    },
+    {
+      "check": "tasks_v4_model_approve_403_gate",
+      "passed": true,
+      "detail": "安全门禁验证通过（HTTP 403）：硬性权限门禁（HTTP 403）：角色 'model' 严禁代替人类作者批准/确认长任务，仅 actor=\"author\" 可执行人工确认签核"
+    },
+    {
+      "check": "tasks_v4_author_confirm_and_invariants",
+      "passed": true,
+      "detail": "author confirmed completed + governed experience & honest model status verified"
+    },
+    {
+      "check": "zero_flicker_persistent_shell_6_tabs",
+      "passed": true,
+      "detail": "outer .v8w-shell DOM identity preserved across all 6 tabs"
+    },
+    {
+      "check": "command_palette_ctrl_k_v8_round4",
+      "passed": true,
+      "detail": "Ctrl+K locates 长期科研任务中心"
+    },
+    {
+      "check": "responsive_desktop_1440",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_laptop_1280",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_tablet_1024",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_tablet_768",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "responsive_mobile_390",
+      "passed": true,
+      "detail": "max_horizontal_overflow=0px"
+    },
+    {
+      "check": "zero_unexpected_console_errors",
+      "passed": true,
+      "detail": "console_errors=0"
+    },
+    {
+      "check": "zero_page_errors",
+      "passed": true,
+      "detail": "page_errors=0"
+    },
+    {
+      "check": "zero_http_5xx",
+      "passed": true,
+      "detail": "http_5xx=0"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "http_5xx": [],
+  "screenshots_dir": "release/V8-Round4/validation/screenshots"
+}

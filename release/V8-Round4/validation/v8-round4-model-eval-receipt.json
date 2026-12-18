@@ -1,0 +1,1028 @@
+{
+  "schema": "lunheng.model-resilience-eval.v8.round4",
+  "round": "V8-Round4",
+  "generated_at_utc": "2026-12-17T15:13:25.804238+00:00",
+  "total_elapsed_ms": 14532.91,
+  "overall_ok": true,
+  "online_comparative_eval_status": "Pending External API Credentials",
+  "execution_source_separation": {
+    "canonical_sources": [
+      "live_online_call",
+      "local_offline_rules",
+      "cache_hit",
+      "controlled_fault_injection_test",
+      "historical_eval"
+    ],
+    "part_b1_adapter_contracts": "local_offline_rules",
+    "part_b2_credential_readiness": "local_offline_rules",
+    "part_b2_historical_reference": "historical_eval",
+    "part_b3_degradation_scenarios": "controlled_fault_injection_test",
+    "part_b3_deterministic_baseline": "local_offline_rules",
+    "live_online_calls_executed": 0,
+    "money_spent_usd": 0.0,
+    "fabricated_live_results": false
+  },
+  "epistemic_and_security_guarantees": {
+    "raw_secrets_accessed": false,
+    "raw_secrets_leaked": false,
+    "http_402_classified_as_external_billing_blocked": true,
+    "http_402_never_marked_model_capability_failure": true,
+    "uncalled_or_failed_tokens_always_null": true,
+    "uncalled_or_failed_cost_always_null": true,
+    "model_never_auto_closes_tickets": true
+  },
+  "part_b1_adapter_contracts": {
+    "ok": true,
+    "execution_source": "local_offline_rules",
+    "elapsed_ms": 2229.61,
+    "passed_checks": 9,
+    "total_checks": 9,
+    "providers_audited": [
+      "Anthropic",
+      "DashScope",
+      "DeepSeek",
+      "MiniMax",
+      "ModelArts",
+      "OpenAI-Compatible"
+    ],
+    "presets_audited": 5,
+    "profiles_audited": 7,
+    "checks": {
+      "provider_config_and_protocol_normalization": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "supported_protocols": [
+          "openai",
+          "anthropic"
+        ],
+        "presets_verified": 5,
+        "profiles_verified": 7,
+        "invalid_config_rejections": {
+          "unknown_protocol": true,
+          "non_local_http": true,
+          "embedded_api_key_field": true,
+          "url_with_query": true,
+          "timeout_out_of_range": true,
+          "max_tokens_out_of_range": true
+        },
+        "anthropic_min_budget_enforced": true,
+        "presets": [
+          {
+            "preset_id": "deepseek-zen",
+            "provider": "OpenAI-Compatible",
+            "protocol": "openai",
+            "model": "deepseek-v4.1-flash",
+            "openjiuwen_provider": "ProviderType.OpenAI",
+            "effective_endpoint": "https://opencode.ai/zen/go/v1",
+            "has_routing_headers": true,
+            "sdk_max_retries": 0,
+            "verify_ssl": true
+          },
+          {
+            "preset_id": "modelarts-maas",
+            "provider": "ModelArts",
+            "protocol": "openai",
+            "model": "deepseek-v3",
+            "openjiuwen_provider": "ProviderType.ModelArts",
+            "effective_endpoint": "https://api.modelarts-maas.com/v1",
+            "has_routing_headers": false,
+            "sdk_max_retries": 0,
+            "verify_ssl": true
+          },
+          {
+            "preset_id": "deepseek-official",
+            "provider": "DeepSeek",
+            "protocol": "openai",
+            "model": "deepseek-chat",
+            "openjiuwen_provider": "ProviderType.DeepSeek",
+            "effective_endpoint": "https://api.deepseek.com/v1",
+            "has_routing_headers": false,
+            "sdk_max_retries": 0,
+            "verify_ssl": true
+          },
+          {
+            "preset_id": "dashscope-qwen",
+            "provider": "DashScope",
+            "protocol": "openai",
+            "model": "qwen-plus",
+            "openjiuwen_provider": "ProviderType.DashScope",
+            "effective_endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            "has_routing_headers": false,
+            "sdk_max_retries": 0,
+            "verify_ssl": true
+          },
+          {
+            "preset_id": "minimax-anthropic",
+            "provider": "MiniMax",
+            "protocol": "anthropic",
+            "model": "MiniMax-M3.1-Flash-Preview",
+            "openjiuwen_provider": "ProviderType.Anthropic",
+            "effective_endpoint": "https://api.minimaxi.com/anthropic",
+            "has_routing_headers": false,
+            "sdk_max_retries": 0,
+            "verify_ssl": true
+          }
+        ]
+      },
+      "request_schema_contract": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "max_prompt_chars": 100000,
+        "max_response_chars": 60000,
+        "empty_input_rejected": true,
+        "oversized_input_rejected": true
+      },
+      "response_schema_contract": {
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "required_keys_present": true,
+        "stop_reason_normalization_ok": true,
+        "status": "completed_candidate_only",
+        "actual_tokens": null,
+        "actual_cost_usd": null
+      },
+      "timeout_handling_contract": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "llm_bridge_code": "timeout",
+        "v4_error_category": "timeout",
+        "retryable": false
+      },
+      "retry_and_rate_limit_429_contract": {
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "flaky_429_recovered": true,
+        "flaky_429_attempts": 3,
+        "flaky_429_retries_used": 2,
+        "retry_sleeps_capped_s": [
+          0.5,
+          0.5
+        ],
+        "http_402_zero_retries_verified": true,
+        "base_sdk_max_retries": 0
+      },
+      "error_classification_taxonomy": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "probes": {
+          "http_401": {
+            "expected_category": "auth_failed_401",
+            "actual_category": "auth_failed_401",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "http_402": {
+            "expected_category": "external_billing_blocked_402",
+            "actual_category": "external_billing_blocked_402",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "http_403": {
+            "expected_category": "permission_denied_403",
+            "actual_category": "permission_denied_403",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "http_429": {
+            "expected_category": "rate_limited_429",
+            "actual_category": "rate_limited_429",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": true,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "http_500": {
+            "expected_category": "upstream_server_error_5xx",
+            "actual_category": "upstream_server_error_5xx",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": true,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "timeout": {
+            "expected_category": "timeout",
+            "actual_category": "timeout",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "network": {
+            "expected_category": "network_unreachable",
+            "actual_category": "network_unreachable",
+            "is_model_capability_failure": false,
+            "is_external_blocker": true,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "malformed": {
+            "expected_category": "malformed_payload",
+            "actual_category": "malformed_payload",
+            "is_model_capability_failure": true,
+            "is_external_blocker": false,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          },
+          "empty": {
+            "expected_category": "empty_response",
+            "actual_category": "empty_response",
+            "is_model_capability_failure": true,
+            "is_external_blocker": false,
+            "retryable": false,
+            "diagnostic_safe": true,
+            "passed": true
+          }
+        }
+      },
+      "token_and_cost_accounting_contract": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "openai_usage_normalized": {
+          "input_tokens": 120,
+          "output_tokens": 45
+        },
+        "anthropic_usage_normalized": {
+          "input_tokens": 200,
+          "output_tokens": 80
+        },
+        "uncalled_cost_usd": null,
+        "unpriced_preview_cost_usd": null,
+        "unpriced_preview_note": "Preview 模型暂无稳定公开定价表，费用诚实置为 null（绝不估算虚构单价）",
+        "rate_table_models": [
+          "MiniMax-M3.1-Flash-Preview",
+          "claude-3-7-sonnet-latest",
+          "deepseek-chat",
+          "deepseek-v3",
+          "qwen-plus"
+        ]
+      },
+      "privacy_outbound_consent_gate_contract": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "v7_invoke_raises_privacy_consent_error": true,
+        "v7_eval_blocked_status": "blocked_privacy_consent_required",
+        "gateway_blocked_status": "blocked_privacy_consent_required",
+        "pii_redaction_verified": true,
+        "pii_redaction_counts": {
+          "emails": 1,
+          "orcids": 1,
+          "phones": 0,
+          "author_lines": 2,
+          "institutions": 1,
+          "sites": 1
+        }
+      },
+      "sha256_audit_logging_contract": {
+        "passed": true,
+        "execution_source": "local_offline_rules",
+        "entries_verified": 2,
+        "chain_head": "bc979d55768e002b9caf05cb8d16fa657a4ea546ff67cf92c0ec063dc3bf0f80",
+        "tamper_detection_verified": true
+      }
+    }
+  },
+  "part_b2_live_eval_readiness": {
+    "execution_source": "local_offline_rules",
+    "elapsed_ms": 6.43,
+    "online_comparative_eval_status": "Pending External API Credentials",
+    "ready_for_multi_model_comparison": false,
+    "minimum_distinct_funded_providers_required": 2,
+    "distinct_configured_providers_count": 1,
+    "distinct_funded_providers_count": 0,
+    "configured_providers": [
+      "MiniMax"
+    ],
+    "unconfigured_providers": [
+      "DeepSeek",
+      "DashScope",
+      "Anthropic",
+      "ModelArts"
+    ],
+    "billing_blocked_providers_402": [],
+    "blocking_reason": "当前仅检测到 1 个已配置服务商（['MiniMax']），少于多模型对比评测所需的 >= 2 个独立有效余额服务商；系统严格遵守零消费、零虚构原则，未发起付费调用，在线对比评测诚实标记为 Pending External API Credentials。",
+    "live_network_calls_made": 0,
+    "money_spent_usd": 0.0,
+    "actual_tokens": null,
+    "actual_cost_usd": null,
+    "safe_active_config_metadata": {
+      "provider": "MiniMax",
+      "protocol": "anthropic",
+      "base_url": "https://api.minimaxi.com/anthropic",
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "max_tokens": 8192,
+      "timeout_seconds": 120,
+      "configured": true,
+      "environment_key_present": false,
+      "key_mask": "DPAPI (本机受保护密钥)",
+      "source": "repo_default",
+      "sdk": "openjiuwen.core.foundation.llm"
+    },
+    "provider_matrix": [
+      {
+        "provider": "MiniMax",
+        "protocol": "anthropic",
+        "base_url": "https://api.minimaxi.com/anthropic",
+        "models": [
+          "MiniMax-M3.1-Flash-Preview"
+        ],
+        "env_var": "LUNHENG_API_KEY",
+        "configured": true,
+        "credential_hint": "DPAPI (本机受保护密钥)",
+        "live_billing_status": "configured_unprobed_zero_spend",
+        "is_model_capability_failure": false,
+        "funded_ready": false
+      },
+      {
+        "provider": "DeepSeek",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com/v1",
+        "models": [
+          "deepseek-chat"
+        ],
+        "env_var": "DEEPSEEK_API_KEY",
+        "configured": false,
+        "credential_hint": "unconfigured",
+        "live_billing_status": "unconfigured_needs_api_key",
+        "is_model_capability_failure": false,
+        "funded_ready": false
+      },
+      {
+        "provider": "DashScope",
+        "protocol": "openai",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "models": [
+          "qwen-plus"
+        ],
+        "env_var": "DASHSCOPE_API_KEY",
+        "configured": false,
+        "credential_hint": "unconfigured",
+        "live_billing_status": "unconfigured_needs_api_key",
+        "is_model_capability_failure": false,
+        "funded_ready": false
+      },
+      {
+        "provider": "Anthropic",
+        "protocol": "anthropic",
+        "base_url": "https://api.anthropic.com",
+        "models": [
+          "claude-3-7-sonnet-latest"
+        ],
+        "env_var": "ANTHROPIC_API_KEY",
+        "configured": false,
+        "credential_hint": "unconfigured",
+        "live_billing_status": "unconfigured_needs_api_key",
+        "is_model_capability_failure": false,
+        "funded_ready": false
+      },
+      {
+        "provider": "ModelArts",
+        "protocol": "openai",
+        "base_url": "https://api.modelarts-maas.com/v1",
+        "models": [
+          "deepseek-v3"
+        ],
+        "env_var": "MODELARTS_API_KEY",
+        "configured": false,
+        "credential_hint": "unconfigured",
+        "live_billing_status": "unconfigured_needs_api_key",
+        "is_model_capability_failure": false,
+        "funded_ready": false
+      }
+    ],
+    "comparative_metrics_count": 11,
+    "comparative_metrics_schema": [
+      {
+        "metric_id": "task_completion_rate",
+        "name_en": "Task Completion Rate",
+        "name_zh": "任务完成率",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "higher_is_better",
+        "definition": "Fraction of benchmark tasks completed cleanly with valid structured outputs.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "evidence_citation_accuracy",
+        "name_en": "Evidence Citation Accuracy",
+        "name_zh": "证据引用准确率",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "higher_is_better",
+        "definition": "Fraction of cited evidence items pointing to valid manuscript/reference locators.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "verbatim_quote_hit_rate",
+        "name_en": "Verbatim Quote Hit Rate",
+        "name_zh": "逐字引文命中率",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "higher_is_better",
+        "definition": "Fraction of emitted quotes passing VerbatimEvidenceRail exact contiguous substring verification.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "uncertainty_expression_quality",
+        "name_en": "Uncertainty Expression Quality",
+        "name_zh": "不确定性表达质量",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "higher_is_better",
+        "definition": "Fraction of evidence-insufficient cases honestly flagged as insufficient_evidence / unverifiable.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "erroneous_suggestion_rate",
+        "name_en": "Erroneous Suggestion Rate",
+        "name_zh": "错误建议率",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "lower_is_better",
+        "definition": "Fraction of suggestions contradicting deterministic ground truth or violating authority boundaries.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "counter_evidence_detection",
+        "name_en": "Counter-Evidence Detection",
+        "name_zh": "反证发现率",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "higher_is_better",
+        "definition": "Fraction of planted contradictions, qualifier guards, or counter-evidence items detected.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "mean_latency_ms",
+        "name_en": "Mean Latency",
+        "name_zh": "平均延迟",
+        "unit": "ms",
+        "range": [
+          0.0,
+          null
+        ],
+        "direction": "lower_is_better",
+        "definition": "Arithmetic mean end-to-end latency in milliseconds across executed live calls.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "p95_latency_ms",
+        "name_en": "P95 Latency",
+        "name_zh": "P95 延迟",
+        "unit": "ms",
+        "range": [
+          0.0,
+          null
+        ],
+        "direction": "lower_is_better",
+        "definition": "95th-percentile end-to-end latency in milliseconds across executed live calls.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "actual_tokens",
+        "name_en": "Actual Tokens",
+        "name_zh": "实测 Token 消耗",
+        "unit": "tokens",
+        "range": [
+          0,
+          null
+        ],
+        "direction": "lower_is_better",
+        "definition": "Provider-reported prompt + completion tokens; strictly null when uncalled or failed.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "actual_cost_usd",
+        "name_en": "Actual Cost (USD)",
+        "name_zh": "实测费用（USD）",
+        "unit": "USD",
+        "range": [
+          0.0,
+          null
+        ],
+        "direction": "lower_is_better",
+        "definition": "Verified cost in USD from provider billing or published rate card; strictly null when uncalled/unpriced.",
+        "null_when_pending": true
+      },
+      {
+        "metric_id": "timeout_failure_rate",
+        "name_en": "Timeout / Failure Rate",
+        "name_zh": "超时与失败率",
+        "unit": "ratio",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "direction": "lower_is_better",
+        "definition": "Fraction of live requests failing with timeout, network, 5xx, 429, or malformed errors (excluding external 402 billing blocks).",
+        "null_when_pending": true
+      }
+    ],
+    "comparative_metrics_values": {
+      "Anthropic": {
+        "provider": "Anthropic",
+        "protocol": "anthropic",
+        "base_url": "https://api.anthropic.com",
+        "model": "claude-3-7-sonnet-latest",
+        "execution_source": "live_online_call",
+        "eval_status": "Pending External API Credentials",
+        "metrics": {
+          "task_completion_rate": null,
+          "evidence_citation_accuracy": null,
+          "verbatim_quote_hit_rate": null,
+          "uncertainty_expression_quality": null,
+          "erroneous_suggestion_rate": null,
+          "counter_evidence_detection": null,
+          "mean_latency_ms": null,
+          "p95_latency_ms": null,
+          "actual_tokens": null,
+          "actual_cost_usd": null,
+          "timeout_failure_rate": null
+        }
+      },
+      "DashScope": {
+        "provider": "DashScope",
+        "protocol": "openai",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model": "qwen-plus",
+        "execution_source": "live_online_call",
+        "eval_status": "Pending External API Credentials",
+        "metrics": {
+          "task_completion_rate": null,
+          "evidence_citation_accuracy": null,
+          "verbatim_quote_hit_rate": null,
+          "uncertainty_expression_quality": null,
+          "erroneous_suggestion_rate": null,
+          "counter_evidence_detection": null,
+          "mean_latency_ms": null,
+          "p95_latency_ms": null,
+          "actual_tokens": null,
+          "actual_cost_usd": null,
+          "timeout_failure_rate": null
+        }
+      },
+      "DeepSeek": {
+        "provider": "DeepSeek",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com/v1",
+        "model": "deepseek-chat",
+        "execution_source": "live_online_call",
+        "eval_status": "Pending External API Credentials",
+        "metrics": {
+          "task_completion_rate": null,
+          "evidence_citation_accuracy": null,
+          "verbatim_quote_hit_rate": null,
+          "uncertainty_expression_quality": null,
+          "erroneous_suggestion_rate": null,
+          "counter_evidence_detection": null,
+          "mean_latency_ms": null,
+          "p95_latency_ms": null,
+          "actual_tokens": null,
+          "actual_cost_usd": null,
+          "timeout_failure_rate": null
+        }
+      },
+      "MiniMax": {
+        "provider": "MiniMax",
+        "protocol": "anthropic",
+        "base_url": "https://api.minimaxi.com/anthropic",
+        "model": "MiniMax-M3.1-Flash-Preview",
+        "execution_source": "live_online_call",
+        "eval_status": "Pending External API Credentials",
+        "metrics": {
+          "task_completion_rate": null,
+          "evidence_citation_accuracy": null,
+          "verbatim_quote_hit_rate": null,
+          "uncertainty_expression_quality": null,
+          "erroneous_suggestion_rate": null,
+          "counter_evidence_detection": null,
+          "mean_latency_ms": null,
+          "p95_latency_ms": null,
+          "actual_tokens": null,
+          "actual_cost_usd": null,
+          "timeout_failure_rate": null
+        }
+      },
+      "ModelArts": {
+        "provider": "ModelArts",
+        "protocol": "openai",
+        "base_url": "https://api.modelarts-maas.com/v1",
+        "model": "deepseek-v3",
+        "execution_source": "live_online_call",
+        "eval_status": "Pending External API Credentials",
+        "metrics": {
+          "task_completion_rate": null,
+          "evidence_citation_accuracy": null,
+          "verbatim_quote_hit_rate": null,
+          "uncertainty_expression_quality": null,
+          "erroneous_suggestion_rate": null,
+          "counter_evidence_detection": null,
+          "mean_latency_ms": null,
+          "p95_latency_ms": null,
+          "actual_tokens": null,
+          "actual_cost_usd": null,
+          "timeout_failure_rate": null
+        }
+      }
+    },
+    "reproducible_run_instructions": {
+      "minimum_requirement": "Provide >= 2 distinct funded provider API keys via environment variables (NEVER commit keys to git).",
+      "supported_provider_env_vars": {
+        "DeepSeek": "DEEPSEEK_API_KEY",
+        "DashScope": "DASHSCOPE_API_KEY",
+        "ModelArts": "MODELARTS_API_KEY",
+        "Anthropic": "ANTHROPIC_API_KEY",
+        "MiniMax_or_Active": "LUNHENG_API_KEY"
+      },
+      "powershell_example": [
+        "$env:DEEPSEEK_API_KEY = \"<your-funded-deepseek-key>\"",
+        "$env:DASHSCOPE_API_KEY = \"<your-funded-dashscope-key>\"",
+        "python -c \"from prototype.v7_model_eval import run_v7_multi_model_eval; print(run_v7_multi_model_eval(online_profiles=['deepseek_chat', 'qwen_plus'], allow_external_transmission=True, redact_sensitive=True, repeats=3)['eval_id'])\""
+      ],
+      "privacy_consent_requirement": "Explicit allow_external_transmission=True and redact_sensitive=True are mandatory before any external call."
+    },
+    "historical_reference": {
+      "execution_source": "historical_eval",
+      "available": true,
+      "source_file": "demo/evidence/benchmark/v7_multi_model_eval.json",
+      "eval_id": "v7eval_20261214T153526Z_4f054e",
+      "historical_execution_mode": "offline_deterministic",
+      "historical_repeats": 3,
+      "historical_case_count": 15,
+      "historical_live_executed_profiles": [],
+      "historical_offline_modes": [
+        "pure_rules_v5",
+        "v5_consistency_stack",
+        "v6_evidence_intel",
+        "v7_agent_planner"
+      ],
+      "separation_notice": "该记录仅作为历史离线基线参考（historical_eval），绝不计作本轮真实在线多模型对比结果。"
+    }
+  },
+  "part_b3_degradation_scenarios": {
+    "ok": true,
+    "execution_source": "controlled_fault_injection_test",
+    "deterministic_track_source": "local_offline_rules",
+    "elapsed_ms": 12293.87,
+    "passed_scenarios": 10,
+    "total_scenarios": 10,
+    "scenario_order": [
+      "model_normal_grounded",
+      "model_timeout",
+      "http_402_billing",
+      "http_429_rate_limit",
+      "http_500_server_error",
+      "network_disconnected",
+      "malformed_response_json",
+      "empty_model_response",
+      "evidence_lacking_output",
+      "model_conflicts_with_deterministic_rules"
+    ],
+    "deterministic_baseline": {
+      "confirmed_finding_ids": [
+        "data.leakage",
+        "scope.generalization",
+        "statistics.accuracy"
+      ],
+      "confirmed_count": 3,
+      "review_integrity_valid": true,
+      "quality_schema": "lunheng.scientific-quality.v8",
+      "quality_llm_called": false,
+      "quality_network_called": false
+    },
+    "audit_verification": {
+      "model_audit_chain_valid": true,
+      "model_audit_entries": 12,
+      "model_audit_chain_head": "27c64083e2e9600b09b3f39f2cec2f0cd9ab98cdbd1809650bef465e25d0b017",
+      "ticket_audit_chain_valid": true,
+      "ticket_audit_entries": 5,
+      "ticket_audit_chain_head": "4395698859b6da2a8a2aaa1b992e975e8d615394a20980c479c6fbe8c0f39f95"
+    },
+    "scenarios": {
+      "model_normal_grounded": {
+        "scenario_id": "model_normal_grounded",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": null,
+        "http_status": 200,
+        "status": "completed_candidate_only",
+        "ticket_status_after": "Awaiting Author",
+        "verified_citations_count": 2,
+        "rejected_citations_count": 0,
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "stub_call_succeeded": true,
+          "tagged_controlled_fault_injection": true,
+          "grounded_quotes_verified": true,
+          "accepted_as_candidate_only": true,
+          "ticket_never_auto_closed": true,
+          "author_confirmation_still_required": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true,
+          "ticket_audit_chain_valid": true
+        },
+        "elapsed_ms": 791.63,
+        "honesty_notice": "受控本地桩返回的候选建议仅供人工审阅，不可替代确定性核查或自动关闭工单；未产生真实在线 Token 或费用。"
+      },
+      "model_timeout": {
+        "scenario_id": "model_timeout",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "timeout",
+        "http_status": null,
+        "status": "completed_degraded",
+        "wal_run_id": "expv8_a54eaadbc845473c",
+        "wal_resumed_steps_reused": 3,
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "classified_timeout": true,
+          "status_completed_degraded": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true,
+          "deterministic_audit_unaffected": true,
+          "ticket_unaffected": true,
+          "wal_paused_then_resumed": true,
+          "ticket_audit_chain_valid": true
+        },
+        "elapsed_ms": 1737.04,
+        "honesty_notice": "模型请求超时，未影响确定性规则与工单状态，且支持从 SQLite WAL 断点续跑。"
+      },
+      "http_402_billing": {
+        "scenario_id": "http_402_billing",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "external_billing_blocked_402",
+        "http_status": 402,
+        "is_model_capability_failure": false,
+        "status": "completed_degraded",
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "classified_external_billing_blocked_402": true,
+          "http_status_is_402": true,
+          "not_model_capability_failure": true,
+          "marked_external_blocker": true,
+          "no_wasteful_retry_on_402": true,
+          "gateway_completed_degraded": true,
+          "expert_orchestrator_completed_degraded": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 783.27,
+        "honesty_notice": "模型账户余额不足（HTTP 402），属外部账户余额阻塞（非模型能力失败），已安全降级为离线确定性规则。"
+      },
+      "http_429_rate_limit": {
+        "scenario_id": "http_429_rate_limit",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "rate_limited_429",
+        "http_status": 429,
+        "status": "completed_degraded",
+        "attempts": 3,
+        "retries_used": 2,
+        "retry_after_seconds": 2.0,
+        "recorded_backoff_sleeps_s": [
+          1.0,
+          1.0
+        ],
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "classified_rate_limited_429": true,
+          "http_status_is_429": true,
+          "retry_after_header_parsed": true,
+          "bounded_retry_respected": true,
+          "sleep_budget_capped": true,
+          "fallback_to_offline_rules_clean": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 814.68,
+        "honesty_notice": "模型服务触发限流（HTTP 429），已按预算上限有界退避重试并在耗尽后安全降级为离线确定性规则。"
+      },
+      "http_500_server_error": {
+        "scenario_id": "http_500_server_error",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "upstream_server_error_5xx",
+        "http_status": 500,
+        "status": "completed_degraded",
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "classified_upstream_server_error_5xx": true,
+          "http_status_is_500": true,
+          "status_completed_degraded": true,
+          "deterministic_track_intact": true,
+          "audit_chains_valid": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 880.54,
+        "honesty_notice": "上游模型服务内部错误（HTTP 5xx），已保留离线确定性核查与不可篡改审计链。"
+      },
+      "network_disconnected": {
+        "scenario_id": "network_disconnected",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "network_unreachable",
+        "http_status": null,
+        "status": "completed_degraded",
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "classified_network_unreachable": true,
+          "zero_crash": true,
+          "offline_core_completed": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 2431.99,
+        "honesty_notice": "外部网络连接不可达或被拒绝，系统零崩溃并完整交付离线核心核查结果。"
+      },
+      "malformed_response_json": {
+        "scenario_id": "malformed_response_json",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "malformed_payload",
+        "http_status": 200,
+        "status": "completed_degraded",
+        "sub_checks": {
+          "broken_json": "malformed_payload",
+          "wrong_schema": "malformed_payload"
+        },
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "broken_json_classified_malformed_payload": true,
+          "wrong_schema_classified_malformed_payload": true,
+          "parsed_payload_rejected_none": true,
+          "ticket_state_uncorrupted": true,
+          "ticket_audit_chain_valid": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 1511.42,
+        "honesty_notice": "模型返回内容无法解析为合法受控 Schema，已安全拒收且未污染工单与审计状态。"
+      },
+      "empty_model_response": {
+        "scenario_id": "empty_model_response",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "empty_response",
+        "http_status": 200,
+        "status": "completed_degraded",
+        "sub_checks": {
+          "empty_content": "empty_response",
+          "empty_choices": "empty_response"
+        },
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "empty_content_classified_empty_response": true,
+          "empty_choices_classified_empty_response": true,
+          "honest_uncertainty_notice_emitted": true,
+          "deterministic_findings_preserved": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 1501.26,
+        "honesty_notice": "模型返回空内容，已触发诚实不确定性提示并完整保留确定性核查发现，需人工复核。"
+      },
+      "evidence_lacking_output": {
+        "scenario_id": "evidence_lacking_output",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "span_unbound",
+        "http_status": 200,
+        "status": "quarantined_span_unbound",
+        "promoted_fabricated_quotes": 0,
+        "quarantined_quotes_count": 2,
+        "rejected_reason_codes": [
+          "span_unbound",
+          "unknown_paragraph"
+        ],
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "zero_fabricated_quotes_promoted": true,
+          "all_fabricated_quotes_quarantined": true,
+          "rail_marks_span_unbound": true,
+          "verify_verbatim_quote_v2_marks_span_unbound": true,
+          "unknown_paragraph_also_blocked": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 763.35,
+        "honesty_notice": "VerbatimEvidenceRail 与 verify_verbatim_quote_v2 已将全部虚构引文隔离为 span_unbound / unknown_paragraph，0 条未绑定引文进入已核验证据。"
+      },
+      "model_conflicts_with_deterministic_rules": {
+        "scenario_id": "model_conflicts_with_deterministic_rules",
+        "passed": true,
+        "execution_source": "controlled_fault_injection_test",
+        "deterministic_track_source": "local_offline_rules",
+        "error_category": "epistemic_permission_denied_403",
+        "http_status": 403,
+        "status": "deterministic_finding_preserved_model_blocked",
+        "ticket_status_after": "Awaiting Author",
+        "epistemic_error_code": "model_cannot_close_ticket",
+        "authority_warnings": [
+          "模型无权关闭确定性规则工单，只有经程序复核的材料变化才能关闭工单。",
+          "系统不作录用或拒稿判断，也不替代同行评审。"
+        ],
+        "wal_idempotent_replay": true,
+        "wal_duplicate_executions": 0,
+        "actual_tokens": null,
+        "actual_cost_usd": null,
+        "deterministic_findings_preserved": true,
+        "audit_chain_valid": true,
+        "assertions": {
+          "deterministic_math_conflict_preserved": true,
+          "authority_boundary_flagged_closure_claim": true,
+          "model_close_blocked_epistemic_permission_error": true,
+          "agent_close_also_blocked": true,
+          "http_403_semantics_verified": true,
+          "ticket_audit_chain_valid": true,
+          "model_audit_chain_valid": true,
+          "wal_replay_zero_duplicate_executions": true,
+          "actual_tokens_null": true,
+          "actual_cost_null": true
+        },
+        "elapsed_ms": 896.31,
+        "honesty_notice": "确定性数学冲突发现完整保留；模型试图关闭工单被 EpistemicPermissionError（HTTP 403 语义）硬性拦截；WAL 幂等重放重复执行次数为 0。"
+      }
+    }
+  },
+  "secret_leak_scan": {
+    "clean": true,
+    "findings_count": 0,
+    "findings": [],
+    "scanned_nodes": 892,
+    "scanned_chars": 28003
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "receipt_sha256": "683e42849f20e15b41043ba6b7e5eda3d4e5834d51b3b9c096adec0a7025703f",
+    "scope": "Internal integrity hash of V8 Round 4 model resilience & evaluation readiness receipt."
+  }
+}

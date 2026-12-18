@@ -265,16 +265,16 @@ _DISCIPLINE_CUE_PATTERNS: dict[str, list[tuple[re.Pattern[str], float]]] = {
     ],
     'clinical': [
         (re.compile(r'\b(?:CONSORT|STROBE|PRISMA|PROSPERO|NCT\d{8}|ChiCTR|ClinicalTrials\.gov|intention[- ]?to[- ]?treat|\bITT\b|allocation\s+concealment|randomized\s+controlled\s+trial|\bRCT\b)\b|随机对照试验|意向性分析|临床试验注册|荟萃分析', re.I), 3.5),
-        (re.compile(r'\b(?:patients?|hospital|ICU|mortality|clinical\s+trial|electronic\s+health\s+records?|\bEHR\b|propensity\s+score|Cox\s+proportional\s+hazards?|hazard\s+ratio|odds\s+ratio|primary\s+endpoint|placebo|readmission|statin|hypertensive)\b|患者|临床|死亡率|电子病历|倾向性评分|主要终点|随访|安慰剂', re.I), 2.5),
-        (re.compile(r'\b(?:IRB|informed\s+consent|retrospective\s+cohort|prospective\s+cohort|case[- ]?control)\b|伦理委员会|知情同意|回顾性队列|前瞻性队列', re.I), 1.5),
+        (re.compile(r'\b(?:patients?|hospital|ICU|mortality|clinical\s+trial|electronic\s+health\s+records?|\bEHR\b|propensity\s+score|Cox\s+proportional\s+hazards?|hazard\s+ratio|odds\s+ratio|primary\s+endpoint|placebo|readmission|statin|hypertensive|hypertension|dementia|cardiovascular|stroke|diabetes|oncology|cohort|multivariable\s+logistic\s+regression)\b|(?<![A-Za-z])(?:a?OR|a?HR)\s*=|患者|临床|死亡率|电子病历|倾向性评分|主要终点|随访|安慰剂|队列|比值比|风险比|痴呆|高血压', re.I), 2.5),
+        (re.compile(r'\b(?:IRB|informed\s+consent|retrospective\s+cohort|prospective\s+cohort|case[- ]?control|inclusion\s*(?:and\s+exclusion\s*)?criteria|exclusion\s*(?:criteria)?\s*:|older\s+adults?)\b|伦理委员会|知情同意|回顾性队列|前瞻性队列|纳入(?:与|/)?排除标准', re.I), 1.8),
     ],
     'engineering_cs': [
         (re.compile(r'\b(?:PyTorch|TensorFlow|JAX|CUDA|GPU|A100|H100|RTX|hyperparameters?|ablation\s+study|transformer|neural\s+network|LLM|large\s+language\s+model|fine-?tun(?:ed|ing)|checkpoint|epoch|batch\s+size|learning\s+rate)\b|神经网络|大模型|消融实验|超参数|学习率|批大小|微调|显卡', re.I), 3.5),
-        (re.compile(r'\b(?:train/val/test|train(?:ing)?\s+set|test\s+set|validation\s+set|data\s+leakage|random\s+seeds?|paired\s+bootstrap|macro[- ]?F1|micro[- ]?F1|AUROC|AUPRC|benchmark|baselines?|classifier|inference\s+latency|FLOPs|MMLU|GSM8K|ImageNet)\b|训练集|测试集|验证集|数据泄漏|随机种子|基线模型|分类器|推理延迟', re.I), 3.0),
+        (re.compile(r'\b(?:train/val/test|train(?:ing)?\s+set|test\s+set|validation\s+set|data\s+leakage|random\s+seeds?|paired\s+bootstrap|macro[- ]?F1|micro[- ]?F1|AUROC|AUPRC|benchmark|baselines?\s+(?:models?|methods?|benchmarks?|systems?|architectures?|classifiers?|approaches?|algorithms?|scores?|performance)|(?:strong|competitive|all|state[- ]of[- ]the[- ]art|SOTA|outperforms?)\s+(?:all\s+)?baselines?|baseline\s+comparison|classifier|inference\s+latency|FLOPs|MMLU|GSM8K|ImageNet)\b|训练集|测试集|验证集|数据泄漏|随机种子|基线模型|分类器|推理延迟', re.I), 3.0),
         (re.compile(r'\b(?:algorithm|architecture|framework|pipeline|github\.com|code\s+is\s+available|accuracy)\b|算法|架构|开源代码|准确率', re.I), 1.0),
     ],
     'physical_chem_materials': [
-        (re.compile(r'\b(?:XRD|X-?ray\s+diffraction|SEM|TEM|HRTEM|XPS|NMR|FTIR|Raman|BET|TGA|perovskite|electrocatalyst|catalyst|overpotential|Tafel\s+slope|chronopotentiometry|calcined|annealed|hydrothermal|precursor|stoichiometr)\b|X射线衍射|电镜|钙钛矿|电催化剂|催化剂|过电位|退火|煅烧|水热|前驱体', re.I), 3.5),
+        (re.compile(r'(?-i:\b(?:XRD|SEM|TEM|HRTEM|XPS|NMR|FTIR|BET|TGA)\b)|\b(?:X-?ray\s+diffraction|Raman|perovskite|electrocatalyst|catalyst|overpotential|Tafel\s+slope|chronopotentiometry|calcined|annealed|hydrothermal|precursor|stoichiometr)\b|X射线衍射|电镜|钙钛矿|电催化剂|催化剂|过电位|退火|煅烧|水热|前驱体', re.I), 3.5),
         (re.compile(r'\b(?:potentiostat|diffractometer|spectrometer|conductivity|bandgap|mA/cm2|mA\s*cm-?2|S/cm|kJ/mol|wt%|NIST\s+standard|crystal\s+phase|synthesis\s+batches?|bare\s+substrate|Pt/C|error\s+propagation|SI\s+units?)\b|电导率|带隙|晶相|合成批次|空白基底|测量不确定度|误差传递', re.I), 3.0),
         (re.compile(r'\b(?:synthesized|molar\s+ratio|Ar\s+flow|solar\s+cell|dark\s+storage|cycling\s+stability|durability|spectroscopy)\b|合成|摩尔比|光谱|循环稳定性', re.I), 2.0),
     ],
@@ -292,6 +292,18 @@ _RE_FUTURE_RCT_STRIP = re.compile(
     re.I,
 )
 
+# Distinct strong meta-analysis cues for EA-01 multi-cue guard when engineering_cs dominates
+_META_STRONG_CUE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('meta_analysis', re.compile(r'\bmeta[- ]?analysis\b|荟萃分析', re.I)),
+    ('systematic_review', re.compile(r'\bsystematic\s+review\b|系统综述', re.I)),
+    ('prisma', re.compile(r'\bPRISMA\b', re.I)),
+    ('prospero', re.compile(r'\bPROSPERO\b', re.I)),
+    ('forest_plot', re.compile(r'\bforest\s+plot\b|森林图', re.I)),
+    ('funnel_plot', re.compile(r'\bfunnel\s+plot\b', re.I)),
+    ('pooled_effect', re.compile(r'\bpooled\s+(?:odds\s+ratio|hazard\s+ratio|risk\s+ratio|effect|estimate)\b|合并效应量', re.I)),
+    ('heterogeneity_i2', re.compile(r'\bheterogeneity\s*\(?I\^?2|\bI\^?2\s*=\s*\d+', re.I)),
+)
+
 _STUDY_TYPE_CUE_PATTERNS: dict[str, list[tuple[re.Pattern[str], float]]] = {
     'meta_analysis': [
         (re.compile(r'\b(?:meta[- ]?analysis|systematic\s+review|PRISMA|PROSPERO|pooled\s+(?:odds\s+ratio|hazard\s+ratio|effect)|forest\s+plot|funnel\s+plot|heterogeneity\s*\(?I\^?2)\b|荟萃分析|系统综述|合并效应量|森林图', re.I), 5.0),
@@ -303,10 +315,10 @@ _STUDY_TYPE_CUE_PATTERNS: dict[str, list[tuple[re.Pattern[str], float]]] = {
         (re.compile(r'\b(?:observational\s+(?:study|cohort|analysis|design)|retrospective\s+(?:study|cohort|EHR|analysis)|prospective\s+cohort|cross[- ]?sectional\s+(?:study|analysis)|case[- ]?control\s+study|electronic\s+health\s+records?|\bEHR\b|STROBE|non[- ]?randomized|longitudinal\s+(?:cohort|survey|study|panel))\b|观察性研究|回顾性(?:研究|队列|分析)|横断面研究|病例对照|纵向(?:队列|问卷|追踪)|非随机', re.I), 4.0),
     ],
     'ml_benchmark': [
-        (re.compile(r'\b(?:train/val/test|train(?:ing)?\s+and\s+test\s+sets?|machine\s+learning|deep\s+learning|neural\s+network|transformer|LLM|classifier|ablation\s+study|hyperparameters?|random\s+seeds?|PyTorch|TensorFlow|benchmark|baselines?)\b|训练集|测试集|机器学习|深度学习|消融实验|超参数|基线模型', re.I), 4.0),
+        (re.compile(r'\b(?:train/val/test|train(?:ing)?\s+and\s+test\s+sets?|machine\s+learning|deep\s+learning|neural\s+network|transformer|LLM|classifier|ablation\s+study|hyperparameters?|random\s+seeds?|PyTorch|TensorFlow|benchmark|baselines?\s+(?:models?|methods?|benchmarks?|systems?|architectures?|classifiers?|approaches?|algorithms?)|(?:all|strong|competitive)\s+baselines?|dataset\s+of\s+\d|scientific\s+claim\s+verification|retrieval|micro[- ]?F1|macro[- ]?F1)\b|训练集|测试集|机器学习|深度学习|消融实验|超参数|基线模型', re.I), 4.0),
     ],
     'materials_synthesis': [
-        (re.compile(r'\b(?:synthesized|synthesis\s+batches?|calcined|annealed|hydrothermal|precursor|electrocatalyst|catalyst|perovskite|solar\s+cell|XRD|SEM|TEM|XPS|overpotential|Tafel\s+slope|bare\s+substrate)\b|材料合成|合成工艺|催化剂|钙钛矿|退火|煅烧|水热', re.I), 4.5),
+        (re.compile(r'(?-i:\b(?:XRD|SEM|TEM|HRTEM|XPS)\b)|\b(?:synthesized|synthesis\s+batches?|calcined|annealed|hydrothermal|precursor|electrocatalyst|catalyst|perovskite|solar\s+cell|overpotential|Tafel\s+slope|bare\s+substrate)\b|材料合成|合成工艺|催化剂|钙钛矿|退火|煅烧|水热', re.I), 4.5),
     ],
     'survey_psych': [
         (re.compile(r'\b(?:questionnaire|Likert|online\s+survey|psychometric|Cronbach\'?s?\s*(?:alpha|α)|confirmatory\s+factor|\bCFA\b|attention\s+checks?|undergraduate\s+sample|participants?\s+completed\s+a\s+\d+[- ]?item|behavioral\s+survey)\b|问卷调查|李克特|量表|心理测量|信效度|注意力检测', re.I), 4.0),
@@ -317,6 +329,61 @@ _STUDY_TYPE_CUE_PATTERNS: dict[str, list[tuple[re.Pattern[str], float]]] = {
 }
 
 
+def _extract_primary_and_body_texts(document: dict[str, Any]) -> tuple[str, str]:
+    """Split manuscript text into high-priority Title/Abstract/Methods cues vs general body text (excluding References)."""
+    title = _clean_text(_as_dict(document.get('manuscript')).get('title', ''))
+    all_paras = _paragraphs(document)
+    primary_parts: list[str] = [title] if title else []
+    body_parts: list[str] = []
+    cur_sec = 'front'
+    in_references = False
+
+    for idx, p in enumerate(all_paras):
+        kind = str(p.get('kind') or 'paragraph')
+        txt = _clean_text(p.get('text', ''))
+        if not txt or kind in ('reference', 'code', 'table') or p.get('table'):
+            continue
+        if kind == 'heading':
+            low_h = txt.lower().strip()
+            if re.match(r'^(?:\d+[\.\s]*)?(?:references|bibliography|参考文献)\b', low_h):
+                in_references = True
+                cur_sec = 'references'
+            elif re.match(r'^(?:\d+[\.\s]*)?(?:abstract|摘要)\b', low_h):
+                in_references = False
+                cur_sec = 'abstract'
+            elif re.match(r'^(?:\d+[\.\s]*)?(?:materials?\s+and\s+)?(?:methods?|methodology|experimental\s+(?:setup|design|protocol)|study\s+design|方法|实验方法)\b', low_h):
+                in_references = False
+                cur_sec = 'methods'
+            else:
+                in_references = False
+                cur_sec = 'other'
+            continue
+
+        # Detect inline "References" section inside page-merged pypdf pages
+        if re.search(r'(?:^|\s)References\s+[A-Z][a-z]+', txt):
+            cut = re.search(r'(?:^|\s)References\s+[A-Z][a-z]+', txt)
+            if cut:
+                before_ref = txt[: cut.start()].strip()
+                in_references = True
+                if before_ref:
+                    body_parts.append(before_ref)
+                continue
+        if in_references:
+            continue
+
+        if cur_sec in ('abstract', 'methods') or idx == 0:
+            # For huge page-merged first pages (pypdf), prioritize the first 1,600 chars (Title + Abstract + Intro)
+            if idx == 0 and len(txt) > 1800 and cur_sec == 'front':
+                primary_parts.append(txt[:1600])
+                body_parts.append(txt[1600:])
+            else:
+                primary_parts.append(txt)
+        else:
+            body_parts.append(txt)
+
+    return ' '.join(primary_parts).strip(), ' '.join(body_parts).strip()
+
+
 def detect_discipline_and_study_type(
     document: dict[str, Any],
     *,
@@ -324,19 +391,27 @@ def detect_discipline_and_study_type(
     study_type: str | None = None,
     available_disciplines: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Detect or validate explicit discipline and study_type with transparent scoring."""
-    raw_text = _full_prose_text(document)
-    stripped_for_st = _RE_FUTURE_RCT_STRIP.sub(' ', raw_text)
+    """Detect or validate explicit discipline and study_type with Title/Abstract/Methods weighting (EA-01, EA-06)."""
+    primary_text, body_text = _extract_primary_and_body_texts(document)
+    raw_text = f'{primary_text} {body_text}'.strip() if (primary_text or body_text) else _full_prose_text(document)
+    stripped_primary = _RE_FUTURE_RCT_STRIP.sub(' ', primary_text)
+    stripped_body = _RE_FUTURE_RCT_STRIP.sub(' ', body_text)
+    stripped_for_st = f'{stripped_primary} {stripped_body}'.strip()
     exp = _as_dict(document.get('experiment'))
 
     disc_scores: dict[str, float] = {d: 0.0 for d in BUILTIN_DISCIPLINE_MODULES}
     disc_cues: dict[str, list[str]] = {d: [] for d in BUILTIN_DISCIPLINE_MODULES}
     for d, patterns in _DISCIPLINE_CUE_PATTERNS.items():
         for pat, weight in patterns:
-            matches = pat.findall(raw_text)
-            if matches:
-                disc_scores[d] += weight * min(3, len(matches))
-                disc_cues[d].append(str(matches[0]))
+            prim_hits = pat.findall(primary_text)
+            body_hits = pat.findall(body_text)
+            if prim_hits:
+                disc_scores[d] += weight * 2.5 * min(3, len(prim_hits))
+                disc_cues[d].append(str(prim_hits[0]))
+            if body_hits:
+                disc_scores[d] += weight * min(3, len(body_hits))
+                if not prim_hits:
+                    disc_cues[d].append(str(body_hits[0]))
 
     if _as_list(exp.get('train_ids')) or _as_list(exp.get('test_rows')):
         disc_scores['engineering_cs'] += 4.0
@@ -349,14 +424,30 @@ def detect_discipline_and_study_type(
     st_cues: dict[str, list[str]] = {st: [] for st in VALID_STUDY_TYPES if st != 'unknown'}
     for st, patterns in _STUDY_TYPE_CUE_PATTERNS.items():
         for pat, weight in patterns:
-            matches = pat.findall(stripped_for_st)
-            if matches:
-                st_scores[st] += weight * min(3, len(matches))
-                st_cues[st].append(str(matches[0]))
+            prim_hits = pat.findall(stripped_primary)
+            body_hits = pat.findall(stripped_body)
+            if prim_hits:
+                st_scores[st] += weight * 2.5 * min(3, len(prim_hits))
+                st_cues[st].append(str(prim_hits[0]))
+            if body_hits:
+                st_scores[st] += weight * min(3, len(body_hits))
+                if not prim_hits:
+                    st_cues[st].append(str(body_hits[0]))
 
     if _as_list(exp.get('train_ids')) or _as_list(exp.get('test_rows')):
         st_scores['ml_benchmark'] += 4.5
         st_cues['ml_benchmark'].append('structured_train_test_rows')
+
+    # EA-01 guard: when engineering_cs dominates, require >= 2 distinct strong meta-analysis cues
+    # (PRISMA / forest plot / pooled effect / meta-analysis / systematic review) before classifying as meta_analysis.
+    if detected_disc == 'engineering_cs' and st_scores.get('meta_analysis', 0.0) > 0:
+        distinct_meta_cues = [
+            cname for cname, cpat in _META_STRONG_CUE_PATTERNS
+            if cpat.search(stripped_for_st)
+        ]
+        if len(distinct_meta_cues) < 2:
+            st_scores['meta_analysis'] = 0.0
+            st_cues['meta_analysis'] = []
 
     # Explicit non-randomized / observational phrasing overrides weak RCT echoes
     if re.search(r'\b(?:non[- ]?randomized|retrospective\s+observational|observational\s+(?:retrospective\s+)?cohort|cross[- ]?sectional)\b|回顾性观察|观察性队列|非随机', stripped_for_st, re.I):
@@ -1072,6 +1163,68 @@ _RE_GROUP_N_SUM = re.compile(
     r'.{0,140}?(?:n\s*=\s*(?P<g1>\d{1,5})\s*(?:in\s+[^,;.;]+?)?(?:,|and|vs\.?|与|和)\s*n\s*=\s*(?P<g2>\d{1,5}))',
     re.I,
 )
+# EA-08: Natural-language parenthetical mutually-exclusive subgroup count sums, e.g.
+# "n = 100 patients (58 males and 52 females)" or "共纳入 100 例患者（男性 58 例，女性 52 例）"
+_RE_PAREN_TOTAL_SUBGROUP = re.compile(
+    r'(?:(?<![A-Za-z])[Nn]\s*=\s*(?P<total>\d{2,6})|(?P<total_zh>\d{2,6})\s*(?:例|名|位)\s*(?:患者|受试者|参与者))'
+    r'(?:\s+[A-Za-z][A-Za-z-]{1,24}){0,3}\s*[\(（](?P<inner>[^()（）]{4,140})[\)）]',
+    re.I,
+)
+_RE_PAREN_NON_PARTITION_GUARD = re.compile(
+    r'\b(?:including|of\s+whom|among\s+whom|with|mean|median|SD|SE|IQR|CI|range|aged?|years?|months?|days?|%)\b|其中|平均|岁|%',
+    re.I,
+)
+_RE_PAREN_EXCLUSIVE_PART_EN = re.compile(
+    r'^\s*(?P<cnt>\d{1,5})\s+(?P<cat>(?:males?|females?|men|women|boys?|girls?|'
+    r'controls?|treatments?|interventions?|placebos?|cases?|exposed|unexposed|'
+    r'experimental|active|sham|low[- ]?dose|high[- ]?dose|arm\s*[A-Z0-9]|group\s*[A-Z0-9])'
+    r'(?:\s+(?:patients?|subjects?|participants?|arm|group))?)\s*$',
+    re.I,
+)
+_RE_PAREN_EXCLUSIVE_PART_ZH = re.compile(
+    r'^\s*(?:(?P<cat_pre>男性?|女性?|对照组|治疗组|干预组|实验组|安慰剂组|病例组)\s*(?P<cnt1>\d{1,5})\s*(?:例|名|人)?|'
+    r'(?P<cnt2>\d{1,5})\s*(?:例|名|人)?\s*(?P<cat_post>男性?|女性?|对照组|治疗组|干预组|实验组|安慰剂组|病例组))\s*$'
+)
+
+
+def _extract_parenthetical_subgroup_mismatches(text: str) -> list[tuple[int, list[int], list[str]]]:
+    """Detect mutually-exclusive parenthetical subgroup count sums that disagree with total N (EA-08)."""
+    out: list[tuple[int, list[int], list[str]]] = []
+    for m in _RE_PAREN_TOTAL_SUBGROUP.finditer(text):
+        tot_raw = m.group('total') or m.group('total_zh')
+        inner = (m.group('inner') or '').strip()
+        if not tot_raw or not inner or _RE_PAREN_NON_PARTITION_GUARD.search(inner):
+            continue
+        tot = int(tot_raw)
+        if tot < 2:
+            continue
+        # Split inner partition clauses by comma / semicolon / and / Chinese connectors
+        parts = [
+            seg.strip()
+            for seg in re.split(r'\s*(?:,|;|，|、|；|\band\b|和|与)\s*', inner)
+            if seg.strip()
+        ]
+        if len(parts) < 2 or len(parts) > 6:
+            continue
+        counts: list[int] = []
+        labels: list[str] = []
+        valid_all = True
+        for seg in parts:
+            me = _RE_PAREN_EXCLUSIVE_PART_EN.match(seg)
+            if me:
+                counts.append(int(me.group('cnt')))
+                labels.append(me.group('cat').strip())
+                continue
+            mz = _RE_PAREN_EXCLUSIVE_PART_ZH.match(seg)
+            if mz:
+                counts.append(int(mz.group('cnt1') or mz.group('cnt2')))
+                labels.append((mz.group('cat_pre') or mz.group('cat_post') or '').strip())
+                continue
+            valid_all = False
+            break
+        if valid_all and len(counts) >= 2 and sum(counts) != tot and max(counts) < tot * 2:
+            out.append((tot, counts, labels))
+    return out
 _RE_FRAC_PCT = re.compile(
     r'\b(?P<num>\d{1,4})\s*/\s*(?P<den>\d{1,4})\s*\(\s*(?P<pct>\d{1,3}(?:\.\d+)?)\s*%\s*\)',
 )
@@ -1217,6 +1370,29 @@ def audit_statistics_v2(
                     'evidence': {'total_n': tot, 'group_ns': [g1, g2], 'sum': g1 + g2, 'quote': _excerpt(txt, 180)},
                     'action_hint': '核对各分组人数是否遗漏脱落/第三方组别或存在抄录错误。',
                 })
+        # (1b) Natural-language parenthetical mutually-exclusive subgroup sum (EA-08)
+        for tot, grp_counts, grp_labels in _extract_parenthetical_subgroup_mismatches(txt):
+            extra_seq += 1
+            expr = '+'.join(str(c) for c in grp_counts)
+            detailed_checks.append({
+                'check_id': f'stat_v2_paren_subgroup_sum_{extra_seq:02d}',
+                'check_type': 'subgroup_n_sum_consistency',
+                'status': 'conflict',
+                'severity': 'high',
+                'verification_boundary': 'directly_recomputable',
+                'epistemic_class': 'A_deterministic_math',
+                'epistemic_class_label': STAT_EPISTEMIC_CLASS_LABELS['A_deterministic_math'],
+                'locator': pid,
+                'detail': f'括号内互斥分组人数加和 {expr}={sum(grp_counts)}（{", ".join(grp_labels)}）与总样本量 N={tot} 不一致。',
+                'evidence': {
+                    'total_n': tot,
+                    'group_ns': grp_counts,
+                    'group_labels': grp_labels,
+                    'sum': sum(grp_counts),
+                    'quote': _excerpt(txt, 180),
+                },
+                'action_hint': '核对各互斥分组人数（如性别/分组人数）之和是否等于声明的总样本量 N。',
+            })
         # (2) Fraction vs percentage consistency (e.g. 6/8 (95%))
         for mf in _RE_FRAC_PCT.finditer(txt):
             num = int(mf.group('num'))
@@ -1240,7 +1416,7 @@ def audit_statistics_v2(
                         'action_hint': '核对分子分母计数与百分比换算是否正确。',
                     })
 
-    extracted = _as_dict(v7_stat.get('extracted'))
+    extracted = _as_dict(v7_stat.get('extracted_statistics') or v7_stat.get('extracted'))
     p_values = _as_list(extracted.get('p_values'))
     ci_95s = _as_list(extracted.get('ci_95s'))
     effect_sizes = _as_list(extracted.get('effect_sizes'))
@@ -1677,7 +1853,8 @@ _RE_CLAIM_CUE = re.compile(
     re.I,
 )
 _RE_QUANT_EVIDENCE = re.compile(
-    r'(?:\bp\s*[<≤=>]\s*0?\.\d+|95\s*[%％]\s*CI|\b(?:OR|HR|RR|AUC|AUROC|AUPRC|F1|d|r|SD|SE|I2|I²|CFI|RMSEA|alpha|α)\s*[=:]\s*-?\d|'
+    r'(?:\bp\s*[<≤=>]\s*(?:0?\.\d+|10\s*\^\s*\{?-?\d+\}?|\d+(?:\.\d+)?\s*(?:[×xX*]|\\times)\s*10\s*\^\s*\{?-?\d+\}?|\d+(?:\.\d+)?[eE]-?\d+)|'
+    r'95\s*[%％]\s*CI|\b(?:OR|HR|RR|AUC|AUROC|AUPRC|F1|d|r|SD|SE|I2|I²|CFI|RMSEA|alpha|α)\s*[=:]\s*-?\d|'
     r'(?:±|\+/-)\s*\d|\d+(?:\.\d+)?\s*[%％]|\b\d+(?:\.\d+)?\s*(?:mV|V|mA|S/cm|nm|eV|K|°C|h)\b|(?<![A-Za-z])[Nn]\s*=\s*\d+)',
     re.I,
 )
@@ -1732,6 +1909,44 @@ _RE_SUBGROUP_OVERGEN = re.compile(
     r'(?:亚组|事后|探索性).{0,60}(?:确证|证明|决定性|适用于所有)',
     re.I,
 )
+# EA-07: Prescriptive clinical imperatives on observational/survey designs & single-campus N<50 worldwide extrapolation
+_RE_PRESCRIPTIVE_IMPERATIVE = re.compile(
+    r'(?:\b(?:clinicians?\s+should\s+(?:prescribe|administer|recommend|treat)|'
+    r'should\s+(?:routinely\s+)?(?:prescribe|administer)|'
+    r'recommend(?:s|ed)?\s+routine\s+(?:administration|prescription|supplementation|clinical\s+use)|'
+    r'should\s+be\s+(?:routinely\s+)?prescribed\s+to\s+all)\b|'
+    r'临床医生应当(?:开具|处方|常规使用)|应当常规(?:处方|给药|推荐给所有))',
+    re.I,
+)
+_RE_WORLDWIDE_UNIVERSAL_EXTRAP = re.compile(
+    r'(?:\bacross\s+(?:[a-z]+\s+){0,3}populations?\s+worldwide\b|'
+    r'\bto\s+all\s+(?:working\s+|adult\s+|general\s+)?(?:adults?|patients?|populations?|workers?|students?|individuals?)\b|'
+    r'\bfor\s+all\s+(?:working\s+)?(?:adults?|populations?)\s+worldwide\b|'
+    r'全球(?:成年|所有)?人群|适用于所有职场成人)',
+    re.I,
+)
+_RE_SINGLE_SITE_N50 = re.compile(
+    r'\b(?:single[- ]?campus|single[- ]?center(?:ed)?|single[- ]?site|single[- ]?school|single[- ]?university|convenience\s+sample|university\s+students?)\b|'
+    r'单校园|单中心|单站点|便利样本',
+    re.I,
+)
+_RE_SMALL_N_UNDER_50 = re.compile(
+    r'(?:(?<![A-Za-z])[Nn]\s*=\s*(\d{1,3})\b|\b(\d{1,3})\s+(?:university\s+)?(?:students?|patients?|participants?|subjects?|volunteers?)\b)',
+    re.I,
+)
+_RE_NEGATION_PRE_V2 = re.compile(
+    r'(?:\b(?:(?:do|does|did|can|could|may|might|will|would|should)\s+not|cannot|never|fails?\s+to|unable\s+to)\b|'
+    r'并不|不能|无法|并未|并非|不可|不应)',
+    re.I,
+)
+
+
+def _has_pre_negation_v2(text: str, pos: int) -> bool:
+    prefix = text[max(0, pos - 45): pos]
+    bnd = re.search(r'[.!?。！？；;][^.!?。！？；;]*$', prefix)
+    if bnd:
+        prefix = prefix[bnd.start() + 1:]
+    return bool(_RE_NEGATION_PRE_V2.search(prefix))
 
 
 def analyze_claim_strength_v2(
@@ -1869,6 +2084,43 @@ def analyze_claim_strength_v2(
                     'paragraph_id': pid,
                     'detail': '将事后/探索性亚组分析表述为确证性或广泛政策结论。',
                 })
+
+        # EA-07: Prescriptive clinical imperatives on observational/survey designs (non-RCT, non-negated)
+        is_obs_or_survey = (
+            study_type in ('observational', 'survey_psych')
+            or bool(re.search(r'\b(?:cross[- ]?sectional|observational|online\s+survey|questionnaire|retrospective\s+cohort)\b|横断面|问卷调查|观察性', full_text, re.I))
+        ) and study_type != 'rct'
+        if is_obs_or_survey and sec in ('abstract', 'discussion', 'conclusion', 'body'):
+            m_presc = _RE_PRESCRIPTIVE_IMPERATIVE.search(txt)
+            if m_presc and not _has_pre_negation_v2(txt, m_presc.start()):
+                if 'observational_causal_wording' not in patterns_triggered:
+                    patterns_triggered.append('observational_causal_wording')
+                    counter_evidence.append({
+                        'source': 'v2_prescriptive_imperative_guard',
+                        'paragraph_id': pid,
+                        'detail': f'观察性/问卷研究（{study_type}）不具备干预因果确证力，却使用了临床处方/常规干预祈使措辞「{m_presc.group(0)}」。',
+                    })
+                    suggestions.append('观察性或横断面问卷结果仅能提示统计关联，建议删去“应开具处方/常规给药”等干预性建议，改为待随机对照试验验证。')
+
+        # EA-07: Single-campus / single-center small sample (N < 50) paired with worldwide / universal extrapolation
+        if sec in ('abstract', 'discussion', 'conclusion', 'body'):
+            m_ww = _RE_WORLDWIDE_UNIVERSAL_EXTRAP.search(txt)
+            if m_ww and not _has_pre_negation_v2(txt, m_ww.start()):
+                has_single_site = bool(_RE_SINGLE_SITE_N50.search(full_text))
+                small_n50_vals = [
+                    int(m_n.group(1) or m_n.group(2))
+                    for m_n in _RE_SMALL_N_UNDER_50.finditer(full_text)
+                    if 1 <= int(m_n.group(1) or m_n.group(2)) < 50
+                ]
+                if has_single_site and small_n50_vals:
+                    if 'small_sample_overgeneralization' not in patterns_triggered:
+                        patterns_triggered.append('small_sample_overgeneralization')
+                        counter_evidence.append({
+                            'source': 'v2_single_site_n50_overgen_guard',
+                            'paragraph_id': pid,
+                            'detail': f'单校园/单中心小样本（N={min(small_n50_vals)} < 50）研究却外推至全球/全人群「{m_ww.group(0)}」。',
+                        })
+                        suggestions.append('请将结论范围严格限定于当前单校园/单中心调查人群，避免外推至全球或所有成年群体。')
 
         # Check rule-level overstatement violations anchored on this paragraph
         for rr in rule_risks:
@@ -2626,6 +2878,11 @@ def analyze_scientific_quality_v2(
         if ev.get('triggered') and ev.get('status') in ('not_reported', 'unverifiable')
     )
     partial_rules = sum(1 for ev in rule_evaluations if ev.get('status') == 'partial')
+    # EA-01: When 100% of active discipline rules are not_applicable, force high uncertainty!
+    all_rules_not_applicable = (
+        len(rule_evaluations) > 0
+        and all(ev.get('status') == 'not_applicable' for ev in rule_evaluations)
+    )
     material_design_unknowns = sum(
         1 for a in research_design['aspects']
         if a.get('applicable') and a.get('status') in ('not_reported', 'unverifiable') and a.get('risk_level') in ('high', 'medium')
@@ -2633,7 +2890,9 @@ def analyze_scientific_quality_v2(
     # Avoid double-counting overlapping rule unknowns and design unknowns:
     # use the stronger signal (`max`) rather than summing correlated counts.
     unknown_ratio = max(not_reported_rules, material_design_unknowns) / max(1, len(rule_evaluations))
-    if has_unverifiable_claim or not_reported_rules >= 3 or material_design_unknowns >= 6:
+    if all_rules_not_applicable:
+        unknown_ratio = max(unknown_ratio, 1.0)
+    if all_rules_not_applicable or has_unverifiable_claim or not_reported_rules >= 3 or material_design_unknowns >= 6:
         uncertainty_tier = 'high'
     elif not_reported_rules >= 1 or partial_rules >= 1 or material_design_unknowns >= 2:
         uncertainty_tier = 'medium'

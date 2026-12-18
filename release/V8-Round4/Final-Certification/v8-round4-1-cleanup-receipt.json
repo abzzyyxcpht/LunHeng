@@ -1,0 +1,55 @@
+{
+  "schema": "lunheng.v8.round4_1.cleanup-receipt.v1",
+  "cleaned_at_utc": "2026-12-18T09:31:07.616537Z",
+  "scope": "v8-round4-worktree ONLY (V7, R1, R2, R3, other worktrees, release/V8-Round4, evidence/ untouched)",
+  "worktree_bytes_before": 564017712,
+  "worktree_bytes_after": 553293268,
+  "reclaimed_bytes": 10724444,
+  "reclaimed_mb": 10.23,
+  "deleted_by_category": {
+    "pycache_dirs": {
+      "count": 7,
+      "bytes": 7582790,
+      "samples": [
+        "demo/ecosystem/academic-citation-connector/__pycache__",
+        "demo/ecosystem/scientific-reproducibility-expert/__pycache__",
+        "demo/prototype/__pycache__",
+        "demo/prototype/quality_rules/__pycache__",
+        "demo/prototype/tests/__pycache__",
+        "demo/tools/__pycache__",
+        "release/V8-Round4/upstream_contributions/__pycache__"
+      ]
+    },
+    "bytecode_files": {
+      "count": 0,
+      "bytes": 0,
+      "samples": []
+    },
+    "pytest_cache_dirs": {
+      "count": 2,
+      "bytes": 65558,
+      "samples": [
+        ".pytest_cache",
+        "demo/.pytest_cache"
+      ]
+    },
+    "worktree_ephemeral_dot_local": {
+      "count": 10,
+      "bytes": 3076096,
+      "samples": [
+        "demo/.local/agent_tasks.sqlite3",
+        "demo/.local/experience.sqlite3",
+        "demo/.local/open_research_cache.sqlite3",
+        "demo/.local/projects.sqlite3",
+        "demo/.local/sessions.sqlite3",
+        "demo/.local/v6_benchmarks.sqlite3",
+        "demo/.local/v8_expert_runs.sqlite3",
+        "demo/.local/v8_long_tasks.sqlite3",
+        "demo/.local/v8_quality_rules.sqlite3",
+        "demo/.local/v8_workspace_v2.sqlite3"
+      ]
+    }
+  },
+  "errors": [],
+  "clean_ok": true
+}

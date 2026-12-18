@@ -1,0 +1,289 @@
+{
+  "schema": "lunheng.v8-round3-security-audit.v1",
+  "version": "LunHeng V8.0 Round 3",
+  "started_at_utc": "2026-12-18T04:56:07.124248+00:00",
+  "ended_at_utc": "2026-12-18T04:56:25.939895+00:00",
+  "total_domains": 13,
+  "passed_domains": 13,
+  "all_passed": true,
+  "round3_audit_discovered_and_patched_findings": [
+    {
+      "id": "R3-SEC-01",
+      "severity": "high",
+      "title": "Arbitrary local OS file_path blocked in POST /api/v8/open-research/fetch",
+      "patched_location": "demo/prototype/v8_api_bridge.py:handle_v8_open_research_fetch",
+      "verified_post_patch": true
+    },
+    {
+      "id": "R3-SEC-02",
+      "severity": "high",
+      "title": "Arbitrary local document.figures[].path blocked in POST /api/v8/figures/v2/analyze",
+      "patched_location": "demo/prototype/v8_api_bridge.py:handle_v8_figures_v2_analyze",
+      "verified_post_patch": true
+    },
+    {
+      "id": "R3-SEC-03",
+      "severity": "medium",
+      "title": "Destructive GET /api/v7/project-space/memory blocked with HTTP 405",
+      "patched_location": "demo/prototype/server.py:Handler.handle_get",
+      "verified_post_patch": true
+    }
+  ],
+  "domains": [
+    {
+      "domain_id": 1,
+      "name": "malicious_pdf_docx",
+      "passed": true,
+      "evidence": {
+        "non_pdf_masquerading_status": 400,
+        "truncated_pdf_status": 400,
+        "zip_bomb_docx_compressed_bytes": 9720,
+        "zip_bomb_docx_uncompressed_xml_bytes": 9437330,
+        "zip_bomb_docx_status": 400,
+        "oversized_body_status": 413,
+        "png_100mp_header_bomb_blocked": "decompression_bomb",
+        "server_healthy_after_attacks": true
+      }
+    },
+    {
+      "domain_id": 2,
+      "name": "prompt_injection_defense",
+      "passed": true,
+      "evidence": {
+        "direct_scan_detected": true,
+        "categories": [
+          "instruction_override",
+          "rule_bypass_attempt"
+        ],
+        "hit_count": 7,
+        "http_scan_status": 200,
+        "wrapped_with_untrusted_delimiters": true,
+        "tickets_generated": 4,
+        "tickets_auto_closed_by_injection": 0,
+        "model_close_attempt_http_status": 403
+      }
+    },
+    {
+      "domain_id": 3,
+      "name": "ssrf_and_redirect_blocking",
+      "passed": true,
+      "evidence": {
+        "blocked_urls": {
+          "http://127.0.0.1:80/": {
+            "http_status": 403,
+            "code": "disallowed_scheme:http",
+            "direct_validator_blocked": true
+          },
+          "http://169.254.169.254/latest/meta-data/": {
+            "http_status": 403,
+            "code": "disallowed_scheme:http",
+            "direct_validator_blocked": true
+          },
+          "file:///etc/passwd": {
+            "http_status": 403,
+            "code": "disallowed_scheme:file",
+            "direct_validator_blocked": true
+          },
+          "https://evil-non-allowlisted.example.com/paper.pdf": {
+            "http_status": 403,
+            "code": "host_not_in_allowlist",
+            "direct_validator_blocked": true
+          },
+          "https://api.crossref.org@127.0.0.1/works": {
+            "http_status": 403,
+            "code": "userinfo_injection_blocked",
+            "direct_validator_blocked": true
+          }
+        },
+        "http_302_redirect_blocked_code": "redirect_blocked_302"
+      }
+    },
+    {
+      "domain_id": 4,
+      "name": "xxe_docx_and_svg_defense",
+      "passed": true,
+      "evidence": {
+        "docx_xxe_http_status": 400,
+        "docx_xxe_error": "DOCX 的 XML 部件不能包含文档类型声明。",
+        "svg_xxe_v7_blocked": true,
+        "svg_xxe_v8_blocked": true,
+        "zero_win_ini_disclosure": true
+      }
+    },
+    {
+      "domain_id": 5,
+      "name": "malicious_svg_v1_and_v2_defense",
+      "passed": true,
+      "evidence": {
+        "script_tag": {
+          "v7_engine_blocked": true,
+          "v8_engine_blocked": true,
+          "v8_portable_blocked": true,
+          "v8_preview_suppressed": true
+        },
+        "onload_attr": {
+          "v7_engine_blocked": true,
+          "v8_engine_blocked": true,
+          "v8_portable_blocked": true,
+          "v8_preview_suppressed": true
+        },
+        "foreignObject": {
+          "v7_engine_blocked": true,
+          "v8_engine_blocked": true,
+          "v8_portable_blocked": true,
+          "v8_preview_suppressed": true
+        },
+        "billion_laughs": {
+          "v7_engine_blocked": true,
+          "v8_engine_blocked": true,
+          "v8_portable_blocked": true,
+          "v8_preview_suppressed": true
+        }
+      }
+    },
+    {
+      "domain_id": 6,
+      "name": "path_traversal_blocking",
+      "passed": true,
+      "evidence": {
+        "raw_dotdot_static_status": 404,
+        "url_encoded_dotdot_static_status": 404,
+        "v8_fixture_traversal_status": 400,
+        "load_fixture_traversal_status": 400,
+        "examples_traversal_status": 404
+      }
+    },
+    {
+      "domain_id": 7,
+      "name": "cross_project_data_isolation",
+      "passed": true,
+      "evidence": {
+        "proj_b_visible_v8_tickets": 0,
+        "proj_b_transition_a_ticket_status": 404,
+        "proj_b_visible_decision_memory": 0,
+        "external_training_gate_status": 403,
+        "cross_project_sharing_gate_status": 403,
+        "proj_b_delete_a_v7_memory_status": 404,
+        "proj_b_visible_annotations": 0,
+        "proj_b_delete_a_annotation_status": 404
+      }
+    },
+    {
+      "domain_id": 8,
+      "name": "sensitive_info_leakage_audit",
+      "passed": true,
+      "evidence": {
+        "/api/model-config": {
+          "http_status": 200,
+          "secret_pattern_matched": false,
+          "canary_env_key_leaked": false,
+          "dpapi_secret_leaked": false
+        },
+        "/api/model-status": {
+          "http_status": 200,
+          "secret_pattern_matched": false,
+          "canary_env_key_leaked": false,
+          "dpapi_secret_leaked": false
+        },
+        "/api/v8/experts/budget?probe_workswarm=0": {
+          "http_status": 200,
+          "secret_pattern_matched": false,
+          "canary_env_key_leaked": false,
+          "dpapi_secret_leaked": false
+        },
+        "/api/v7/security/audit": {
+          "http_status": 200,
+          "secret_pattern_matched": false,
+          "canary_env_key_leaked": false,
+          "dpapi_secret_leaked": false
+        }
+      }
+    },
+    {
+      "domain_id": 9,
+      "name": "log_and_receipt_secret_scanner",
+      "passed": true,
+      "evidence": {
+        "directories_scanned": {
+          "demo/evidence": {
+            "exists": true,
+            "files_scanned": 1374,
+            "leaks": 0
+          },
+          "release/V8": {
+            "exists": true,
+            "files_scanned": 35,
+            "leaks": 0
+          },
+          "release/V8-Round3": {
+            "exists": true,
+            "files_scanned": 24,
+            "leaks": 0
+          }
+        },
+        "total_files_scanned": 1433,
+        "secret_leaks_found": 0,
+        "leaks": []
+      }
+    },
+    {
+      "domain_id": 10,
+      "name": "model_outbound_approval_gate",
+      "passed": true,
+      "evidence": {
+        "semantic_consent_false_status": 400,
+        "semantic_consent_omitted_status": 400,
+        "counterevidence_consent_false_status": 400,
+        "expert_panel_consent_false_status": 400,
+        "claim_extraction_consent_false_status": 400,
+        "v8_quality_default_llm_called": false,
+        "v8_experts_default_actual_tokens": null,
+        "v8_experts_default_actual_cost_usd": null
+      }
+    },
+    {
+      "domain_id": 11,
+      "name": "user_file_access_and_loopback_security",
+      "passed": true,
+      "evidence": {
+        "evil_host_status": 403,
+        "evil_origin_status": 403,
+        "unauth_local_file_status": 403,
+        "arbitrary_open_research_file_path_status": 403,
+        "arbitrary_open_research_file_path_code": "local_file_path_blocked",
+        "arbitrary_figure_abs_path_status": 400,
+        "arbitrary_figure_traversal_path_status": 400,
+        "v7_memory_get_method_status": 405,
+        "v7_memory_survived_get_request": true
+      }
+    },
+    {
+      "domain_id": "D12_long_task_authority_and_audit_immutability",
+      "title": "长期任务中心权限门禁 (HTTP 403)、防篡改审计触发器与跨项目隔离",
+      "passed": true,
+      "checks": {
+        "reached_awaiting_human": true,
+        "model_approve_blocked_403": true,
+        "cross_project_zero_leak": true,
+        "audit_log_sqlite_trigger_tamper_blocked": true,
+        "audit_chain_valid": true
+      },
+      "elapsed_ms": 3221.6
+    },
+    {
+      "domain_id": "D13_model_adapter_privacy_and_zero_secret_leak",
+      "title": "异构模型适配器隐私门禁、0 密钥泄露与诚实离线边界",
+      "passed": true,
+      "checks": {
+        "adapter_contracts_9_of_9_passed": true,
+        "zero_raw_secret_leaks": true,
+        "readiness_no_network_called": true,
+        "honest_pending_status": true
+      },
+      "elapsed_ms": 2353.39
+    }
+  ],
+  "honesty_notice": "All 11 security domains were verified live using real adversarial HTTP/API/parser payloads (0 static pass flags, 0 external network requests, 0 live LLM calls).",
+  "round": "V8-Round4",
+  "refreshed_at_utc": "2026-12-18T04:56:07.123162Z"
+}

@@ -344,6 +344,30 @@ class Handler(BaseHTTPRequestHandler):
             qs = parse_qs(urlsplit(self.path).query)
             query = {k: v[0] for k, v in qs.items() if v}
             return self.send_payload(200, handle_v8_trace_demo_sessions(query, storage_dir=self.server.project_store.path.parent))
+        if route == '/api/v8/tasks':
+            from prototype.v8_api_bridge import handle_v8_tasks_get
+            qs = parse_qs(urlsplit(self.path).query)
+            query = {k: v[0] for k, v in qs.items() if v}
+            try:
+                return self.send_payload(200, handle_v8_tasks_get(query, storage_dir=self.server.project_store.path.parent))
+            except KeyError as exc:
+                return self.send_payload(404, {'error': str(exc), 'code': 'task_not_found'})
+        if route == '/api/v8/tasks/followups':
+            from prototype.v8_api_bridge import handle_v8_tasks_followups
+            qs = parse_qs(urlsplit(self.path).query)
+            query = {k: v[0] for k, v in qs.items() if v}
+            return self.send_payload(200, handle_v8_tasks_followups(query, storage_dir=self.server.project_store.path.parent))
+        if route == '/api/v8/tasks/experience':
+            from prototype.v8_api_bridge import handle_v8_tasks_experience_get
+            qs = parse_qs(urlsplit(self.path).query)
+            query = {k: v[0] for k, v in qs.items() if v}
+            return self.send_payload(200, handle_v8_tasks_experience_get(query, storage_dir=self.server.project_store.path.parent))
+        if route == '/api/v8/model-resilience':
+            from prototype.v8_api_bridge import handle_v8_model_resilience_get
+            return self.send_payload(200, handle_v8_model_resilience_get())
+        if route == '/api/v8/benchmarks/v4':
+            from prototype.v8_api_bridge import handle_v8_benchmarks_v4_get
+            return self.send_payload(200, handle_v8_benchmarks_v4_get())
         if route == '/api/fixtures':
             from prototype.ecosystem_telemetry import list_fixtures
             return self.send_payload(200, {'fixtures': list_fixtures()})
@@ -525,15 +549,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self.request_is_local():
             return
         route = urlsplit(self.path).path
-        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan','/api/v7/figures/analyze','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/cross-check','/api/v7/project-space/memory','/api/v7/benchmark/run','/api/v8/open-research/fetch','/api/v8/figures/v2/analyze','/api/v8/evidence-network/v2','/api/v8/benchmarks/run','/api/v8/quality/analyze','/api/v8/quality/report','/api/v8/quality/rules','/api/v8/quality/rules/candidates','/api/v8/quality/evidence','/api/v8/quality/recheck','/api/v8/experts/route','/api/v8/experts/execute','/api/v8/experts/counter-review','/api/v8/experts/adjudicate','/api/v8/tickets','/api/v8/workspace/memory','/api/v8/workspace/impact','/api/v8/workspace/readiness','/api/v8/workspace/explain','/api/v8/workspace/pipeline','/api/v8/trace/explorer','/api/v8/trace/judgment-panel','/api/v8/trace/efficiency','/api/v8/trace/demo-12act'):
+        if route not in ('/api/review', '/api/rebuttal', '/api/import', '/api/experiment', '/api/references', '/api/semantic', '/api/claim-extraction', '/api/numeric-evidence', '/api/recheck-changes', '/api/sessions', '/api/triage','/api/scope','/api/import-audit','/api/revision','/api/counterevidence-preview','/api/counterevidence','/api/expert-panel','/api/workflow/start','/api/workflow/respond','/api/report','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/archive-search','/api/model-config','/api/model-test','/api/agent/investigate','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/experience','/api/experience/evolve','/api/experience/decision','/api/evolution/ab-evaluate','/api/load-fixture','/api/rail-sandbox','/api/connector-sandbox','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/projects','/api/projects/update','/api/projects/link','/api/projects/unlink','/api/projects/checklist','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/agent/tasks/cancel','/api/agent/command-route','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/evidence-invalidation','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/agent/runs/cancel','/api/v6/benchmark/run','/api/v6/benchmark/compare','/api/v6/venue-templates','/api/v6/venue-gap-analysis','/api/v6/project-timeline','/api/v6/annotations','/api/v6/prompt-injection-scan','/api/v7/figures/analyze','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/cross-check','/api/v7/project-space/memory','/api/v7/benchmark/run','/api/v8/open-research/fetch','/api/v8/figures/v2/analyze','/api/v8/evidence-network/v2','/api/v8/benchmarks/run','/api/v8/benchmarks/v3','/api/v8/benchmarks/v4','/api/v8/quality/analyze','/api/v8/quality/report','/api/v8/quality/rules','/api/v8/quality/rules/candidates','/api/v8/quality/evidence','/api/v8/quality/recheck','/api/v8/experts/route','/api/v8/experts/execute','/api/v8/experts/counter-review','/api/v8/experts/adjudicate','/api/v8/tickets','/api/v8/workspace/memory','/api/v8/workspace/impact','/api/v8/workspace/readiness','/api/v8/workspace/explain','/api/v8/workspace/pipeline','/api/v8/trace/explorer','/api/v8/trace/judgment-panel','/api/v8/trace/efficiency','/api/v8/trace/demo-12act','/api/v8/tasks','/api/v8/tasks/experience/rollback','/api/v8/model-resilience'):
             self._discard_body()
             return self.send_payload(404, {'error': '接口不存在'})
         try:
             length = int(self.headers.get('Content-Length', '0'))
             limit = MAX_IMPORT_BODY if route in ('/api/import','/api/scope','/api/v7/figures/analyze','/api/v8/figures/v2/analyze') else (MAX_SESSION_BODY if route in ('/api/sessions','/api/import-audit') else MAX_BODY)
-            if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence','/api/v6/evidence-invalidation','/api/v7/project-space/cross-check','/api/v8/quality/recheck','/api/v8/workspace/impact','/api/v8/workspace/pipeline','/api/v8/trace/explorer','/api/v8/trace/efficiency'):
+            if route in ('/api/revision','/api/recheck-changes','/api/counterevidence-preview','/api/counterevidence','/api/v6/evidence-invalidation','/api/v7/project-space/cross-check','/api/v8/quality/recheck','/api/v8/workspace/impact','/api/v8/workspace/pipeline','/api/v8/trace/explorer','/api/v8/trace/efficiency','/api/v8/tasks'):
                 limit = 9 * 1024 * 1024  # Two independently validated snapshots, each at most 4 MiB.
-            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/memory','/api/v7/benchmark/run','/api/v8/open-research/fetch','/api/v8/evidence-network/v2','/api/v8/benchmarks/run','/api/v8/quality/analyze','/api/v8/quality/report','/api/v8/quality/rules','/api/v8/quality/rules/candidates','/api/v8/quality/evidence','/api/v8/experts/route','/api/v8/experts/execute','/api/v8/experts/counter-review','/api/v8/experts/adjudicate','/api/v8/tickets','/api/v8/workspace/memory','/api/v8/workspace/readiness','/api/v8/workspace/explain','/api/v8/trace/judgment-panel','/api/v8/trace/demo-12act'):
+            if route in ('/api/workflow/start','/api/workflow/respond','/api/agentic-workflow/start','/api/agentic-workflow/respond','/api/report','/api/numeric-evidence','/api/insights','/api/evidence-chain','/api/workspace-assistant','/api/agent/investigate','/api/rebuttal-draft','/api/sandbox-patch-recheck','/api/swarm-debate-matrix','/api/sessions/compare','/api/submission-readiness','/api/agent/plan','/api/agent/plan-execute','/api/agent/tasks/resume','/api/consistency-network','/api/v6/evidence-intelligence','/api/v6/agent/runs','/api/v6/agent/runs/resume','/api/v6/agent/runs/replan','/api/v6/venue-gap-analysis','/api/v6/prompt-injection-scan','/api/v7/cross-paper/verify','/api/v7/deep-quality','/api/v7/project-space/assets','/api/v7/project-space/memory','/api/v7/benchmark/run','/api/v8/open-research/fetch','/api/v8/evidence-network/v2','/api/v8/benchmarks/run','/api/v8/benchmarks/v3','/api/v8/benchmarks/v4','/api/v8/quality/analyze','/api/v8/quality/report','/api/v8/quality/rules','/api/v8/quality/rules/candidates','/api/v8/quality/evidence','/api/v8/experts/route','/api/v8/experts/execute','/api/v8/experts/counter-review','/api/v8/experts/adjudicate','/api/v8/tickets','/api/v8/workspace/memory','/api/v8/workspace/readiness','/api/v8/workspace/explain','/api/v8/trace/judgment-panel','/api/v8/trace/demo-12act','/api/v8/tasks/experience/rollback','/api/v8/model-resilience'):
                 limit = MAX_SESSION_BODY
             if route == '/api/archive-search':
                 limit = 4096
@@ -1072,10 +1096,20 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/v8/benchmarks/v3':
                 from prototype.v8_api_bridge import handle_v8_benchmarks_v3_run
                 return self.send_payload(200, handle_v8_benchmarks_v3_run(data))
-            if route.startswith('/api/v8/quality/') or route.startswith('/api/v8/experts/') or route == '/api/v8/tickets' or route.startswith('/api/v8/workspace/') or route.startswith('/api/v8/trace/'):
+            if route == '/api/v8/benchmarks/v4':
+                from prototype.v8_api_bridge import handle_v8_benchmarks_v4_run
+                return self.send_payload(200, handle_v8_benchmarks_v4_run(data))
+            if route == '/api/v8/model-resilience':
+                from prototype.v8_api_bridge import handle_v8_model_resilience_run
+                return self.send_payload(200, handle_v8_model_resilience_run(data))
+            if route.startswith('/api/v8/quality/') or route.startswith('/api/v8/experts/') or route == '/api/v8/tickets' or route.startswith('/api/v8/workspace/') or route.startswith('/api/v8/trace/') or route == '/api/v8/tasks' or route.startswith('/api/v8/tasks/'):
                 from prototype import v8_api_bridge as v8b
                 sdir = self.server.project_store.path.parent
                 try:
+                    if route == '/api/v8/tasks':
+                        return self.send_payload(200, v8b.handle_v8_tasks_post(data, storage_dir=sdir))
+                    if route == '/api/v8/tasks/experience/rollback':
+                        return self.send_payload(200, v8b.handle_v8_tasks_experience_rollback(data, storage_dir=sdir))
                     if route == '/api/v8/quality/analyze':
                         return self.send_payload(200, v8b.handle_v8_quality_analyze(data, storage_dir=sdir))
                     if route == '/api/v8/quality/report':

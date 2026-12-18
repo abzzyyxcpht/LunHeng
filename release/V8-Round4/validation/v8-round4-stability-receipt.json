@@ -1,0 +1,358 @@
+{
+  "schema": "lunheng.v8-round3-stability-stress.v1",
+  "version": "LunHeng V8.0 Round 3",
+  "status": "passed",
+  "started_at_utc": "2026-12-18T04:52:03.530409+00:00",
+  "ended_at_utc": "2026-12-18T04:52:46.357679+00:00",
+  "total_elapsed_seconds": 42.83,
+  "machine_environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "machine_arch": "AMD64",
+    "cpu_count_logical": 32,
+    "python_version": "3.13.9",
+    "python_full_version": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "total_ram_bytes": 16890322944,
+    "total_ram_gb": 15.73,
+    "available_ram_bytes": 6356049920,
+    "available_ram_gb": 5.92,
+    "memory_telemetry_backend": "win32_ctypes_psapi_kernel32"
+  },
+  "summary": {
+    "all_scenarios_passed": true,
+    "scenarios_passed": 7,
+    "scenarios_total": 7,
+    "total_http_requests": 1634,
+    "error_count": 0,
+    "duplicate_executions": 0,
+    "database_is_locked_errors": 0,
+    "all_sha256_audit_chains_valid": true,
+    "http_status_histogram": {
+      "200": 1633,
+      "403": 1
+    },
+    "endpoint_request_counts": {
+      "GET /api/health": 263,
+      "GET /api/projects (post-restart)": 1,
+      "GET /api/v8/tickets": 10,
+      "GET /api/v8/tickets (post-restart)": 5,
+      "GET /api/v8/workspace/memory": 272,
+      "GET /api/v8/workspace/memory (post-restart)": 5,
+      "POST /api/import (SciFact 17p)": 1,
+      "POST /api/projects": 5,
+      "POST /api/v8/experts/route": 261,
+      "POST /api/v8/open-research/fetch (blocked)": 1,
+      "POST /api/v8/open-research/fetch (offline)": 1,
+      "POST /api/v8/quality/analyze": 263,
+      "POST /api/v8/quality/analyze (60p)": 1,
+      "POST /api/v8/tickets": 272,
+      "POST /api/v8/workspace/memory": 273
+    },
+    "http_latency_ms": {
+      "mean": 130.72,
+      "p50": 65.22,
+      "p95": 459.02,
+      "max": 4254.48
+    }
+  },
+  "resource_telemetry": {
+    "initial_rss_bytes": 251625472,
+    "initial_rss_mb": 239.97,
+    "final_rss_bytes": 272007168,
+    "final_rss_mb": 259.41,
+    "rss_delta_bytes": 20381696,
+    "rss_delta_mb": 19.44,
+    "peak_rss_bytes": 274821120,
+    "peak_rss_mb": 262.09,
+    "initial_active_threads": 1,
+    "final_active_threads": 1,
+    "active_thread_delta": 0,
+    "initial_handle_count": 283,
+    "final_handle_count": 280,
+    "timeline_samples": [
+      {
+        "timestamp_utc": "2026-12-18T04:52:04.909417+00:00",
+        "pid": 66120,
+        "rss_bytes": 251625472,
+        "rss_mb": 239.97,
+        "peak_rss_bytes": 268173312,
+        "peak_rss_mb": 255.75,
+        "handle_count": 283,
+        "active_threads": 1,
+        "cpu_seconds": 34.812,
+        "db_total_bytes": null,
+        "db_total_kb": null
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:07.270467+00:00",
+        "pid": 66120,
+        "rss_bytes": 263077888,
+        "rss_mb": 250.89,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 287,
+        "active_threads": 2,
+        "cpu_seconds": 36.75,
+        "db_total_bytes": 675840,
+        "db_total_kb": 660.0
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:12.328584+00:00",
+        "pid": 66120,
+        "rss_bytes": 264724480,
+        "rss_mb": 252.46,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 354,
+        "active_threads": 14,
+        "cpu_seconds": 46.172,
+        "db_total_bytes": 1086248,
+        "db_total_kb": 1060.79
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:17.331124+00:00",
+        "pid": 66120,
+        "rss_bytes": 264970240,
+        "rss_mb": 252.7,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 341,
+        "active_threads": 14,
+        "cpu_seconds": 50.859,
+        "db_total_bytes": 1473016,
+        "db_total_kb": 1438.49
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:22.361991+00:00",
+        "pid": 66120,
+        "rss_bytes": 265240576,
+        "rss_mb": 252.95,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 350,
+        "active_threads": 13,
+        "cpu_seconds": 58.141,
+        "db_total_bytes": 2234240,
+        "db_total_kb": 2181.88
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:27.370853+00:00",
+        "pid": 66120,
+        "rss_bytes": 265424896,
+        "rss_mb": 253.13,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 342,
+        "active_threads": 14,
+        "cpu_seconds": 67.891,
+        "db_total_bytes": 1944712,
+        "db_total_kb": 1899.13
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:32.381498+00:00",
+        "pid": 66120,
+        "rss_bytes": 265519104,
+        "rss_mb": 253.22,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 340,
+        "active_threads": 14,
+        "cpu_seconds": 77.625,
+        "db_total_bytes": 1659272,
+        "db_total_kb": 1620.38
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:37.383789+00:00",
+        "pid": 66120,
+        "rss_bytes": 265547776,
+        "rss_mb": 253.25,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 336,
+        "active_threads": 14,
+        "cpu_seconds": 86.844,
+        "db_total_bytes": 2012536,
+        "db_total_kb": 1965.37
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:42.278672+00:00",
+        "pid": 66120,
+        "rss_bytes": 265998336,
+        "rss_mb": 253.68,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 350,
+        "active_threads": 14,
+        "cpu_seconds": 95.156,
+        "db_total_bytes": 2501936,
+        "db_total_kb": 2443.3
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:42.482273+00:00",
+        "pid": 66120,
+        "rss_bytes": 265666560,
+        "rss_mb": 253.36,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 297,
+        "active_threads": 2,
+        "cpu_seconds": 95.375,
+        "db_total_bytes": 1892352,
+        "db_total_kb": 1848.0
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:44.746132+00:00",
+        "pid": 66120,
+        "rss_bytes": 272044032,
+        "rss_mb": 259.44,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 284,
+        "active_threads": 2,
+        "cpu_seconds": 97.141,
+        "db_total_bytes": 2379776,
+        "db_total_kb": 2324.0
+      },
+      {
+        "timestamp_utc": "2026-12-18T04:52:45.869605+00:00",
+        "pid": 66120,
+        "rss_bytes": 272105472,
+        "rss_mb": 259.5,
+        "peak_rss_bytes": 274821120,
+        "peak_rss_mb": 262.09,
+        "handle_count": 285,
+        "active_threads": 2,
+        "cpu_seconds": 97.766,
+        "db_total_bytes": 2379776,
+        "db_total_kb": 2324.0
+      }
+    ]
+  },
+  "scenarios": {
+    "large_document_import": {
+      "passed": true,
+      "scifact_filename": "2020.emnlp-main.609.pdf",
+      "scifact_pdf_bytes": 4114861,
+      "scifact_pages": 17,
+      "scifact_extracted_chars": 60092,
+      "scifact_import_ms": 597.62,
+      "stress_60p_paragraphs": 60,
+      "stress_60p_quality_ms": 884.84,
+      "elapsed_ms": 1485.72
+    },
+    "multi_project_rapid_switching": {
+      "passed": true,
+      "isolated_projects_count": 5,
+      "isolation_assertions_checked": 20,
+      "cross_project_leaks": 0,
+      "elapsed_ms": 790.62
+    },
+    "concurrent_http_soak": {
+      "passed": true,
+      "worker_threads": 6,
+      "target_soak_seconds": 35.0,
+      "actual_soak_seconds": 35.21,
+      "requests_completed": 1574,
+      "per_worker_requests": [
+        256,
+        264,
+        269,
+        267,
+        255,
+        263
+      ],
+      "throughput_req_per_sec": 44.7,
+      "error_count": 0,
+      "peak_active_threads": 14
+    },
+    "multi_expert_wal_recovery_and_idempotency": {
+      "passed": true,
+      "run_id": "expv8_1e742286903d4f6f",
+      "paused_status": "paused",
+      "resumed_status": "completed",
+      "resumed_from_wal": true,
+      "reused_completed_steps_count": 3,
+      "reused_completed_steps": [
+        "step_01_research_design_expert",
+        "step_02_statistical_methodology_expert",
+        "step_03_literature_citation_expert"
+      ],
+      "idempotency_replays_tested": 5,
+      "all_replays_returned_same_run_id": true,
+      "duplicate_executions": 0,
+      "elapsed_ms": 264.86
+    },
+    "network_and_model_402_graceful_degradation": {
+      "passed": true,
+      "offline_miss_http_status": 200,
+      "offline_fetch_status": "offline_cache_miss",
+      "blocked_host_http_status": 403,
+      "blocked_host_code": "host_not_in_allowlist",
+      "model_402_run_status": "completed_degraded",
+      "model_402_trace_recorded": true,
+      "model_402_actual_tokens": null,
+      "model_402_actual_cost_usd": null,
+      "elapsed_ms": 120.21
+    },
+    "sqlite_wal_concurrent_write_contention": {
+      "passed": true,
+      "parallel_writer_threads": 8,
+      "total_writes_committed": 192,
+      "database_is_locked_errors": 0,
+      "other_write_errors": 0,
+      "elapsed_ms": 1408.34
+    },
+    "server_shutdown_and_restart_persistence": {
+      "passed": true,
+      "projects_persisted": 5,
+      "total_tickets_persisted": 368,
+      "total_memory_records_persisted": 250,
+      "all_audit_chains_valid": true,
+      "total_audit_entries_verified": 368,
+      "per_project_post_restart": {
+        "prj_82a9391ab405": {
+          "tickets_count": 78,
+          "memory_count": 50,
+          "audit_chain_valid": true,
+          "audit_head_hash": "96b454cc0802b70b8d739d7cea20f60a877b86580cb0bfc673bed76f4108b866",
+          "audit_checked": 78
+        },
+        "prj_3902ce627ad7": {
+          "tickets_count": 77,
+          "memory_count": 50,
+          "audit_chain_valid": true,
+          "audit_head_hash": "788aecc46796052ef7e6e463b08fa856e9b4500abecaa9d3bcfeac8fb63bca2e",
+          "audit_checked": 77
+        },
+        "prj_08753c8bdddb": {
+          "tickets_count": 77,
+          "memory_count": 50,
+          "audit_chain_valid": true,
+          "audit_head_hash": "c3691ae4a47624209ad476cca8987e527bbbbcf5f9ec675f66dd9ba230fafb7f",
+          "audit_checked": 77
+        },
+        "prj_55ae36509353": {
+          "tickets_count": 68,
+          "memory_count": 50,
+          "audit_chain_valid": true,
+          "audit_head_hash": "beaae696e89cd3406610bf4de3cf86a5ea1e59a071655ac390a5bbb9917f69ef",
+          "audit_checked": 68
+        },
+        "prj_89183c492bcb": {
+          "tickets_count": 68,
+          "memory_count": 50,
+          "audit_chain_valid": true,
+          "audit_head_hash": "26bd5c0dbf3dc8d55bcd872247e0647ee0017a75d55293e616b0b48e89762ec5",
+          "audit_checked": 68
+        }
+      },
+      "mismatches": [],
+      "elapsed_ms": 634.22
+    }
+  },
+  "errors": [],
+  "round": "V8-Round4",
+  "refreshed_at_utc": "2026-12-18T04:51:32.023424Z"
+}

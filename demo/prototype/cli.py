@@ -366,6 +366,21 @@ def build_parser():
     v8_d12.add_argument('--json', type=Path, help='写出 12 幕演示回执 JSON')
     v8_d12.add_argument('--markdown', type=Path, help='写出 12 幕可审计 Markdown 报告')
     v8_d12.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_tk = commands.add_parser('v8-tasks', help='V8 Round 4 长期科研任务中心（9 态严格生命周期、WAL 恢复、主动跟进、治理经验）')
+    v8_tk.add_argument('--action', default='list', choices=('list', 'create', 'followups', 'experience'), help='任务中心操作')
+    v8_tk.add_argument('--project-id', default='cli_v8_round4', help='项目 ID（严格隔离）')
+    v8_tk.add_argument('--paper', default='qasper_2021', choices=('qasper_2021', 'scifact_2020'), help='创建任务时使用的公开论文')
+    v8_tk.add_argument('--goal', default='执行科研质量分析、多专家独立反证与工单同步', help='任务目标')
+    v8_tk.add_argument('--auto-execute', action='store_true', help='创建后立即运行至等待人工确认节点')
+    v8_tk.add_argument('--json', type=Path, help='写出任务中心 JSON')
+    v8_tk.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_mr = commands.add_parser('v8-model-eval', help='V8 Round 4 异构模型适配契约、诚实就绪探针与 10 类真实故障降级验证')
+    v8_mr.add_argument('--mode', default='full', choices=('full', 'readiness', 'degradation_only'), help='运行模式')
+    v8_mr.add_argument('--json', type=Path, help='写出模型评测与降级回执 JSON')
+    v8_mr.add_argument('--force', action='store_true', help='允许覆盖已有输出')
+    v8_b4 = commands.add_parser('v8-benchmark-v4', help='执行 V8 Round 4 Benchmark V4（12 EA 回归 + 10 新增难题 + V3 对比，全离线）')
+    v8_b4.add_argument('--json', type=Path, help='写出 Benchmark V4 JSON')
+    v8_b4.add_argument('--force', action='store_true', help='允许覆盖已有输出')
     return parser
 
 
@@ -687,6 +702,64 @@ def main(argv=None):
                 _write(options.markdown, res.get('final_report_markdown') or '', options.force, 'V8 Round 3 12 幕演示报告')
                 print(f'已写出 12 幕演示报告：{options.markdown}')
             return EXIT_CLEAN if res.get('all_acts_passed') else EXIT_CONFIRMED
+        if options.command == 'v8-tasks':
+            from . import v8_api_bridge as v8b
+            if options.action == 'create':
+                paper = v8b.handle_v8_workspace_public_papers({'paper_id': options.paper})
+                res = v8b.handle_v8_tasks_post({
+                    'action': 'create',
+                    'project_id': options.project_id,
+                    'goal': options.goal,
+                    'document': paper['document'],
+                    'discipline': 'auto',
+                    'manuscript_key': options.paper,
+                    'auto_execute': bool(options.auto_execute),
+                })
+                tk = res.get('task') or {}
+                print(f"论衡 V8 Round 4 长期任务中心：已创建 task_id={tk.get('task_id')} · 状态={tk.get('status')} · 审计链={res.get('audit_chain', {}).get('valid')}")
+            elif options.action == 'followups':
+                res = v8b.handle_v8_tasks_followups({'project_id': options.project_id})
+                print(f"论衡 V8 Round 4 主动跟进：项目={options.project_id} · 待跟进提醒={len(res.get('followups') or [])} 条（纯状态驱动，0 虚假后台任务）")
+            elif options.action == 'experience':
+                res = v8b.handle_v8_tasks_experience_get({'project_id': options.project_id})
+                print(f"论衡 V8 Round 4 受治理经验中心：项目={options.project_id} · 经验={res.get('decision_memory_count', 0)} · 候选规则={res.get('candidate_rule_count', 0)}")
+            else:
+                res = v8b.handle_v8_tasks_get({'project_id': options.project_id})
+                print(f"论衡 V8 Round 4 长期任务中心：项目={options.project_id} · 任务数={len(res.get('tasks') or [])} · 主动跟进={len((res.get('followups') or {}).get('followups') or [])} · 审计链={res.get('audit_chain', {}).get('valid')}")
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 Round 4 任务中心 JSON')
+                print(f'已写出任务中心 JSON：{options.json}')
+            return EXIT_CLEAN
+        if options.command == 'v8-model-eval':
+            from . import v8_api_bridge as v8b
+            if options.mode == 'readiness':
+                res = v8b.handle_v8_model_resilience_get()
+                lr = res.get('live_readiness') or {}
+                print(f"论衡 V8 Round 4 模型就绪状态：{lr.get('online_comparative_eval_status')} · 就绪供应商={lr.get('distinct_configured_providers_count', 0)}")
+            else:
+                res = v8b.handle_v8_model_resilience_run({'mode': options.mode})
+                deg = res.get('degradation_scenarios') if isinstance(res.get('degradation_scenarios'), dict) else res
+                print(f"论衡 V8 Round 4 模型降级验证：overall_ok={res.get('overall_ok', deg.get('all_passed'))} · 10 场景={deg.get('passed_scenarios')}/{deg.get('total_scenarios')}")
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 Round 4 模型评测 JSON')
+                print(f'已写出模型评测 JSON：{options.json}')
+            return EXIT_CLEAN
+        if options.command == 'v8-benchmark-v4':
+            from .v8_api_bridge import handle_v8_benchmarks_v4_run
+            res = handle_v8_benchmarks_v4_run({'write_receipt': False})
+            ov = res.get('v4_combined_all') or {}
+            ea = res.get('ea_remediation_12') or {}
+            nh = res.get('v4_new_hard_cases') or {}
+            print(
+                f"论衡 V8 Round 4 Benchmark V4：总计={ov.get('passed_cases')}/{ov.get('total_cases')} · "
+                f"EA 回归={ea.get('passed_cases')}/{ea.get('total_cases')} · "
+                f"新增难题={nh.get('passed_cases')}/{nh.get('total_cases')} · "
+                f"F1={ov.get('f1')} · FPR={ov.get('fpr')}"
+            )
+            if options.json:
+                _write(options.json, json.dumps(res, ensure_ascii=False, indent=2), options.force, 'V8 Round 4 Benchmark V4 JSON')
+                print(f'已写出 Benchmark V4 JSON：{options.json}')
+            return EXIT_CLEAN
         if options.command == 'v7-figures':
             from .multimodal_figure_engine import analyze_manuscript_figures, extract_figures_from_source
             src_path = Path(options.source)

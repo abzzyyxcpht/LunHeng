@@ -1,0 +1,91 @@
+{
+  "schema": "lunheng.v8.round4_1.long-task-certification.v1",
+  "verified_at_utc": "2026-12-18T05:43:21.919957Z",
+  "elapsed_ms": 10898.91,
+  "part_1_nine_state_fsm": {
+    "defined_states": [
+      "pending",
+      "planning",
+      "running",
+      "awaiting_human",
+      "paused",
+      "recoverable",
+      "completed",
+      "failed",
+      "cancelled"
+    ],
+    "observed_states": [
+      "awaiting_human",
+      "cancelled",
+      "completed",
+      "failed",
+      "paused",
+      "pending",
+      "planning",
+      "recoverable",
+      "running"
+    ],
+    "all_9_states_exercised_live": true,
+    "illegal_cancelled_transition_blocked_400": true,
+    "illegal_completed_transition_blocked_400": true,
+    "concurrent_12_requests_zero_5xx": true,
+    "concurrent_http_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "part_2_forced_kill_wal_recovery": {
+    "subprocess_1_pid": 50912,
+    "subprocess_2_pid": 77140,
+    "distinct_os_processes": true,
+    "hard_kill_exit_code": 1,
+    "sqlite_pragma_integrity_check": "ok",
+    "sqlite_journal_mode": "wal",
+    "status_before_kill": "paused",
+    "checkpoints_before_kill": 2,
+    "status_after_restart_before_resume": "paused",
+    "checkpoints_after_restart": 2,
+    "status_after_resume": "awaiting_human",
+    "reused_steps_after_restart": [
+      "step_1_quality_v2",
+      "step_2_expert_collab_v2"
+    ],
+    "duplicate_executions": 0,
+    "linked_tickets_persisted": 9,
+    "model_approve_blocked_403": true,
+    "author_confirmed_completed": true,
+    "audit_chain_valid_after_complete": true
+  },
+  "part_3_proactive_followups": {
+    "total_followups": 14,
+    "counts_by_category": {
+      "pending_author_tickets": 9,
+      "tasks_awaiting_human": 0,
+      "revision_impact_unrechecked": 1,
+      "unresolved_quality_blockers": 2,
+      "interrupted_tasks_resumable": 2
+    },
+    "idempotent_without_state_change": true,
+    "zero_fake_background_jobs": true,
+    "unauthorized_outbound_messages": 0
+  },
+  "part_4_governed_experience_and_isolation": {
+    "unapproved_in_production_count": 0,
+    "ab_regression_gate_blocks_unregressed_approval": true,
+    "cross_project_b_zero_leak": true,
+    "model_rollback_blocked_403": true,
+    "author_rollback_effective_and_audited": true,
+    "cli_v8_tasks_ok": true
+  },
+  "all_passed": true
+}

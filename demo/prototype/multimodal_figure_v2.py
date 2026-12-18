@@ -2353,7 +2353,7 @@ def _analyze_svg_panel_v2(
                 y_ticks.append({'y_px': ty_p - 4.0, 'value': num, 'label': txt, 'fill': t['fill']})
                 continue
             if (x_left - tx_p) <= 140:
-                y_cat_ticks.append({'y_px': ty_p - 4.0, 'label': txt})
+                y_cat_ticks.append({'y_px': ty_p - 4.0, 'x_px': tx_p, 'label': txt, 'text': txt, 'x': tx_p, 'y': ty_p})
                 continue
             y_label_cands.append(t)
             continue
@@ -2411,10 +2411,31 @@ def _analyze_svg_panel_v2(
     x_ticks.sort(key=lambda k: k['x_px'])
 
     title = sorted(title_cands, key=lambda t: (-t['font_size'], t['y']))[0]['text'] if title_cands else ''
+    # EA-10: Inherit unrotated left-margin y-axis label & unit when numeric y-ticks are present (e.g. "Latency (ms)")
+    if not y_label_cands and len(y_ticks) >= 2 and y_cat_ticks:
+        best_y_lbl = sorted(
+            y_cat_ticks,
+            key=lambda c: (0 if _extract_unit_from_label(c['label']) else 1, c.get('x_px', 0.0)),
+        )[0]
+        y_label_cands.append({'text': best_y_lbl['label'], 'x': best_y_lbl.get('x_px', 0.0), 'y': best_y_lbl['y_px']})
+        y_cat_ticks = [c for c in y_cat_ticks if c is not best_y_lbl]
+
     y_label = y_label_cands[0]['text'] if y_label_cands else ''
     y2_label = y2_label_cands[0]['text'] if y2_label_cands else ''
     x_label = x_label_cands[0]['text'] if x_label_cands else ''
     y_unit = _extract_unit_from_label(y_label)
+    if not y_unit and y2_axis_line is None and caption:
+        cap_units = []
+        for m_u in _rx('unit_parens').finditer(caption):
+            cand_u = m_u.group(1).strip()
+            if cand_u.lower() in _UNIT_CATALOG:
+                cap_units.append(_UNIT_CATALOG[cand_u.lower()][0])
+        if len(set(cap_units)) == 1:
+            inferred_u = cap_units[0]
+            # Avoid attaching '%' to a [0, 1] proportion y-axis so 0.85 isn't misread as 0.85%
+            yt_vals = [tk['value'] for tk in y_ticks if tk.get('value') is not None]
+            if not (inferred_u == '%' and yt_vals and max(yt_vals) <= 1.05 and min(yt_vals) >= 0.0):
+                y_unit = inferred_u
     y2_unit = _extract_unit_from_label(y2_label)
     x_unit = _extract_unit_from_label(x_label)
 
@@ -4006,6 +4027,39 @@ def run_joint_figure_text_reasoning(
             # Require either matching unit or explicit entity match to prevent flagging incidental integers (like "4 studies", "3 cohorts")
             has_entity_or_unit = bool(near_pts) or bool(qu and (not fig_u or qu == fig_u)) or (pool is not role_pts)
             if not has_entity_or_unit:
+                continue
+
+            # EA-10: 100x proportion-percentage equivalence when chart values lie in [0, 1] with unitless y-axis and text reports '%'
+            if (
+                qu == '%'
+                and fig_u in ('', 'ratio')
+                and role_pts
+                and all(0.0 <= float(p['estimated_value']) <= 1.05 for p in role_pts)
+                and 0.0 <= qv <= 100.5
+            ):
+                best_sc = min(pool, key=lambda p: abs(float(p['estimated_value']) * 100.0 - qv))
+                scaled_v = float(best_sc['estimated_value']) * 100.0
+                tol_sc = max(float(best_sc['error_margin']) * 100.0, abs(scaled_v) * 0.04, 1.8)
+                diff_sc = abs(scaled_v - qv)
+                if diff_sc <= tol_sc:
+                    continue
+                add_conflict(
+                    conflict_class='numeric_conflict',
+                    severity='high',
+                    figure_id=fid,
+                    figure_number=fnum,
+                    subfigure=sub_id,
+                    paragraph_id=para['id'],
+                    section=para['section'],
+                    verbatim_quote=sent,
+                    evidence_basis=(
+                        f"正文声称 {best_sc['x_label']}（{best_sc['series_name']}）为 {q['raw']}，"
+                        f"但图表 {fid} 比例轴提取值为 {best_sc['estimated_value']}（等价于 {round(scaled_v, 2)}%，"
+                        f"provenance={best_sc['provenance_tier']}），差值 {round(diff_sc, 3)}% 超出误差容限 ±{round(tol_sc, 3)}%。"
+                    ),
+                    stage_chain=_build_stage_chain(fig_summary_str, sent, res_ctx, meth_ctx, conc_ctx),
+                    provenance_tier=best_sc['provenance_tier'],
+                )
                 continue
 
             best_pt = min(pool, key=lambda p: abs(p['estimated_value'] - qv))

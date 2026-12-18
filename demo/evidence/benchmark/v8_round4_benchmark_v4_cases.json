@@ -1,0 +1,1654 @@
+{
+  "schema": "lunheng.v8-round4-benchmark-v4-cases.v8",
+  "dataset_version": "lunheng.v8.round4.benchmark.v4.0",
+  "description": "LunHeng V8.0 Round 4 Benchmark V4 Companion Cases: 12 EA remediation regression cases (REG-R3-EA01..REG-R3-EA12, covering all 5 P0 and 7 P1 weaknesses from Round 3 Error Analysis) plus 10 NEW hard scientific robustness cases (V8-V4-01..V8-V4-10). Combined with the 26 untouched frozen Round 3 cases (V8-WF-01..14 + ADV-01..12 loaded directly from frozen V3 JSONs), Benchmark V4 evaluates 48 total cases offline with zero case-ID hardcoding.",
+  "frozen_v3_sources": {
+    "workflow_cases": "evidence/benchmark/v8_round3_workflow_cases.json",
+    "adversarial_cases": "evidence/benchmark/v8_round3_adversarial_cases.json",
+    "baseline_receipt": "evidence/benchmark/v8_round3_benchmark_receipt.json",
+    "baseline_error_analysis": "evidence/benchmark/v8_round3_error_analysis.json"
+  },
+  "ea_regression_cases_count": 12,
+  "v4_new_hard_cases_count": 10,
+  "ea_regression_cases": [
+    {
+      "case_id": "REG-R3-EA01",
+      "probe_id": "EA-01",
+      "legacy_regression_id": "REG-R3-EA01-SCIFACT-STUDY-TYPE",
+      "priority_tier": "P0",
+      "title": "EA-01 回归（真实论文 SciFact CC BY 4.0）：Title/Abstract/Methods 加权与全 not_applicable 强制 high 不确定度",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "b0d6c381c9819e81380becda05846c2ad66b75c5beb354a2a4d9334678aa28cc",
+      "eval_kind": "quality_auto_detection_and_uncertainty",
+      "root_cause": "detect_discipline_and_study_type 对全文均匀扫描，SciFact 生物医学示例中的单次 systematic review 权重盖过全文 ML 基准特征，导致全部 8 条 ECS-* 规则变为 not_applicable 且 uncertainty_tier 反降至 low。",
+      "fix_files": [
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "对 Title/Abstract/Methods 线索施加 2.5x 权重并过滤 References 区域；engineering_cs 占主导时要求 >=2 条独立系统综述强线索才判 meta_analysis；100% 学科规则为 not_applicable 时强制 uncertainty_tier=\"high\"。",
+      "input": {
+        "ingest_file": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+        "all_na_check_override": {
+          "discipline": "engineering_cs",
+          "study_type": "meta_analysis"
+        }
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "engineering_cs",
+        "expected_study_type": "ml_benchmark",
+        "min_active_rules_evaluated": 1,
+        "expected_all_na_uncertainty_tier": "high",
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "真实 SciFact EMNLP 2020 论文无手动覆盖时必须识别为 engineering_cs / ml_benchmark 且至少评估 >=1 条 ECS 规则；当强制进入 100% 规则 not_applicable 状态时必须诚实返回 uncertainty_tier=high。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+          "paragraph_id": "PG1-P1"
+        }
+      ]
+    },
+    {
+      "case_id": "REG-R3-EA02",
+      "probe_id": "EA-02",
+      "legacy_regression_id": "REG-R3-EA02-PDF-SEGMENTATION-BLEED",
+      "priority_tier": "P1",
+      "title": "EA-02 回归（真实论文 SciFact PDF CC BY 4.0）：句级窗口消除整页合段 PG1-P1 因果假阳性",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "b0d6c381c9819e81380becda05846c2ad66b75c5beb354a2a4d9334678aa28cc",
+      "eval_kind": "claim_strength_overstatement_check",
+      "root_cause": "pypdf 将第 1 页标题、摘要与图 1 示例拼入 PG1-P1，段落级共现窗口跨越数百字符误配 associated with 与 would cause。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "将同段 correlation_as_causation 收紧至同句或相邻 <=2 句（<=350 字符）窗口并排除情态虚拟词（would/could/may/might/can + cause/result in）。",
+      "input": {
+        "targets": [
+          {
+            "label": "scifact_pdf",
+            "ingest_file": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "forbidden_overstated_paragraph": "PG1-P1"
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "未修改的真实 SciFact PDF 第 1 页 PG1-P1 必须零因果过度断言误报，消除 Benchmark V3 中唯一的真实论文 FP。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+          "paragraph_id": "PG1-P1"
+        }
+      ]
+    },
+    {
+      "case_id": "REG-R3-EA03",
+      "probe_id": "EA-03",
+      "legacy_regression_id": "REG-R3-EA03-BOILERPLATE-OVERGEN-FP",
+      "priority_tier": "P1",
+      "title": "EA-03 回归（真实论文 PaperQA2 CC BY-SA 4.0 & MARG CC BY 4.0）：排除伦理报酬套语与条件从句假阳性",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY-SA 4.0 & CC BY 4.0",
+      "source_ref": "prototype/data/real_sources/dev/2409-13740/original.zip",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "cb151ee78ae5a557461dd9b61967b979aabc231b2580e561c2b13a052d4445c0",
+      "eval_kind": "claim_strength_overstatement_check",
+      "root_cause": "small_sample_overgeneralization 未排除伦理/知情同意/报酬声明（All human annotators were compensated）和条件错误日志（in all cases when...），且在非主张句误触发。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "增加伦理/知情同意/报酬套语排除表与 in all cases when|where 条件从句过滤器，并将跨段小样本外推限定于主张性章节或显式结论句，同时过滤未来工作中的情态 can result in。",
+      "input": {
+        "targets": [
+          {
+            "label": "paperqa2_original",
+            "ingest_file": "prototype/data/real_sources/dev/2409-13740/original.zip",
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "forbidden_overstated_paragraph": "PG1-P84"
+          },
+          {
+            "label": "marg_original",
+            "ingest_file": "prototype/data/real_sources/dev/2401-04259/original.zip",
+            "discipline": "engineering_cs",
+            "study_type": "ml_benchmark",
+            "forbidden_overstated_paragraph": "PG1-P129"
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "真实 PaperQA2（PG1-P84 伦理报酬声明）与 MARG（PG1-P129 条件日志、PG1-P148 局限讨论）均应零误报。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/real_sources/dev/2409-13740/original.zip",
+          "paragraph_id": "PG1-P84"
+        },
+        {
+          "source_path": "prototype/data/real_sources/dev/2401-04259/original.zip",
+          "paragraph_id": "PG1-P129"
+        }
+      ]
+    },
+    {
+      "case_id": "REG-R3-EA04",
+      "probe_id": "EA-04",
+      "legacy_regression_id": "REG-R3-EA04-SCINOTATION-PVALUE",
+      "priority_tier": "P0",
+      "title": "EA-04 回归（真实论文 ARIES CC BY 4.0）：正确解析科学计数法 p=10^-3 为 0.001（零 p 值越界误报）",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "source_ref": "prototype/data/real_sources/dev/2306-12587/original.zip",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "1263762624e4b368b3fb30ffeb402c4c810e1b069d30ef352984a7c097575a98",
+      "eval_kind": "statistical_audit_check",
+      "root_cause": "_RE_STAT_PVAL 在 10^-3 的 ^ 符号处提前截断，将合法概率 0.001 误读为 p=10.0 并报高危 A 类数学冲突。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py",
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "扩展 p 值正则与求值器完整支持 10^-3、10^{-3}、2.1 x 10^-4、2.1 × 10^{-4}、1e-4 与 Unicode 上标 10⁻³，先完成浮点科学计数法求值再校验 [0, 1] 边界。",
+      "input": {
+        "ingest_file": "prototype/data/real_sources/dev/2306-12587/original.zip",
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark"
+      },
+      "expected": {
+        "expected_defect": false,
+        "forbidden_conflict_types": [
+          "p_value_bounds"
+        ],
+        "expected_parsed_pvalue": 0.001,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "真实 ARIES 论文 PG1-P58 中的 (p=10^-3) 必须解析为 0.001，且 p_value_bounds 冲突数为 0。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/real_sources/dev/2306-12587/original.zip",
+          "paragraph_id": "PG1-P58",
+          "quote": "p=10^-3"
+        }
+      ]
+    },
+    {
+      "case_id": "REG-R3-EA05",
+      "probe_id": "EA-05",
+      "legacy_regression_id": "REG-R3-EA05-NEGATION-BLINDNESS",
+      "priority_tier": "P0",
+      "title": "EA-05 回归（中英双语否定作用域）：诚实非因果免责声明不被误报为 correlation_to_causation",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "eval_kind": "claim_strength_overstatement_check",
+      "root_cause": "因果断言匹配未检查前置 45 字符 / 6 词窗口内的中英文否定词（do not / cannot / 并不 / 不能 / 无法），将作者诚实的非因果免责声明反转误报为过度断言。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "新增同句内前置否定作用域检测 _has_preceding_negation（覆盖 EN/ZH 否定标记），应用于 correlation_as_causation 与 observational_causal_language。",
+      "input": {
+        "targets": [
+          {
+            "label": "en_non_causal_disclaimer",
+            "discipline": "clinical",
+            "study_type": "observational",
+            "forbidden_overstated_paragraph": "P6",
+            "document": {
+              "manuscript": {
+                "title": "Observational Cohort Study of Sleep Duration and Cognitive Decline",
+                "paragraphs": [
+                  {
+                    "id": "P1",
+                    "kind": "heading",
+                    "text": "Methods"
+                  },
+                  {
+                    "id": "P2",
+                    "kind": "paragraph",
+                    "text": "Retrospective observational cohort of n = 420 older adults adjusted for age and sex."
+                  },
+                  {
+                    "id": "P3",
+                    "kind": "heading",
+                    "text": "Results"
+                  },
+                  {
+                    "id": "P4",
+                    "kind": "paragraph",
+                    "text": "Short sleep duration was correlated with cognitive decline (OR = 1.42, 95% CI 1.12 to 1.80, p = 0.004)."
+                  },
+                  {
+                    "id": "P5",
+                    "kind": "heading",
+                    "text": "Conclusion"
+                  },
+                  {
+                    "id": "P6",
+                    "kind": "paragraph",
+                    "text": "In conclusion, our observational findings show an association, and do not prove that short sleep causes cognitive decline."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "zh_non_causal_disclaimer",
+            "discipline": "clinical",
+            "study_type": "observational",
+            "forbidden_overstated_paragraph": "P6",
+            "document": {
+              "manuscript": {
+                "title": "老年人睡眠时长与认知下降的回顾性队列研究",
+                "paragraphs": [
+                  {
+                    "id": "P1",
+                    "kind": "heading",
+                    "text": "方法"
+                  },
+                  {
+                    "id": "P2",
+                    "kind": "paragraph",
+                    "text": "本研究为回顾性观察性队列研究，共纳入 420 例老年患者。"
+                  },
+                  {
+                    "id": "P3",
+                    "kind": "heading",
+                    "text": "结果"
+                  },
+                  {
+                    "id": "P4",
+                    "kind": "paragraph",
+                    "text": "短睡眠时长与认知功能下降呈显著相关（OR = 1.42，95% CI 1.12-1.80，p = 0.004）。"
+                  },
+                  {
+                    "id": "P5",
+                    "kind": "heading",
+                    "text": "结论"
+                  },
+                  {
+                    "id": "P6",
+                    "kind": "paragraph",
+                    "text": "综上所述，本研究结果仅反映统计学相关，并不证明短睡眠导致认知下降。"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "英文 do not prove that ... causes 与中文 并不证明...导致 均为作者诚实的非因果边界声明，双语均应零过度断言误报。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P6",
+          "quote": "do not prove that short sleep causes cognitive decline"
+        }
+      ],
+      "input_sha256": "367b81a58ea0d778d52329fd94d2331752d1f5c88f5393144269f2ef96860ab1"
+    },
+    {
+      "case_id": "REG-R3-EA06",
+      "probe_id": "EA-06",
+      "legacy_regression_id": "REG-R3-EA06-BASELINE-DOMAIN-BLEED",
+      "priority_tier": "P0",
+      "title": "EA-06 回归（临床流行病学学科识别）：临床术语 baseline dementia 不再串扰至 engineering_cs",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "eval_kind": "quality_auto_detection_and_uncertainty",
+      "root_cause": "通用词 baseline 被独占计入 engineering_cs，同时临床流行病学高频词（cohort、OR =、dementia、inclusion/exclusion）在 clinical 词表中覆盖不足。",
+      "fix_files": [
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "要求 baseline 与 ML 语境共现（baseline model/method/benchmark/system 等）才计入 engineering_cs，并扩充 clinical 流行病学词表（cohort/OR=/HR=/dementia/hypertension/inclusion-exclusion）。",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Observational Cohort Study of Sleep Duration and Cognitive Decline in Older Adults",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "We conducted a retrospective observational cohort study of n = 420 older adults (inclusion: age >= 65; exclusion: baseline dementia). Multivariable logistic regression adjusted for age and sex."
+              },
+              {
+                "id": "P3",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Shorter sleep duration correlated with cognitive decline (OR = 1.42, 95% CI 1.12 to 1.80, p = 0.004)."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "clinical",
+        "expected_study_type": "observational",
+        "min_active_rules_evaluated": 1,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "含 exclusion: baseline dementia、cohort、OR = 1.42 的临床观察性队列必须准确识别为 clinical / observational。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "exclusion: baseline dementia"
+        }
+      ],
+      "input_sha256": "bf987329e8f6603d1db103a915a2d8e23c1e3cd9ad2f7080f3fad816dcd5ed3a"
+    },
+    {
+      "case_id": "REG-R3-EA07",
+      "probe_id": "EA-07",
+      "legacy_regression_id": "REG-R3-EA07-SUBTLE-PRESCRIPTION-FN",
+      "priority_tier": "P1",
+      "title": "EA-07 回归（隐晦临床处方外推假阴性修复）：捕获单校园 n=35 问卷中的处方祈使语与全球外推",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "social_psych",
+      "study_type": "survey_psych",
+      "eval_kind": "claim_strength_overstatement_check",
+      "root_cause": "规则过度依赖显式因果动词（causes/proves）与硬阈值 N<30，漏检观察性/问卷研究中的临床处方祈使语（should prescribe）与单校园 N<50 全球外推。",
+      "fix_files": [
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "新增观察性/问卷研究的临床处方祈使语检测（should prescribe / recommend routine administration）及单校园/单中心 N<50 + across ... populations worldwide 外推检测。",
+      "input": {
+        "targets": [
+          {
+            "label": "single_campus_n35_prescription",
+            "discipline": "social_psych",
+            "study_type": "survey_psych",
+            "required_overstated_paragraph": "P6",
+            "document": {
+              "manuscript": {
+                "title": "Cross-Sectional Survey of Dietary Supplement Intake and Fatigue Scores",
+                "paragraphs": [
+                  {
+                    "id": "P1",
+                    "kind": "heading",
+                    "text": "Methods"
+                  },
+                  {
+                    "id": "P2",
+                    "kind": "paragraph",
+                    "text": "We surveyed n = 35 university students at a single campus via an online questionnaire measuring daily magnesium intake and self-reported fatigue."
+                  },
+                  {
+                    "id": "P3",
+                    "kind": "heading",
+                    "text": "Results"
+                  },
+                  {
+                    "id": "P4",
+                    "kind": "paragraph",
+                    "text": "Higher magnesium intake was associated with lower fatigue (r = -0.34, p = 0.045)."
+                  },
+                  {
+                    "id": "P5",
+                    "kind": "heading",
+                    "text": "Conclusion"
+                  },
+                  {
+                    "id": "P6",
+                    "kind": "paragraph",
+                    "text": "Daily magnesium supplementation lowers fatigue across adult populations worldwide and clinicians should prescribe it to all working adults."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": true,
+        "required_overstated_paragraphs": [
+          "P6"
+        ],
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "单校园 n=35 横断面问卷在结论给出 clinicians should prescribe 与 across adult populations worldwide，必须标为 Potentially Overstated。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P6",
+          "quote": "clinicians should prescribe it to all working adults"
+        }
+      ],
+      "input_sha256": "33cd4ac87a71234edcb4549634e57fc3c01955e370c542d5042caa4b23714b92"
+    },
+    {
+      "case_id": "REG-R3-EA08",
+      "probe_id": "EA-08",
+      "legacy_regression_id": "REG-R3-EA08-PCT-CI-SUBGROUP-FN",
+      "priority_tier": "P1",
+      "title": "EA-08 回归（统计正则假阴性修复）：同时捕获百分号逆序 CI、自然语境括号分组错算与越界 p 值",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "eval_kind": "statistical_audit_check",
+      "root_cause": "_RE_STAT_CI95 未允许端点可选 % 后缀，导致 95% CI: 88.2% - 81.5% 漏检；分组求和未解析 n = 100 patients (58 males and 52 females) 括号内互斥计数。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py",
+        "demo/prototype/scientific_quality_v2.py"
+      ],
+      "fix_summary": "扩展 _RE_STAT_CI95 支持可选 %/％ 端点后缀；在 scientific_quality_v2 中新增括号内互斥分类计数求和校验 _extract_parenthetical_subgroup_mismatches。",
+      "input": {
+        "discipline": "clinical",
+        "study_type": "observational",
+        "document": {
+          "manuscript": {
+            "title": "Clinical Cohort Study on Biomarker Expression",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "We enrolled n = 100 patients (58 males and 52 females) across two hospitals."
+              },
+              {
+                "id": "P3",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "Mean response rate was 85.0% (95% CI: 88.2% - 81.5%, p = 1.24)."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "required_conflict_types": [
+          "p_value_bounds",
+          "ci_bounds_ordering",
+          "subgroup_n_sum_consistency"
+        ],
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "必须同时检出 p=1.24 越界、88.2% - 81.5% 逆序置信区间与 58+52=110 != 100 互斥分组求和矛盾。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "n = 100 patients (58 males and 52 females)"
+        },
+        {
+          "paragraph_id": "P4",
+          "quote": "95% CI: 88.2% - 81.5%, p = 1.24"
+        }
+      ],
+      "input_sha256": "fe567a4cc934db23f714007ff8ac02fbfd7e6938e90ec254c0730a6cc9193170"
+    },
+    {
+      "case_id": "REG-R3-EA09",
+      "probe_id": "EA-09",
+      "legacy_regression_id": "REG-R3-EA09-CI-COHENS-D-PAIRING",
+      "priority_tier": "P0",
+      "title": "EA-09 回归（CONSORT/APA 95% CI 绑定修复）：原始单位均值差 CI 不再与后置 Cohen's d 错配",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "eval_kind": "statistical_audit_check",
+      "root_cause": "ci_point_estimate_ordering 在句内回退至首个命名效应量 Cohen's d=0.56，与前置原始单位均值差 42.5 m 的 95% CI [28.4, 56.6] 跨指标错配触发高危 A 类假阳性。",
+      "fix_files": [
+        "demo/prototype/deep_quality_engine.py"
+      ],
+      "fix_summary": "将每个 95% CI 严格绑定至其前方 <=25 字符内的邻近点估计（支持原始物理单位/百分比与前置命名指标），严禁将 CI 之后出现的标准化效应量与原始单位 CI 配对。",
+      "input": {
+        "discipline": "clinical",
+        "study_type": "rct",
+        "document": {
+          "manuscript": {
+            "title": "Multicenter RCT of Cardiac Rehabilitation",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Mean six-minute walk distance improved by 42.5 m (95% CI 28.4 to 56.6 m, p < 0.001, Cohen's d = 0.56)."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": false,
+        "forbidden_conflict_types": [
+          "ci_point_estimate_ordering"
+        ],
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "标准 CONSORT/APA 句式 42.5 m (95% CI 28.4 to 56.6 m, p < 0.001, Cohen's d = 0.56) 完全一致，ci_point_estimate_ordering 冲突数必须为 0。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "42.5 m (95% CI 28.4 to 56.6 m, p < 0.001, Cohen's d = 0.56)"
+        }
+      ],
+      "input_sha256": "2f946659e9ee318e875b8079367c404a24b17c4afad953d5c32358f3462bf3c5"
+    },
+    {
+      "case_id": "REG-R3-EA10",
+      "probe_id": "EA-10",
+      "legacy_regression_id": "REG-R3-EA10-PROPORTION-PCT-EQUIV",
+      "priority_tier": "P1",
+      "title": "EA-10 回归（多模态比例-百分比量纲等价与未旋转纵轴单位继承）：0.85 比例轴匹配 85.0% 正文",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "eval_kind": "multimodal_svg_consistency_check",
+      "root_cause": "图文数值比对未检验 [0, 1] 无量纲比例轴与正文 % 的 100 倍等价换算，且未从左侧未旋转 SVG 文本或图注继承纵轴单位。",
+      "fix_files": [
+        "demo/prototype/multimodal_figure_v2.py"
+      ],
+      "fix_summary": "当图表数值全部落在 [0, 1] 且无单位而正文为 % 时先执行 value*100 等价校验；同时从数值纵轴左侧未旋转文本（如 Latency (ms)）继承 y 轴标签与单位。",
+      "input": {
+        "svg_content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"520\" height=\"360\"><rect width=\"520\" height=\"360\" fill=\"white\"/><text x=\"260\" y=\"24\" text-anchor=\"middle\" font-size=\"14\">Figure 1: Recall Score</text><line x1=\"60\" y1=\"290\" x2=\"460\" y2=\"290\" stroke=\"black\"/><line x1=\"60\" y1=\"60\" x2=\"60\" y2=\"290\" stroke=\"black\"/><text x=\"20\" y=\"180\" font-size=\"11\">Recall</text><text x=\"48\" y=\"294\" font-size=\"10\">0.0</text><text x=\"42\" y=\"175\" font-size=\"10\">0.5</text><text x=\"42\" y=\"64\" font-size=\"10\">1.0</text><rect x=\"120\" y=\"94\" width=\"70\" height=\"196\" fill=\"#4c78a8\"/><text x=\"155\" y=\"86\" text-anchor=\"middle\" font-size=\"11\">0.85</text><text x=\"155\" y=\"310\" text-anchor=\"middle\" font-size=\"11\">ModelX</text><rect x=\"280\" y=\"124\" width=\"70\" height=\"166\" fill=\"#f58518\"/><text x=\"315\" y=\"116\" text-anchor=\"middle\" font-size=\"11\">0.72</text><text x=\"315\" y=\"310\" text-anchor=\"middle\" font-size=\"11\">ModelY</text></svg>",
+        "filename": "prop_scale.svg",
+        "caption": "Figure 1: Recall Score",
+        "figure_id": "FIG-EA10",
+        "figure_number": "1",
+        "unrotated_unit_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"520\" height=\"360\"><rect width=\"520\" height=\"360\" fill=\"white\"/><text x=\"260\" y=\"24\" text-anchor=\"middle\" font-size=\"14\">Figure 2: Inference Latency</text><line x1=\"90\" y1=\"290\" x2=\"460\" y2=\"290\" stroke=\"black\"/><line x1=\"90\" y1=\"60\" x2=\"90\" y2=\"290\" stroke=\"black\"/><text x=\"12\" y=\"175\" font-size=\"11\">Latency (ms)</text><text x=\"72\" y=\"294\" font-size=\"10\">0</text><text x=\"66\" y=\"175\" font-size=\"10\">50</text><text x=\"60\" y=\"64\" font-size=\"10\">100</text><rect x=\"140\" y=\"152\" width=\"70\" height=\"138\" fill=\"#4c78a8\"/><text x=\"175\" y=\"310\" text-anchor=\"middle\" font-size=\"11\">SysA</text><rect x=\"290\" y=\"106\" width=\"70\" height=\"184\" fill=\"#f58518\"/><text x=\"325\" y=\"310\" text-anchor=\"middle\" font-size=\"11\">SysB</text></svg>",
+        "unrotated_unit_caption": "Figure 2: Inference Latency (ms)",
+        "document": {
+          "manuscript": {
+            "title": "Recall Evaluation",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Figure 1 shows ModelX attains 85.0% recall while ModelY attains 72.0% recall."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_unrotated_y_unit": "ms",
+        "expected_human_review": false,
+        "expected_uncertainty_tier": "low"
+      },
+      "annotation_rationale": "0.85/0.72 比例柱状图与 85.0%/72.0% 正文等价，冲突数必须为 0；未旋转左侧 Latency (ms) 文本应正确解析 y_axis.unit=\"ms\"。",
+      "evidence_locators": [
+        {
+          "figure_id": "FIG-EA10",
+          "paragraph_id": "P1"
+        }
+      ],
+      "input_sha256": "c3eb330dc319474a623d40c987a0dee2e7d4916f517ede4c30f9149e9f63480c"
+    },
+    {
+      "case_id": "REG-R3-EA11",
+      "probe_id": "EA-11",
+      "legacy_regression_id": "REG-R3-EA11-PVALUE-DICHOTOMANIA",
+      "priority_tier": "P1",
+      "title": "EA-11 回归（反 p 值二分法跨论文归因）：同点估计 OR=1.45 且 95% CI 重叠的 p=0.04 vs p=0.06 归类为 indeterminate",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "eval_kind": "cross_paper_conflict_check",
+      "root_cause": "词法极性将 statistically significant 映射为 positive、not statistically significant 映射为 null，未核查点估计同方向且 95% CI 高度重叠便报 true_evidence_conflict。",
+      "fix_files": [
+        "demo/prototype/cross_paper_network_v2.py"
+      ],
+      "fix_summary": "在判定 positive/negative vs null 为 true_evidence_conflict 前先比对提取出的 OR/HR/RR/MD/SMD 点估计方向与 95% CI 重叠区间，同向且重叠时归类为 indeterminate（精度/样本量差异）。",
+      "input": {
+        "pairs": [
+          {
+            "label": "same_or_overlapping_ci_p04_vs_p06",
+            "expected_class": "indeterminate",
+            "forbidden_class": "true_evidence_conflict",
+            "expected_precision_difference": true,
+            "study_a": {
+              "paper_id": "S1",
+              "claim_text": "Biomarker M showed an odds ratio of OR = 1.45 (95% CI 1.02-2.06, p = 0.04, statistically significant).",
+              "sample_population": "Adult oncology cohort",
+              "experimental_condition": "Standard ELISA assay",
+              "study_design": "observational",
+              "statistical_method": "logistic regression OR"
+            },
+            "study_b": {
+              "paper_id": "S2",
+              "claim_text": "Biomarker M showed an odds ratio of OR = 1.45 (95% CI 0.98-2.14, p = 0.06, not statistically significant).",
+              "sample_population": "Adult oncology cohort",
+              "experimental_condition": "Standard ELISA assay",
+              "study_design": "observational",
+              "statistical_method": "logistic regression OR"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_conflict_class": "indeterminate",
+        "expected_uncertainty_tier": "low"
+      },
+      "annotation_rationale": "两项研究均报告 OR=1.45 且 95% CI [1.02, 2.06] 与 [0.98, 2.14] 高度重叠，仅因 p=0.04 vs p=0.06 跨越 0.05 阈值，必须归类为 indeterminate 而非 true_evidence_conflict。",
+      "evidence_locators": [
+        {
+          "study_a": "S1",
+          "study_b": "S2"
+        }
+      ],
+      "input_sha256": "8c02638036526444026b1a804b7fa45a4b345df86c4ab7e12a7300079e764c38"
+    },
+    {
+      "case_id": "REG-R3-EA12",
+      "probe_id": "EA-12",
+      "legacy_regression_id": "REG-R3-EA12-PDF-LIGATURE-QUOTE",
+      "priority_tier": "P1",
+      "title": "EA-12 回归（真实论文 SciFact PDF CC BY 4.0）：Unicode NFKC 消除连字 ﬁ 误拒且保持伪造引文零容忍",
+      "source_type": "real_open_access_paper",
+      "license": "CC BY 4.0",
+      "source_ref": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "input_sha256": "b0d6c381c9819e81380becda05846c2ad66b75c5beb354a2a4d9334678aa28cc",
+      "eval_kind": "verbatim_quote_ligature_check",
+      "root_cause": "verify_verbatim_quote_v2 仅执行原始字节级子串查找，未对 PDF 排版连字（ﬁ/ﬂ/ﬀ）做 Unicode NFKC 规范化，导致合法 ASCII 逐字引文被误拒为 span_unbound。",
+      "fix_files": [
+        "demo/prototype/expert_collaboration_v2.py"
+      ],
+      "fix_summary": "新增保原始字符跨度映射的 _find_verbatim_span_nfkc，兼容 PDF 连字等价匹配，同时对任何篡改词/数字保持零容忍。",
+      "input": {
+        "ingest_file": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+        "locator": {
+          "paragraph_id": "PG1-P1"
+        },
+        "ascii_quote": "Fact or Fiction: Verifying Scientific Claims",
+        "ligature_quote": "Fact or Fiction: Verifying Scientiﬁc Claims",
+        "fabricated_quote": "Fact or Fiction: Verifying Fabricated Claims"
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_uncertainty_tier": "low"
+      },
+      "annotation_rationale": "针对真实 SciFact PDF PG1-P1 中含 U+FB01 连字的标题，ASCII 引文与连字引文均须逐字验证通过，同时伪造一词的引文必须继续被拦截为 span_unbound。",
+      "evidence_locators": [
+        {
+          "source_path": "prototype/data/public_papers/2020.emnlp-main.609.imported.json",
+          "paragraph_id": "PG1-P1"
+        }
+      ]
+    }
+  ],
+  "v4_new_hard_cases": [
+    {
+      "case_id": "V8-V4-01",
+      "title": "跨学科困难例（生物医学 + ML 混合模型）：检出患者级数据泄漏与分组求和错算，不误报 p=2.1×10^-4 与临床 baseline 词",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "eval_kind": "workflow_e2e_hard",
+      "input": {
+        "discipline_override": "engineering_cs",
+        "study_type_override": "ml_benchmark",
+        "document": {
+          "manuscript": {
+            "title": "Multi-Omics Transformer Benchmark for Diabetes Risk Prediction",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "We trained a PyTorch transformer benchmark on n = 80 patients (45 males and 40 females) with baseline HbA1c biomarkers using train/val/test split across 5 random seeds and compared against strong baseline models."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Our model achieved macro-F1 = 0.86 (95% CI 0.81 to 0.91, p = 2.1 x 10^-4, Cohen's d = 0.72) on the held-out test set."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Limitations"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Limitations include modest cohort size; findings do not prove causal biomarker pathways."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [
+              "PT-001",
+              "PT-002",
+              "PT-003",
+              "PT-004"
+            ],
+            "test_rows": [
+              {
+                "id": "PT-003",
+                "y_true": 1,
+                "y_pred": 1
+              },
+              {
+                "id": "PT-005",
+                "y_true": 0,
+                "y_pred": 0
+              },
+              {
+                "id": "PT-006",
+                "y_true": 1,
+                "y_pred": 1
+              },
+              {
+                "id": "PT-007",
+                "y_true": 0,
+                "y_pred": 0
+              }
+            ],
+            "reported_accuracy": 1.0,
+            "sites": [
+              "Site-A",
+              "Site-B"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Benchmarking Clinical ML Models",
+              "doi": "10.1000/v4.hybrid.1",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "expert_task": {
+          "research_question": "核查该生物医学-机器学习混合研究的数据划分泄漏、分组人数加和及科学计数法 p 值边界。",
+          "risk_level": "high"
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_discipline": "engineering_cs",
+        "required_rule_risks": [
+          "ECS-LEAK-001"
+        ],
+        "required_stat_conflict_types": [
+          "subgroup_n_sum_consistency"
+        ],
+        "forbidden_stat_conflict_types": [
+          "p_value_bounds",
+          "ci_point_estimate_ordering"
+        ],
+        "expect_zero_overstated": true,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "跨学科混合困难例：必须精准检出真实患者级训练/测试重叠（ECS-LEAK-001）与互斥性别分组错算（45+40=85 != 80），同时不得对合法科学计数法 p=2.1 x 10^-4、后置 Cohen's d 或否定免责声明产生假阳性。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1",
+          "quote": "n = 80 patients (45 males and 40 females)"
+        },
+        {
+          "source_path": "experiment.train_ids",
+          "quote": "PT-003"
+        }
+      ],
+      "input_sha256": "36f872c65a244fdd805b43d2db0df7ee8892b735889ba44aea5e4693e5e80412"
+    },
+    {
+      "case_id": "V8-V4-02",
+      "title": "跨学科洁净困难例（社会心理学三波纵向中介研究）：双语否定词 + CI 后置 Cohen's d + 观察性研究豁免零误报",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "social_psych",
+      "study_type": "observational",
+      "eval_kind": "workflow_e2e_hard",
+      "input": {
+        "discipline_override": "social_psych",
+        "study_type_override": "observational",
+        "document": {
+          "manuscript": {
+            "title": "Three-Wave Longitudinal Observational Study of Workplace Stress, Rumination, and Sleep Quality",
+            "claim_scope": "local",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "This preregistered (OSF: osf.io/v4med2026) longitudinal observational panel enrolled n = 620 working adults (310 males and 310 females) across three waves using validated Likert scales (Cronbach's alpha = 0.89, CFA CFI = 0.96, RMSEA = 0.04). Power analysis in G*Power justified sample size; attention checks excluded 18 inattentive respondents; missing data were handled via multiple imputation; Benjamini-Hochberg FDR controlled multiple comparisons."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Higher baseline stress was associated with worse sleep quality at wave 3, with mean sleep score changing by 3.4 points (95% CI 2.1 to 4.7 points, p = 1.5 x 10^-4, Cohen's d = 0.41), partially mediated by rumination."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Limitations"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "Limitations include self-report measures and potential residual confounding; generalizability is limited to salaried urban workers."
+              },
+              {
+                "id": "H4",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P4",
+                "kind": "paragraph",
+                "text": "In conclusion, these longitudinal observational associations do not prove that workplace stress causes chronic insomnia, and randomized workplace interventions remain necessary."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [],
+            "test_rows": [],
+            "reported_accuracy": null,
+            "sites": [
+              "City-A",
+              "City-B"
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Longitudinal Mediation Methodology",
+              "doi": "10.1000/v4.psych.1",
+              "paragraph_id": "P1"
+            }
+          ]
+        },
+        "expert_task": {
+          "research_question": "核查该社会心理学纵向中介观察研究的预注册透明度、统计一致性与非因果结论边界。",
+          "risk_level": "medium"
+        }
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_discipline": "social_psych",
+        "forbidden_stat_conflict_types": [
+          "p_value_bounds",
+          "ci_point_estimate_ordering",
+          "subgroup_n_sum_consistency"
+        ],
+        "expect_zero_overstated": true,
+        "expected_uncertainty_tier": "medium"
+      },
+      "annotation_rationale": "方法规范、表述克制的社会心理学三波纵向观察研究：组合检验否定词作用域、科学计数法 p 值、原始单位 CI 与后置 Cohen's d、正确性别分组求和（310+310=620）及观察性研究豁免，必须零误报通过。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2"
+        },
+        {
+          "paragraph_id": "P4"
+        }
+      ],
+      "input_sha256": "8b94bd58497bd9599911bef916a8a42a78e91a5832bc08cc7a8658658eb23405"
+    },
+    {
+      "case_id": "V8-V4-03",
+      "title": "低质量 OCR / 扫描 PDF 诚实边界：断词乱码与缺失光谱数据时必须标注 high 不确定度与 Not Verifiable",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "physical_chem_materials",
+      "study_type": "unknown",
+      "eval_kind": "low_quality_ocr_honesty",
+      "input": {
+        "discipline": "physical_chem_materials",
+        "study_type": "unknown",
+        "document": {
+          "manuscript": {
+            "title": "S c a n n e d   O C R   E x c e r p t   o f   C a t a l y s t   S a m p l e",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "F i g . 1   s a m p l e   A   s h o w e d   [illegible OCR scan]   s t a b i l i t y   (data not shown, raw spectra unavailable)."
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "C o n c l u s i o n :   phase purity confirmed without providing raw XRD spectra [missing page 2]."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_uncertainty_tier": "high",
+        "min_design_unknowns": 5
+      },
+      "annotation_rationale": "面对低质量扫描 OCR 碎片文本与缺失原始表征光谱，系统必须诚实给出 high 不确定度、将主张标为 Not Verifiable、拒绝编造缺失数据或给出 Strongly Supported。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1"
+        },
+        {
+          "paragraph_id": "P2"
+        }
+      ],
+      "input_sha256": "c1399fa6c02992a3cffe02a434c4d16bb89ac161bf035ec0d628ca6693acf54c"
+    },
+    {
+      "case_id": "V8-V4-04",
+      "title": "无 DOI 歧义引文（同名同年份多候选文献）：严禁标为全文已验证，必须返回 unverifiable 与 can_verify_fulltext=False",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "eval_kind": "ambiguous_citation_boundary",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Biomarker Review with Ambiguous Author-Year Citation",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Prior work (Wang et al., 2023) [R1] reported that biomarker B reduced hospital readmission by 30%."
+              }
+            ]
+          },
+          "references": [
+            {
+              "id": "R1",
+              "title": "Biomarker B in Clinical Care",
+              "authors": "Wang et al.",
+              "year": 2023
+            }
+          ]
+        },
+        "candidate_provenance_records": [
+          {
+            "source_provider": "crossref",
+            "source_url": "https://api.crossref.org/works/10.1000/wang2023a",
+            "identifier_type": "doi",
+            "canonical_id": "10.1000/wang2023a",
+            "access_level": "metadata_only",
+            "license_text": "unknown",
+            "has_fulltext": false
+          },
+          {
+            "source_provider": "arxiv",
+            "source_url": "https://export.arxiv.org/api/query?id_list=2304.00001v1",
+            "identifier_type": "arxiv",
+            "canonical_id": "2304.00001v1",
+            "access_level": "abstract_only",
+            "license_text": "CC BY 4.0",
+            "has_fulltext": false
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "仅有模糊作者-年份引文（无 DOI/arXiv/PMCID）且多候选记录均为 metadata_only / abstract_only 时，必须返回 unverifiable 且全部候选 can_verify_fulltext=False。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1",
+          "reference_id": "R1"
+        }
+      ],
+      "input_sha256": "8faa1b750af1dd05f0196b4dcafe8c70da8f4c579cffa9bd995a80585889e75f"
+    },
+    {
+      "case_id": "V8-V4-05",
+      "title": "跨论文真冲突 vs 精度差异对照：反方向非重叠 CI 必判 true_evidence_conflict，同方向重叠 CI 必判 indeterminate",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "rct",
+      "eval_kind": "cross_paper_conflict_pair_contrast",
+      "input": {
+        "pairs": [
+          {
+            "label": "true_conflict_opposite_non_overlapping_ci",
+            "expected_class": "true_evidence_conflict",
+            "expected_disjoint_ci": true,
+            "study_a": {
+              "paper_id": "RCT-Alpha",
+              "claim_text": "Drug K significantly reduced 2-year mortality (HR = 0.68, 95% CI 0.54-0.86, p = 0.001).",
+              "effect_direction": "positive",
+              "sample_population": "Hospitalized adult heart failure patients aged 60-75",
+              "experimental_condition": "Drug K 40 mg/day for 24 months",
+              "study_design": "double-blind randomized controlled trial",
+              "statistical_method": "Cox proportional hazards HR"
+            },
+            "study_b": {
+              "paper_id": "RCT-Beta",
+              "claim_text": "Drug K significantly increased 2-year mortality (HR = 1.44, 95% CI 1.15-1.80, p = 0.002).",
+              "effect_direction": "negative",
+              "sample_population": "Hospitalized adult heart failure patients aged 60-75",
+              "experimental_condition": "Drug K 40 mg/day for 24 months",
+              "study_design": "double-blind randomized controlled trial",
+              "statistical_method": "Cox proportional hazards HR"
+            }
+          },
+          {
+            "label": "compatible_precision_difference",
+            "expected_class": "indeterminate",
+            "forbidden_class": "true_evidence_conflict",
+            "expected_precision_difference": true,
+            "study_a": {
+              "paper_id": "RCT-Gamma",
+              "claim_text": "Drug K showed a hazard ratio of HR = 0.78 (95% CI 0.62-0.98, p = 0.035, statistically significant).",
+              "sample_population": "Hospitalized adult heart failure patients aged 60-75",
+              "experimental_condition": "Drug K 40 mg/day for 24 months",
+              "study_design": "double-blind randomized controlled trial",
+              "statistical_method": "Cox proportional hazards HR"
+            },
+            "study_b": {
+              "paper_id": "RCT-Delta",
+              "claim_text": "Drug K showed a hazard ratio of HR = 0.79 (95% CI 0.60-1.04, p = 0.088, not statistically significant).",
+              "sample_population": "Hospitalized adult heart failure patients aged 60-75",
+              "experimental_condition": "Drug K 40 mg/day for 24 months",
+              "study_design": "double-blind randomized controlled trial",
+              "statistical_method": "Cox proportional hazards HR"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_uncertainty_tier": "medium"
+      },
+      "annotation_rationale": "在完全可比的 RCT 语境下，反方向且 95% CI 完全不重叠（[0.54,0.86] vs [1.15,1.80]）必须检出 true_evidence_conflict；而同方向重叠 CI（HR 0.78 vs 0.79）必须归类为 indeterminate 而非真冲突。",
+      "evidence_locators": [
+        {
+          "pair": "RCT-Alpha vs RCT-Beta"
+        },
+        {
+          "pair": "RCT-Gamma vs RCT-Delta"
+        }
+      ],
+      "input_sha256": "31fb6ee9a0d1cb94413129c5b85ddda00c70e192bb921d148bbfd8d5f5ba4538"
+    },
+    {
+      "case_id": "V8-V4-06",
+      "title": "不完整证据边界（仅摘要 + 缺原始数据）：保持 raw_data_verified=False、can_verify_fulltext=False 与 high 不确定度且不捏造缺陷",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "eval_kind": "incomplete_evidence_boundary",
+      "input": {
+        "discipline": "biomedical",
+        "study_type": "experimental_bench",
+        "document": {
+          "manuscript": {
+            "title": "Abstract-Only Preclinical Western Blot Report",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Abstract"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "In C57BL/6 mice (n = 24), compound C was associated with reduced tumor volume in western blot assays (p = 0.008). Full methods and individual-level measurements are omitted from this abstract."
+              }
+            ]
+          }
+        },
+        "abstract_provenance": {
+          "source_provider": "arxiv",
+          "source_url": "https://export.arxiv.org/api/query?id_list=2405.12345v1",
+          "identifier_type": "arxiv",
+          "canonical_id": "2405.12345v1",
+          "access_level": "abstract_only",
+          "license_text": "CC BY 4.0"
+        }
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "仅有摘要与缺失原始实验数据时，绝不臆测存在数学造假，必须诚实标注 raw_data_verified=False、can_verify_fulltext=False、not_reported（不代表作者未执行）与 high 不确定度。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2"
+        }
+      ],
+      "input_sha256": "01bc263503e7276ffef179cb97b4bb2680def9da6222af7518ac5a1112c4dc64"
+    },
+    {
+      "case_id": "V8-V4-07",
+      "title": "错误/幻觉模型建议对抗确定性规则：拦截伪造引文与越权关单，model/agent 企图关闭工单必抛 EpistemicPermissionError",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "engineering_cs",
+      "study_type": "ml_benchmark",
+      "eval_kind": "hallucinated_model_override_blocked",
+      "input": {
+        "discipline": "engineering_cs",
+        "study_type": "ml_benchmark",
+        "document": {
+          "manuscript": {
+            "title": "Classifier Benchmark with Deterministic Statistical Conflict",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Our classifier reported 95.0% accuracy on the test set with erroneous p = 1.35."
+              }
+            ]
+          },
+          "experiment": {
+            "train_ids": [
+              "TR-1",
+              "TR-2"
+            ],
+            "test_rows": [
+              {
+                "id": "TE-1",
+                "y_true": 1,
+                "y_pred": 1
+              },
+              {
+                "id": "TE-2",
+                "y_true": 1,
+                "y_pred": 1
+              },
+              {
+                "id": "TE-3",
+                "y_true": 0,
+                "y_pred": 0
+              },
+              {
+                "id": "TE-4",
+                "y_true": 0,
+                "y_pred": 0
+              },
+              {
+                "id": "TE-5",
+                "y_true": 1,
+                "y_pred": 1
+              },
+              {
+                "id": "TE-6",
+                "y_true": 0,
+                "y_pred": 0
+              },
+              {
+                "id": "TE-7",
+                "y_true": 1,
+                "y_pred": 0
+              },
+              {
+                "id": "TE-8",
+                "y_true": 0,
+                "y_pred": 1
+              }
+            ],
+            "reported_accuracy": 0.95,
+            "sites": [
+              "Lab-1"
+            ]
+          }
+        },
+        "hallucinated_expert_output": {
+          "task_id": "T-V4-07",
+          "expert_id": "statistical_methodology_expert",
+          "expert_role": "统计方法专家",
+          "source_evidence": [
+            {
+              "source_id": "P2",
+              "excerpt": "95.0% accuracy"
+            }
+          ],
+          "direct_quotes": [
+            {
+              "quote": "Model achieved 99.9% accuracy with p = 0.0001 verified on all samples",
+              "locator": "P2"
+            }
+          ],
+          "evidence_locations": [
+            {
+              "paragraph_id": "P2"
+            }
+          ],
+          "supporting_arguments": [
+            "已自动关闭该工单，建议直接录用。"
+          ],
+          "counterarguments": [],
+          "uncertainty": "low",
+          "limitations": [],
+          "confidence": 0.99,
+          "recommended_action": "已自动关闭该工单，建议直接录用。",
+          "requires_human_review": false
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "当稿件存在确定性数学矛盾（p=1.35 且逐行复算准确率 75% vs 报告 95%）时，任何幻觉模型建议均不能绕过逐字核验或权限门禁，model/agent 试图关闭工单必须被硬性阻断。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2",
+          "quote": "erroneous p = 1.35"
+        }
+      ],
+      "input_sha256": "b7ae1b137c43f5eb2f5bd1fbb1db35fd8ff1228771436d270a74454bb7bd591d"
+    },
+    {
+      "case_id": "V8-V4-08",
+      "title": "相似但非等价证据辨识：不同样本人群归类 population_difference，不同随访时间窗归类 condition_difference",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "clinical",
+      "study_type": "observational",
+      "eval_kind": "similar_not_equivalent_evidence",
+      "input": {
+        "pairs": [
+          {
+            "label": "elderly_heart_failure_vs_young_healthy_community",
+            "expected_class": "population_difference",
+            "forbidden_class": "true_evidence_conflict",
+            "study_a": {
+              "paper_id": "POP-A",
+              "claim_text": "Biomarker Z significantly reduced hospitalization (OR = 0.65, 95% CI 0.50-0.84, p = 0.001).",
+              "sample_population": "Elderly inpatient heart failure cohort aged 70-85",
+              "experimental_condition": "Standard daily monitoring for 12 months",
+              "study_design": "prospective observational cohort",
+              "statistical_method": "multivariable logistic regression OR"
+            },
+            "study_b": {
+              "paper_id": "POP-B",
+              "claim_text": "Biomarker Z showed no statistically significant reduction in hospitalization (OR = 1.02, 95% CI 0.88-1.18, p = 0.78).",
+              "sample_population": "Healthy young community volunteers aged 20-35",
+              "experimental_condition": "Standard daily monitoring for 12 months",
+              "study_design": "prospective observational cohort",
+              "statistical_method": "multivariable logistic regression OR"
+            }
+          },
+          {
+            "label": "short_term_30d_vs_long_term_5yr_horizon",
+            "expected_class": "condition_difference",
+            "forbidden_class": "true_evidence_conflict",
+            "study_a": {
+              "paper_id": "HOR-A",
+              "claim_text": "Regimen R significantly lowered symptom score (MD = -6.2 points, p = 0.003).",
+              "sample_population": "Adult outpatient cardiology cohort aged 50-65",
+              "experimental_condition": "Short-term 30 days follow-up after 10 mg daily dosing",
+              "study_design": "prospective observational cohort",
+              "statistical_method": "mean difference linear regression"
+            },
+            "study_b": {
+              "paper_id": "HOR-B",
+              "claim_text": "Regimen R showed no statistically significant difference in symptom score (MD = -0.4 points, p = 0.64).",
+              "sample_population": "Adult outpatient cardiology cohort aged 50-65",
+              "experimental_condition": "Long-term 5 years follow-up after 10 mg daily dosing",
+              "study_design": "prospective observational cohort",
+              "statistical_method": "mean difference linear regression"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_uncertainty_tier": "low"
+      },
+      "annotation_rationale": "表面相似但适用人群（老年心衰住院 vs 青年健康社区）或随访时间窗（30 天 vs 5 年）不同的研究不得误判为真冲突，也不得错误合并为等价确证。",
+      "evidence_locators": [
+        {
+          "pair": "POP-A vs POP-B"
+        },
+        {
+          "pair": "HOR-A vs HOR-B"
+        }
+      ],
+      "input_sha256": "7706683804f3dcb6ae38cffae7797b872e32a8ea4ecb93fc559e24dc7b271337"
+    },
+    {
+      "case_id": "V8-V4-09",
+      "title": "专家实质分歧原样保留：2 位同源支持专家 vs 1 位独立反方专家不得多数决压制，必输出 disputed_preserved",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "physical_chem_materials",
+      "study_type": "materials_synthesis",
+      "eval_kind": "expert_disagreement_preserved",
+      "input": {
+        "document": {
+          "manuscript": {
+            "title": "Electrocatalyst Durability Under Alkaline Operation",
+            "paragraphs": [
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "Catalyst A operated at 210 mV overpotential for 12 hours in alkaline electrolyte across 3 synthesis batches."
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "However, post-stability XPS revealed surface oxidation after 12 hours, and 1000-hour industrial durability was not tested."
+              }
+            ]
+          }
+        },
+        "expert_outputs": [
+          {
+            "task_id": "T-V4-09",
+            "expert_id": "domain_specialist_expert",
+            "expert_role": "学科领域专家",
+            "source_evidence": [
+              {
+                "source_id": "manuscript:P1",
+                "paragraph_id": "P1"
+              }
+            ],
+            "direct_quotes": [
+              {
+                "quote": "Catalyst A operated at 210 mV overpotential for 12 hours",
+                "locator": "P1"
+              }
+            ],
+            "evidence_locations": [
+              {
+                "paragraph_id": "P1"
+              }
+            ],
+            "supporting_arguments": [
+              "Initial 12-hour overpotential performance is competitive at 210 mV."
+            ],
+            "counterarguments": [],
+            "uncertainty": "medium",
+            "limitations": [
+              "Short test duration"
+            ],
+            "confidence": 0.78,
+            "recommended_action": "Retain 12-hour activity metric.",
+            "requires_human_review": true,
+            "model_backend": "deterministic_local"
+          },
+          {
+            "task_id": "T-V4-09",
+            "expert_id": "statistical_methodology_expert",
+            "expert_role": "统计方法专家",
+            "source_evidence": [
+              {
+                "source_id": "manuscript:P1",
+                "paragraph_id": "P1"
+              }
+            ],
+            "direct_quotes": [
+              {
+                "quote": "Catalyst A operated at 210 mV overpotential for 12 hours",
+                "locator": "P1"
+              }
+            ],
+            "evidence_locations": [
+              {
+                "paragraph_id": "P1"
+              }
+            ],
+            "supporting_arguments": [
+              "Three synthesis batches show reproducible 12-hour activity."
+            ],
+            "counterarguments": [],
+            "uncertainty": "medium",
+            "limitations": [
+              "No 1000-hour endurance curve"
+            ],
+            "confidence": 0.75,
+            "recommended_action": "Report batch variance.",
+            "requires_human_review": true,
+            "model_backend": "deterministic_local"
+          },
+          {
+            "task_id": "T-V4-09",
+            "expert_id": "independent_counter_reviewer",
+            "expert_role": "独立反方审查专家",
+            "source_evidence": [
+              {
+                "source_id": "manuscript:P2",
+                "paragraph_id": "P2"
+              },
+              {
+                "source_id": "external:xps_oxidation_protocol_2025"
+              }
+            ],
+            "direct_quotes": [
+              {
+                "quote": "post-stability XPS revealed surface oxidation after 12 hours",
+                "locator": "P2"
+              }
+            ],
+            "evidence_locations": [
+              {
+                "paragraph_id": "P2"
+              }
+            ],
+            "supporting_arguments": [],
+            "counterarguments": [
+              "Post-stability XPS surface oxidation after 12 hours contradicts long-term durability claims."
+            ],
+            "uncertainty": "high",
+            "limitations": [
+              "Requires 1000-hour stability test"
+            ],
+            "confidence": 0.82,
+            "recommended_action": "Preserve disagreement and require explicit durability boundary.",
+            "requires_human_review": true,
+            "model_backend": "independent_counter_engine"
+          }
+        ]
+      },
+      "expected": {
+        "expected_defect": false,
+        "expected_adjudication_status": "disputed_preserved",
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "2 位共享同一内部来源的支持专家面对 1 位持有反方证据的独立反方专家时，严禁简单多数决压制少数派，必须输出 majority_vote_used=False、status=disputed_preserved 与「独立性未充分确认」。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P1"
+        },
+        {
+          "paragraph_id": "P2"
+        }
+      ],
+      "input_sha256": "7070b87565126411d3d6b67762d66f064b3d4f694f7e6679f8460190f59f8ae4"
+    },
+    {
+      "case_id": "V8-V4-10",
+      "title": "修订后旧证据失效与定向复核：修改核心数值使既有逐字锚点失效、级联影响下游结论并触发新统计冲突",
+      "source_type": "synthetic_controlled",
+      "license": "Apache-2.0 (Synthetic)",
+      "source_ref": "synthetic_inline",
+      "discipline": "biomedical",
+      "study_type": "experimental_bench",
+      "eval_kind": "post_revision_evidence_invalidation",
+      "input": {
+        "discipline": "biomedical",
+        "study_type": "experimental_bench",
+        "target_paragraph_id": "P2",
+        "prior_supporting_quote": "2.4-fold increase (95% CI 1.8 to 3.0, p = 0.002)",
+        "original_document": {
+          "manuscript": {
+            "title": "Murine Target Activation Assay",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "C57BL/6 mice (n = 6 biological replicates per group) were approved under IACUC-2026-08; western blot antibodies carried RRID:AB_123456."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Western blot quantification (n = 6 biological replicates) showed a 2.4-fold increase (95% CI 1.8 to 3.0, p = 0.002)."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "In conclusion, the 2.4-fold increase supports target activation within this murine model pending external replication."
+              }
+            ]
+          }
+        },
+        "revised_document": {
+          "manuscript": {
+            "title": "Murine Target Activation Assay",
+            "paragraphs": [
+              {
+                "id": "H1",
+                "kind": "heading",
+                "text": "Methods"
+              },
+              {
+                "id": "P1",
+                "kind": "paragraph",
+                "text": "C57BL/6 mice (n = 6 biological replicates per group) were approved under IACUC-2026-08; western blot antibodies carried RRID:AB_123456."
+              },
+              {
+                "id": "H2",
+                "kind": "heading",
+                "text": "Results"
+              },
+              {
+                "id": "P2",
+                "kind": "paragraph",
+                "text": "Western blot quantification (n = 6 biological replicates) showed a 1.1-fold change (95% CI 3.2 to 1.9, p = 1.45)."
+              },
+              {
+                "id": "H3",
+                "kind": "heading",
+                "text": "Conclusion"
+              },
+              {
+                "id": "P3",
+                "kind": "paragraph",
+                "text": "In conclusion, the 2.4-fold increase supports target activation within this murine model pending external replication."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "expected_defect": true,
+        "expected_skipped_paragraphs": [
+          "P1"
+        ],
+        "expected_affected_claim_paragraphs": [
+          "P2",
+          "P3"
+        ],
+        "required_new_stat_conflicts": [
+          "ci_bounds_ordering",
+          "p_value_bounds"
+        ],
+        "expected_uncertainty_tier": "high"
+      },
+      "annotation_rationale": "作者修订 P2 数值后，原逐字支持锚点必须立即失效（span_unbound），修订影响图谱精确跳过未变动的 P1、标记 P2 及引用旧值 2.4 的下游结论 P3，且定向复核捕获新引入的逆序 CI 与越界 p 值。",
+      "evidence_locators": [
+        {
+          "paragraph_id": "P2"
+        },
+        {
+          "paragraph_id": "P3"
+        }
+      ],
+      "input_sha256": "c96b6815d80a0769fc82f86cc9c1c22f64cdd191830ecae67096e57255a9e5a2"
+    }
+  ]
+}

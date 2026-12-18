@@ -1,0 +1,774 @@
+{
+  "schema": "lunheng.v8.round4.ecosystem-audit-receipt.v1",
+  "generated_at_utc": "2026-12-18T04:35:31.106370Z",
+  "worktree_branch": "feature/v8-round4-release-readiness",
+  "all_passed": true,
+  "total_elapsed_ms": 90113.66,
+  "part_c1_upstream_live_verification": {
+    "passed": true,
+    "checked_at_utc": "2026-12-17T15:14:50.994369Z",
+    "read_only_mode": true,
+    "write_operations": 0,
+    "auth_mode": "gh_readonly_bearer",
+    "elapsed_ms": 13028.05,
+    "agent_core_pr_3731": {
+      "repo": "openJiuwen-ai/agent-core",
+      "number": 3731,
+      "title": "fix(logging): support configurable console_stream (stdout/stderr) in DefaultLogger",
+      "html_url": "https://github.com/openJiuwen-ai/agent-core/pull/3731",
+      "user": "abzzyyxcpht",
+      "state": "OPEN",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "c5a5d3faadfbf72bebe76d3e1243c286ef04c33e",
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "head_ref": "fix/logging-console-stderr-stream",
+      "head_sha": "29a8cfdf73685176874e5fd916d80893901e854a",
+      "base_ref": "develop",
+      "labels": [
+        "ci-failed"
+      ],
+      "updated_at": "2026-12-17T09:26:19Z",
+      "cla": {
+        "resolved_status": "signed",
+        "commit_status": {
+          "context": "license/cla",
+          "state": "success",
+          "description": "Contributor License Agreement is signed.",
+          "updated_at": "2026-12-13T04:31:52Z"
+        },
+        "latest_comment": {
+          "updated_at": "2026-12-13T04:06:17Z",
+          "badge": "signed"
+        },
+        "all_cla_comments_count": 2
+      },
+      "ci": {
+        "github_check_runs_count": 0,
+        "latest_bot_ci_head_sha": "29a8cfdf73685176874e5fd916d80893901e854a",
+        "latest_bot_ci_updated_at": "2026-12-13T04:53:40Z",
+        "latest_bot_ci_tasks": {
+          "静态检查": "SUCCESS",
+          "禁用词扫描": "SUCCESS",
+          "防投毒检查": "SUCCESS",
+          "开源合规检查": "SUCCESS",
+          "密钥泄露扫描": "N/A",
+          "UT测试": "FAILED",
+          "ST测试": "N/A",
+          "build 编译包": "N/A",
+          "ruff codecheck": "SUCCESS",
+          "issue关联检查": "SUCCESS",
+          "pr size检查": "SUCCESS"
+        }
+      },
+      "bot_code_review_excerpt": "<!-- bot2-ci-writeback --> head_sha: `ddcb0df21cda34f5c1d3e6a56707b40f649c0b7c`  #### 代码审查  ## 审查结论  **变更概述**：`DefaultLogger` 新增 `_resolve_console_stream`，允许控制台 handler 按 `console_stream` 配置 / `output` 中的 `stderr` token / `OPENJIUWEN_LOG_STREAM` 环境变量落到 `sys.stderr`，默认仍为 `sys.stdout`；测试文件新增一条覆盖三种路径的用例。  ### 发现的问题  | 优先级 | 位置 | 问题 | | --- | --- | --- | | P2 | `default_impl.py:356-358` | 新增读取的 `console_stream` 配置键未接入日志配置管线：`build_default_logger_config` 用白名单固定字典构造 config 不透传该键，`_DEFAULT_ALLOWED_ROOT",
+      "human_maintainer_comments_count": 0,
+      "human_maintainer_comments": [],
+      "human_maintainer_reviews": [],
+      "changed_files": [
+        "openjiuwen/core/common/logging/default/config_provider.py",
+        "openjiuwen/core/common/logging/default/constant.py",
+        "openjiuwen/core/common/logging/default/default_impl.py",
+        "tests/unit_tests/core/common/log/test_logger.py"
+      ],
+      "live_verified": true
+    },
+    "agent_core_pr_3729": {
+      "repo": "openJiuwen-ai/agent-core",
+      "number": 3729,
+      "title": "fix(common/clients): migrate Pydantic v1 inner class Config to ConfigDict",
+      "html_url": "https://github.com/openJiuwen-ai/agent-core/pull/3729",
+      "user": "abzzyyxcpht",
+      "state": "OPEN",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "mergeable": false,
+      "mergeable_state": "dirty",
+      "head_ref": "fix/clients-pydantic-configdict",
+      "head_sha": "3fe9b0e65544d3534cf48a457b93b2475b22fac5",
+      "base_ref": "develop",
+      "labels": [
+        "ci-failed",
+        "conflicted"
+      ],
+      "updated_at": "2026-12-17T09:26:19Z",
+      "cla": {
+        "resolved_status": "signed",
+        "commit_status": {
+          "context": "license/cla",
+          "state": "success",
+          "description": "Contributor License Agreement is signed.",
+          "updated_at": "2026-12-13T04:06:16Z"
+        },
+        "latest_comment": {
+          "updated_at": "2026-12-13T04:06:17Z",
+          "badge": "signed"
+        },
+        "all_cla_comments_count": 2
+      },
+      "ci": {
+        "github_check_runs_count": 0,
+        "latest_bot_ci_head_sha": "3fe9b0e65544d3534cf48a457b93b2475b22fac5",
+        "latest_bot_ci_updated_at": "2026-12-13T04:29:27Z",
+        "latest_bot_ci_tasks": {
+          "静态检查": "SUCCESS",
+          "禁用词扫描": "SUCCESS",
+          "防投毒检查": "SUCCESS",
+          "开源合规检查": "SUCCESS",
+          "密钥泄露扫描": "N/A",
+          "UT测试": "FAILED",
+          "ST测试": "N/A",
+          "build 编译包": "N/A",
+          "ruff codecheck": "SUCCESS",
+          "issue关联检查": "SUCCESS",
+          "pr size检查": "SUCCESS"
+        }
+      },
+      "bot_code_review_excerpt": "<!-- bot2-ci-writeback --> head_sha: `3fe9b0e65544d3534cf48a457b93b2475b22fac5`  #### 代码审查  ✅ 未发现问题",
+      "human_maintainer_comments_count": 0,
+      "human_maintainer_comments": [],
+      "human_maintainer_reviews": [],
+      "changed_files": [
+        "openjiuwen/core/common/clients/connector_pool.py",
+        "openjiuwen/core/common/clients/http_client.py",
+        "tests/unit_tests/core/common/clients/test_connector_pool.py",
+        "tests/unit_tests/core/common/clients/test_http_client.py"
+      ],
+      "live_verified": true,
+      "superseded_analysis": {
+        "superseded_by_pr": 3753,
+        "superseded_confirmed": true,
+        "overlapping_files": [
+          "openjiuwen/core/common/clients/connector_pool.py",
+          "openjiuwen/core/common/clients/http_client.py"
+        ],
+        "advice": "DO NOT duplicate, rebase, or push PR #3729 — already superseded by merged PR #3753 on develop; author should manually close PR #3729."
+      }
+    },
+    "agent_core_pr_3753": {
+      "repo": "openJiuwen-ai/agent-core",
+      "number": 3753,
+      "title": "fix(common): migrate ConnectorPoolConfig and SessionConfig to Pydantic v2 ConfigDict",
+      "html_url": "https://github.com/openJiuwen-ai/agent-core/pull/3753",
+      "user": "openjiuwen-sync-bot[bot]",
+      "state": "CLOSED",
+      "draft": false,
+      "merged": true,
+      "merged_at": "2026-12-13T09:03:06Z",
+      "merge_commit_sha": "3bf99eda649799c09f618c279b346edfe44bc781",
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "head_ref": "sync/pr-4420",
+      "head_sha": "e426bd455373afc5d0c96a8f4792b3ce7d152fdd",
+      "base_ref": "develop",
+      "labels": [
+        "ci-successful",
+        "merged",
+        "check-successful",
+        "sync-managed"
+      ],
+      "updated_at": "2026-12-13T09:03:15Z",
+      "cla": {
+        "resolved_status": "pending",
+        "commit_status": {
+          "context": "license/cla",
+          "state": "pending",
+          "description": "Contributor License Agreement is not signed yet.",
+          "updated_at": "2026-12-13T01:28:42Z"
+        },
+        "latest_comment": {
+          "updated_at": "2026-12-13T01:28:42Z",
+          "badge": "not_signed"
+        },
+        "all_cla_comments_count": 2
+      },
+      "ci": {
+        "github_check_runs_count": 0,
+        "latest_bot_ci_head_sha": "e426bd455373afc5d0c96a8f4792b3ce7d152fdd",
+        "latest_bot_ci_updated_at": "2026-12-13T01:48:08Z",
+        "latest_bot_ci_tasks": {
+          "静态检查": "SUCCESS",
+          "禁用词扫描": "SUCCESS",
+          "防投毒检查": "SUCCESS",
+          "开源合规检查": "SUCCESS",
+          "密钥泄露扫描": "N/A",
+          "UT测试": "SUCCESS",
+          "ST测试": "N/A",
+          "build 编译包": "N/A",
+          "ruff codecheck": "SUCCESS",
+          "issue关联检查": "SUCCESS",
+          "pr size检查": "SUCCESS"
+        }
+      },
+      "bot_code_review_excerpt": "<!-- bot2-ci-writeback --> head_sha: `e426bd455373afc5d0c96a8f4792b3ce7d152fdd`  #### 代码审查  ✅ 未发现问题",
+      "human_maintainer_comments_count": 0,
+      "human_maintainer_comments": [],
+      "human_maintainer_reviews": [],
+      "changed_files": [
+        "openjiuwen/core/common/clients/connector_pool.py",
+        "openjiuwen/core/common/clients/http_client.py",
+        "tests/unit_tests/core/common/clients/test_config_pydantic_v2.py"
+      ],
+      "live_verified": true
+    },
+    "jiuwenswarm": {
+      "repo": "openJiuwen-ai/jiuwenswarm",
+      "live_verified": true,
+      "default_branch": "develop",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-17T15:13:52Z",
+      "stargazers_count": 7018,
+      "contributing_md_present": false,
+      "contributor_guidance_files": [
+        "AGENTS.md",
+        "TESTING.md",
+        "CODEREVIEWER",
+        "COMMITTER",
+        "SECURITY.md"
+      ],
+      "root_directories": [
+        ".agents",
+        ".claude",
+        ".doc_project_maintainer",
+        ".gitcode",
+        "assets",
+        "connectors",
+        "deploy",
+        "docker",
+        "docs",
+        "examples",
+        "jiuwenbox",
+        "jiuwenswarm",
+        "packages",
+        "scripts",
+        "sdks",
+        "tests",
+        "third_party"
+      ],
+      "reusable_integration_surfaces": [
+        "connectors/ (standardized external connectors)",
+        "jiuwenswarm/extensions_v2/ & examples/extensions_v2/ (v2 extension modules)",
+        "sdks/python/ & sdks/typescript/ (protocol SDKs)",
+        "Swarm Skills Hub (https://swarmskills.openjiuwen.com/)"
+      ]
+    },
+    "live_reprobe_status": {
+      "attempted_at_utc": "2026-12-18T04:34:15.633528Z",
+      "reachable": false,
+      "reason": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+      "preserved_snapshot_path": "release/V8-Round4/validation/v8-round4-upstream-live-snapshot-20261217T151450Z.json",
+      "note": "Preserved verbatim authenticated read-only GitHub API capture from 2026-12-17T15:14:50Z; latest offline re-probe recorded honestly."
+    }
+  },
+  "part_c2_upstream_contribution_draft": {
+    "passed": true,
+    "candidate_name": "ToolBudgetAuditRail",
+    "target_repo": "openJiuwen-ai/agent-core",
+    "target_branch": "develop",
+    "target_module": "openjiuwen/core/single_agent/rail/tool_budget_audit.py",
+    "submission_status": "LOCAL_DRAFT_AWAITING_USER_REVIEW",
+    "pushed_to_remote": false,
+    "files_present": {
+      "UPSTREAM_CONTRIBUTION_ASSESSMENT.md": true,
+      "PR_DRAFT_READY_FOR_USER_REVIEW.md": true,
+      "tool_budget_audit.py": true,
+      "test_upstream_candidate.py": true,
+      "tool_budget_audit_upstream.patch": true
+    },
+    "domain_leaks": [],
+    "secret_leaks": [],
+    "local_path_leaks": [],
+    "pytest_exit_code": 0,
+    "pytest_summary": "4 passed, 5 warnings in 8.73s",
+    "elapsed_ms": 10363.74,
+    "errors": []
+  },
+  "part_c3_hub_packages_clean_sandbox": {
+    "passed": true,
+    "total_assets": 7,
+    "passed_assets": 7,
+    "total_secret_hits": 0,
+    "total_local_path_hits": 0,
+    "total_cache_residues": 0,
+    "upload_status_all": "Pending Manual Upload",
+    "hub_url": "https://agentichub.openjiuwen.com/",
+    "elapsed_ms": 65102.84,
+    "assets": [
+      {
+        "upload_order": 1,
+        "asset_id": "verbatim-evidence-rail-plugin",
+        "asset_type": "Plugin",
+        "target_audience": "openJiuwen ReActAgent / ReActAgentEvolve developers building high-stakes grounded document agents",
+        "version": "2.0.0",
+        "zip_name": "verbatim-evidence-rail-plugin.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/verbatim-evidence-rail-plugin.zip",
+        "zip_size_bytes": 103563,
+        "zip_sha256": "1c5753c1841c3f6da8346577e88c86c23b7aefddcc00496f6386d4137147c5c2",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 8,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_plugin.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "plugin.json",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "description": "Zero-UI framework-level openJiuwen AgentRail plugin (v2.0.0 / LunHeng V7) enforcing exact verbatim citation grounding (quarantining span_unbound hallucinations), multimodal figure-claim & OCR untrusted-provenance guardrails (image_estimated_value), tool allowlists, call-budget caps, secret redaction, and domain authori",
+          "sdk_dependency": "openjiuwen>=0.1.19",
+          "entry_point": "verbatim_evidence_rail:VerbatimEvidenceRail",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "ok=True",
+        "verified_payload_summary": {
+          "ok": true,
+          "schema": "openjiuwen.plugin-verification.v2",
+          "version": "2.0.0",
+          "plugin": "verbatim-evidence-rail-plugin",
+          "provider_calls": 0,
+          "inherits_openjiuwen_agent_rail": true
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 5387.08,
+        "errors": []
+      },
+      {
+        "upload_order": 2,
+        "asset_id": "research-source-audit",
+        "asset_type": "Skill",
+        "target_audience": "Researchers, lab PIs, journal editorial teams, and CI/MCP users auditing LaTeX source manuscripts",
+        "version": "2.0.0",
+        "zip_name": "research-source-audit.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/research-source-audit.zip",
+        "zip_size_bytes": 99400,
+        "zip_sha256": "c5d6986201a508353b40b83260a4a166f042d150e0d4065745ef4ff5578645b3",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 10,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_asset.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "SKILL.md (YAML frontmatter)",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "description": "安全读取单文件或多文件 LaTeX 科研源稿，复算实验事实并核对正文、表格和逐行记录中的数值一致性（v2.0.0 / LunHeng V7 兼容）。适用于投稿前证据核查、修订复核、CLI/CI 和 MCP 工具调用；不替代同行评审，不判断论文是否应录用。",
+          "sdk_dependency": "python>=3.11 (offline stdlib core; optional openjiuwen>=0.1.19)",
+          "entry_point": "prototype.cli / FastMCP / Native MCP",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "cli.verified=True, fastmcp.matches_direct=True, native_mcp.matches_direct=True, provider_calls=0",
+        "verified_payload_summary": {
+          "schema": "lunheng.asset-verification.v1",
+          "provider_calls": 0,
+          "cli": {
+            "defect_exit_code": 1,
+            "closed": 1,
+            "verified": true
+          },
+          "fastmcp": {
+            "matches_direct": true,
+            "survives_invalid_input": true
+          },
+          "native_mcp": {
+            "matches_direct": true,
+            "survives_invalid_input": true
+          }
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 18213.77,
+        "errors": []
+      },
+      {
+        "upload_order": 3,
+        "asset_id": "scientific-quality-v2-skill",
+        "asset_type": "Skill",
+        "target_audience": "Interdisciplinary researchers and agent builders requiring 5-discipline rules, A/B/C statistical epistemics, and author-only rule gates",
+        "version": "1.0.0",
+        "zip_name": "scientific-quality-v2-skill.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/scientific-quality-v2-skill.zip",
+        "zip_size_bytes": 101330,
+        "zip_sha256": "c1e0c6d90a26e47d1369a0a578fb394b0efaae04ece632de033eebce63ee2b2b",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 6,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_skill.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "asset.json",
+          "version": "1.0.0",
+          "license": "Apache-2.0",
+          "description": "Zero-UI, 100% offline deterministic LunHeng V8 Scientific Quality V2 Skill providing 5-discipline study-type-aware rule auditing, A/B/C statistical epistemic classification, author-only candidate rule approval gating, and optional native openjiuwen LocalFunction export.",
+          "sdk_dependency": "python>=3.11 (pure stdlib core; optional openjiuwen>=0.1.19 for LocalFunction export)",
+          "entry_point": "scientific_quality_v2_skill:run_quality_v2_audit",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "ok=True",
+        "verified_payload_summary": {
+          "ok": true,
+          "schema": "lunheng.v8.scientific-quality-v2-skill.v1",
+          "version": "1.0.0",
+          "asset": "scientific-quality-v2-skill",
+          "kind": "skill",
+          "provider_calls": 0,
+          "external_network_calls": 0,
+          "disciplines_verified": 5,
+          "abc_all_classes_verified": true,
+          "model_approval_blocked": true,
+          "author_approval_after_regression": true,
+          "openjiuwen_local_function_export_verified": true,
+          "openjiuwen_exported_tools": [
+            "lunheng_v8_audit_5_discipline_rules",
+            "lunheng_v8_classify_statistical_epistemics",
+            "lunheng_v8_run_quality_v2_audit"
+          ]
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 9295.41,
+        "errors": []
+      },
+      {
+        "upload_order": 4,
+        "asset_id": "evidence-gated-review-swarm",
+        "asset_type": "SwarmSkill",
+        "target_audience": "WorkSwarm multi-agent workflow engineers building parallel blind review, one-vote veto, and WAL human-in-the-loop pipelines",
+        "version": "2.0.0",
+        "zip_name": "evidence-gated-review-swarm.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/evidence-gated-review-swarm.zip",
+        "zip_size_bytes": 99402,
+        "zip_sha256": "c81e3a4a280a58704336186b03b17ee5ec223ccf54fe29d84b8c5b654e4c4952",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 6,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_swarmskill.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "SKILL.md (YAML frontmatter)",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "description": "通用型 openJiuwen WorkSwarm 蜂群技能模板（SwarmSkill v2.0.0 / LunHeng V7 兼容）：封装「确定性规则基线 (map_parallel) + 多角色并行盲审 (parallel + agent) + 逐字证据闸门 (拦截 span_unbound) + 一票否决交叉质询 (verify) + WAL 人工审批暂停/恢复 (human) + BudgetLedger 令牌熔断」完整编排闭环。零 UI 依赖，可跨科研审稿、法务合同审查、财报审计、代码安全评审复用。",
+          "sdk_dependency": "workswarm>=0.2.7, openjiuwen>=0.1.19",
+          "entry_point": "swarmflow_template.py",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".workswarm-venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "ok=True",
+        "verified_payload_summary": {
+          "ok": true,
+          "schema": "openjiuwen.swarmskill-verification.v2",
+          "version": "2.0.0",
+          "swarmskill": "evidence-gated-review-swarm",
+          "phase1_llm_calls": 7,
+          "wal_resume_llm_calls": 0,
+          "verified_findings": 1,
+          "disputed_findings_preserved": 1
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 15647.56,
+        "errors": []
+      },
+      {
+        "upload_order": 5,
+        "asset_id": "academic-citation-connector",
+        "asset_type": "Connector",
+        "target_audience": "Citation verification, grant review, patent prior-art, and knowledge-base governance agents needing Crossref/arXiv/OpenAlex metadata",
+        "version": "2.0.0",
+        "zip_name": "academic-citation-connector.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/academic-citation-connector.zip",
+        "zip_size_bytes": 103543,
+        "zip_sha256": "038081d9ae370a2a311a4daf222d42fcd27bbc06537f7e13a1423873df13925e",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 8,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_connector.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "connector.json",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "description": "Zero-UI standardized openJiuwen Connector (v2.0.0 / LunHeng V7) for Crossref DOI, arXiv Atom, and OpenAlex citation metadata verification with strict anti-SSRF normalization, 5-tier access classification (open_fulltext / user_authorized_fulltext / abstract_only / metadata_only / restricted_access), paywall non-bypass g",
+          "sdk_dependency": "openjiuwen>=0.1.19",
+          "entry_point": "academic_citation_connector:AcademicCitationConnector",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "ok=True",
+        "verified_payload_summary": {
+          "ok": true,
+          "version": "2.0.0",
+          "asset": "academic-citation-connector",
+          "kind": "connector",
+          "external_network_calls": 0
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 8494.54,
+        "errors": []
+      },
+      {
+        "upload_order": 6,
+        "asset_id": "scientific-reproducibility-expert",
+        "asset_type": "Expert",
+        "target_audience": "Empirical ML, clinical, and quantitative researchers needing exact rational confusion-matrix math, split conservation, and 8-facet checks",
+        "version": "2.0.0",
+        "zip_name": "scientific-reproducibility-expert.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/scientific-reproducibility-expert.zip",
+        "zip_size_bytes": 111653,
+        "zip_sha256": "51a0cddcd8e4d7bc247ba676f4ed139d145bbdda3387089c74ff57e5b7a58a09",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 8,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_expert.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "expert.json",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "description": "Zero-UI openJiuwen Expert asset (v2.0.0 / LunHeng V7) for scientific reproducibility and statistical verification: exact rational confusion-matrix metric recomputation with half-ULP rounding-interval auditing, dataset split conservation and overlap checking, qualifier-aware subset disambiguation, V7 8-facet reproducibi",
+          "sdk_dependency": "openjiuwen>=0.1.19",
+          "entry_point": "reproducibility_expert:build_openjiuwen_expert_tools",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "ok=True",
+        "verified_payload_summary": {
+          "ok": true,
+          "version": "2.0.0",
+          "asset": "scientific-reproducibility-expert",
+          "kind": "expert",
+          "external_network_calls": 0
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 7844.21,
+        "errors": []
+      },
+      {
+        "upload_order": 7,
+        "asset_id": "research-audit-expert-team",
+        "asset_type": "Expert Team",
+        "target_audience": "Multi-role scientific pre-submission audit teams combining 5 Track-A deterministic auditors with 4 Track-B blind semantic reviewers",
+        "version": "2.0.0",
+        "zip_name": "research-audit-expert-team.zip",
+        "release_zip_path": "release/V8-Round4/ecosystem_hub_packages/research-audit-expert-team.zip",
+        "zip_size_bytes": 95264,
+        "zip_sha256": "2e8882fce0d326185c1a9ac786d9b3f5ed3dab99c1dedbb942e219019bc38e2b",
+        "byte_identical_to_source": true,
+        "crc_ok": true,
+        "entry_count": 6,
+        "required_files": {
+          "SKILL.md": true,
+          "icon.png": true,
+          "LICENSE": true,
+          "scripts/verify_expert_team.py": true,
+          "icon_png_magic_ok": true
+        },
+        "metadata_and_docs": {
+          "manifest_file": "team.json",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "description": "科研论文投稿前双轨证据预审专家团（Expert Team v2.0.0 / LunHeng V7 兼容）：由 5 名零幻觉确定性计算审查员（轨道 A）与 4 名并行盲审语义专家（轨道 B：方法学/统计推断/主张边界/表述可复现性）组成，采用逐字证据闸门、V7 多模态 OCR 不可信溯源与 4 级统计边界约束及一票否决交叉质询协议，绝不多数决抹平反证、绝不自动关闭规则工单。",
+          "sdk_dependency": "openjiuwen.agent_teams.workflow.engine.swarmflow",
+          "entry_point": "openjiuwen.agent_teams.workflow.engine.swarmflow",
+          "completeness_checks": {
+            "has_readme_or_skill_docs": true,
+            "has_dependencies_declared": true,
+            "has_skill_mcp_or_sdk_interface": true,
+            "has_runnable_example_or_verifier": true,
+            "has_usage_and_known_limits": true,
+            "has_security_boundary": true,
+            "has_license": true,
+            "version_is_semver": true,
+            "version_matches_expected": true
+          },
+          "all_completeness_checks_passed": true
+        },
+        "hygiene": {
+          "unsafe_paths": [],
+          "cache_residues": [],
+          "secret_hits": [],
+          "local_path_hits": [],
+          "zero_leaks_and_residues": true
+        },
+        "python_env": ".venv",
+        "sandbox_exit_code": 0,
+        "sandbox_passed": true,
+        "verification_signal": "ok=True",
+        "verified_payload_summary": {
+          "ok": true,
+          "schema": "openjiuwen.expert-team-verification.v2",
+          "version": "2.0.0",
+          "expert_team": "research-audit-expert-team",
+          "track_a_specialists": 5,
+          "track_b_specialists": 4,
+          "verbatim_gate_required": true,
+          "one_vote_veto_enforced": true,
+          "llm_cannot_close_deterministic": true
+        },
+        "upload_status": "Pending Manual Upload",
+        "hub_url": "https://agentichub.openjiuwen.com/",
+        "elapsed_ms": 219.98,
+        "errors": []
+      }
+    ]
+  }
+}

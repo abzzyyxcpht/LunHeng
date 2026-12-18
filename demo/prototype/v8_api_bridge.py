@@ -843,6 +843,8 @@ def _resolve_db_paths(storage_dir: Path | None = None) -> dict[str, Path]:
         'workspace_v2': base / 'v8_workspace_v2.sqlite3',
         'open_research': base / 'open_research_cache.sqlite3',
         'demo_runs': base / 'v8_demo_runs.sqlite3',
+        'long_tasks': base / 'v8_long_tasks.sqlite3',
+        'projects': base / 'projects.sqlite3',
     }
 
 
@@ -1638,9 +1640,9 @@ def handle_v8_workspace_readiness(
     if not isinstance(data, dict):
         raise ValueError('请求体必须为 JSON 对象')
     pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
+    dbs = _resolve_db_paths(storage_dir)
     tickets = data.get('tickets') if isinstance(data.get('tickets'), list) else None
     if tickets is None:
-        dbs = _resolve_db_paths(storage_dir)
         tickets = TicketWorkflowStoreV2(dbs['workspace_v2']).list_tickets(pid)
     return evaluate_submission_readiness_v2(
         document=data.get('document') if isinstance(data.get('document'), dict) else None,
@@ -1651,6 +1653,7 @@ def handle_v8_workspace_readiness(
         discipline=str(data.get('discipline') or 'general'),
         venue_template_id=str(data.get('venue_template_id') or 'generic_preprint_v1'),
         project_id=pid,
+        venue_db_path=dbs['projects'],
     )
 
 
@@ -1771,6 +1774,7 @@ def handle_v8_workspace_pipeline(
             discipline=str(quality.get('discipline') or 'general'),
             venue_template_id=venue_id,
             project_id=pid,
+            venue_db_path=dbs['projects'],
         )
 
         return {
@@ -1928,6 +1932,7 @@ def handle_v8_workspace_pipeline(
             discipline=str(rechecked_quality.get('discipline') or 'general'),
             venue_template_id=venue_id,
             project_id=pid,
+            venue_db_path=dbs['projects'],
         )
 
         return {
@@ -2115,6 +2120,418 @@ def handle_v8_benchmarks_v3_run(data: dict[str, Any] | None = None) -> dict[str,
     )
 
 
+# ---------------------------------------------------------------------------
+# V8 Round 4 — Long-Running Task Center, Proactive Follow-ups,
+# Governed Experience, Model Resilience V4 & Benchmark V4
+# ---------------------------------------------------------------------------
+
+def handle_v8_tasks_get(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """List or fetch persistent 9-state long-running research tasks, follow-ups, audit chain & governed experience."""
+    from prototype.long_task_center_v4 import (
+        ALLOWED_TASK_TRANSITIONS_V4,
+        TASK_STATES_V4,
+        TASK_STATE_LABELS_ZH,
+        compute_proactive_followups_v4,
+        get_governed_experience_overview_v4,
+        get_task_v4,
+        list_tasks_v4,
+        verify_task_audit_chain,
+    )
+
+    q = query or {}
+    project_id = str(q.get('project_id') or 'v8_workspace_default').strip() or 'v8_workspace_default'
+    task_id = str(q.get('task_id') or '').strip()
+    status_filter = str(q.get('status') or '').strip() or None
+    manuscript_key = str(q.get('manuscript_key') or '').strip() or None
+    limit = max(1, min(200, int(q.get('limit', 50))))
+    dbs = _resolve_db_paths(storage_dir)
+    sdir = storage_dir or (DEMO_ROOT / '.local')
+
+    if task_id:
+        task = get_task_v4(
+            task_id,
+            project_id,
+            include_step_outputs=str(q.get('include_step_outputs', '1')) not in ('0', 'false', 'False'),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+        chain = verify_task_audit_chain(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks'])
+        return {
+            'schema': 'lunheng.v8-round4-tasks.v4',
+            'project_id': project_id,
+            'task': task,
+            'task_states': list(TASK_STATES_V4),
+            'task_labels_zh': dict(TASK_STATE_LABELS_ZH),
+            'allowed_transitions': {k: list(v) for k, v in ALLOWED_TASK_TRANSITIONS_V4.items()},
+            'audit_chain': chain,
+        }
+
+    tasks_list = list_tasks_v4(
+        project_id,
+        status=status_filter,
+        manuscript_key=manuscript_key,
+        limit=limit,
+        storage_dir=sdir,
+        task_db_path=dbs['long_tasks'],
+    )
+    by_status = Counter(str(t.get('status') or '') for t in tasks_list if isinstance(t, dict))
+    followups = compute_proactive_followups_v4(
+        project_id,
+        manuscript_key=manuscript_key,
+        storage_dir=sdir,
+        task_db_path=dbs['long_tasks'],
+    )
+    experience = get_governed_experience_overview_v4(
+        project_id,
+        storage_dir=sdir,
+        task_db_path=dbs['long_tasks'],
+    )
+    chain = verify_task_audit_chain(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks'])
+    return {
+        'schema': 'lunheng.v8-round4-tasks.v4',
+        'project_id': project_id,
+        'tasks': tasks_list,
+        'summary': {
+            'total_tasks': len(tasks_list),
+            'by_status': dict(by_status),
+        },
+        'task_states': list(TASK_STATES_V4),
+        'task_labels_zh': dict(TASK_STATE_LABELS_ZH),
+        'allowed_transitions': {k: list(v) for k, v in ALLOWED_TASK_TRANSITIONS_V4.items()},
+        'followups': followups,
+        'governed_experience': experience,
+        'audit_chain': chain,
+    }
+
+
+def handle_v8_tasks_post(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Execute lifecycle actions on persistent Long-Running Research Tasks (create/execute/resume/pause/cancel/revision/candidate/rollback)."""
+    from prototype.long_task_center_v4 import (
+        advance_or_execute_task,
+        cancel_task,
+        compute_proactive_followups_v4,
+        create_and_plan_task,
+        get_governed_experience_overview_v4,
+        pause_task,
+        record_task_revision_impact_v4,
+        register_project_candidate_rule_v4,
+        resume_task,
+        rollback_experience_or_rule_v4,
+        verify_task_audit_chain,
+    )
+
+    payload = data if isinstance(data, dict) else {}
+    action = str(payload.get('action') or 'create').strip().lower()
+    project_id = str(payload.get('project_id') or 'v8_workspace_default').strip() or 'v8_workspace_default'
+    actor = str(payload.get('actor') or 'author').strip() or 'author'
+    dbs = _resolve_db_paths(storage_dir)
+    sdir = storage_dir or (DEMO_ROOT / '.local')
+
+    if action == 'create':
+        doc = payload.get('document')
+        if not isinstance(doc, dict):
+            raise ValueError('create 任务必须提供有效的 document 对象')
+        goal = str(payload.get('goal') or '端到端科研质量核查、多专家独立反证与工单同步').strip()
+        discipline = str(payload.get('discipline') or 'auto').strip() or 'auto'
+        task = create_and_plan_task(
+            project_id=project_id,
+            goal=goal,
+            document=doc,
+            discipline=discipline,
+            study_type=payload.get('study_type'),
+            manuscript_key=str(payload.get('manuscript_key') or '').strip() or None,
+            revised_document=payload.get('revised_document') if isinstance(payload.get('revised_document'), dict) else None,
+            requires_human_confirmation=bool(payload.get('requires_human_confirmation', True)),
+            initial_status=str(payload.get('initial_status') or 'paused').strip() or 'paused',
+            actor=actor,
+            metadata=payload.get('metadata') if isinstance(payload.get('metadata'), dict) else None,
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+        if bool(payload.get('auto_execute', False)):
+            task = advance_or_execute_task(
+                task['task_id'],
+                project_id,
+                pause_after_step=payload.get('pause_after_step'),
+                simulate_interrupt_after_step=payload.get('simulate_interrupt_after_step'),
+                simulate_failure_at_step=payload.get('simulate_failure_at_step'),
+                actor=actor,
+                budget=payload.get('budget') if isinstance(payload.get('budget'), dict) else None,
+                venue_template_id=str(payload.get('venue_template_id') or 'nature_science_cell'),
+                storage_dir=sdir,
+                task_db_path=dbs['long_tasks'],
+            )
+    elif action == 'execute':
+        task_id = str(payload.get('task_id') or '').strip()
+        if not task_id:
+            raise ValueError('execute 操作必须提供 task_id')
+        task = advance_or_execute_task(
+            task_id,
+            project_id,
+            pause_after_step=payload.get('pause_after_step'),
+            simulate_interrupt_after_step=payload.get('simulate_interrupt_after_step'),
+            simulate_failure_at_step=payload.get('simulate_failure_at_step'),
+            actor=actor,
+            budget=payload.get('budget') if isinstance(payload.get('budget'), dict) else None,
+            venue_template_id=str(payload.get('venue_template_id') or 'nature_science_cell'),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+    elif action == 'resume':
+        task_id = str(payload.get('task_id') or '').strip()
+        if not task_id:
+            raise ValueError('resume 操作必须提供 task_id')
+        task = resume_task(
+            task_id,
+            project_id,
+            actor=actor,
+            human_approved=bool(payload.get('human_approved', False)),
+            confirmation_note=str(payload.get('confirmation_note') or ''),
+            pause_after_step=payload.get('pause_after_step'),
+            simulate_interrupt_after_step=payload.get('simulate_interrupt_after_step'),
+            budget=payload.get('budget') if isinstance(payload.get('budget'), dict) else None,
+            venue_template_id=str(payload.get('venue_template_id') or 'nature_science_cell'),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+    elif action == 'pause':
+        task_id = str(payload.get('task_id') or '').strip()
+        if not task_id:
+            raise ValueError('pause 操作必须提供 task_id')
+        task = pause_task(
+            task_id,
+            project_id,
+            actor=actor,
+            reason=str(payload.get('reason') or '作者主动暂停任务'),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+    elif action == 'cancel':
+        task_id = str(payload.get('task_id') or '').strip()
+        if not task_id:
+            raise ValueError('cancel 操作必须提供 task_id')
+        task = cancel_task(
+            task_id,
+            project_id,
+            actor=actor,
+            reason=str(payload.get('reason') or '作者取消任务'),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+    elif action == 'record_revision':
+        task_id = str(payload.get('task_id') or '').strip()
+        rev_doc = payload.get('revised_document')
+        if not task_id or not isinstance(rev_doc, dict):
+            raise ValueError('record_revision 操作必须提供 task_id 与 revised_document')
+        task = record_task_revision_impact_v4(
+            task_id,
+            project_id,
+            rev_doc,
+            run_targeted_recheck=bool(payload.get('run_targeted_recheck', True)),
+            actor=actor,
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+    elif action == 'register_candidate_rule':
+        rule = payload.get('rule')
+        if not isinstance(rule, dict):
+            raise ValueError('register_candidate_rule 必须提供 rule 对象')
+        res = register_project_candidate_rule_v4(
+            project_id,
+            rule,
+            origin=str(payload.get('origin') or 'model_proposed'),
+            proposer=str(payload.get('proposer') or actor),
+            notes=str(payload.get('notes') or ''),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+        return {
+            'schema': 'lunheng.v8-round4-tasks.v4',
+            'action': action,
+            'project_id': project_id,
+            'result': res,
+            'governed_experience': get_governed_experience_overview_v4(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+            'audit_chain': verify_task_audit_chain(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+        }
+    elif action == 'rollback_experience':
+        target_type = str(payload.get('target_type') or '').strip()
+        target_id = str(payload.get('target_id') or '').strip()
+        if not target_type or not target_id:
+            raise ValueError('rollback_experience 必须提供 target_type 与 target_id')
+        res = rollback_experience_or_rule_v4(
+            project_id,
+            target_type,
+            target_id,
+            actor=actor,
+            reason=str(payload.get('reason') or '作者审计回滚'),
+            storage_dir=sdir,
+            task_db_path=dbs['long_tasks'],
+        )
+        return {
+            'schema': 'lunheng.v8-round4-tasks.v4',
+            'action': action,
+            'project_id': project_id,
+            'rollback': res,
+            'governed_experience': get_governed_experience_overview_v4(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+            'audit_chain': verify_task_audit_chain(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+        }
+    else:
+        raise ValueError(f'不支持的任务中心操作：{action}')
+
+    return {
+        'schema': 'lunheng.v8-round4-tasks.v4',
+        'action': action,
+        'project_id': project_id,
+        'task': task,
+        'followups': compute_proactive_followups_v4(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+        'audit_chain': verify_task_audit_chain(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+    }
+
+
+def handle_v8_tasks_followups(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.long_task_center_v4 import compute_proactive_followups_v4
+
+    q = query or {}
+    project_id = str(q.get('project_id') or 'v8_workspace_default').strip() or 'v8_workspace_default'
+    manuscript_key = str(q.get('manuscript_key') or '').strip() or None
+    dbs = _resolve_db_paths(storage_dir)
+    sdir = storage_dir or (DEMO_ROOT / '.local')
+    return compute_proactive_followups_v4(
+        project_id,
+        manuscript_key=manuscript_key,
+        storage_dir=sdir,
+        task_db_path=dbs['long_tasks'],
+    )
+
+
+def handle_v8_tasks_experience_get(
+    query: dict[str, Any] | None = None,
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.long_task_center_v4 import get_governed_experience_overview_v4
+
+    q = query or {}
+    project_id = str(q.get('project_id') or 'v8_workspace_default').strip() or 'v8_workspace_default'
+    discipline = str(q.get('discipline') or '').strip() or None
+    dbs = _resolve_db_paths(storage_dir)
+    sdir = storage_dir or (DEMO_ROOT / '.local')
+    return get_governed_experience_overview_v4(
+        project_id,
+        discipline=discipline,
+        storage_dir=sdir,
+        task_db_path=dbs['long_tasks'],
+    )
+
+
+def handle_v8_tasks_experience_rollback(
+    data: dict[str, Any],
+    *,
+    storage_dir: Path | None = None,
+) -> dict[str, Any]:
+    from prototype.long_task_center_v4 import (
+        get_governed_experience_overview_v4,
+        rollback_experience_or_rule_v4,
+        verify_task_audit_chain,
+    )
+
+    payload = data if isinstance(data, dict) else {}
+    project_id = str(payload.get('project_id') or 'v8_workspace_default').strip() or 'v8_workspace_default'
+    target_type = str(payload.get('target_type') or '').strip()
+    target_id = str(payload.get('target_id') or '').strip()
+    actor = str(payload.get('actor') or 'author').strip() or 'author'
+    reason = str(payload.get('reason') or '作者显式回滚经验或候选规则')
+    if not target_type or not target_id:
+        raise ValueError('回滚操作必须提供 target_type 与 target_id')
+    dbs = _resolve_db_paths(storage_dir)
+    sdir = storage_dir or (DEMO_ROOT / '.local')
+    rollback = rollback_experience_or_rule_v4(
+        project_id,
+        target_type,
+        target_id,
+        actor=actor,
+        reason=reason,
+        storage_dir=sdir,
+        task_db_path=dbs['long_tasks'],
+    )
+    return {
+        'schema': 'lunheng.v8-round4-experience-rollback.v4',
+        'project_id': project_id,
+        'rollback': rollback,
+        'governed_experience': get_governed_experience_overview_v4(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+        'audit_chain': verify_task_audit_chain(project_id, storage_dir=sdir, task_db_path=dbs['long_tasks']),
+    }
+
+
+def handle_v8_model_resilience_get() -> dict[str, Any]:
+    """Return honest live model readiness status (0 secret reads, 0 network calls) and latest Round 4 model-eval receipt."""
+    from prototype.model_resilience_v4 import probe_live_model_eval_readiness
+
+    receipt_path = DEMO_ROOT.parent / 'release' / 'V8-Round4' / 'validation' / 'v8-round4-model-eval-receipt.json'
+    receipt = _load_json_safe(receipt_path)
+    readiness = probe_live_model_eval_readiness(allow_live_probe=False)
+    return {
+        'schema': 'lunheng.v8-round4-model-resilience-view.v4',
+        'receipt_available': receipt is not None,
+        'live_readiness': readiness,
+        'receipt': receipt,
+    }
+
+
+def handle_v8_model_resilience_run(data: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Execute Model Resilience V4 suite (contract audit + honest readiness + 10 local loopback degradation scenarios)."""
+    from prototype.model_resilience_v4 import run_10_degradation_scenarios_v4, run_v8_round4_model_eval_suite
+
+    payload = data if isinstance(data, dict) else {}
+    mode = str(payload.get('mode') or 'full').strip().lower()
+    if mode == 'degradation_only':
+        return run_10_degradation_scenarios_v4()
+    return run_v8_round4_model_eval_suite()
+
+
+def handle_v8_benchmarks_v4_get() -> dict[str, Any]:
+    """Return latest persisted V8 Round 4 Benchmark V4 and EA-01..EA-12 remediation receipts."""
+    from prototype.v8_benchmark_v4 import DEFAULT_EA_REMEDIATION_RECEIPT_PATH, DEFAULT_V4_RECEIPT_PATH
+
+    b4 = _load_json_safe(DEFAULT_V4_RECEIPT_PATH)
+    ea = _load_json_safe(DEFAULT_EA_REMEDIATION_RECEIPT_PATH)
+    return {
+        'schema': 'lunheng.v8-round4-benchmark-v4-view.v4',
+        'benchmark_v4_available': b4 is not None,
+        'ea_remediation_available': ea is not None,
+        'benchmark_v4_receipt': b4,
+        'ea_remediation_receipt': ea,
+    }
+
+
+def handle_v8_benchmarks_v4_run(data: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Run V8 Round 4 Benchmark V4 (12 EA regression + 10 new hard cases + V3 comparison)."""
+    from prototype.v8_benchmark_v4 import (
+        DEFAULT_EA_REMEDIATION_RECEIPT_PATH,
+        DEFAULT_V4_RECEIPT_PATH,
+        run_v8_benchmark_v4,
+    )
+
+    payload = data if isinstance(data, dict) else {}
+    write_flag = bool(payload.get('write_receipt', False))
+    return run_v8_benchmark_v4(
+        write_v4_receipt_path=DEFAULT_V4_RECEIPT_PATH if write_flag else None,
+        write_ea_remediation_receipt_path=DEFAULT_EA_REMEDIATION_RECEIPT_PATH if write_flag else None,
+    )
+
+
 __all__ = [
     'V8_API_SCHEMA',
     'handle_v8_open_research_provenance',
@@ -2155,4 +2572,13 @@ __all__ = [
     'handle_v8_trace_demo_sessions',
     'handle_v8_benchmarks_v3_get',
     'handle_v8_benchmarks_v3_run',
+    'handle_v8_tasks_get',
+    'handle_v8_tasks_post',
+    'handle_v8_tasks_followups',
+    'handle_v8_tasks_experience_get',
+    'handle_v8_tasks_experience_rollback',
+    'handle_v8_model_resilience_get',
+    'handle_v8_model_resilience_run',
+    'handle_v8_benchmarks_v4_get',
+    'handle_v8_benchmarks_v4_run',
 ]

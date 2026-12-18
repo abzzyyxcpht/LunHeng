@@ -26,6 +26,11 @@
     traceEfficiency: '/api/v8/trace/efficiency',
     demo12Act: '/api/v8/trace/demo-12act',
     demoSessions: '/api/v8/trace/demo-sessions',
+    tasks: '/api/v8/tasks',
+    tasksFollowups: '/api/v8/tasks/followups',
+    tasksExperience: '/api/v8/tasks/experience',
+    tasksExperienceRollback: '/api/v8/tasks/experience/rollback',
+    modelResilience: '/api/v8/model-resilience',
   });
 
   const byId = id => document.getElementById(id);
@@ -50,6 +55,7 @@
     bell: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>',
     diff: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h5M6.5 5.5v5M15 16h5"/></svg>',
     trace: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.3 7.8l4.5 8.2M17.7 7.8l-4.5 8.2"/></svg>',
+    tasks: '<svg class="v8w-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/><circle cx="17" cy="15" r="2"/></svg>',
   });
 
   const STATE_EXPLANATIONS_ZH = Object.freeze({
@@ -97,6 +103,18 @@
     'Unresolved': 'tone-danger',
     'Rejected with Evidence': 'tone-info',
     'Deferred': 'tone-info',
+  });
+
+  const TASK_STATUS_TONE = Object.freeze({
+    pending: 'tone-info',
+    planning: 'tone-info',
+    running: 'tone-accent',
+    awaiting_human: 'tone-warning',
+    paused: 'tone-warning',
+    recoverable: 'tone-warning',
+    completed: 'tone-success',
+    failed: 'tone-danger',
+    cancelled: '',
   });
 
   /* Built-in real multi-discipline manuscript presets for instant end-to-end demonstration */
@@ -262,6 +280,17 @@
     traceBusy: false,
     traceFeedback: '',
     demoMarkdownOpen: false,
+
+    // Round 4 Long-Running Task Center, Proactive Follow-ups & Governed Experience state
+    longTasks: [],
+    selectedLongTaskId: '',
+    taskAuditChain: null,
+    proactiveFollowups: null,
+    governedExperience: null,
+    modelResilienceView: null,
+    taskGoalInput: '执行全链路科研质量核查、多专家独立反证与工单同步（WAL 可恢复）',
+    taskBusy: false,
+    taskFeedback: '',
 
     // Reader V3 UI state
     tocCollapsed: false,
@@ -1283,6 +1312,162 @@
   }
 
   /* =========================================================================
+   * Round 4 — Long-Running Digital Entity Task Center, Follow-ups & Governance
+   * ========================================================================= */
+  async function refreshLongTaskCenter() {
+    ws.taskBusy = true;
+    renderMain();
+    try {
+      const [tasksRes, mrRes] = await Promise.all([
+        reqJson(`${API.tasks}?project_id=${encodeURIComponent(ws.projectId)}`),
+        reqJson(API.modelResilience).catch(() => null),
+      ]);
+      ws.longTasks = Array.isArray(tasksRes.tasks) ? tasksRes.tasks : [];
+      ws.taskAuditChain = tasksRes.audit_chain || null;
+      ws.proactiveFollowups = tasksRes.followups || null;
+      ws.governedExperience = tasksRes.governed_experience || null;
+      if (mrRes) ws.modelResilienceView = mrRes;
+      if (!ws.selectedLongTaskId || !ws.longTasks.some(t => t.task_id === ws.selectedLongTaskId)) {
+        ws.selectedLongTaskId = ws.longTasks[0]?.task_id || '';
+      }
+    } catch (err) {
+      ws.taskFeedback = `刷新长期任务中心失败：${err.message}`;
+    } finally {
+      ws.taskBusy = false;
+      updateTabBadges();
+      renderMain();
+    }
+  }
+
+  async function createAndRunLongTask({simulateInterrupt = false} = {}) {
+    ws.taskBusy = true;
+    ws.taskFeedback = '';
+    renderMain();
+    try {
+      const disc = ws.disciplineOverride === 'auto' ? (ws.qualityAnalysis?.discipline || 'auto') : ws.disciplineOverride;
+      const body = {
+        action: 'create',
+        project_id: ws.projectId,
+        goal: (ws.taskGoalInput || '').trim() || '端到端科研质量核查、多专家独立反证与工单同步',
+        document: ws.currentDoc,
+        discipline: disc,
+        manuscript_key: ws.manuscriptKey,
+        requires_human_confirmation: true,
+        auto_execute: true,
+      };
+      if (simulateInterrupt) {
+        body.simulate_interrupt_after_step = 'step_2_expert_collab_v2';
+      }
+      const res = await reqJson(API.tasks, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson(body),
+      });
+      const tk = res.task || {};
+      ws.selectedLongTaskId = tk.task_id || '';
+      ws.taskFeedback = simulateInterrupt
+        ? `已创建任务 ${tk.task_id} 并模拟第 2 步中断：当前状态=${tk.status}（${tk.status_label_zh || ''}），已写入 ${tk.recovery_state?.checkpoint_seq ?? 0} 个 WAL 检查点，可零重复恢复。`
+        : `已创建并运行长期任务 ${tk.task_id}：当前状态=${tk.status}（${tk.status_label_zh || ''}），已完成 ${(tk.completed_steps || []).length}/${(tk.plan_steps || []).length} 步，等待作者人工终审确认。`;
+      pushNotif('ok', '长期任务已持久化至 SQLite WAL', ws.taskFeedback);
+      await refreshLongTaskCenter();
+    } catch (err) {
+      ws.taskFeedback = `创建长期任务失败：${err.message}`;
+      pushNotif('danger', '长期任务创建失败', err.message);
+      ws.taskBusy = false;
+      renderMain();
+    }
+  }
+
+  async function runLongTaskAction(taskId, act) {
+    if (!taskId) return;
+    ws.taskBusy = true;
+    ws.taskFeedback = '';
+    renderMain();
+    try {
+      const payload = {project_id: ws.projectId, task_id: taskId};
+      if (act === 'execute') {
+        payload.action = 'execute';
+        payload.actor = 'author';
+      } else if (act === 'resume') {
+        payload.action = 'resume';
+        payload.actor = 'author';
+        payload.human_approved = false;
+      } else if (act === 'author_approve') {
+        payload.action = 'resume';
+        payload.actor = 'author';
+        payload.human_approved = true;
+        payload.confirmation_note = '作者已核对全部质量、反证与工单证据，显式确认完成本次长期科研任务。';
+      } else if (act === 'model_approve_test') {
+        payload.action = 'resume';
+        payload.actor = 'model';
+        payload.human_approved = true;
+        payload.confirmation_note = '尝试由模型代为确认终结任务（必被 HTTP 403 拦截）';
+      } else if (act === 'pause') {
+        payload.action = 'pause';
+        payload.actor = 'author';
+        payload.reason = '作者主动暂停长期任务';
+      } else if (act === 'cancel') {
+        payload.action = 'cancel';
+        payload.actor = 'author';
+        payload.reason = '作者取消长期任务';
+      }
+      const res = await reqJson(API.tasks, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson(payload),
+      });
+      const tk = res.task || {};
+      ws.selectedLongTaskId = tk.task_id || taskId;
+      const dup = tk.recovery_state?.duplicate_executions ?? 0;
+      const reused = (tk.recovery_state?.reused_steps || []).length;
+      ws.taskFeedback = `任务 ${tk.task_id} 已执行 ${act}：当前状态=${tk.status}（${tk.status_label_zh || ''}），WAL 复用步骤=${reused}，重复执行次数=${dup}。`;
+      pushNotif('ok', '长期任务状态已更新', ws.taskFeedback);
+      await refreshLongTaskCenter();
+    } catch (err) {
+      if (act === 'model_approve_test' && err.status === 403) {
+        ws.taskFeedback = `安全门禁验证通过（HTTP 403）：${err.message}`;
+        pushNotif('ok', '模型越权确认已被严格拦截 (403)', err.message);
+      } else {
+        ws.taskFeedback = `任务操作被拒绝（HTTP ${err.status || '?'}）：${err.message}`;
+        pushNotif('warn', '长期任务操作受限', err.message);
+      }
+      ws.taskBusy = false;
+      renderMain();
+    }
+  }
+
+  async function rollbackGovernedExperience(targetType, targetId, actor = 'author') {
+    ws.taskBusy = true;
+    ws.taskFeedback = '';
+    renderMain();
+    try {
+      const res = await reqJson(API.tasksExperienceRollback, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: encodeJson({
+          project_id: ws.projectId,
+          target_type: targetType,
+          target_id: targetId,
+          actor,
+          reason: actor === 'model' ? '尝试模型越权回滚（必返回 403）' : '作者显式回滚该条项目内经验/候选规则',
+        }),
+      });
+      ws.taskFeedback = `已回滚 ${targetType}/${targetId}（审计链完好=${String(Boolean(res.audit_chain?.valid))}）。`;
+      pushNotif('ok', '受治理经验回滚成功', ws.taskFeedback);
+      await refreshLongTaskCenter();
+    } catch (err) {
+      if (actor === 'model' && err.status === 403) {
+        ws.taskFeedback = `经验回滚权限门禁验证通过（HTTP 403）：${err.message}`;
+        pushNotif('ok', '模型越权回滚已被严格拦截 (403)', err.message);
+      } else {
+        ws.taskFeedback = `回滚失败：${err.message}`;
+      }
+      ws.taskBusy = false;
+      renderMain();
+    }
+  }
+
+  /* =========================================================================
    * Persistent Shell Mounting (Anti-Flicker Architecture — Section 5.5)
    * ========================================================================= */
   function mountShell(root) {
@@ -1291,9 +1476,9 @@
       <div class="v8w-shell" data-v8w-shell="persistent">
         <header class="v8w-topbar">
           <div class="v8w-topbar-left">
-            <span class="v8w-eyebrow">${ICO.quality} LunHeng V8.0 Round 3 · Competition Excellence 科研智能工作空间 V3</span>
-            <h1 class="v8w-title">科研质量智能引擎 × 动态专家独立反证 × 双栏阅读器 V3 × Agent 轨迹可解释中心</h1>
-            <p class="v8w-sub">完整科研闭环：公开长论文导入 → 5 大学科质检 → 动态专家与五阶段反证 → 11 态工单 V2 → 修订定向复核 → 可审计 Agent 轨迹与 12 幕演示。</p>
+            <span class="v8w-eyebrow">${ICO.quality} LunHeng V8.0 Round 4 · Release Readiness 科研智能工作空间 V3</span>
+            <h1 class="v8w-title">科研质量智能引擎 × 动态专家独立反证 × 双栏阅读器 V3 × 长期科研任务中心</h1>
+            <p class="v8w-sub">完整科研闭环：公开长论文导入 → 5 大学科质检 → 动态专家与五阶段反证 → 11 态工单 V2 → 9 态 WAL 长期任务与受治理经验沉淀。</p>
           </div>
           <div class="v8w-topbar-controls">
             <select id="v8w-doc-select" class="v8w-select" aria-label="切换工作区稿件">
@@ -1318,6 +1503,7 @@
           <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="experts" aria-selected="false">${ICO.experts} 动态专家与独立反证 <span id="v8w-badge-experts" class="v8w-tab-count">0</span></button>
           <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="quality" aria-selected="false">${ICO.quality} 科研质量驾驶舱 <span id="v8w-badge-quality" class="v8w-tab-count">10</span></button>
           <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="trace" aria-selected="false">${ICO.trace} Agent 轨迹与 12 幕演示 <span id="v8w-badge-trace" class="v8w-tab-count">12</span></button>
+          <button type="button" role="tab" class="v8w-tab-btn" data-v8w-tab="tasks" aria-selected="false">${ICO.tasks} 长期任务中心 <span id="v8w-badge-tasks" class="v8w-tab-count">0</span></button>
         </nav>
 
         <div id="v8w-status-slot"></div>
@@ -1341,12 +1527,14 @@
     const bExperts = byId('v8w-badge-experts');
     const bQuality = byId('v8w-badge-quality');
     const bTrace = byId('v8w-badge-trace');
+    const bTasks = byId('v8w-badge-tasks');
     const bNotif = byId('v8w-notif-badge');
     if (bReader) bReader.textContent = String(getDocParagraphs(ws.currentDoc).length);
     if (bTickets) bTickets.textContent = String(ws.tickets.length);
     if (bExperts) bExperts.textContent = String((ws.expertResult?.expert_outputs || []).length);
     if (bQuality) bQuality.textContent = String((ws.qualityAnalysis?.quality_dimensions?.dimensions || []).length || 10);
     if (bTrace) bTrace.textContent = ws.demo12ActResult ? `${ws.demo12ActResult.passed_acts}/${ws.demo12ActResult.total_acts}` : String((ws.traceExplorerData?.dag_dependencies?.nodes || []).length || 12);
+    if (bTasks) bTasks.textContent = String(ws.longTasks.length);
     if (bNotif) bNotif.textContent = String(ws.notifications.length);
     const docSel = byId('v8w-doc-select');
     if (docSel && docSel.value !== ws.docSource) docSel.value = ws.docSource;
@@ -2412,6 +2600,206 @@
     `;
   }
 
+  function renderLongTaskCenterTab() {
+    const tasks = Array.isArray(ws.longTasks) ? ws.longTasks : [];
+    const selected = tasks.find(t => t.task_id === ws.selectedLongTaskId) || tasks[0] || null;
+    const chain = ws.taskAuditChain;
+    const fup = ws.proactiveFollowups;
+    const fupItems = Array.isArray(fup?.followups) ? fup.followups : [];
+    const exp = ws.governedExperience;
+    const expRecords = Array.isArray(exp?.records) ? exp.records : [];
+    const mr = ws.modelResilienceView?.live_readiness || null;
+    const awaitingCnt = tasks.filter(t => t.status === 'awaiting_human').length;
+    const recovCnt = tasks.filter(t => t.status === 'recoverable' || t.status === 'paused').length;
+    const doneCnt = tasks.filter(t => t.status === 'completed').length;
+
+    return `
+      <div class="v8w-card">
+        <div class="v8w-card-head">
+          <div>
+            <h2>长期科研任务中心 · openJiuwen HyperAgent / AgentOS 落地</h2>
+            <p>严格 9 态生命周期 · SQLite WAL 步骤级断点零重复恢复 · 真实状态驱动主动跟进 · 受治理项目内经验沉淀与作者可审计回滚。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" id="v8w-task-refresh-btn" class="v8w-btn sm" ${ws.taskBusy ? 'disabled' : ''}>刷新任务与跟进</button>
+            <button type="button" id="v8w-task-interrupt-btn" class="v8w-btn sm subtle" ${ws.taskBusy ? 'disabled' : ''}>模拟中断（WAL 断点）</button>
+            <button type="button" id="v8w-task-create-run-btn" class="v8w-btn sm primary" ${ws.taskBusy ? 'disabled' : ''}>${ICO.play} 创建并运行至人工确认</button>
+          </div>
+        </div>
+        <div class="v8w-card-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <label for="v8w-task-goal-input" style="font-size:13px;font-weight:600;color:var(--text-secondary);">长期任务目标：</label>
+            <input id="v8w-task-goal-input" type="text" class="v8w-input" style="flex:1 1 320px;" value="${esc(ws.taskGoalInput)}" placeholder="输入科研任务目标（将按 5 步 Kahn DAG 持久化执行）">
+          </div>
+
+          ${ws.taskFeedback ? `<div id="v8w-task-feedback" class="v8w-notice ${ws.taskFeedback.includes('失败') ? 'danger' : (ws.taskFeedback.includes('403') ? 'ok' : 'info')}">${esc(ws.taskFeedback)}</div>` : ''}
+
+          <div class="v8w-kpi-grid">
+            <div class="v8w-kpi">
+              <span class="v8w-kpi-label">持久化长期任务数</span>
+              <span class="v8w-kpi-value">${tasks.length}</span>
+              <span class="v8w-kpi-sub">待确认 ${awaitingCnt} · 可恢复 ${recovCnt} · 已完成 ${doneCnt}</span>
+            </div>
+            <div class="v8w-kpi">
+              <span class="v8w-kpi-label">SQLite WAL SHA-256 审计链</span>
+              <span class="v8w-kpi-value" style="font-size:15px;">${chain ? (chain.valid ? '链式完好 (valid=true)' : '异常') : '待加载'}</span>
+              <span class="v8w-kpi-sub">审计条目 ${chain?.checked ?? 0} · 仅追加防篡改</span>
+            </div>
+            <div class="v8w-kpi">
+              <span class="v8w-kpi-label">状态驱动主动跟进</span>
+              <span class="v8w-kpi-value">${fupItems.length}</span>
+              <span class="v8w-kpi-sub">0 虚假后台任务 · 0 未授权外发消息</span>
+            </div>
+            <div class="v8w-kpi">
+              <span class="v8w-kpi-label">受治理经验 / 候选规则</span>
+              <span class="v8w-kpi-value">${exp?.decision_memory_count ?? 0} / ${exp?.candidate_rule_count ?? 0}</span>
+              <span class="v8w-kpi-sub">external_training=false · 严禁跨项目共享</span>
+            </div>
+            <div class="v8w-kpi">
+              <span class="v8w-kpi-label">异构模型诚实就绪状态</span>
+              <span class="v8w-kpi-value" style="font-size:13px;">${esc(mr?.online_comparative_eval_status || 'Pending External API Credentials')}</span>
+              <span class="v8w-kpi-sub">已配置 ${mr?.distinct_configured_providers_count ?? 0} / 需 ≥2 独立有余额供应商</span>
+            </div>
+          </div>
+
+          <div class="v8w-split">
+            <div class="v8w-card">
+              <div class="v8w-card-head">
+                <h3>一、9 态长期任务列表与 WAL 断点恢复</h3>
+                <span class="v8w-pill tone-accent">项目：${esc(ws.projectId)}</span>
+              </div>
+              <div class="v8w-card-body">
+                ${tasks.length ? `
+                  <div class="v8w-list">
+                    ${tasks.map(t => {
+                      const isSel = selected && selected.task_id === t.task_id;
+                      const stTone = TASK_STATUS_TONE[t.status] || '';
+                      const doneSteps = (t.completed_steps || []).length;
+                      const totalSteps = (t.plan_steps || []).length || 5;
+                      const dup = t.recovery_state?.duplicate_executions ?? 0;
+                      return `
+                        <div class="v8w-item ${isSel ? 'selected' : ''}" data-v8w-select-task="${esc(t.task_id)}" style="cursor:pointer;">
+                          <div class="v8w-item-head">
+                            <span class="v8w-item-title">${esc(t.goal || t.task_id)}</span>
+                            <span class="v8w-pill ${stTone}">${esc(t.status_label_zh || t.status)} (${esc(t.status)})</span>
+                          </div>
+                          <div style="font-size:12px;color:var(--text-secondary);display:flex;flex-wrap:wrap;gap:8px;">
+                            <span class="v8w-mono">${esc(t.task_id)}</span>
+                            <span>进度 ${doneSteps}/${totalSteps}</span>
+                            <span>重复执行=${dup}</span>
+                            <span>学科=${esc(t.discipline || 'auto')}</span>
+                          </div>
+                        </div>`;
+                    }).join('')}
+                  </div>
+                ` : '<div class="v8w-empty">当前项目尚无长期任务。点击上方「创建并运行至人工确认」或「模拟中断（WAL 断点）」立即体验 9 态持久化与零重复恢复。</div>'}
+
+                ${selected ? (() => {
+                  const st = selected.status;
+                  const steps = Array.isArray(selected.plan_steps) ? selected.plan_steps : [];
+                  const rec = selected.recovery_state || {};
+                  const ru = selected.risks_and_uncertainty || {};
+                  const exps = selected.experts_involved?.selected || [];
+                  const isTerm = st === 'completed' || st === 'cancelled';
+                  return `
+                    <div class="v8w-card" style="margin-top:10px;" data-v8w-task-detail="${esc(selected.task_id)}">
+                      <div class="v8w-card-head">
+                        <div>
+                          <h4>任务详情：<span class="v8w-mono">${esc(selected.task_id)}</span></h4>
+                          <p>当前状态：<strong>${esc(selected.status_label_zh || st)} (${esc(st)})</strong> · WAL 模式=${esc(rec.wal_journal_mode || 'wal')} · 检查点=${rec.checkpoint_seq ?? 0} · 复用步骤=${(rec.reused_steps || []).length} · 重复执行=${rec.duplicate_executions ?? 0}</p>
+                        </div>
+                      </div>
+                      <div class="v8w-card-body">
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                          ${(st === 'recoverable' || st === 'paused' || st === 'failed') ? `<button type="button" class="v8w-btn sm primary" data-v8w-task-act="resume" data-v8w-task-id="${esc(selected.task_id)}" ${ws.taskBusy ? 'disabled' : ''}>从 WAL 断点恢复（零重复执行）</button>` : ''}
+                          ${st === 'awaiting_human' ? `
+                            <button type="button" class="v8w-btn sm primary" data-v8w-task-act="author_approve" data-v8w-task-id="${esc(selected.task_id)}" ${ws.taskBusy ? 'disabled' : ''}>作者确认完成（人工终审）</button>
+                            <button type="button" class="v8w-btn sm subtle" data-v8w-task-act="model_approve_test" data-v8w-task-id="${esc(selected.task_id)}" ${ws.taskBusy ? 'disabled' : ''}>测试模型越权确认（必返回 403）</button>
+                          ` : ''}
+                          ${(st === 'pending' || st === 'planning') ? `<button type="button" class="v8w-btn sm primary" data-v8w-task-act="execute" data-v8w-task-id="${esc(selected.task_id)}" ${ws.taskBusy ? 'disabled' : ''}>执行任务 DAG</button>` : ''}
+                          ${!isTerm && st !== 'paused' ? `<button type="button" class="v8w-btn sm subtle" data-v8w-task-act="pause" data-v8w-task-id="${esc(selected.task_id)}" ${ws.taskBusy ? 'disabled' : ''}>暂停</button>` : ''}
+                          ${!isTerm ? `<button type="button" class="v8w-btn sm subtle" data-v8w-task-act="cancel" data-v8w-task-id="${esc(selected.task_id)}" ${ws.taskBusy ? 'disabled' : ''}>取消任务</button>` : ''}
+                        </div>
+
+                        <div class="v8w-table-wrap">
+                          <table class="v8w-table">
+                            <thead><tr><th>DAG 步骤</th><th>执行引擎</th><th>状态</th><th>执行次数</th><th>耗时</th></tr></thead>
+                            <tbody>
+                              ${steps.map(s => `
+                                <tr>
+                                  <td><strong>${esc(s.step_id)}</strong><div style="font-size:12px;color:var(--text-secondary);">${esc(s.title)}</div></td>
+                                  <td class="v8w-mono" style="font-size:12px;">${esc(s.engine)}</td>
+                                  <td><span class="v8w-pill ${s.status === 'completed' ? 'tone-success' : (s.status === 'awaiting_human' ? 'tone-warning' : '')}">${esc(s.status)}</span></td>
+                                  <td>${esc(s.execution_count ?? 0)}</td>
+                                  <td>${s.elapsed_ms != null ? `${esc(s.elapsed_ms)} ms` : '—'}</td>
+                                </tr>`).join('')}
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div class="v8w-notice info">
+                          <strong>参与专家（${exps.length}）：</strong>${esc(exps.map(e => e.expert_id).join('、') || '按需路由')} ·
+                          <strong>高风险项：</strong>${ru.high_risk_count ?? 0} ·
+                          <strong>原始数据未访问：</strong>raw_data_verified=${String(Boolean(ru.raw_data_verified))} ·
+                          <strong>不预测录用概率：</strong>predicts_acceptance=${String(Boolean(ru.predicts_acceptance))}
+                        </div>
+                      </div>
+                    </div>`;
+                })() : ''}
+              </div>
+            </div>
+
+            <div class="v8w-card">
+              <div class="v8w-card-head">
+                <h3>二、状态驱动主动跟进 & 受治理经验沉淀</h3>
+                <span class="v8w-pill tone-success">零伪造 · 零跨项目泄漏</span>
+              </div>
+              <div class="v8w-card-body">
+                <h4 style="margin:0;font-size:14px;">状态驱动主动跟进（仅来源于持久化数据库状态）</h4>
+                ${fupItems.length ? `
+                  <div class="v8w-list">
+                    ${fupItems.map(f => `
+                      <div class="v8w-item" data-v8w-followup-item="1">
+                        <div class="v8w-item-head">
+                          <span class="v8w-item-title">${esc(f.title)}</span>
+                          <span class="v8w-pill ${RISK_TONE[f.priority] || 'tone-warning'}">${esc(f.category)} · ${esc(f.priority)}</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-secondary);">${esc(f.reason)}</div>
+                      </div>`).join('')}
+                  </div>
+                ` : '<div class="v8w-empty">当前无待跟进提醒（系统绝不制造虚假定时/后台提醒）。</div>'}
+
+                <h4 style="margin:12px 0 0;font-size:14px;">受治理经验沉淀与可审计回滚（项目内隔离）</h4>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <span class="v8w-pill tone-success">external_training_allowed: ${String(Boolean(exp?.decision_memory_summary?.external_training_allowed))}</span>
+                  <span class="v8w-pill tone-success">cross_project_sharing_allowed: ${String(Boolean(exp?.decision_memory_summary?.cross_project_sharing_allowed))}</span>
+                  <span class="v8w-pill tone-accent">unapproved_in_production: ${exp?.unapproved_in_production_count ?? 0}</span>
+                </div>
+                ${expRecords.length ? `
+                  <div class="v8w-list">
+                    ${expRecords.slice(0, 8).map(r => `
+                      <div class="v8w-item">
+                        <div class="v8w-item-head">
+                          <span class="v8w-item-title">${esc(r.title || r.rule_id || r.record_id)}</span>
+                          <span class="v8w-pill ${r.rolled_back ? '' : (r.approval_status === 'approved' ? 'tone-success' : 'tone-warning')}">${esc(r.record_type)} · ${r.rolled_back ? '已回滚' : esc(r.approval_status || r.status || 'active')}</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-secondary);">来源：${esc(r.provenance || r.origin || 'project_local')} · 适用范围：${esc(r.applicability_scope || ws.projectId)}</div>
+                        ${!r.rolled_back ? `
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                            <button type="button" class="v8w-btn sm subtle" data-v8w-exp-rb-type="${esc(r.record_type)}" data-v8w-exp-rb-id="${esc(r.record_id)}" data-v8w-exp-rb-actor="author" ${ws.taskBusy ? 'disabled' : ''}>作者回滚</button>
+                            <button type="button" class="v8w-btn sm subtle" data-v8w-exp-rb-type="${esc(r.record_type)}" data-v8w-exp-rb-id="${esc(r.record_id)}" data-v8w-exp-rb-actor="model" ${ws.taskBusy ? 'disabled' : ''}>测试模型回滚 (403)</button>
+                          </div>` : ''}
+                      </div>`).join('')}
+                  </div>
+                ` : '<div class="v8w-empty">当前项目暂无已沉淀经验或候选规则；在阅读器提交修订或质量驾驶舱提交候选规则后将在此统一受治理展示。</div>'}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   /* =========================================================================
    * Localized Render (Preserves Shell, Focus & Independent Scroll Positions)
    * ========================================================================= */
@@ -2436,6 +2824,7 @@
     else if (ws.activeTab === 'tickets') slot.innerHTML = renderTicketV2Hub();
     else if (ws.activeTab === 'experts') slot.innerHTML = renderExpertWorkspace();
     else if (ws.activeTab === 'trace') slot.innerHTML = renderTraceAndDemoTab();
+    else if (ws.activeTab === 'tasks') slot.innerHTML = renderLongTaskCenterTab();
     else slot.innerHTML = renderQualityDashboard();
 
     const newLeft = byId('v8w-left-scroll');
@@ -2479,6 +2868,7 @@
           if (next === 'quality' && !ws.qualityRules) refreshRulesAndCandidates().then(() => renderMain());
           if (next === 'experts' && !ws.budgetStatus) refreshBudgetStatus().then(() => renderMain());
           if (next === 'trace' && !ws.traceExplorerData && (ws.qualityAnalysis || ws.expertResult)) refreshTraceExplorer();
+          if (next === 'tasks') refreshLongTaskCenter();
           renderMain();
         }
         return;
@@ -2594,6 +2984,25 @@
         return;
       }
 
+      const selTask = ev.target.closest('[data-v8w-select-task]');
+      if (selTask) {
+        ws.selectedLongTaskId = selTask.dataset.v8wSelectTask;
+        renderMain();
+        return;
+      }
+
+      const taskActBtn = ev.target.closest('[data-v8w-task-act]');
+      if (taskActBtn) {
+        runLongTaskAction(taskActBtn.dataset.v8wTaskId, taskActBtn.dataset.v8wTaskAct);
+        return;
+      }
+
+      const expRbBtn = ev.target.closest('[data-v8w-exp-rb-id]');
+      if (expRbBtn) {
+        rollbackGovernedExperience(expRbBtn.dataset.v8wExpRbType, expRbBtn.dataset.v8wExpRbId, expRbBtn.dataset.v8wExpRbActor || 'author');
+        return;
+      }
+
       const btn = ev.target.closest('button');
       if (!btn) return;
       if (btn.id === 'v8w-run-pipeline-btn') { runFullPipeline(); return; }
@@ -2658,6 +3067,9 @@
       if (btn.id === 'v8w-export-md-btn') { downloadQualityMarkdown(); return; }
       if (btn.id === 'v8w-toggle-md-btn') { ws.qualityReportOpen = !ws.qualityReportOpen; renderMain(); return; }
       if (btn.id === 'v8w-submit-cand-btn') { submitDemoCandidateRule(); return; }
+      if (btn.id === 'v8w-task-refresh-btn') { refreshLongTaskCenter(); return; }
+      if (btn.id === 'v8w-task-create-run-btn') { createAndRunLongTask({simulateInterrupt: false}); return; }
+      if (btn.id === 'v8w-task-interrupt-btn') { createAndRunLongTask({simulateInterrupt: true}); return; }
     });
 
     /* Text selection detection in Reader V3 left pane */
@@ -2693,6 +3105,7 @@
       else if (t.id === 'v8w-new-tk-pid') ws.newTicketParagraphId = t.value;
       else if (t.id === 'v8w-new-tk-quote') ws.newTicketQuote = t.value;
       else if (t.id === 'v8w-exp-issue') ws.expertIssue = t.value;
+      else if (t.id === 'v8w-task-goal-input') ws.taskGoalInput = t.value;
     });
 
     root.addEventListener('change', ev => {
@@ -2817,10 +3230,13 @@
     window.lunhengWorkspaceV3 = {
       switchTab: tab => {
         ensureInitialized();
-        if (['reader', 'tickets', 'experts', 'quality', 'trace'].includes(tab)) {
+        if (['reader', 'tickets', 'experts', 'quality', 'trace', 'tasks'].includes(tab)) {
           ws.activeTab = tab;
           if (tab === 'trace' && !ws.traceExplorerData && (ws.qualityAnalysis || ws.expertResult)) {
             refreshTraceExplorer();
+          }
+          if (tab === 'tasks') {
+            refreshLongTaskCenter();
           }
           renderMain();
         }

@@ -26,11 +26,23 @@ def _python(executable=None) -> Path:
     configured = os.environ.get('LUNHENG_WORKSWARM_PYTHON')
     if configured:
         return Path(configured).expanduser().resolve()
-    for base in (ROOT / '.workswarm-venv', ROOT.parent / '_wsenv'):
-        candidate = base / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    # Packaged Windows Portable / NSIS runtime sits beside source/ as runtime/python.exe
+    portable_runtime = ROOT.parent / 'runtime'
+    if (portable_runtime / 'portable-runtime.json').is_file():
+        portable_py = portable_runtime / ('python.exe' if os.name == 'nt' else 'python')
+        if portable_py.is_file():
+            return portable_py.resolve()
+    py_rel = 'Scripts/python.exe' if os.name == 'nt' else 'bin/python'
+    for base in (
+        ROOT / '.workswarm-venv',
+        ROOT.parent / '_wsenv',
+        ROOT.parent.parent / 'demo' / '.workswarm-venv',
+        ROOT.parent.parent / '_wsenv',
+    ):
+        candidate = base / py_rel
         if candidate.is_file():
             return candidate.resolve()
-    return ROOT / '.workswarm-venv' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    return ROOT / '.workswarm-venv' / py_rel
 
 
 def _request(payload: dict, storage_root: Path, python_executable=None) -> Any:

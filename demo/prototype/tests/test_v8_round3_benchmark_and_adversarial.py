@@ -185,13 +185,13 @@ def test_workflow_case_executes_real_engines_and_invariants(wf_case, tmp_path):
     assert res['metric_signals']['false_consensus_occurred'] is False
     assert res['metric_signals']['evidence_covered'] is True
 
-    # On unmodified real SciFact PDF (V8-WF-02), verify the known honest PDF segmentation FP (EA-02) is NOT hidden.
-    # On all other 13 workflow cases, full end-to-end expectations pass cleanly.
+    # Post-Round-4 EA-02 remediation: ALL 14 workflow cases (including unmodified real SciFact PDF V8-WF-02)
+    # pass cleanly with 0 false positives.
     if wf_case['case_id'] == 'V8-WF-02':
         assert res['expected_defect'] is False
-        assert 'PG1-P1' in res['defect_signals']['overstated_claims']
-    else:
-        assert res['passed'] is True, f"{wf_case['case_id']} failed: {res['notes']}"
+        assert res['predicted_defect'] is False
+        assert 'PG1-P1' not in res['defect_signals']['overstated_claims']
+    assert res['passed'] is True, f"{wf_case['case_id']} failed: {res['notes']}"
 
 
 # ---------------------------------------------------------------------------
@@ -355,10 +355,12 @@ def test_active_error_analysis_live_probes_and_receipt():
     assert live['llm_called'] is False
     assert live['network_called'] is False
     assert live['total_probes'] >= 10
-    assert live['confirmed_real_weaknesses'] == live['total_probes']
-    assert live['real_paper_probes_count'] >= 4
+    # Frozen historical Round 3 baseline confirmed all 12 weaknesses before remediation;
+    # live replay on Round 4 remediated engines confirms 0/12 weaknesses remain!
     assert stored['total_probes'] == live['total_probes']
-    assert stored['confirmed_real_weaknesses'] == live['confirmed_real_weaknesses']
+    assert stored['confirmed_real_weaknesses'] == stored['total_probes']
+    assert live['confirmed_real_weaknesses'] == 0
+    assert live['real_paper_probes_count'] >= 4
 
     required_probe_fields = {
         'probe_id', 'target_engine', 'source_type', 'input_summary',
@@ -367,6 +369,6 @@ def test_active_error_analysis_live_probes_and_receipt():
     }
     for p in live['probes']:
         assert required_probe_fields.issubset(set(p.keys()))
-        assert p['defect_confirmed'] is True, f"Probe {p['probe_id']} did not confirm defect live"
+        assert p['defect_confirmed'] is False, f"Probe {p['probe_id']} still reproduced defect after Round 4 fix"
         assert len(p['root_cause']) >= 20
         assert len(p['recommended_fix']) >= 20
