@@ -437,17 +437,20 @@ class ResearchDecisionMemoryStore:
             inst = _MEM_STORE_INSTANCES.get(key)
             if inst is None:
                 inst = super().__new__(cls)
+                inst._init_lock = threading.RLock()
                 _MEM_STORE_INSTANCES[key] = inst
             return inst
 
     def __init__(self, db_path: Path | str | None = None) -> None:
-        self.path = Path(db_path or DEFAULT_V8_DB_PATH).resolve()
-        if getattr(self, '_init_done_path', None) == str(self.path) and self.path.is_file():
-            return
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._lock = threading.RLock()
-        self._init_schema()
-        self._init_done_path = str(self.path)
+        path = Path(db_path or DEFAULT_V8_DB_PATH).resolve()
+        with self._init_lock:
+            if getattr(self, '_init_done_path', None) == str(path) and path.is_file():
+                return
+            self.path = path
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self._lock = threading.RLock()
+            self._init_schema()
+            self._init_done_path = str(path)
 
     @contextmanager
     def _connect(self):

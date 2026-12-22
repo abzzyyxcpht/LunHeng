@@ -1365,6 +1365,14 @@ def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.
     server.task_store = ResearchTaskStore(server.session_store.path.parent / 'agent_tasks.sqlite3')
     server.v6_benchmark_store = BenchmarkHistoryStore(server.session_store.path.parent / 'v6_benchmarks.sqlite3')
     server.local_model_config_path = server.session_store.path.parent / 'model_config.json'
+    # 在对外提供 HTTP 服务前同步完成 V8 库建表/WAL/内置规则播种，避免首波并发请求触发并发 DDL
+    from prototype.quality_rules import QualityRuleStore
+    from prototype.ticket_workflow_v2 import TicketWorkflowStoreV2
+    from prototype.research_innovations_v2 import ResearchDecisionMemoryStore
+    v8_sdir = server.session_store.path.parent
+    QualityRuleStore(v8_sdir / 'v8_quality_rules.sqlite3')
+    TicketWorkflowStoreV2(v8_sdir / 'v8_workspace_v2.sqlite3')
+    ResearchDecisionMemoryStore(v8_sdir / 'v8_workspace_v2.sqlite3')
     if mode == 'openjiuwen-workflow':
         start_background_prewarm()
     return server

@@ -274,8 +274,14 @@ def run_soak(
         port_released = True
 
     server_log_tail = ''
+    server_error_lines: list[str] = []
     try:
-        server_log_tail = log_path.read_text(encoding='utf-8', errors='replace')[-12000:]
+        full_log = log_path.read_text(encoding='utf-8', errors='replace')
+        server_log_tail = full_log[-12000:]
+        for line in full_log.splitlines():
+            if any(tok in line for tok in ('HTTP/1.1" 5', 'Traceback', '[lunheng-5', 'OperationalError', 'Error 5')):
+                server_error_lines.append(line[:300])
+        server_error_lines = server_error_lines[:60]
     except OSError:
         server_log_tail = ''
     all_lats = [v for vals in latencies.values() for v in vals]
@@ -304,6 +310,7 @@ def run_soak(
         'errors_sample': errors[:50],
         'error_events': error_events,
         'server_log_tail': server_log_tail,
+        'server_error_lines': server_error_lines,
         'v8_pipeline_calls': pipeline_calls,
         'v8_pipeline_ok': pipeline_ok,
         'latency_ms': {'p50': p50, 'p95': p95, 'max': round(max(all_lats), 2) if all_lats else None},

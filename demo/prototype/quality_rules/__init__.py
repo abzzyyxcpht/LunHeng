@@ -672,19 +672,22 @@ class QualityRuleStore:
             inst = _STORE_INSTANCES.get(key)
             if inst is None:
                 inst = super().__new__(cls)
+                inst._init_lock = threading.RLock()
                 _STORE_INSTANCES[key] = inst
             return inst
 
     def __init__(self, db_path: Path | str | None = None, *, seed_builtin: bool = True):
-        self.path = Path(db_path or DEFAULT_RULES_DB_PATH).resolve()
-        sig = (str(self.path), bool(seed_builtin))
-        if getattr(self, '_init_signature', None) == sig and self.path.is_file():
-            return
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_schema()
-        if seed_builtin:
-            self._seed_builtin_packs()
-        self._init_signature = sig
+        path = Path(db_path or DEFAULT_RULES_DB_PATH).resolve()
+        sig = (str(path), bool(seed_builtin))
+        with self._init_lock:
+            if getattr(self, '_init_signature', None) == sig and path.is_file():
+                return
+            self.path = path
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self._init_schema()
+            if seed_builtin:
+                self._seed_builtin_packs()
+            self._init_signature = sig
 
     @contextmanager
     def _connect(self):
