@@ -2499,19 +2499,23 @@ def handle_v8_tasks_experience_rollback(
 
 
 def handle_v8_model_resilience_get() -> dict[str, Any]:
-    """Return honest live model readiness status (0 secret reads, 0 network calls) and latest Round 4 model-eval receipt."""
-    from prototype.model_resilience_v4 import probe_live_model_eval_readiness
-
+    """Return persisted verified model-eval readiness and receipt with zero heavy SDK imports."""
     candidates = [
         DEMO_ROOT / 'evidence' / 'benchmark' / 'v8_round4_model_eval_receipt.json',
         DEMO_ROOT.parent / 'release' / 'V8-Round4' / 'validation' / 'v8-round4-model-eval-receipt.json',
     ]
     receipt = next((_load_json_safe(p) for p in candidates if p.is_file()), None)
-    readiness = probe_live_model_eval_readiness(allow_live_probe=False)
+    cached = dict((receipt or {}).get('part_b2_live_eval_readiness') or {})
+    if not cached:
+        cached = {
+            'online_comparative_eval_status': (receipt or {}).get('online_comparative_eval_status') or 'Pending External API Credentials',
+        }
     return {
         'schema': 'lunheng.v8-round4-model-resilience-view.v4',
         'receipt_available': receipt is not None,
-        'live_readiness': readiness,
+        'live_readiness': cached,
+        'live_readiness_source': 'persisted_verified_receipt_snapshot',
+        'live_readiness_note': '只读已验证回执快照；实时零扣费配置探针可运行 v8-model-eval --mode readiness。',
         'receipt': receipt,
     }
 

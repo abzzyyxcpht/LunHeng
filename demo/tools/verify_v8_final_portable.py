@@ -108,7 +108,7 @@ def verify_portable_zip(zip_path: Path, extract_root: Path, *, keep_extracted: b
         )
         pmr = _run_py(py, src, mr_code, timeout=60)
         if 'MRRES=' in (pmr.stdout or ''):
-            mi = json.loads([ln for ln in pmr.stdout.splitlines() if ln.startswith('MRRES=')][-1][5:])
+            mi = json.loads([ln for ln in pmr.stdout.splitlines() if ln.startswith('MRRES=')][-1][len('MRRES='):])
             r['model_resilience_get_s'] = mi['s']
             r['model_resilience_receipt_available'] = mi['receipt']
             r['model_resilience_heavy_rail_loaded'] = mi['rail']

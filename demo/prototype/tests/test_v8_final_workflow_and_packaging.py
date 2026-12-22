@@ -144,6 +144,7 @@ class PackagingAndColdPathTests(unittest.TestCase):
             "t=time.perf_counter(); r=handle_v8_model_resilience_get(); "
             "print(json.dumps({'elapsed_s': round(time.perf_counter()-t, 3), "
             "'heavy_rail_loaded': 'prototype.jiuwen_rails' in sys.modules, "
+            "'mr_module_loaded': 'prototype.model_resilience_v4' in sys.modules, "
             "'receipt_available': r.get('receipt_available'), "
             "'status': (r.get('live_readiness') or {}).get('online_comparative_eval_status')}))"
         )
@@ -160,8 +161,9 @@ class PackagingAndColdPathTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr[-1500:])
         last = json.loads(proc.stdout.strip().splitlines()[-1])
         self.assertFalse(last['heavy_rail_loaded'])
+        self.assertFalse(last['mr_module_loaded'])
         self.assertTrue(last['receipt_available'])
-        self.assertLess(last['elapsed_s'], 5.0)
+        self.assertLess(last['elapsed_s'], 1.5)
         self.assertEqual(last['status'], 'Pending External API Credentials')
 
     def test_mcp_cli_falls_back_when_fastmcp_server_support_missing(self):
@@ -177,6 +179,9 @@ class PackagingAndColdPathTests(unittest.TestCase):
             pkg = Path(td) / 'fastmcp'
             pkg.mkdir()
             (pkg / '__init__.py').write_text(shim_src, encoding='utf-8')
+            mpkg = Path(td) / 'mcp'
+            mpkg.mkdir()
+            (mpkg / '__init__.py').write_text("raise ImportError('Simulated mcp without pywintypes')\n", encoding='utf-8')
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8')
             env['PYTHONPATH'] = str(Path(td))
             proc = subprocess.run(
@@ -194,6 +199,44 @@ class PackagingAndColdPathTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr[-1500:])
             payload = json.loads(proc.stdout)
             self.assertEqual(payload['tool_count'], 6)
+
+            from prototype.engine import sample_input, audit_role
+            doc = sample_input()
+            rpcs = [
+                {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2024-11-05'}},
+                {'jsonrpc': '2.0', 'method': 'notifications/initialized', 'params': {}},
+                {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list', 'params': {}},
+                {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call',
+                 'params': {'name': 'lunheng_check_statistics', 'arguments': {'input': doc}}},
+            ]
+            wire = subprocess.run(
+                [sys.executable, '-B', '-X', 'utf8', str(DEMO_ROOT / 'tools' / 'serve_mcp.py')],
+                input='\n'.join(json.dumps(x, ensure_ascii=False) for x in rpcs) + '\n',
+                cwd=DEMO_ROOT, env=env, capture_output=True, text=True, encoding='utf-8', timeout=60,
+            )
+            self.assertEqual(wire.returncode, 0, wire.stderr[-1500:])
+            replies = [json.loads(line) for line in wire.stdout.splitlines() if line.strip()]
+            self.assertEqual([r.get('id') for r in replies], [1, 2, 3])
+            self.assertEqual(len(replies[1]['result']['tools']), 6)
+            call_res = replies[2]['result']
+            self.assertFalse(call_res.get('isError'))
+            self.assertEqual(call_res['structuredContent'], audit_role('statistics', doc))
+
+    def test_expert_open_research_cache_stays_in_storage_dir(self):
+        from prototype.engine import sample_input
+        from prototype.v8_api_bridge import handle_v8_workspace_pipeline
+
+        default_cache = DEMO_ROOT / '.local' / 'open_research_cache.sqlite3'
+        before = (default_cache.stat().st_mtime_ns, default_cache.stat().st_size) if default_cache.is_file() else None
+        with tempfile.TemporaryDirectory() as td:
+            handle_v8_workspace_pipeline(
+                {'stage': 'analyze', 'project_id': 'ut_cache_redirect', 'manuscript_key': 'cache_doc',
+                 'document': sample_input(), 'discipline': 'engineering_cs'},
+                storage_dir=Path(td),
+            )
+            self.assertTrue(list(Path(td).glob('**/open_research_cache.sqlite3')))
+        after = (default_cache.stat().st_mtime_ns, default_cache.stat().st_size) if default_cache.is_file() else None
+        self.assertEqual(after, before)
 
     def test_copy_v8_sources_includes_benchmark_assets_and_precompile_helper(self):
         from tools.build_v8_round4_windows_release import copy_v8_sources, precompile_runtime_sdk

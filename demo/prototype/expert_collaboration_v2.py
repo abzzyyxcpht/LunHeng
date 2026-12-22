@@ -3126,6 +3126,7 @@ def _run_single_expert_deterministic(
     risk_level: str,
     upstream_outputs: list[dict[str, Any]],
     counter_review_holder: list[dict[str, Any]],
+    cache_db_path: str | Path | None = None,
 ) -> tuple[dict[str, Any], int, list[dict[str, Any]]]:
     """Execute one formal scientific expert using real LunHeng deterministic engines.
 
@@ -3385,7 +3386,7 @@ def _run_single_expert_deterministic(
             if refs:
                 from prototype.open_research_adapter import DEFAULT_SNAPSHOT_PATH, OpenResearchRouter
 
-                router = OpenResearchRouter(snapshot_path=DEFAULT_SNAPSHOT_PATH)
+                router = OpenResearchRouter(snapshot_path=DEFAULT_SNAPSHOT_PATH, cache_db_path=cache_db_path)
                 metadata_only_cnt = 0
                 fulltext_cnt = 0
                 for ref in refs[:6]:
@@ -4600,6 +4601,7 @@ class ExpertCollaborationOrchestrator:
                             risk_level=state['risk_level'],
                             upstream_outputs=upstream_snapshot,
                             counter_review_holder=cr_holder,
+                            cache_db_path=self.store.db_path.parent / 'open_research_cache.sqlite3',
                         )
                         return {
                             'ok': True,

@@ -14,6 +14,7 @@ network guards are opt-in and live in ``demo/tools/serve_mcp.py``.
 from __future__ import annotations
 
 import copy
+import json
 import os
 import socket
 from typing import Annotated, Any
@@ -33,9 +34,16 @@ try:
     MCP_BACKEND = 'fastmcp'
 except ImportError:
     fastmcp = None
-    from mcp.server.fastmcp import FastMCP
-    from mcp.server.fastmcp.exceptions import ToolError
-    MCP_BACKEND = 'official-mcp-sdk'
+    try:
+        from mcp.server.fastmcp import FastMCP
+        from mcp.server.fastmcp.exceptions import ToolError
+        MCP_BACKEND = 'official-mcp-sdk'
+    except ImportError:
+        FastMCP = None
+        MCP_BACKEND = 'pure-stdio-jsonrpc'
+
+        class ToolError(Exception):
+            pass
 
 from prototype.computed_facts import compute_facts
 from prototype.engine import audit_role, validate_input
@@ -280,8 +288,98 @@ def _facts(payload: Any) -> dict[str, Any]:
         raise ToolError(f'计算失败：{type(exc).__name__}') from None
 
 
-def build_server() -> FastMCP:
+def _mcp_input_schema() -> dict[str, Any]:
+    return {'type': 'object', 'properties': {'input': DOCUMENT_SCHEMA}, 'required': ['input']}
+
+
+class _PureToolInfo:
+    def __init__(self, spec: dict[str, str]):
+        self.name = spec['name']
+        self.description = spec['description']
+
+    def to_mcp_tool(self):
+        from types import SimpleNamespace
+        return SimpleNamespace(inputSchema=_mcp_input_schema(), outputSchema=None)
+
+
+class PureStdioMCPServer:
+    """Zero-dependency newline-delimited JSON-RPC MCP server for minimal embedded runtimes."""
+
+    def __init__(self):
+        self.name = SERVER_NAME
+        self.version = SERVER_VERSION
+
+    async def list_tools(self) -> list[_PureToolInfo]:
+        return [_PureToolInfo(spec) for spec in TOOL_SPECS]
+
+    def _call_tool(self, params: dict[str, Any]) -> dict[str, Any]:
+        name = str(params.get('name') or '')
+        spec = next((t for t in TOOL_SPECS if t['name'] == name), None)
+        if spec is None:
+            return {'content': [{'type': 'text', 'text': f'未知工具: {name}'}], 'isError': True}
+        args = params.get('arguments') or {}
+        payload = args.get('input') if isinstance(args, dict) and 'input' in args else args
+        try:
+            out = _facts(payload) if spec['role'] == 'facts' else _audit(spec['role'], payload)
+            return {
+                'content': [{'type': 'text', 'text': json.dumps(out, ensure_ascii=False)}],
+                'structuredContent': out,
+                'isError': False,
+            }
+        except ToolError as exc:
+            return {'content': [{'type': 'text', 'text': str(exc)}], 'isError': True}
+
+    def _dispatch(self, msg: dict[str, Any]) -> dict[str, Any] | None:
+        if not isinstance(msg, dict) or msg.get('jsonrpc') != '2.0':
+            return None
+        method = msg.get('method')
+        mid = msg.get('id')
+        if method == 'initialize':
+            params = msg.get('params') or {}
+            body = {
+                'protocolVersion': params.get('protocolVersion') or '2024-11-05',
+                'capabilities': {'tools': {'listChanged': False}},
+                'serverInfo': {'name': self.name, 'version': self.version},
+            }
+        elif method == 'ping':
+            body = {}
+        elif method == 'tools/list':
+            body = {
+                'tools': [
+                    {'name': t['name'], 'description': t['description'], 'inputSchema': _mcp_input_schema()}
+                    for t in TOOL_SPECS
+                ]
+            }
+        elif method == 'tools/call':
+            body = self._call_tool(msg.get('params') or {})
+        else:
+            if mid is None:
+                return None
+            return {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32601, 'message': f'Method not found: {method}'}}
+        if mid is None:
+            return None
+        return {'jsonrpc': '2.0', 'id': mid, 'result': body}
+
+    def run(self, transport: str = 'stdio') -> None:
+        import sys as _sys
+        for raw in _sys.stdin:
+            text = raw.strip()
+            if not text:
+                continue
+            try:
+                msg = json.loads(text)
+            except ValueError:
+                continue
+            res = self._dispatch(msg)
+            if res is not None:
+                _sys.stdout.write(json.dumps(res, ensure_ascii=False) + '\n')
+                _sys.stdout.flush()
+
+
+def build_server() -> Any:
     """Create the MCP server with the six LunHeng review tools registered."""
+    if MCP_BACKEND == 'pure-stdio-jsonrpc' or FastMCP is None:
+        return PureStdioMCPServer()
     if MCP_BACKEND == 'fastmcp':
         server = FastMCP(name=SERVER_NAME, version=SERVER_VERSION, instructions=SERVER_INSTRUCTIONS)
     else:
