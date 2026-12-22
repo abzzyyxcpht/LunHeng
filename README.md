@@ -1,80 +1,117 @@
-# DEMO-不爱吃冻梨队-论衡
+# 论衡 LunHeng — 基于 openJiuwen 的可信科研证据与投稿准备智能体
 
-## 一、项目公开源码仓库
+- **参赛团队**：不爱吃冻梨队（科研赛道）
+- **赛事阶段**：openJiuwen 智能体创新大赛 · DEMO 开发阶段（当前版本：**V8.0.0** 正式竞赛版）
+- **公开源码仓库**：https://github.com/abzzyyxcpht/LunHeng（Apache-2.0；默认分支 `main` 对应正式版）
+- **正式发布页**：https://github.com/abzzyyxcpht/LunHeng/releases/tag/v8.0.0
 
-个人公开源码仓库：https://github.com/abzzyyxcpht/LunHeng（Apache-2.0，已同步最新 **Flagship V7 Final Release (`v7.0.0`)** 完整源码：多模态科研图表智能核验引擎、跨论文全文证据验证引擎、16 工具声明式注册与 15/15 修复自主动态重规划 Agent、深层科研质量审查与项目级科研知识空间、39 案例三大冻结科研 Benchmark 与 6 态诚实在线模型评测框架、18/18（V6+V7）本地安全不变量自检与 179 依赖 CycloneDX 1.5 SBOM、三大统一构建 Windows 7.0.0 发行物（便携版 / 免安装 ZIP / NSIS 安装程序），以及经独立洁净沙箱验真的 **6 类全满贯 v2.0.0 Agentic Hub 跨领域资产**）。
+## 一、一句话定位与为什么必须是 Agent
 
-## 二、项目简介
+《论衡》面向科研作者投稿与返修场景，核查**正文/表格/图表数值矛盾、过度因果断言、摘要冒充全文支持、同源伪独立印证以及跨轮修订状态断裂**。普通聊天机器人会编造引文、替作者草率下结论；纯脚本又不会理解语义、动态路由专家或在人工关口协商恢复。
 
-**论衡（LunHeng）** 是面向科研作者的 **AI 原生科研完整性核查、多模态与跨文献证据调查、论文修订与投稿准备工作台（AI-native Scientific Research Integrity & Submission Readiness Workspace）**。
+论衡的解法是**双轨可信智能体架构**：
+1. **确定性事实轨道（Track A）**：所有数值复算、状态机与权限规则由本机可复算引擎完成，并默认通过真实 `openjiuwen.core.workflow.Workflow` 三阶段图编排执行（`quality_v2` → `expert_collaboration` → `ticket_readiness`），0 模型 Token 也有真实框架 Session 与节点轨迹。
+2. **受约束语义智能体轨道（Track B）**：基于 openJiuwen `ReActAgentEvolve` + 7 个原生 `LocalFunction` 工具 + `ContextEngineConfig` 做自主工具调查；基于 WorkSwarm `SwarmFlow` 做多角色并行审查与 `human()` WAL 暂停恢复。模型与语义专家只产出**候选建议**，受 `VerbatimEvidenceRail` 逐字引文护栏约束。
+3. **人类作者绝对主权**：模型/Agent 试图关闭工单、批准长期任务或晋升经验规则一律触发后端 **HTTP 403** 硬拦截；仅口头解释未改正文时定向复核保持未关闭。全部确认写入防篡改 SQLite SHA-256 哈希链。
 
-- **轨道 A（确定性事实、多模态与跨文献证据内核）**：对导入的 Word、单/多文件 LaTeX ZIP、Markdown、文字 PDF、科研图表（PNG/JPEG/SVG/PDF 嵌入图）与逐行实验 CSV 执行可复算核查；将每条主张拆解为 5 类显式证据桶（Direct / Indirect / Contradictory / Missing / Unverified）与 7 要素可解释可信度核验（缺证直标“证据不足，暂不能确认”）；在 V7 进一步扩展**多模态图表结构/误差带估算与正文一致性核查**（严格区分原始数据与图像估算，无法可靠识别时强制要求人工检查）、**跨论文全文 5 级许可与 5 级引文支持核验**（识别条件泛化与非独立来源去重）、**深层科研质量审查**（不代作者自动改写）及 **项目级科研知识空间**（硬性 403 作者独占 `confirmed_fact` 写入门禁）；规则工单状态严格由确定性复核决定，任何模型均无越权关闭入口。
-- **轨道 B（openJiuwen 自主动态重规划 Agent 与双轨协同蜂群）**：基于原生 `openjiuwen`（`ReActAgentEvolve` + `VerbatimEvidenceRail` + `ContextEngineConfig` + `LLMCallOperator`）、`WorkSwarm`（`SwarmFlow`）与 V7 **16 工具声明式能力注册中心**，完成运行中动态重规划、HITL 敏感动作人工审批、硬预算熔断、故障 0 重复恢复、4 角色盲审、一票否决反事实证明与 4 项 A/B 回归门禁护航自演进。
+## 二、评委三步快速体验（零 API Key 可完成主链路）
 
-## 三、核心创新与产品亮点（Flagship V7）
+### 方式 A：Windows 10/11 免安装便携版（最推荐，无需装 Python）
+1. 在 [https://github.com/abzzyyxcpht/LunHeng/releases/tag/v8.0.0](https://github.com/abzzyyxcpht/LunHeng/releases/tag/v8.0.0) 下载 **`LunHeng-v8.0.0-Windows-x64-Portable.zip`**（`217.64 MB`，SHA-256：`c61e25cafbb204e2006a748fe2918a30d332a30e46cd816ed9d5e60d4f41ecbb`）。
+2. 解压到任意目录（支持中文与空格路径），双击 **`论衡.exe`**。程序直接打开默认的 **V8 科研工作台**（不再停留在旧版首页）。
+3. 在首页选择真实公开论文 **QASPER（CC BY 4.0）** → 点击 **“一键全链路质检与反证”** → 查看原文定位、工单 **HTTP 403** 门禁、Agent 轨迹页顶部的 **openJiuwen Workflow 编排回执** 与 **长期任务中心** 断点恢复。
 
-1. **多模态科研图表智能引擎（Multimodal Scientific Figure Intelligence · V7 突破一）**：
-   - 支持从 PDF、DOCX、LaTeX ZIP 归档（含 QASPER 实稿 `qasper_learning_curve.png` / `qasper-fig1.pdf`）及独立 PNG/JPEG/TIFF/SVG 提取并解析柱状图、折线图、散点图、多子图与误差棒，输出结构、单位、图例、数据系列与估算误差范围，并接入统一多模态证据图谱。
-   - **严格诚实边界**：明确区分原始实验数值与图像像素估算值；遇到低分辨率、显微图像或不可靠曲线时强制输出 **“图表结构无法可靠识别，需要人工检查。”**；拦截含 `<script>`/`javascript:`/`<!ENTITY>` XXE 的恶意 SVG。
-   - **12 案例多模态冻结 Benchmark**（`demo/evidence/benchmark/v7_multimodal_receipt.json`）：**12/12 PASS**，结构识别准确率 `100%`，平均数值误差 `0.193%`，诚实人工复核标注率 `50%`，0 误报。
-2. **跨论文全文证据验证引擎（Cross-Paper Evidence Intelligence · V7 突破二）**：
-   - 严格区分 **5 级访问权限**（`metadata_only` / `abstract_only` / `open_fulltext` / `user_authorized_fulltext` / `restricted_paywalled`）与 **5 级支持判定**（`directly_supported` / `partially_supported` / `contextually_supported` / `contradicted` / `unverifiable`）；无全文或付费墙文献绝不伪装完成全文核查。
-   - 实现研究条件/适用范围匹配（检出泛化扩大并提示 *“原文证据仅支持特定研究条件，当前表述可能存在适用范围扩大。”*）、多篇文献正反分歧完整保留、同团队/同数据集伪独立来源去重，以及抗 SSRF 域名白名单 + SQLite WAL SHA-256 缓存 + Prompt Injection 隔离。
-   - **12 案例跨论文冻结 Benchmark**（`demo/evidence/benchmark/v7_cross_paper_receipt.json`）：**12/12 PASS**，`F1 = 1.0000`，引文支持判定准确率 `100%`，非独立去重准确率 `100%`，不可核验诚实率 `100%`，0 外部网络调用。
-3. **16 工具自主动态重规划 Agent 泛化修复与诚实多模型评测框架（V7 突破三）**：
-   - 根因修复 V6 编排器在无证主张（`BENCH-10`）、跨版本失效（`BENCH-12`）与审稿回复错配（`BENCH-13`）上的工具/上下文缺口（新增通用工具 `claim_strength_audit`、`rebuttal_verification`、`multimodal_figure_audit`、`cross_paper_verification`，0 案例 ID 硬编码，通过独立未见论文泛化回归）。
-   - **15 案例核心冻结集 3 轮重复实测**（`demo/evidence/benchmark/v7_multi_model_eval.json`）：`v7_agent_planner` 由 V6 的 12/15（F1 86.96%）提升至 **15/15 PASS（F1 100.00%、FPR 0.00%、幻觉率 0.00%、WAL 0 重复恢复 5/5 = 100%）**；同步声明小样本冻结集不可外推为通用同行评审准确率。
-   - **6 态诚实在线模型评测与默认隐私外传门禁**：明确划分 `completed` / `failed` / `blocked_insufficient_balance` / `unconfigured_needs_api_key` / `skipped_by_privacy_policy` / `not_run`；默认 `allow_external_transmission=False` 拦截未授权稿件外发。本机实测 DPAPI MiniMax 端点返回真实 **`HTTP 402 insufficient_balance_error`**，系统准确归类为 `blocked_insufficient_balance` 且绝不伪造分数、Token 或费用。
-4. **深层科研质量审查与项目级科研知识空间（V7 突破四）**：
-   - `deep_quality_engine.py` 识别 6 类结论强度与因果外推风险（`auto_rewrite_applied=False`，绝不代作者改写）、区分可确定性复算的 SE/CI/p 值与仅可做一致性检查的统计项、生成 8 维可复现性缺口与 9 项交付结构检查。
-   - `project_knowledge_space.py` 在 SQLite WAL 中建立严格 `project_id` 隔离的项目知识空间与记忆库，支持跨稿件 4 类差异识别，并实施 **硬性 `403 Forbidden` 作者独占门禁**——模型/Agent 严禁直接写入 `confirmed_fact`。
-5. **现代极简多模态 UI、防闪烁桌面内置工作室与统一 Windows 7.0.0 发行（V7 工程封版）**：
-   - 延续 V5/V6 冷调中性色现代极简系统（0 泛黄旧纸、0 Emoji 装饰、0 廉价渐变、功能字号 ≥12px、保留原 Logo），新增 V7 多模态图表与跨论文抽屉、深层质量与项目知识空间面板、4 标签纯 SVG Benchmark/安全仪表盘；通过多视口零溢出验收与三套端到端科研闭环实测。
-   - 修复 `ecosystem_telemetry.py` 首启冷加载 `openjiuwen` 耗时 >30s 的性能瓶颈（延迟导入降至 <1s）及 `ecosystem/` 随包分发缺口；同一 V7.0.0 源码树统一生成带一致 `release-manifest.json` 的便携版、免安装 ZIP 与 NSIS 安装程序，全量通过中文含空格洁净路径安装、重启持久化、静默卸载与用户数据保留验收。
-6. **18/18 安全合规、179 依赖 SBOM 与 openJiuwen 7 项核心能力 + 6/6 v2.0.0 Hub 资产**：
-   - 深度集成 openJiuwen 7 项核心能力与 WorkSwarm 一票否决蜂群；通过 **18/18（V6 6 项 + V7 12 项）安全不变量自检**与 0 密钥泄露扫描；产出 CycloneDX 1.5 SBOM（开发主环境 179 组件 + 便携运行时清单）；6 类 Agentic Hub 资产统一升级 `v2.0.0` 并经独立洁净沙箱 6/6 PASS（0 密钥）。
+### 方式 B：源码一键启动
+```powershell
+git clone https://github.com/abzzyyxcpht/LunHeng.git
+cd LunHeng\demo
+.\setup.ps1
+.\start.ps1
+# 浏览器打开 http://127.0.0.1:8770（默认 openjiuwen-workflow 引擎）
+```
+也可直接运行标准命令：
+```bash
+python -m prototype.server --host 127.0.0.1 --port 8765 --engine openjiuwen-workflow
+```
 
-## 四、提交包目录结构与材料清单
+### 方式 C：Docker Compose（需 Docker Desktop）
+```bash
+cd demo
+docker compose up --build
+# 浏览器打开 http://127.0.0.1:8770（镜像内置 benchmark 证据与独立 WorkSwarm 环境）
+```
 
-| 路径 | 内容说明 | 状态 |
-| --- | --- | --- |
-| `README.md` | 公开仓库地址、Flagship V7 总览、三大 Benchmark、实测证据与诚实边界声明 | 已就绪 |
-| `docs/architecture.md` | 双轨可信 Agent、V7 多模态/跨文献/16 工具动态重规划/项目知识空间架构与全量 API 速查 | 已就绪 |
-| `docs/technical_solution.md` | 核心技术实现、三大冻结 Benchmark（15+12+12）定量对照、在线 402 诚实披露、安全与 V7 长稳验收 | 已就绪 |
-| `docs/deployment.md` | 环境依赖表、配置项表、统一 Windows 7.0.0 发行/源码/Docker 部署、评委 7 步体验路径与 FAQ | 已就绪 |
-| `demo/demo_video.mp4` | 1080P 全流程实机演示视频（中文语音解说 + 同步字幕） | 已就绪（1920×1080，165.32 秒，H.264/AAC，完整解码通过） |
-| `ecosystem/ecosystem_report.md` | openJiuwen 7 项核心能力使用（含前后对比）、6/6 v2.0.0 洁净沙箱 Hub 资产与上游 PR 实时状态 | 已就绪 |
-| `presentation/defense.pptx` | 25 页决赛答辩 PPT（完整覆盖 Flagship V7 多模态/跨论文/15/15 修复/安全/长稳/生态与团队介绍） | 已就绪 |
+详细部署、CLI、MCP 与故障排查见 [`docs/deployment.md`](docs/deployment.md)。
 
-## 五、快速体验与运行说明
+## 三、核心实测指标与证据（拒绝虚报）
 
-详见 `docs/deployment.md`，以下为评委最简体验路径（全程 0 API 密钥）：
+| 能力维度 | 真实实测结果 | 证据位置 |
+|---|---|---|
+| openJiuwen 默认主链路 | 桌面/Web/CLI 默认 `openjiuwen-workflow`；V8 主接口由 `Workflow.invoke` 执行 3 个 `WorkflowComponent` 阶段并返回 `session_id`、`node_trace`、各节点 SHA-256 输出摘要；离线 `llm_called=false` | `demo/prototype/openjiuwen_stage_workflow.py`、`demo/prototype/jiuwen_adapter.py` |
+| 科研核查 Benchmark V4 | **48/48 PASS**（离线确定性轨道，`llm_called=false`）；历史 V3 14 例重放 FPR `0.1429 → 0.0000`；通过 0 case-ID 硬编码、随机 UUID、正文变异翻转与 4 份冻结 V3 哈希保护审计 | `demo/evidence/benchmark/v8_round4_benchmark_v4_receipt.json` |
+| 长期任务与 WAL 恢复 | 严格 9 态 FSM + 步骤级 SQLite WAL；OS 强杀进程后重启恢复 `PRAGMA integrity_check=ok`、`duplicate_executions=0`；模型批准返回 HTTP 403 | `demo/prototype/long_task_center_v4.py` 及 RC1 强杀认证回执 |
+| 11 态工单 V2 闭环 | 口头回复未改正文 `Resolved=0`；模型越权关单 HTTP 403；修订后定向复核实测 `312.4 ms`（对比全量 `1,293.1 ms` 提速约 4.1×） | 2026-12-19 官方便携包 17 步演练回执 |
+| 模型故障韧性 | 10/10 受控故障场景安全降级、虚构引文隔离与双审计链完好；轻量状态接口不再触发重型 rail 顶层导入 | `demo/evidence/benchmark/v8_round4_model_eval_receipt.json` |
+| 安全与工程稳定性 | 13/13 安全域历史认证通过；本轮 终版分支全量回归 **1879/1879 通过（0 失败 / 0 错误，跳过 0 项如实统计）**（详见 `demo/evidence/final/` 机读回执） | `demo/prototype/tests/` 与 `demo/evidence/final/` |
+| Windows 双形态发行 | 便携 ZIP `217.64 MB` + NSIS 安装包 `194.10 MB`；预编译 SDK `.pyc`（不写入构建机绝对路径）消除首启大规模字节码编译；程序目录 0 SQLite 写入、卸载保留用户 DB | `LunHeng-v8.0.0-Windows-x64-Portable.zip` / `LunHeng-v8.0.0-Windows-x64-Setup.exe` |
 
-1. **Windows 7.0.0 统一发行版（免安装 ZIP 或 NSIS 安装程序，最推荐）**：解压免安装版或安装后运行 `论衡.exe`，点击左侧 **「研究工作室」**（或 `Ctrl+Shift+S` / `F6`）即可在应用窗口内 0ms 无闪烁体验完整 Flagship V7。
-2. **源码双环境启动（Windows 10/11 + Python 3.11–3.13）**：
-   ```powershell
-   git clone https://github.com/abzzyyxcpht/LunHeng
-   cd LunHeng\demo
-   .\setup.ps1
-   .\start.ps1
-   ```
-   浏览器访问 `http://127.0.0.1:8770`；或运行 `.\.venv\Scripts\python.exe -m prototype.desktop_app` 启动带内置研究工作室的原生桌面版。
-3. **离线 CLI 一键体检与 V7 多模态/跨文献/质量/安全检查**：
-   ```powershell
-   .\.venv\Scripts\python.exe -m prototype.cli readiness prototype\data\real_sources\qasper_repaired.zip --no-git
-   .\.venv\Scripts\python.exe -m prototype.cli v7-figures prototype\data\real_sources\dev\2105-03011\mutated.zip
-   .\.venv\Scripts\python.exe -m prototype.cli v7-security
-   ```
-4. **Docker Compose 启动**：在 `demo/` 执行 `docker compose up --build`，浏览器打开 `http://127.0.0.1:8770`。
+### 诚实边界声明
+- **有限基准 ≠ 开放世界准确率**：48 例离线基准与历史冻结集仅验证规则精度、防退化与证据定位可靠性，不外推为任意学科、扫描版无文字层 PDF 或真实同行评审的 100% 准确率。系统不预测论文录用概率、不替代人类同行评审、不绕过付费墙。
+- **在线多模型对照评测**：当前本机进程与系统用户/机器环境中均未配置 DeepSeek / DashScope / ModelArts 等有效余额 Key；历史 DPAPI 中的 MiniMax 端点曾实测返回 `HTTP 402 insufficient_balance_error`（已归类为外部计费阻塞，不记为模型能力失败）。因此异构双供应商在线对比仍诚实保持 `Pending External API Credentials`：付费调用 0 次、Token/成本为 `null`、11 项对比指标为 `null`，不以离线规则或 Mock 分数冒充。已完成的真实替代验证为：6 供应商 9/9 适配契约、10/10 本地回环故障注入降级（含超时、429、402、500、断网、损坏 JSON、空回复、虚构引文 `span_unbound` 隔离、模型试图关单被 HTTP 403 拦截）及 21/21 单元测试。在线多供应商一键复现脚本已随仓库提供（`demo/tools/run_v8_online_comparison.py`），密钥配置后可直接产出真实 11 指标回执。
+- **真实用户研究**：外部真实科研人员用户研究当前仍为 `Pending User Study`（参与人数 `N=0`，人工可用性指标保持 `null`），绝不将 Playwright 自动化测试冒充人类受试者。已提供 20 分钟精简版 6 任务执行包（含知情同意书模板、任务脚本、匿名 CSV 模板与自动汇总脚本，位于仓库 `docs/user_study/`），招募到真实参与者后可直接采集并回填。
+- **离线 Track B 边界**：无有效模型 Key 时，“动态专家”输出明确标记 `offline_deterministic`（0 次模型调用、`tokens=null`），属于规则与证据模板分析而非真人专家或在线 LLM 思辨。
 
-## 六、验证摘要与诚实边界
+## 四、openJiuwen 生态使用深度
 
-- **正式演示视频**：1920×1080，165.32 秒，H.264/AAC，完整解码通过。
-- **V7 30 分钟持续稳定性**：V7 最终集成版实测连续运行 1815.6 秒（2026-12-15T12:19:35.026028+00:00 至 2026-12-15T12:49:50.631625+00:00），350 轮全链路循环（5311 次真实 API 请求），错误 0 项，预热后内存 49.21→216.13 MB（+166.92 MB），句柄 172→280，便携版启停探针全通过且 0 残留子进程。
-- **全量回归与多端实测验收**：本轮后端 111 项、发布与工具 32 项，均通过。；V7+V6+V5+Desktop+MCP 17 套全量回归实测 **143/143 PASS（0 失败、0 跳过、95 子测试通过）**；三大科研闭环端到端实测 **3/3 PASS** + 5 视口零溢出；35 项 Playwright 旗舰/V7 UI 验收（26+9）全绿 0 报错；统一 V7.0.0 Windows 便携版/ZIP/NSIS 安装程序经中文含空格洁净目录全链路验证通过；18/18 安全不变量与 0 密钥审计通过。
-- **社区贡献与外部条件实时状态**：6 类全满贯 v2.0.0 Agentic Hub 资产全部通过洁净沙箱 6/6 PASS，因平台需参赛者本人账号登录上传，当前如实标注为 **Pending Manual Upload**；上游 `openJiuwen-ai/agent-core` PR `#3731` 保持 `OPEN / MERGEABLE / license/cla: SUCCESS`（等待维护者合入），PR `#3729` 因上游已合入同类修复 `#3753` 显示 `CONFLICTING`；本机 DPAPI MiniMax 在线密钥实测返回 `HTTP 402 insufficient_balance_error`，按外部条件阻塞如实保留，绝不伪造在线评测成绩。
-- **诚实边界**：论衡不替代学术同行评审，不作录用/拒稿、无依据综合打分或学术不端裁决；图表像素提取值绝不冒充原始实验数据；仅有元数据或摘要的引用绝不冒充全文验证；同源模型多角色不等价于多位独立人类专家。
+| openJiuwen 能力 | 版本 | 在默认核心业务链路中的真实作用 | 主要源码位置 |
+|---|---|---|---|
+| `Workflow` / `WorkflowComponent` / `Start` / `End` | `openjiuwen 0.1.19.post2`（WorkSwarm 子环境 `0.1.19`） | 默认 V8 三阶段主分析图与 5 角色 + Chair 证据审计图编排，离线确定性节点同样由框架执行 | `demo/prototype/openjiuwen_stage_workflow.py`、`jiuwen_adapter.py` |
+| `AgentRail` → `VerbatimEvidenceRail` | `0.1.19.post2` | 工具白名单、调用预算封顶、逐字引文绑定与 `span_unbound` 隔离、密钥脱敏 | `demo/prototype/jiuwen_rails.py` |
+| `LocalFunction` + `ToolCard` | `0.1.19.post2` | 7 个调查工具与科研复算工具原生注册给 ReAct 智能体 | `demo/prototype/jiuwen_investigator.py` |
+| `ReActAgentEvolve` + `ContextEngineConfig` + `LLMCallOperator` | `0.1.19.post2` | 自主工具调查、上下文预算控制与经审签的经验提示演进 | `demo/prototype/jiuwen_investigator.py`、`audit_experience.py` |
+| WorkSwarm / `SwarmFlow` | `workswarm 0.2.7` / 便携版内置 `0.1.19` SwarmFlow 引擎 | `map_parallel` 并行检查、`human` 人工关口暂停与 journal/WAL 恢复、一票否决保留异议 | `demo/prototype/jiuwen_swarm.py`、`swarm_worker.py` |
+| FastMCP 3 + 官方 `mcp` SDK 双兼容 | `fastmcp 3.4.9` / `mcp 1.30.0` | 6 个确定性核查 MCP 工具，支持 stdio 与 Native MCP；兼容便携包 `fastmcp-slim` | `demo/prototype/mcp_service.py`、`tools/serve_mcp.py` |
+
+## 五、openJiuwen 生态贡献（实时核验时间 `2026-12-22T07:12:47.992112Z`）
+
+### 5.1 Agentic Hub 生态资产：覆盖全部 6 大类，7 套全部正式上架并通过线上包复用实测
+
+以下数据由 `python -m tools.snapshot_v8_ecosystem` 实时调用 Hub 公开 API、免登录下载线上 ZIP 并剥离凭据运行 verify 脚本，再用 Chromium 逐一打开公开页面核验渲染得出：
+
+| 类别 | 资产名称 | 版本 | 公开状态 | 线上包实测 | 公开详情链接 |
+|---|---|---|---|---|---|
+| Skill | `research-source-audit`（科研源稿确定性一致性审计技能） | `2.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/skills/a26ea43e94e743128aa51dcee4bd94f3) |
+| Skill | `scientific-quality-v2-skill`（五大学科科研质量核查技能） | `1.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/skills/13c86f1ebd0c4a1689d81f68d705083e) |
+| SwarmSkill | `evidence-gated-review-swarm`（证据闸门与一票否决双轨蜂群模板） | `2.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/skills/dd9ae524b4344a958e6f83d9a99dc66b) |
+| Plugin | `verbatim-evidence-rail-plugin`（论衡逐字与多模态证据护栏插件） | `2.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/assets/37cbb0524cae49ef97198d91d467b489) |
+| Connector | `academic-citation-connector`（标准化开放学术引文与元数据连接器） | `2.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/assets/102e5780358f470395087b88f28feb07) |
+| Expert | `scientific-reproducibility-expert`（科研统计复算与可复现性审查专家） | `2.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/assets/e912ecc1afcf4ea1a41c148610f68808) |
+| Expert Team | `research-audit-expert-team`（科研论文投稿前双轨证据预审专家团） | `2.0.0` | 正式上架（APPROVED） | 独立 verify 通过 | [公开详情](https://agentichub.openjiuwen.com/assets/da997888fedf4310aa34f7081b010705) |
+
+- 发布账号：`yexinchen`；全部资产 `moderation_status = APPROVED`、`visibility = public`、`publish_result = publish_success`。
+- **线上包复用实测**：从 `https://agentichub.openjiuwen.com/api/v1/plugins/{asset_id}/download` 下载的线上包中，**6 套无需外部仓库即可独立 verify 通过**；`research-source-audit` 按 SKILL.md 明示契约配合公开源码仓 `--repo` 验证 CLI / FastMCP / Native MCP 三端一致性，7/7 退出码均为 0。
+
+### 5.2 上游开源社区 Issue / PR 贡献
+
+GitHub API 实时统计本团队账号在 `openJiuwen-ai` 组织累计提交 **10 个 PR**：**1 个已合并、8 个开放待审、1 个主动关闭（被上游同类修复替代，不计入贡献亮点）**。主展示精选“1 项已合并 + 3 项源于本作品真实集成痛点且 CI 全绿”的 PR：
+
+| 上游仓库与 PR | 状态（实时核验） | 与论衡工程链路的真实关系 | 链接 |
+|---|---|---|---|
+| `openJiuwen-ai/agent-core` PR `#4129` | **已合并（Merged · CI 全绿）** | 原创通用 ToolBudgetAuditRail 已正式合入 agent-core 上游主干，对应 Issue #4128 已关闭（completed） | https://github.com/openJiuwen-ai/agent-core/pull/4129 |
+| `openJiuwen-ai/agent-core` PR `#3731` | **CI 全绿（待审）** | 源于本作品 stdio MCP / JSON-IPC 被 stdout 日志污染的真实踩坑，为 DefaultLogger 增加 stderr 配置（关联 Issue #3730，status/ACCEPTED） | https://github.com/openJiuwen-ai/agent-core/pull/3731 |
+| `openJiuwen-ai/jiuwenswarm` PR `#16395` | **CI 全绿（待审）** | 源于长任务 SwarmFlow 人工关口联调：修复 CLI 把 human 回复错误发往普通聊天通道，已按评审意见补全上下文与告警 | https://github.com/openJiuwen-ai/jiuwenswarm/pull/16395 |
+| `openJiuwen-ai/skillhub` PR `#361` | **CI 全绿（待审）** | 源于 Hub Skill 打包踩坑：修复 Python 安全扫描将正则/方法调用（如 model.eval()）误判为危险调用的 AST 检测（关联 Issue #360） | https://github.com/openJiuwen-ai/skillhub/pull/361 |
+
+- `ToolBudgetAuditRail` 合入提交 SHA：`9e11bfe77bb08b9790be1a8d7ebeca83c97ae459`（2026-12-19 合入 `develop`），同步修复了评审指出的 `ToolMessage` 脱敏与并行 LIFO 配对问题，并新增真实 `AbilityManager.execute` 回归测试。
+
+## 六、文档与合规索引
+
+- [`docs/architecture.md`](docs/architecture.md)：整体架构图、模块职责、双状态机与数据/程序分离存储
+- [`docs/technical_solution.md`](docs/technical_solution.md)：六大核心技术实现、反作弊 Benchmark 与故障降级
+- [`docs/deployment.md`](docs/deployment.md)：部署、启动参数、CLI/MCP、3 分钟评委动线与 FAQ
+- [`ecosystem/ecosystem_report.md`](ecosystem/ecosystem_report.md)：生态使用与贡献完整证明、调用示例与原创合规说明
+- 开源许可：项目源码 Apache-2.0（`demo/LICENSE`）；第三方依赖版本/协议/用途披露于 `demo/THIRD_PARTY.md`；QASPER / SciFact 论文语料遵循 CC BY 4.0 并保留署名。
 
 ## 七、团队介绍
 
-**不爱吃冻梨队（科研赛道）**。团队聚焦科研论文投稿前真实生产力痛点，独立完成论衡确定性事实内核、V7 多模态图表与跨论文全文证据引擎、16 工具动态重规划自主 Agent（15/15 修复与 WAL 恢复）、深层质量与项目科研知识空间、openJiuwen 7 项核心能力与 WorkSwarm 深度集成、C++17 原生桌面内置 WebView2 防闪烁工作室、Windows 7.0.0 统一发行工程、6 类 v2.0.0 跨领域 Agentic Hub 资产与上游开源修复，并对全部代码、实验记录与能力边界声明负责。
+**不爱吃冻梨队**：团队独立完成科研证据确定性内核、多模态图表与跨论文证据网络、五大学科质量规则包、动态专家与非多数决裁决、openJiuwen Agent/WorkSwarm 深度集成、9 态长期任务中心、Windows 原生与便携发行工程，以及 7 套社区生态资产和上游开源修复。团队坚持“所有指标可复现、所有外部阻塞如实披露”的科研诚信原则。

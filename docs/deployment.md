@@ -1,110 +1,135 @@
-# 论衡（LunHeng）部署与评委体验说明（Flagship V7）
+# 《论衡 LunHeng》V8.0.0 部署与运行说明
 
-## 1. 项目简介
+本说明适用于 V8.0.0 正式竞赛版。核心确定性核查与默认 `openjiuwen-workflow` 三阶段图**无需任何外部 API Key**即可运行；在线模型调用完全可选且需显式授权。
 
-本说明对应 `LunHeng` 决赛 **Flagship V7** 发布版本，个人公开源码仓库为 https://github.com/abzzyyxcpht/LunHeng（Apache-2.0，保留双轨内核、V6 证据智能与跨版本失效、动态重规划 Agent 与 HITL 控制台、15 案例核心 Benchmark、多项目隔离与刊物模板、阅读器 Pro Max、Windows 原生 WebView2 研究工作室及 6 类洁净沙箱验真 Agentic Hub 资产；并新增 V7 多模态图表核验、跨论文全文证据、深度科研质量审查、项目科研知识空间、四套冻结基准与 12 项本地安全不变量自检）。
+## 一、环境依赖与版本要求
 
----
+| 运行方式 | 系统与依赖 | 是否需联网安装 | 是否需模型 Key |
+|---|---|---|---|
+| Windows 免安装便携 ZIP（推荐） | Windows 10/11 x64（内置 CPython 3.13.9 + `openjiuwen` SDK） | 不需要（仅下载 ZIP 需要） | 不需要 |
+| Windows 用户级 NSIS 安装版 | Windows 10/11 x64（安装到 `%LOCALAPPDATA%\Programs\LunHeng-V8`，无需管理员） | 不需要 | 不需要 |
+| 源码 Web / CLI / MCP | Python 3.11–3.13；`demo/requirements.txt` + 独立 `requirements-workswarm.txt` | 首次安装依赖需联网 | 核心离线流程不需要 |
+| Docker Compose | Docker Desktop（Linux containers） | 首次构建镜像需拉取基础镜像与 pip 依赖 | 不需要 |
 
-## 2. 环境依赖与版本要求
+未做商业 EV 代码签名，Windows SmartScreen 首次提示“未知发布者”属预期现象，可先核对下方 SHA-256 再选择“仍要运行”。
 
-| 组件 | 推荐版本 / 要求 | 说明 |
-| --- | --- | --- |
-| 操作系统 | Windows 10/11 x64（主要验收与发行环境）；Linux/macOS 仅保留源码 Web 与 Docker 的实验性运行方式 | 不提供 Linux/macOS 一键安装承诺；Windows 10/11 默认内置 Microsoft Edge WebView2 Runtime，可零额外安装体验防闪烁原生内置研究工作室 |
-| Python（应用主环境 `.venv`） | Python 3.11 – 3.13（推荐 3.12） | 运行确定性内核、V6/V7 全套引擎、Web/桌面端、`openjiuwen 0.1.19.post2`、`fastmcp` |
-| Python（蜂群隔离环境 `.workswarm-venv`） | Python 3.11 – 3.13 | 运行 `workswarm 0.2.7` + `openjiuwen 0.1.19`，由 `setup.ps1` 自动隔离安装 |
-| 浏览器 | Chrome / Edge 最新版 | 访问 Web 工作台 `http://127.0.0.1:8770` |
-| Docker（可选） | Docker Engine 24+ 与 Compose v2 | 仅在使用容器方式部署时需要 |
+## 二、方式一：Windows 免安装便携 ZIP（评委最简路径）
 
----
+1. 打开发布页：**https://github.com/abzzyyxcpht/LunHeng/releases/tag/v8.0.0**
+2. 下载文件：**`LunHeng-v8.0.0-Windows-x64-Portable.zip`**
+   - 大小：`228215812` 字节（`217.64 MB`）
+   - SHA-256：`c61e25cafbb204e2006a748fe2918a30d332a30e46cd816ed9d5e60d4f41ecbb`
+3. 完整解压到本地目录（已验证支持中文与含空格路径，例如 `D:\Demo\论衡 V8\`）。
+4. 双击目录中的 **`论衡.exe`**（或 `LunHeng.exe`）。程序默认直接打开 **V8 科研工作台**，不再进入旧版首页。
+5. 如未自动打开窗口或需要纯网页版，也可在解压目录运行：
+   ```powershell
+   .\runtime\python.exe -B -m prototype.server --host 127.0.0.1 --port 8770 --engine openjiuwen-workflow
+   # 浏览器访问 http://127.0.0.1:8770
+   ```
+   上述命令已实测随包 `python313._pth` 配置直接可用；推荐评委优先双击 `论衡.exe` 进入图形工作台。
 
-## 3. 配置项与外部服务说明
-
-全部基础规则核查、V6 证据智能与跨版本失效检测、12 工具动态重规划（含 HITL 审批与预算控制）、15 案例冻结 Benchmark 四模式实测、V7 多模态图表与跨论文全文证据分析、深度科研质量审查、项目科研知识空间、四套冻结基准离线基线与 12 项安全不变量自检、多项目隔离与刊物模板差距分析、Prompt Injection 防御、`VerbatimEvidenceRail` 护栏攻防沙盒及 WorkSwarm 离线演练均 **零 API 密钥、完全离线可运行**。V7 的真实在线模型对照默认关闭，只有用户显式勾选外传授权且已配置密钥时才会发起请求；如需实时联网真模型调查，可按需配置：
-
-| 配置项 / 位置 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `demo/config/model.json` | 否 | 内置公开预设 | 提供 ModelArts、DeepSeek、DashScope、MiniMax 等公开端点与协议预设（OpenAI 兼容 / Anthropic） |
-| `LUNHENG_API_KEY`（环境变量）或界面录入 | 仅联网模式 | 无 | 界面录入密钥仅经 Windows DPAPI 加密存于 `%LOCALAPPDATA%\LunHeng\api.key`，绝不入仓或写日志 |
-| `LUNHENG_DATA_DIR` | 否 | `demo/.local/` | 本地 SQLite WAL 数据库（项目隔离空间/批注/时间线、动态任务检查点、Benchmark 历史、经验库与 WAL） |
-| `OPENJIUWEN_LOG_STREAM` | 否 | `stderr`（MCP 场景） | 控制日志输出流避免污染 stdio JSON-RPC（对应团队上游 PR `#3731`） |
-| `-Port`（`start.ps1` 参数） | 否 | `8770` | 仅监听本机回环 `127.0.0.1`，端口占用时可指定如 `-Port 8771` |
-
----
-
-## 4. 部署与启动步骤
-
-### 方式一：Windows 免安装发行版（含防闪烁原生内置研究工作室，最推荐）
-1. 将免安装发行包解压至任意独立目录，双击运行 `论衡.exe`。
-2. 在原生桌面端左侧点击 **「研究工作室」**（或按 `Ctrl+Shift+S` / `F6`），即可在应用窗口内部 0ms 无闪烁切换进入完整 Flagship Studio（兼容 V6 工具栏与 V7 新面板，已根治工具栏重建与 `WM_ERASEBKGND` 闪屏，并可在便携运行时加载全部 16 项 V7 工具，其中包含 12 项 V6 工具）。
-3. 退出桌面应用时自动优雅关闭本机回环服务与子进程，0 残留。
-
-### 方式二：源码双环境一键部署（Windows PowerShell）
+SHA-256 校验命令（PowerShell）：
 ```powershell
-git clone https://github.com/abzzyyxcpht/LunHeng
+Get-FileHash -Algorithm SHA256 .\LunHeng-v8.0.0-Windows-x64-Portable.zip
+# 与上方 SHA-256 一致
+```
+
+## 三、方式二：Windows 用户级 NSIS 安装包
+
+- 下载文件：**`LunHeng-v8.0.0-Windows-x64-Setup.exe`**
+  - 大小：`203527010` 字节（`194.10 MB`）
+  - SHA-256：`544268f41ac987eefd0553064527d4430007dd85fe3da9c60cd638823fd75617`
+- 图形安装：双击后按提示安装；默认路径 `%LOCALAPPDATA%\Programs\LunHeng-V8`，开始菜单快捷方式名为“论衡工作台 V8”，与历史版本完全隔离。
+- 静默安装示例（无需管理员）：
+  ```powershell
+  .\LunHeng-v8.0.0-Windows-x64-Setup.exe /S
+  ```
+- 卸载与数据保留：卸载只删除程序文件与注册表项，用户项目、工单与审计数据库完整保留在用户数据目录，重装后可继续读取。
+
+## 四、方式三：源码部署（Windows / Linux / macOS）
+
+### 4.1 Windows 一键脚本（推荐，自动建立双环境避免依赖冲突）
+
+PowerShell 执行：
+```powershell
+git clone https://github.com/abzzyyxcpht/LunHeng.git
 cd LunHeng\demo
 .\setup.ps1
 .\start.ps1
 ```
-- 启动后浏览器访问 `http://127.0.0.1:8770`（支持 `.\start.ps1 -Port 8771`）；
-- 源码启动原生桌面内置工作室：`.\.venv\Scripts\python.exe -m prototype.desktop_app`。
+`setup.ps1` 创建两个隔离环境：`.venv`（`openjiuwen==0.1.19.post2`）与 `.workswarm-venv`（`workswarm==0.2.7` + `openjiuwen==0.1.19`）。`start.ps1` 默认以 `--engine openjiuwen-workflow` 启动并访问 `http://127.0.0.1:8770`。
 
-### 方式三：Docker Compose 部署
-在具备 Docker Engine 与 Compose 的宿主机上，进入 `demo/` 执行：
-```sh
-docker compose up --build
+### 4.2 手动双环境安装（跨平台等效）
+
+Windows PowerShell：
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -3.13 -m venv .workswarm-venv
+.\.workswarm-venv\Scripts\python.exe -m pip install -r requirements-workswarm.txt
+.\.venv\Scripts\python.exe -m prototype.server --host 127.0.0.1 --port 8765 --engine openjiuwen-workflow
 ```
-服务映射至宿主机 `127.0.0.1:8770`，数据卷持久化挂载于 `/app/.local`；停止执行 `docker compose down`。
+macOS / Linux：
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+python3 -m venv .workswarm-venv
+.workswarm-venv/bin/python -m pip install -r requirements-workswarm.txt
+.venv/bin/python -m prototype.server --host 127.0.0.1 --port 8765 --engine openjiuwen-workflow
+```
 
----
+参数说明：服务真实参数名为 **`--engine`**，可选值 `openjiuwen-workflow`（默认，使用 openJiuwen Workflow 图）与 `offline-rules`（纯规则直跑，仅作极简排障备用）。`quickstart.py` 在检测到 `openjiuwen` 时自动选 `openjiuwen-workflow`，纯标准库 `-S` 运行自动降级 `offline-rules`。
 
-## 5. 评委 7 步零密钥深度体验路径（约 5 分钟）
+### 4.3 CLI 验证命令（在 `demo/` 目录执行）
 
-1. **阅读器 Pro Max 与多关键词/选中浮条**：首页一键点击 **「⚡ QASPER 实稿冲突」**，在阅读器 Pro Max 使用大纲 TOC、多关键词搜索、专注阅读模式，并在正文中**拖拽选中一段文字**呼出 5 快捷动作浮条（建工单/查证据/发起一致性核查/加项目批注/复制带坐标引文），同时支持沙盒试修 `.patch` 与中/英/LaTeX 逐点审稿回复信。
-2. **V6 科研证据智能引擎、12 类图谱与跨版本证据失效**：进入 **「证据图谱」** 滚动至 **V6 Evidence Intelligence Engine**，展开任意主张查看 5 类证据桶与 7 要素可信核验（缺证直标“证据不足，暂不能确认”）；切换至 **12 类节点知识图谱** 筛选证据缺口；切换至 **跨版本证据失效检测** 点击 **「一键演示 QASPER 修订证据失效对比」**。
-3. **V6 自主动态重规划 Agent 与 HITL 人工审批关口**：进入 **「作者复核任务」** 顶部 **自主智能体控制台与动态重规划中心**，打开 **「工具能力注册表 (12)」**，点击 **「启动自主规划执行」**，观察运行中动态重规划轨迹、预估 vs 实测资源表与 **`需要作者人工确认（HITL）`** 审批卡，点击 **「批准继续」** 体验 0 重复计算续跑；下方同步体验 WorkSwarm 一票否决反事实矩阵与 WAL 恢复。
-4. **V6 15 案例冻结科研 Benchmark 实时实测**：进入 **「openJiuwen 生态」**，体验 `VerbatimEvidenceRail` 实时攻防沙盒、`AcademicCitationConnector` 抗 SSRF 沙盒与 12 步实测轨迹回放后，滚动至下方 **「V6 真实可运行科研 Benchmark 工作台」** 点击 **「立即运行真实 15 案例 Benchmark」**，现场实测四模式 F1 / FPR / 幻觉率 / WAL 恢复率对比并导出 `.md` 报告。
-5. **V6 多项目严格隔离、科研时间线与可配置投稿模板**：进入 **「质量总览」**，在顶部 **项目上下文条** 切换项目并展开真实科研时间线；下方在 **V6 刊物模板差距分析** 切换 `Nature 参考模板` / `ACL/ARR 参考模板` / 自定义模板，查看 5 态差距与 4 阶段行动计划，支持一键交由 V6 Agent 执行。
-6. **V7 多模态图表、跨论文全文证据、深度质量与项目科研知识空间**：进入 **「证据图谱」** 使用 **V7 图表数值误差带核验** 分析当前 QASPER 稿件图表并切换 **跨论文核验**；进入 **「质量总览」** 运行 **深度科研质量审查** 并查看 **项目级科研知识空间**；进入 **「openJiuwen 生态」** 在四标签 **V7 基准与安全合规仪表盘** 中运行 15 例核心、12 例多模态或 12 例跨论文离线基准，并查看 12 项安全不变量审计。V7 图表提取值明确区分原始数据与图像估算，刻度未校准时只显示归一化相对位置。
-7. **离线 CLI、洁净沙箱生态验真与 SBOM 安全自检**：
-   ```powershell
-   .\.venv\Scripts\python.exe -m prototype.cli readiness prototype\data\real_sources\qasper_repaired.zip --no-git
-   .\.venv\Scripts\python.exe -B -X utf8 tools\verify_all_ecosystem_clean.py
-   .\.venv\Scripts\python.exe -B -X utf8 tools\generate_v6_sbom.py
-   .\.venv\Scripts\python.exe -B -X utf8 tools\generate_v7_security_and_sbom.py
-   ```
+```bash
+python -B -m prototype.cli --help
+python -B -m prototype.cli readiness
+python -B -m prototype.cli v8-tasks --action list
+python -B -m prototype.cli v8-model-eval --mode readiness
+python -B -m prototype.cli v8-benchmark-v4
+```
+核心离线 `check` 在存在已确认工单时返回退出码 `1`（用于 pre-commit / CI 门禁），修复复核通过返回 `0`，这是正常业务语义而非程序崩溃。
 
----
+### 4.4 MCP 工具服务自检与接入
 
-## 6. 主要 HTTP API 速查（含 V6/V7 新增端点）
+```bash
+python tools/serve_mcp.py --check --json
+python tools/serve_mcp.py
+```
+暴露 6 个确定性工具：`lunheng_check_data_integrity`、`lunheng_check_statistics`、`lunheng_check_claim_scope`、`lunheng_check_references`、`lunheng_check_numeric_consistency`、`lunheng_compute_facts`。默认使用 FastMCP 3；若环境仅有 `fastmcp-slim`（如便携运行时），自动回退到已随包安装的官方 `mcp 1.30.0` 服务端，6 工具 schema 与返回完全一致。服务以 stdio 运行，不占用端口、剥离凭据变量并阻断外网连接。
 
-| 方法与路径 | 功能说明 |
-| --- | --- |
-| `POST /api/v6/evidence-intelligence` / `/evidence-invalidation` | **V6**：五类证据桶、7 要素可信度、12 类知识图谱；8 类跨版本证据失效检测与 QASPER 一键演示 |
-| `GET /api/v6/tools`、`GET/POST /api/v6/agent/runs`、`POST /api/v6/agent/runs/resume\|replan\|cancel` | **V6**：12 工具声明式注册表、动态重规划执行、HITL 审批恢复、手动重规划与取消 |
-| `GET /api/v6/benchmark/cases\|history`、`POST /api/v6/benchmark/run\|compare` | **V6**：15 案例冻结集元数据、实时四模式 Benchmark 执行、历史持久化与版本回归对比 |
-| `GET /api/v6/project-context`、`GET/POST /api/v6/project-timeline`、`GET/POST/DELETE /api/v6/annotations` | **V6**：严格 `project_id` 隔离上下文、审计时间线与段落级批注 CRUD |
-| `GET/POST /api/v6/venue-templates`、`POST /api/v6/venue-gap-analysis` | **V6**：参考/自定义期刊会议模板管理、5 态差距分析与 4 阶段依赖行动计划 |
-| `GET /api/v6/security-audit`、`POST /api/v6/prompt-injection-scan` | **V6**：6 项安全不变量自检与外部论文双语 5 类 Prompt Injection 实时检测 |
-| `GET /api/health`、`POST /api/load-fixture`、`/api/import`、`/api/review`、`/api/recheck-changes` | 本地健康探测、实稿快启、多格式安全导入、确定性预审与修订定向复核 |
-| `POST /api/agent/investigate`、`/api/agentic-workflow/start\|respond`、`/api/evolution/ab-evaluate` | `ReActAgentEvolve` 深度调查、WorkSwarm 双轨蜂群 WAL 恢复与 4 项 A/B 回归门禁 |
-| `POST /api/sandbox-patch-recheck`、`/api/swarm-debate-matrix`、`/api/sessions/compare`、`/api/rebuttal-draft` | 内存沙盒试修 `.patch`、反事实辩论矩阵、跨版本 SHA-256 演进对比与逐点审稿回复信 |
-| `GET /api/ecosystem-telemetry`、`POST /api/rail-sandbox`、`/api/connector-sandbox` | 7 项 SDK + 6 类 Hub 资产遥测、实时护栏攻防与连接器抗 SSRF 沙盒 |
-| `GET /api/v7/tools`、`GET /api/v7/security/audit` | **V7**：16 项工具注册表与 12 项多模态/跨论文安全不变量实测审计 |
-| `POST /api/v7/figures/analyze`、`POST /api/v7/cross-paper/verify`、`POST /api/v7/deep-quality` | **V7**：多模态图表结构/数值误差带核验、跨论文全文证据核验与深度科研质量审查 |
-| `GET /api/v7/project-space`、`POST /api/v7/project-space/memory\|assets\|cross-check` | **V7**：严格 `project_id` 隔离的科研知识空间；模型不得直接写入 `confirmed_fact` |
-| `GET /api/v7/benchmark/suite`、`POST /api/v7/benchmark/run` | **V7**：核心/多模态/跨论文/多模型四套基准的离线确定性与显式授权在线对照 |
+## 五、方式四：Docker Compose 部署
 
----
+在 `demo/` 目录执行：
+```bash
+docker compose up --build -d
+docker compose ps
+# 浏览器访问 http://127.0.0.1:8770
+```
+- `docker-compose.yml` 将宿主机端口绑定在 `127.0.0.1:8770`，数据持久化在命名卷 `lunheng_local`。
+- 容器以 `--engine openjiuwen-workflow` 启动，健康检查每 15s 探测 `/api/health`；镜像内包含独立 `/opt/workswarm-venv` 与 `evidence/benchmark` 基准文件。
+- 端口映射请保持默认 `127.0.0.1:8770:8770` 并用浏览器访问 `http://127.0.0.1:8770`：服务端内置精确 Host 防伪（DNS-rebinding）白名单（`127.0.0.1:8770` / `localhost:8770`），自定义宿主机端口映射到 8770 时浏览器 Host 头端口不一致会被 403 拦截，这是预期的安全设计。
+- 停止并保留数据：`docker compose down`；彻底重置演示数据：`docker compose down -v`。
 
-## 7. 稳定性、容错与常见问题（FAQ）
+## 六、在线模型配置（可选，核心演示不依赖）
 
-- **V6/V7 持续稳定性**：V7 最终集成版实测连续运行 1815.6 秒（2026-12-15T12:19:35.026028+00:00 至 2026-12-15T12:49:50.631625+00:00），350 轮全链路循环（5311 次真实 API 请求），错误 0 项，预热后内存 49.21→216.13 MB（+166.92 MB），句柄 172→280，便携版启停探针全通过且 0 残留子进程。系统对损坏 ZIP、路径穿越、非 UTF-8 文本、空输入、跨项目越权删除、Prompt Injection、接口超时与工作区切稿迟到响应均具备原子容错保护。
-- **Q1：端口 `8770` 已被占用怎么办？**
-  使用 `.\start.ps1 -Port 8771`（或启动参数 `--port 8771`）指定空闲端口即可。
-- **Q2：不填写 API 密钥能完整体验哪些功能？**
-  可 100% 离线完整体验全部 V1–V7 确定性核查、五桶证据智能与跨版本失效、12 工具动态重规划与 HITL 审批、15 案例冻结 Benchmark 四模式实测、V7 多模态图表与跨论文全文证据、深度质量审查、项目科研知识空间、四套离线基准与 12 项安全不变量自检、多项目隔离与刊物模板差距行动计划、阅读器 Pro Max、沙盒试修与审稿回复信、护栏/连接器沙盒与 WorkSwarm 离线 WAL 恢复；真实在线模型对照始终需要显式外传授权。
-- **Q3：为什么源码部署需要 `.venv` 和 `.workswarm-venv` 两套环境？**
-  应用主链路依赖 `openjiuwen 0.1.19.post2` 的最新 `ReActAgentEvolve`/`AgentRail` 接口，而 `workswarm 0.2.7` 当前锁定 `openjiuwen 0.1.19`；双虚拟环境经 JSON IPC 隔离互不冲突，由 `setup.ps1` 一键自动配置。
-- **Q4：原生桌面内置研究工作室需要额外安装 Chrome 吗？**
-  不需要。桌面端通过内置 `webview2_host.dll` 直接调用 Windows 10/11 系统自带 Microsoft Edge WebView2 Runtime，并已在 V6 启用 `WS_CLIPCHILDREN` 与工具栏原地更新消除点击闪烁。
+- 本机图形配置（MiniMax Anthropic 协议，DPAPI 加密存储于程序目录之外）：运行 `demo/tools/configure_model.ps1`，或在 Web 顶栏“模型设置”中配置并测试。
+- 在线评测/多协议网关环境变量：`DEEPSEEK_API_KEY`、`DASHSCOPE_API_KEY`、`MODELARTS_API_KEY`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`（任选至少 2 个有余额供应商用于在线对比评测）。**切勿将 Key 写入仓库、`config/` 或提交包**。
+- 隐私门禁：默认 `allow_external_transmission=False`；未显式勾选外发同意时，系统不会把稿件发送至外部模型服务。
+
+## 七、3 分钟评委推荐体验动线（零 Key 全流程）
+
+1. **0:00–0:30 开箱直达**：启动后已在 V8 科研工作台；选择“真实公开长论文：QASPER”，点击 **“一键全链路质检与反证”**（首次会完成 SDK 后台预热，热态约数百毫秒）。
+2. **0:30–1:15 证据与防幻觉**：在“阅读器 V3”点击任意风险工单“定位原文”，查看段落高亮与证据卡；打开“工单 V2 中心”，点击“验证硬门禁：模拟模型越权关闭”（返回 HTTP 403，属安全门禁生效，不是系统错误）。
+3. **1:15–2:05 修订与复核闭环**：在工单中先试口头解释（未改正文，保持未关闭），再载入修订文本或改回真实数值执行定向复核，观察状态与 Diff 更新、审计链 `valid=true`。
+4. **2:05–2:40 长期任务与框架编排**：切到“长期任务中心”点击“创建并运行至人工确认”或“模拟中断（WAL 断点）”，执行续跑并观察 `重复执行=0`；再切到“Agent 轨迹”顶部查看 **openJiuwen Workflow 真实编排回执**（Workflow ID、Session ID、3 个节点摘要）。
+5. **2:40–3:00 生态证明**：切到侧栏“openJiuwen 生态”或打开 `ecosystem_report.md` 中的 Hub 链接，查看 7 套已正式上架资产与已合入上游 PR `#4129`。
+
+## 八、常见问题与异常处理 FAQ
+
+- **Q：为何桌面显示“Workflow 离线编排 · 模型未调用”？** 这是刻意设计的诚实提示：当前主链路在跑真实 openJiuwen 图与确定性节点，未向外部大模型付费发送稿件。
+- **Q：为什么模型相关按钮返回 409 或专家面板提示未配置？** 洁净机器未配 Key 时的预期保护性响应，不影响 Track A 全部离线核查、报告导出与长期任务。
+- **Q：历史 MiniMax 账户提示 HTTP 402？** 表示外部供应商账户余额不足，系统归入外部计费阻塞并降级离线，不是代码缺陷；更换有余额 Key 即可在线调用。
+- **Q：端口被占用？** `quickstart.py` 自动选择空闲端口；`server.py` 可换 `--port 8766`。启动失败先看终端中文提示（缺依赖时会列出 `setup.ps1` 修复指引）。
+- **Q：公网在线体验地址？** 本作品为单机本地优先的科研工作台，服务默认绑定 `127.0.0.1` 且不含多租户鉴权，为数据安全不提供裸奔公网实例；评委通过便携 ZIP、一键脚本或 Docker 可在 1–3 分钟内本地独立体验完整闭环。

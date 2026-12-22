@@ -639,7 +639,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
     ], h=2.65)
     pv = ctx['portable_verify'] or {}
     pv_txt = (
-        f"终版便携包全新中文空格目录实测：{'全部通过' if pv.get('passed') else '见回执'} · MCP 后端 {pv.get('mcp_backend')} · 模型韧性查询 {pv.get('model_resilience_get_s')}s · WorkSwarm {pv.get('workswarm_available')} / 流程跑通 {pv.get('workswarm_flow_verified')}"
+        f"终版便携包全新中文空格目录实测：{'全部通过' if pv.get('passed') else '见回执'} · MCP 后端 {pv.get('mcp_backend')} · 模型韧性查询 {pv.get('model_resilience_get_s')}s · WorkSwarm {'可用' if pv.get('workswarm_runtime_available') else '不可用'} · 蜂群流程 {'已验证' if pv.get('workswarm_flow_verified') else '未通过'}"
         if pv else '终版便携包洁净解压专项探针由 verify_v8_final_portable.py 自动生成机读回执。'
     )
     _rect(s, 0.55, 4.35, 12.23, 0.85, fill='teal_bg', line=None)

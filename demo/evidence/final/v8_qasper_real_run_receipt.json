@@ -1,6 +1,6 @@
 {
   "schema": "lunheng.v8-final-scene-evidence.v1",
-  "generated_at_utc": "2026-12-22T07:59:44.892669Z",
+  "generated_at_utc": "2026-12-22T12:30:45.346353Z",
   "server_audit_mode": "openjiuwen-workflow",
   "llm_live_calls_this_run": 0,
   "screenshots": {
@@ -21,36 +21,36 @@
     "tickets_total": 9,
     "tickets_open": 9,
     "audit_chain_valid": true,
-    "last_elapsed_ms": 4140.54,
+    "last_elapsed_ms": 2793.5,
     "orchestration": {
       "engine": "openjiuwen-workflow",
       "sdk": "openjiuwen.core.workflow.Workflow",
       "fallback_reason": null,
       "workflow_id": "lunheng_v8_pipeline_analyze",
       "workflow_version": "1.0",
-      "session_id": "1b318c19-2399-4b4d-bc75-693a63b45d64",
+      "session_id": "81ee5632-d63a-4e11-9763-d76c645720b8",
       "trace_id": null,
       "node_count": 3,
       "node_trace": [
         {
           "node": "quality_v2",
           "index": 1,
-          "duration_ms": 1427.56,
-          "output_sha256": "f0ebb2d4e131988312fa07501bd25b86c93b43debd22447b147d98d98e4a2343",
+          "duration_ms": 1005.83,
+          "output_sha256": "34322b009208f099e59cac3ba5ad43ca832b0ac3447b841365984d4af0f79643",
           "status": "ok"
         },
         {
           "node": "expert_collaboration",
           "index": 2,
-          "duration_ms": 1686.74,
-          "output_sha256": "be07b05cdd6b4a405672e5ec794debed88f49579503fb3a3b1dc1a29c5c1a2d9",
+          "duration_ms": 1155.02,
+          "output_sha256": "e3444d0660ac1176811c25d23b3a31389b05c343cb93dcff6cfc7f4c73d52f81",
           "status": "ok"
         },
         {
           "node": "ticket_readiness",
           "index": 3,
-          "duration_ms": 997.48,
-          "output_sha256": "6e7692f3216424d330813f70d85c797cb85f79e64677ec796bf12c288e6a0af0",
+          "duration_ms": 625.36,
+          "output_sha256": "851472325385132c351e57e33ab8a324d71eed096f45897450d8944d1ce321a4",
           "status": "ok"
         }
       ],
@@ -62,9 +62,9 @@
   "model_close_feedback": "权限硬门禁拦截（HTTP 403 / model_cannot_close_ticket）：硬性科研可信度门禁：model 严禁将工单流转至终态 'Resolved'，仅作者本人（author）在满足证据核验条件后可关闭、驳回或暂缓工单。",
   "verbal_only_feedback": "硬门禁已验证：仅口头回复未修改正文，9 张工单维持未解决（Resolved=0）。",
   "task_model_approve_feedback": "安全门禁验证通过（HTTP 403）：硬性权限门禁（HTTP 403）：角色 'model' 严禁代替人类作者批准/确认长任务，仅 actor=\"author\" 可执行人工确认签核。",
-  "task_author_approve_feedback": "任务 ltask_2d1ed225547e4d 已执行 author_approve：当前状态=completed（已完成），WAL 复用步骤=2，重复执行次数=0。",
+  "task_author_approve_feedback": "任务 ltask_fcf2b8885cff47 已执行 author_approve：当前状态=completed（已完成），WAL 复用步骤=2，重复执行次数=0。",
   "task_selected_snapshot": {
-    "task_id": "ltask_2d1ed225547e4d",
+    "task_id": "ltask_fcf2b8885cff47",
     "status": "completed",
     "completed_steps": 5
   },

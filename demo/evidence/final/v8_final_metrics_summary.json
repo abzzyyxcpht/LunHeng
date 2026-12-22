@@ -1,0 +1,11 @@
+{
+  "final_verification": {
+    "tests_total": 1879,
+    "tests_passed": 1879,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed_zero_failures": true,
+    "receipt_path": "demo/evidence/final/v8_final_regression_receipt.json"
+  }
+}

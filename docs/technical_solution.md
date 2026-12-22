@@ -1,72 +1,55 @@
-# 论衡（LunHeng）核心技术方案（Flagship V7）
+# 《论衡 LunHeng》V8.0.0 核心技术方案与实现验证
 
-## 1. 场景痛点与从 V6 到 V7 的战略跃迁
+## 1. 双轨认知隔离与逐字证据护栏（防幻觉底座）
 
-V6 已建立五类证据桶、12 类节点图谱、8 类跨版本失效、12 工具动态重规划与 15 案例冻结集。V7 瞄准真实科研投稿与复核中最具挑战性的四大纵深痛点，完成**从文本证据走向多模态证据、从单篇论文走向跨文献全文验证、从局部漏检走向 15/15 泛化闭环、从单次验收走向统一 Windows 正式封版**的全面跃迁：
-1. **科研图表证据盲区**：正文宣称“方法显著提升”或给出数值，但关键柱状图/折线图/多子图存在相反趋势、误差棒高度重叠或与表格数据冲突；
-2. **引文“真文献、假支持”风险**：DOI 有效但被引全文研究条件更窄（适用范围过度泛化）、与正文论断矛盾，或同一团队/数据集的衍生论文被重复计为多条独立证据；
-3. **Agent 规划器 3 类覆盖缺口与在线评测诚实治理**：V6 编排器在 `BENCH-10/12/13` 存在漏检，且在线模型评测需严格隔离离线基线、防御隐私外传并如实分类余额不足（HTTP 402）与未配置状态；
-4. **深层学术论证质量、项目长期记忆治理与生产级发行一致性**：既要识别过度因果推断与统计复算缺口（绝不代作者自动改写），又要防止 Agent 越权篡改项目确认事实，同时保证 Windows 便携版、免安装 ZIP 与 NSIS 安装程序严格同源且在洁净中文路径零故障运行。
+- **Track A（确定性复算）**：对 Word、LaTeX 多文件 ZIP、文字层 PDF、Markdown、CSV 逐行预测与图表结构化数值做本地解析与精确计算。LaTeX 不编译、不执行（拒绝 `\write18`），ZIP 拒绝路径穿越、符号链接、加密与异常压缩比；DOCX/SVG 防 XXE，像素图限制最大像素防解压炸弹。
+- **Track B（模型候选建议）**：`VerbatimEvidenceRail` 在 `AgentRail` 回调层对模型输出的每条引文做 NFKC/连字归一化后的原文连续子串校验；段落 ID 不存在或引文无法在对应段落命中时统一隔离为 `span_unbound` 并扣留，绝不进入已核验证据。配合 `allowed_tools`、最大工具调用预算与正则密钥脱敏（已上游合入 `agent-core` 的同类通用护栏见 PR `#4129`）。
 
-## 2. 核心技术实现（Flagship V7）
+## 2. 默认主链路：openJiuwen Workflow 三阶段图编排
 
-### 2.1 多模态科研图表智能引擎（`multimodal_figure_engine.py`）
-- **统一多格式提取与安全校验**：支持 PDF 嵌入图（`pypdf`）、DOCX、LaTeX ZIP（含 QASPER 真实工程 `qasper_learning_curve.png` / `qasper-fig1.pdf`）与 PNG/JPEG/TIFF/SVG；对 SVG 执行恶意 `<script>`/`on*`/`javascript:`/`<!ENTITY>`/`<foreignObject>` 静态拦截，对光栅图强制像素/尺寸上限。
-- **结构解析、数值估算与 Figure-to-Claim 核验**：解析图表类型、坐标轴、物理单位、图例、多子图面板 `(a)/(b)` 与误差棒；明确区分 `raw_data`、`image_estimated`、`model_inferred`、`human_confirmed` 四类数值来源并记录坐标映射误差范围；对低分辨率、模糊图或显微图诚实返回 **“图表结构无法可靠识别，需要人工检查。”**，所有解析节点无缝接入统一多模态证据图谱。
+V8 一键全链路 `POST /api/v8/workspace/pipeline` 由 `openjiuwen_stage_workflow.run_stage_workflow` 构建并调用真实 `Workflow` 图：
 
-### 2.2 跨论文全文证据验证引擎（`cross_paper_evidence.py`）
-- **5 级访问权限 + 5 级支持判定**：严格区分 `metadata_only`、`abstract_only`、`open_fulltext`、`user_authorized_fulltext`、`restricted_paywalled` 与 `directly_supported`、`partially_supported`、`contextually_supported`、`contradicted`、`unverifiable`，绝不将摘要或受限文献伪装为全文核查。
-- **条件匹配、分歧保留与伪独立去重**：对比研究对象、样本群体、实验条件、方法与终点，识别适用范围扩大并输出规范提醒（*“原文证据仅支持特定研究条件，当前表述可能存在适用范围扩大。”*）；对多篇文献正反结论同步展示并保留分歧；通过作者重叠/同数据集指纹识别非独立衍生来源；内置抗 SSRF 域名白名单、SQLite WAL SHA-256 缓存与外部全文 Prompt Injection 隔离。
+1. **`quality_v2` 节点**：执行五大学科版本化规则包与 A/B/C 统计认识论分级（无原始数据时仅做一致性提示，绝不声称完成原始数据复算；不适用条款记 `not_applicable` 不扣分），产出质量分析、风险项与最高优先核查议题。
+2. **`expert_collaboration` 节点**：执行动态专家 Kahn DAG 路由与五阶段独立反证流程，按 7 信号审计来源/后端/规则独立性；离线时明确输出 `offline_deterministic` 与 `majority_vote_used=false`，未触发专家标记 `not_executed`，不伪造多位独立人类审稿人。
+3. **`ticket_readiness` 节点**：自动同步 11 态工单 V2、聚合主题簇、生成可解释判断卡、跨论文证据网络摘要与 12 维投稿准备度，验证 SHA-256 审计链并返回完整报告。
 
-### 2.3 16 工具能力注册中心与 BENCH-10/12/13 泛化根因修复（`tool_registry.py` + `v7_planner_tools.py` + `agent_orchestrator_v6.py`）
-- **根因定位与通用修复**：V6 `agent_orchestrator_v6` 在无证主张（`BENCH-10`）、跨版本证据失效（`BENCH-12`）与审稿回复错配（`BENCH-13`）漏检的根因在于缺少通用主张强度/回复核验工具注册且执行上下文未透传修订稿与回复草稿。V7 增量注册 `claim_strength_audit`、`rebuttal_verification`、`multimodal_figure_audit`、`cross_paper_verification` 四项通用工具（共 **16 项声明式工具**），并升级动态重规划触发逻辑与修订上下文透传；源码扫描确认 **0 案例 ID 硬编码**，并通过未见跨学科稿件泛化测试验证（9/9 专项测试 PASS）。
+三个阶段在框架内顺序执行，返回 `orchestration` 对象（含 `engine='openjiuwen-workflow'`、真实 `session_id`、`node_trace` 耗时与输出 SHA-256），前端在状态条与 Agent 轨迹页直接展示。
 
-### 2.4 深层科研质量审查与项目级科研知识空间（`deep_quality_engine.py` + `project_knowledge_space.py`）
-- `deep_quality_engine.py` 检出 6 类结论强度与因果/样本外推风险（强制 `auto_rewrite_applied=False`，绝不替代作者改写），实现 4 类统计验证分级（可确定性复算 SE/95% CI/z-p 值 vs 仅一致性检查），输出 8 维复现性缺口与 9 项投稿包结构检查。
-- `project_knowledge_space.py` 在 `projects.sqlite3` 建立严格 `project_id` 隔离的项目资产表与研究记忆表，支持跨稿件 4 类差异冲突检测，并在服务端强制执行 **HTTP 403 作者独占门禁**——任何 Agent/模型均无法直接写入或修改 `confirmed_fact`。
+## 3. 自主调查 Agent 与人在环蜂群
 
-### 2.5 18/18 安全纵深、首启性能根治与 Windows 7.0.0 统一发行
-- `v7_security_compliance.py` 新增 12 项多模态与跨文献安全不变量（恶意 SVG、XXE、像素炸弹、ZIP 穿越、SSRF、Prompt Injection、未授权外传拦截、密钥零泄漏、跨项目隔离、作者独占门禁、审计完整性与安全配置），叠加 V6 6 项不变量达成 **18/18 PASS**，并导出 CycloneDX 1.5 SBOM（`demo/evidence/security/sbom_v7.json`，179 组件，2 项缺元数据诚实标 `UNKNOWN`）。
-- 洁净环境实测定位并修复 `ecosystem_telemetry.py` 顶层急切导入 `openjiuwen` 导致首启加载 QASPER 耗时 >30s 的瓶颈（改为按需延迟导入后降至 <1s），并在 `build_desktop_release.py` 补齐 `ecosystem/` 随包分发与统一 `release-manifest.json`。
+- **ReAct 自主调查**：`jiuwen_investigator.py` 注册 `inspect_manuscript_span`、`compute_verified_facts`、`run_deterministic_check`、`search_counterevidence`、`query_audit_experience`、`propose_verbatim_patch`、`verify_citation_metadata` 共 7 个原生 `LocalFunction`。提示词强制“不得口算统计指标、引文必须先读原文、补丁必须逐字存在”；`ContextEngineConfig` 控制上下文预算；经验演进通过 `LLMCallOperator` 生成提案，须经作者批准与 A/B 回归门禁方可生效，可审计回滚。
+- **WorkSwarm 人在环**：五类确定性角色经 `map_parallel` 并行执行，模型候选经证据闸门后进入交叉质询与 `verify()` 一票否决（保留少数派反证，禁止多数票吞没冲突），随后 `human()` 挂起并写入 journal/WAL；作者补充真实修订材料后恢复同一次运行，已完成的模型轮次不重复扣费调用。
 
-## 3. V7 三大冻结科研 Benchmark 与诚实在线评测对照
+## 4. 长期任务与作者主权门禁
 
-### 3.1 核心 15 案例冻结集四模式定量对照（3 轮重复，0 LLM / \$0）
+- 长期任务中心将长流程持久化为 5 步 DAG 检查点；真机强杀 OS 进程后重启仅执行未完成步骤（实测 `duplicate_executions=0`），避免重复模型计费或重复副作用。
+- 所有关键终审动作区分 `author` 与 `model/agent/system`：后者触发 `TaskAuthorityError` / `EpistemicPermissionError`（HTTP 403）并写入审计链，模型在界面上即使诱导用户也无法通过接口直接改库关单。
 
-数据源：`demo/evidence/benchmark/v7_multi_model_eval.json`（`lunheng.multi-model-eval.v7`，`N=15`，`R=3`）：
+## 5. 异构模型韧性网关与真实评测边界
 
-| 执行模式 | 通过率 | Precision | Recall | F1 | Evidence Grounding | Citation Acc | FPR | Hallucination | WAL Recovery | P50 / P95 延迟 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **`pure_rules_v5`**（纯规则基线） | 6/15 | 0.8333 | 0.3846 | 0.5263 | 0.8750 | 0.3333 | 0.5000 | 0.6667 | N/A | 1.63 / 83.63 ms |
-| **`v5_consistency_stack`**（V5 一致性栈） | 10/15 | 0.9000 | 0.6923 | 0.7826 | 0.9091 | 0.3333 | 0.5000 | 0.6667 | N/A | 3.95 / 195.10 ms |
-| **`v6_evidence_intel`**（V6 证据智能） | **15/15** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **0.0000** | **0.0000** | N/A | 4.20 / 186.80 ms |
-| **`v7_agent_planner`**（V7 16 工具修复规划 Agent） | **15/15** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **0.0000** | **0.0000** | **1.0000 (5/5)** | 104.73 / 512.06 ms |
+`model_resilience_v4.py` 支持 OpenAI 与 Anthropic 双协议映射 6 类供应商（OpenAI-Compatible、DeepSeek、DashScope、ModelArts、MiniMax、Anthropic）：
+- 配置层拒绝明文内嵌 Key、非本机明文 HTTP、带查询串 URL 和非法超时参数；外发稿件文本必须显式 `consent=True`（或 `allow_external_transmission=True`），并对作者行/邮箱/ORCID 脱敏。
+- 统一错误分类区分 `external_billing_blocked_402`、`rate_limited_429`（尊重 `Retry-After`）、超时、5xx、断网、JSON/Schema 损坏、空响应、虚构引文与模型越权冲突，全部保留确定性 Track A 结果平滑降级。
+- 本轮模型韧性轻量接口与 SDK 重型初始化解耦，模型韧性状态查询不再加载 `jiuwen_rails`。
 
-### 3.2 V7 新增多模态图表（12 例）与跨论文全文（12 例）冻结集实测
+### 在线多模型状态
+当前本机进程与系统用户/机器环境中均未配置 DeepSeek / DashScope / ModelArts 等有效余额 Key；历史 DPAPI 中的 MiniMax 端点曾实测返回 `HTTP 402 insufficient_balance_error`（已归类为外部计费阻塞，不记为模型能力失败）。因此异构双供应商在线对比仍诚实保持 `Pending External API Credentials`：付费调用 0 次、Token/成本为 `null`、11 项对比指标为 `null`，不以离线规则或 Mock 分数冒充。已完成的真实替代验证为：6 供应商 9/9 适配契约、10/10 本地回环故障注入降级（含超时、429、402、500、断网、损坏 JSON、空回复、虚构引文 `span_unbound` 隔离、模型试图关单被 HTTP 403 拦截）及 21/21 单元测试。在线多供应商一键复现脚本已随仓库提供（`demo/tools/run_v8_online_comparison.py`），密钥配置后可直接产出真实 11 指标回执。
 
-| 冻结基准集 | 样本量 | 通过率 | 核心实测指标 | 诚实边界说明 |
-| --- | --- | --- | --- | --- |
-| **V7 多模态科研图表基准**（`v7_multimodal_receipt.json`） | 12 案例（含 QASPER 实图、双系列图、误差棒、多子图、低清/显微图、恶意 SVG） | **12/12 (100%)** | 结构识别准确率 `1.0000`；平均数值误差 **`0.193%`**；图表定位 `1.0000`；图文一致性 `1.0000`；FPR/FNR `0.0000`；人工复核触发率 **`50.0%`** | 含 6 例刻意构造的低清/显微/复杂图，验证引擎不猜测并诚实触发人工检查 |
-| **V7 跨论文全文证据基准**（`v7_cross_paper_receipt.json`） | 12 案例（含 QASPER/CASIMIR CC BY 4.0 全文、条件泛化、矛盾冲突、同团队去重、付费墙/纯元数据、注入攻击） | **12/12 (100%)** | `Precision/Recall/F1 = 1.0000`；5 级支持准确率 `1.0000`；非独立去重 `1.0000`；不可核验诚实率 `1.0000`；幻觉率 `0.0000`；平均延迟 `35.64 ms` | 0 外部网络调用；离线验证引擎不将仅摘要/受限文献误判为全文支持 |
+## 6. Benchmark V4 与反作弊审计
 
-### 3.3 真实在线多模型评测诚实披露（外部条件阻塞）
+- **48 例分层**：V3 修复后工作流 14 例 + V3 对抗 12 例 + 12 项历史弱点回归 + 10 项五大学科新增高难案例，覆盖 5 学科与 14 个工作流阶段。
+- **结果（离线确定性轨道）**：48/48 PASS，Precision/Recall/F1 = 1.0000（22 正例 / 26 负例），Evidence Coverage 100%；历史 V3 14 例修复前 FPR `0.1429` 降至 `0.0000`。有限合成与开放论文分层分别标注（12 例真实公开论文分层、36 例合成受控分层）。
+- **反作弊证据**：核心引擎静态扫描 `0` 案例 ID 硬编码；动态随机 UUID 用例结果稳定；注入文本变异可将判定从 `False` 精确翻转为 `True`；4 份 Round 3 冻结基准文件 SHA-256 前后一致；无分母指标一律返回 `null` 而非 `0` 或 `1`。
+- **明确限制**：有限案例上的 100% 仅用于防回归，不代表开放世界审稿准确率。真实外部基线与在线多模型结果一旦具备有效凭据，由 `demo/tools/run_v8_online_comparison.py` 在同集上产出单 LLM 基线 vs 论衡双轨的实测对照回执。
 
-- 隐私外传门禁 `allow_external_transmission=False` 默认阻断全部 7 组外部配置；在授权探活本机 DPAPI MiniMax 凭据时，真实远程接口（`https://api.minimaxi.com/anthropic/v1/messages`）在 `MiniMax-M3.1-Flash-Preview`、`MiniMax-M2.5`、`MiniMax-M2.7` 上均返回真实 **`HTTP 402 insufficient_balance_error`**（已验证协议结构正常，属账户余额不足而非代码协议缺陷），系统如实分类为 `blocked_insufficient_balance`；其余 DeepSeek/Qwen/Claude/ModelArts 未配置密钥，如实分类为 `unconfigured_needs_api_key`。
-- 严格遵循科学诚信：绝不使用离线规则或 Mock 填补在线模型得分，绝不虚构 Token 与费用；历史实机联网 DeepSeek V4.1 Flash（`deepseek-v4.1-flash`）CASIMIR 调查完整记录另独立留存于 `demo/evidence/subproject_a/live_deepseek_e2e.json`。
-- **小样本声明**：上述 15/12/12 冻结集 100% 通过仅代表该受控冻结评测集上的可复现表现，**不代表真实开放学术论文场景的 100% 通用科研准确率**。
+## 7. 终版工程验证摘要
 
-## 4. 全链路工程验收与可复现证据链
+终版分支全量回归 **1879/1879 通过（0 失败 / 0 错误，跳过 0 项如实统计）**（详见 `demo/evidence/final/` 机读回执）。此外已通过：官方 V8 Playwright 6 标签 × 5 视口验收 19/19（0 横向溢出、0 非预期控制台错误、0 HTTP 5xx）、13 类异常输入安全拒绝与强杀恢复演练、13 域安全测试套件回归。终版打包物在全新解压副本上再次执行便携版专项验证（WorkSwarm 可用性、MCP 6 工具、模型韧性冷查询与核心 10 步闭环）。
 
-| 验证维度 | 实测结果与可核验路径 |
-| --- | --- |
-| **17 套全量回归（V7+V6+V5+Desktop+MCP）** | 本轮后端 111 项、发布与工具 32 项，均通过。；17 套全量回归实测 **143 / 143 PASS（0 FAIL、0 SKIP、95 子测试通过）**，完整原始日志留存于 `release/V7/validation/17-suite-regression-report.md` |
-| **三大科研闭环端到端 + 五视口 UI 验收** | **3 / 3 端到端科研闭环 PASS**（图表图文冲突、跨论文全文不支持/去重、多 Agent 规划+HITL 审批），5 视口（1920×1080 至 390×844）零溢出，叠加 26+9 项旗舰/V7 UI Playwright 验收全绿 0 报错 |
-| **Windows 7.0.0 三发行物洁净环境验收** | 便携版（首次+重启持久化读回）、免安装 ZIP（中文含空格路径零开发环境变量）、NSIS 安装程序（静默安装→运行→静默卸载→用户数据保留）全量通过，统一 `release-manifest.json` 源码树与启动器 SHA-256 100% 一致 |
-| **V7 最终集成版 ≥30 分钟真实长稳实测** | V7 最终集成版实测连续运行 1815.6 秒（2026-12-15T12:19:35.026028+00:00 至 2026-12-15T12:49:50.631625+00:00），350 轮全链路循环（5311 次真实 API 请求），错误 0 项，预热后内存 49.21→216.13 MB（+166.92 MB），句柄 172→280，便携版启停探针全通过且 0 残留子进程（完整起止时间戳、逐分钟 Win32 RSS/句柄/DB 曲线与便携版生命周期探针留存于 `demo/evidence/soak/v7_30min_soak_final.json`） |
-| **安全纵深、SBOM 与 6/6 Hub v2.0.0 沙箱** | 18/18 安全不变量通过、0 密钥泄露、179 依赖 CycloneDX 1.5 SBOM（`sbom_v7.json`）、6/6 Agentic Hub v2.0.0 ZIP 洁净沙箱 PASS（`v5_clean_env_audit.json`） |
-| **正式演示视频** | 1920×1080，165.32 秒，H.264/AAC，完整解码通过 |
+### 30 分钟持续稳定性与容器隔离实测
 
-## 5. 已知限制与后续演进方向
-
-1. **当前边界与外部限制**：① 在线多模型对照评测因本机 MiniMax 账户 `HTTP 402` 余额不足且未配置其他厂商密钥处于外部条件阻塞，补足余额或配置密钥即可一键触发实测；② 6 套 v2.0.0 Hub 资产处于待人工登录平台上传审核状态；③ 不支持扫描 PDF OCR、复杂光栅图原始实验数据替代或学术创新性评审；④ 上游 PR `#3731` 待维护者合入。
-2. **后续演进**：补足在线评测额度完成多厂商真模型 A/B 对照；完成 Agentic Hub 公开上架；持续扩展跨学科多模态论文语料并探索跨平台桌面构建。
+- **最终便携包 30 分钟长稳 PASS**（`--engine openjiuwen-workflow`）：被测包 `LunHeng-v8.0.0-Windows-x64-Portable.zip`（SHA-256 `c61e25cafbb204e2006a748fe2918a30d332a30e46cd816ed9d5e60d4f41ecbb`）在全新解压副本上由 4 路并发模拟评委持续压测。
+  - 循环负载时长 `1815.0` s（另收尾 `0.88` s），总请求 **20648** 次，错误 **0** 次；V8 三阶段编排 pipeline **646/646** 成功；退出后端口释放 `True`。
+  - 延迟：P50 `33.39` ms，P95 `947.73` ms，最大 `22727.12` ms；句柄数 `264 → 278`（峰值 `315`）；后台真实 Workflow 预热 `24.534` s 完成。
+- **并发可靠性治理前后对照（同口径 4 路混合负载）**：治理前旧包在同一 30 分钟长稳中出现 `23` 次错误（存档回执 `v8_final_soak_pre_fix_baseline.json`，pipeline 仅 `389/402`、P95 `1393.07` ms、最大 `62160.93` ms、收尾排空 `90.45` s），首轮治理后仍有少量集中窗口超时与 6.4GB RSS 峰值。逐层定位出的三大根因：①健康检查先于 Workflow 懒加载注册返回就绪，首批并发撞冷初始化；②`QualityRuleStore` 等 Store 每次请求实例化均重跑建表 DDL 与内置规则播种（19 处调用点）且单例 `__init__` 并发重入，高并发下触发 SQLite 写锁与 `database table is locked`；③`run_stage_workflow` 图组件 `_StageComponent` 执行完成后仍被内部对象图驻留，其闭包回调持续持有大体积阶段上下文 `ctx`（完整质量报告、专家结果与工单全集）与原稿。对应修复：按库路径复用无状态 Store 实例并加实例级 `_init_lock` 串行初始化、`create_server` 启动时同步预初始化全部 V8 Store（每库仅初始化/播种一次，方法内每次新开独立连接）；后台预热真实执行最小 Workflow 图与 `run_review` 并在健康检查暴露 `workflow_prewarm_ready`（长稳计时前等待就绪）；在 `run_stage_workflow` 的 `finally` 中立即置空 `comp.callback` 斩断闭包引用（实测不手动 GC 连续 40 次真实 pipeline 的 RSS 由 `246.2` MB 收敛至平台期 `252.4` MB）；另补齐响应头写入断连保护、5xx 服务端私有异常日志与长稳期防休眠功耗状态保护。最终长稳实现 `20648` 次请求 `0` 错误、RSS 峰值降至 `1003.64` MB。
+- **Docker 隔离端到端验收**：`passed=true`；`docker compose build` 退出码 `0`，默认引擎 `openjiuwen-workflow`，V8 pipeline 编排接入 `True`，内置 Benchmark V4 `48/48` 可用 `True`，容器内 WorkSwarm 可用 `True`，MCP 工具数 `6`，容器重启后卷数据持久化（SQLite 文件与探针项目 API 双向校验）`True`；测试后临时容器与卷已自动清理（`True`）。
