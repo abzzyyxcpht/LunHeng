@@ -12,6 +12,9 @@ config/*
 !ecosystem/**
 !tools/
 !tools/serve_mcp.py
+!evidence/
+!evidence/benchmark/
+!evidence/benchmark/**
 **/.*
 **/__pycache__/
 **/*.pyc
