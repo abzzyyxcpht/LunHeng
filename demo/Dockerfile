@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # 论衡 (LunHeng) — 评委一键体验镜像（零密钥离线可用 + 可选多协议 openJiuwen 联网智能体）
 FROM python:3.12-slim
 
@@ -9,6 +8,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     LUNHENG_WORKSWARM_PYTHON=/opt/workswarm-venv/bin/python
 
 WORKDIR /app
+
+# Optional pip index override at build time (unset by default; default PyPI stays unchanged for judges)
+ARG PIP_INDEX_URL
 
 # 1. Install main application dependencies (openJiuwen agent-core + FastMCP + pypdf)
 COPY requirements.txt requirements-workswarm.txt ./

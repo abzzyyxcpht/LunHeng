@@ -18,21 +18,15 @@ def run_regression(output: Path) -> dict:
     xml_path = output.parent / 'v8_final_regression_junit.xml'
     log_path = output.parent / 'v8_final_regression_console.log'
     import os
-    import shutil
-    import tempfile
-    local_base = DEMO_ROOT / '.local'
-    local_base.mkdir(exist_ok=True)
-    tmp_base = Path(tempfile.mkdtemp(prefix='.pytest-tmp', dir=str(local_base)))
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8',
-               TEMP=str(tmp_base), TMP=str(tmp_base))
-    # 全量运行 prototype/tests（与历史 112 套件同口径），工具链新增测试单独由门禁单测覆盖
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8')
+    for k in ('TEMP', 'TMP', 'TMPDIR'):
+        env.pop(k, None)
+    # 部分用例刻意要求临时目录不在 git 仓库内或为纯 ASCII 路径；使用标准系统临时目录并在跑完后清理 pytest 临时目录
     targets = ['prototype/tests']
-    cmd = [sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', f'--junitxml={xml_path}', *targets]
-    try:
-        with log_path.open('w', encoding='utf-8') as lf:
-            proc = subprocess.run(cmd, cwd=str(DEMO_ROOT), env=env, stdout=lf, stderr=subprocess.STDOUT, timeout=3600)
-    finally:
-        shutil.rmtree(tmp_base, ignore_errors=True)
+    cmd = [sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
+           '-o', 'tmp_path_retention_policy=none', f'--junitxml={xml_path}', *targets]
+    with log_path.open('w', encoding='utf-8') as lf:
+        proc = subprocess.run(cmd, cwd=str(DEMO_ROOT), env=env, stdout=lf, stderr=subprocess.STDOUT, timeout=3600)
 
     root = ET.parse(xml_path).getroot()
     suites = list(root.iter('testsuite'))

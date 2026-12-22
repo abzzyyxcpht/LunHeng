@@ -48,7 +48,12 @@ def verify_docker() -> dict[str, Any]:
     }
     built_image = None
     try:
-        cb = _docker(['compose', 'build'], timeout=2400, check=False)
+        import os as _os
+        build_args = ['compose', 'build']
+        pip_index = _os.environ.get('LUNHENG_DOCKER_PIP_INDEX', '').strip()
+        if pip_index:
+            build_args += ['--build-arg', f'PIP_INDEX_URL={pip_index}']
+        cb = _docker(build_args, timeout=2400, check=False)
         out['compose_build_exit'] = cb.returncode
         out['compose_build_tail'] = ((cb.stdout or '') + (cb.stderr or ''))[-1800:]
         if cb.returncode != 0:
