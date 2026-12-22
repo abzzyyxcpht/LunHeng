@@ -178,8 +178,10 @@ def _pic_fit(slide, path: Path, x, y, w, h, pad=0.08, caption: str | None = None
 
 def _metric(slide, x, y, w, h, big, label, fill='card', big_color='teal', sub=None):
     _rect(slide, x, y, w, h, fill=fill, line='line', rounded=True)
-    _text(slide, x + 0.12, y + 0.10, w - 0.24, 0.48, str(big), size=24, color=big_color, bold=True)
-    _text(slide, x + 0.12, y + 0.62, w - 0.24, 0.42, label, size=11.5, color='ink', bold=True)
+    bstr = str(big)
+    bsize = 24 if len(bstr) <= 7 else (19 if len(bstr) <= 10 else 16)
+    _text(slide, x + 0.12, y + 0.08, w - 0.24, 0.46, bstr, size=bsize, color=big_color, bold=True)
+    _text(slide, x + 0.12, y + 0.62, w - 0.24, 0.40, label, size=11, color='ink', bold=True)
     if sub:
         _text(slide, x + 0.12, y + 1.02, w - 0.24, h - 1.08, sub, size=10, color='muted')
 
@@ -187,11 +189,12 @@ def _metric(slide, x, y, w, h, big, label, fill='card', big_color='teal', sub=No
 def _card_title(slide, x, y, w, title, body_items, h=1.5, accent='teal'):
     _rect(slide, x, y, w, h, fill='card', line='line', rounded=True)
     _rect(slide, x, y, 0.07, h, fill=accent, line=None, rounded=False)
-    _text(slide, x + 0.18, y + 0.10, w - 0.3, 0.34, title, size=14.5, color='ink', bold=True)
+    tsize = 14.5 if len(title) <= 20 else (12.5 if len(title) <= 28 else 11.5)
+    _text(slide, x + 0.18, y + 0.09, w - 0.3, 0.34, title, size=tsize, color='ink', bold=True)
     if isinstance(body_items, list):
-        _rich_bullets(slide, x + 0.16, y + 0.48, w - 0.3, h - 0.55, body_items, size=12)
+        _rich_bullets(slide, x + 0.16, y + 0.50, w - 0.3, h - 0.58, body_items, size=11.8)
     else:
-        _text(slide, x + 0.18, y + 0.48, w - 0.32, h - 0.55, body_items, size=12, color='muted')
+        _text(slide, x + 0.18, y + 0.50, w - 0.32, h - 0.58, body_items, size=11.8, color='muted')
 
 
 def _table(slide, x, y, col_widths, rows, row_h=0.44, font_size=11.5, header_fill='teal'):
@@ -412,7 +415,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
           size=11, color='muted', font=MONO)
     _pic_fit(s, sc / '05_openjiuwen_workflow_trace.png', 6.05, 1.5, 6.72, 3.6,
              caption='真实 V8 工作台「Agent 轨迹」页实拍：顶部卡片展示 openJiuwen Workflow 编排回执')
-    _metric(s, 6.05, 5.72, 2.12, 1.08, f"{q.get('last_elapsed_ms') or '—'} ms", '全链路实测耗时')
+    _metric(s, 6.05, 5.72, 2.12, 1.08, f"{((q.get('last_elapsed_ms') or 0) / 1000.0):.2f} s", '全链路实测耗时')
     _metric(s, 8.35, 5.72, 2.12, 1.08, '0 次', '模型调用（离线）', fill='teal_bg', big_color='teal_dark')
     _metric(s, 10.65, 5.72, 2.12, 1.08, 'PASS' if q.get('audit_chain_valid') else '待核', 'SHA-256 审计链', fill='green_bg', big_color='green')
 
@@ -420,7 +423,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
     s = _new_slide(prs, '04 · 核心功能与实际运行效果', '创新一：逐字证据护栏 × 五大学科质量 V2', 6,
                    '所有引用必须能在指定原稿段落连续命中；图表估算值与原始实验数据严格分级',
                    '讲 NFKC/连字归一化与 span_unbound 隔离，以及为什么 A/B/C 统计分级对临床与社科很重要。')
-    _card_title(s, 0.55, 1.5, 4.35, 'VerbatimEvidenceRail（AgentRail 原生继承）', [
+    _card_title(s, 0.55, 1.5, 4.35, 'VerbatimEvidenceRail 逐字护栏', [
         ('逐字连续子串校验：', '支持 NFKC 与 PDF 连字归一化；编造引文标为 span_unbound 隔离。'),
         ('工具边界硬约束：', '白名单 + 最大工具调用预算 + 正则密钥脱敏，拦截越权调用。'),
     ], h=2.25)
@@ -524,7 +527,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
                    '诚实说明：本轮冲刺时本机没有新配置第二个有余额 Key；展示历史真实 DeepSeek 工具调用与本轮离线护栏验证。')
     tools_list = inv.get('trace_tools') or []
     _rect(s, 0.55, 1.5, 7.45, 5.2, fill='card', line='line')
-    _pill(s, 0.8, 1.68, 4.4, 0.4, f"真实历史模型：{inv.get('model') or 'deepseek-v4.1-flash'} · mode={inv.get('mode')}", fill='blue_bg', color='blue', size=11)
+    _pill(s, 0.8, 1.68, 6.85, 0.42, f"真实历史模型：{inv.get('model') or 'deepseek-v4.1-flash'} · mode={inv.get('mode')}", fill='blue_bg', color='blue', size=11)
     _text(s, 0.8, 2.25, 6.9, 0.35, f"自主工具调用序列（共 {len(tools_list)} 次、{len(set(tools_list))} 种不同工具）", size=13.5, bold=True)
     for i, tn in enumerate(tools_list):
         row, col = divmod(i, 2)
@@ -778,8 +781,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
     forbidden_hits = [t for t in FORBIDDEN_SUBSTRINGS if t in joined]
 
     pdf_path = out_pptx.with_suffix('.pdf')
-    preview_dir = out_pptx.parent.parent / 'deck_slides' if out_pptx.parent.name == 'deck' else out_pptx.parent / 'rendered_slides'
-    preview_dir = Path(preview_dir)
+    preview_dir = WORKTREE_ROOT / 'release' / 'V8-Final' / 'assets' / 'deck_slides'
     rendered_pages = 0
     render_err = None
     if render_previews:

@@ -254,7 +254,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--output', type=Path, default=DEMO_ROOT / 'evidence' / 'final' / 'v8_final_soak_receipt.json')
     args = parser.parse_args(argv)
-    with tempfile.TemporaryDirectory(prefix='lh-v8-soak-') as td:
+    (DEMO_ROOT / '.local').mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='lh-v8-soak-', dir=DEMO_ROOT / '.local') as td:
         rep = run_soak(
             python_exe=args.python_exe.resolve(), source_dir=args.source_dir.resolve(),
             db_dir=Path(td), duration_s=args.duration_s, engine=args.engine, workers=args.workers,

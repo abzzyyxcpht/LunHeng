@@ -64,7 +64,8 @@ def verify_portable_zip(zip_path: Path, extract_root: Path, *, keep_extracted: b
 
     py = extract_root / 'runtime' / 'python.exe'
     src = extract_root / 'source'
-    work_tmp = Path(tempfile.mkdtemp(prefix='lh-portable-probes-'))
+    (DEMO_ROOT / '.local').mkdir(exist_ok=True)
+    work_tmp = Path(tempfile.mkdtemp(prefix='lh-portable-probes-', dir=DEMO_ROOT / '.local'))
     r: dict[str, Any] = {'zip_path': str(zip_path), 'extract_dir': str(extract_root), 'extract_s': extract_s}
 
     try:
@@ -217,7 +218,7 @@ def verify_portable_zip(zip_path: Path, extract_root: Path, *, keep_extracted: b
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('zip_path', type=Path)
-    parser.add_argument('--extract-root', type=Path, default=Path('E:/lh-v8-verify/中文 目录'))
+    parser.add_argument('--extract-root', type=Path, default=Path(__file__).resolve().parents[1] / '.local' / 'portable-verify-extract')
     parser.add_argument('--keep-extracted', action='store_true')
     parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parents[1] / 'evidence' / 'final' / 'v8_final_portable_verification.json')
     args = parser.parse_args(argv)

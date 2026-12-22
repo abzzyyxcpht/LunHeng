@@ -6,6 +6,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import threading
@@ -21,7 +22,8 @@ from prototype.server import create_server  # noqa: E402
 
 def capture_all(out_dir: Path, receipt_path: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix='lh-scene-cap-'))
+    (DEMO_ROOT / '.local').mkdir(exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix='lh-scene-cap-', dir=DEMO_ROOT / '.local'))
     server = create_server(0, 'openjiuwen-workflow', db_path=tmp / 'sessions.sqlite3')
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -166,7 +168,7 @@ def capture_all(out_dir: Path, receipt_path: Path) -> dict:
             # 5. Trace explorer with openJiuwen orchestration card
             page.evaluate("() => window.lunhengWorkspaceV3.switchTab('trace')")
             page.wait_for_selector('#v8w-openjiuwen-orchestration-card', state='visible', timeout=20000)
-            page.evaluate("() => document.getElementById('v8w-openjiuwen-orchestration-card')?.scrollIntoView({block:'start'})")
+            page.evaluate('() => window.scrollTo(0, 0)')
             page.wait_for_timeout(300)
             p5 = out_dir / '05_openjiuwen_workflow_trace.png'
             page.screenshot(path=str(p5))
@@ -184,6 +186,7 @@ def capture_all(out_dir: Path, receipt_path: Path) -> dict:
     finally:
         server.shutdown()
         server.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
 
     summary['passed'] = (
         bool(summary.get('qasper_full_pipeline', {}).get('audit_chain_valid'))

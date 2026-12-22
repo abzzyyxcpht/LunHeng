@@ -13,7 +13,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -263,7 +263,7 @@ def _do_pre_action(page, phase: int, sub_idx: int, prev_feedback: str) -> str:
     if phase == 5 and sub_idx == 10:
         page.evaluate("() => window.lunhengWorkspaceV3.switchTab('trace')")
         page.wait_for_selector('#v8w-openjiuwen-orchestration-card', state='visible', timeout=20000)
-        page.evaluate("() => document.getElementById('v8w-openjiuwen-orchestration-card')?.scrollIntoView({block:'start'})")
+        page.evaluate('() => window.scrollTo(0, 0)')
         return ''
     if phase == 5 and sub_idx == 11:
         b = page.locator('#v8w-trace-refresh-btn')
@@ -446,6 +446,7 @@ def produce_video(out_path: Path, work_base: Path, target_total: float = 174.0) 
         if 167.5 <= narr_end <= 175.8:
             final_total = max(170.5, min(178.0, narr_end + (target_total - target_narr_end)))
             m = mux_video(rec, tts_dir, wav_durs, out_path, final_total)
+            shutil.rmtree(wdir, ignore_errors=True)
             receipt = {
                 'schema': 'lunheng.v8-final-video-receipt.v1',
                 'generated_at_utc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
@@ -468,6 +469,7 @@ def produce_video(out_path: Path, work_base: Path, target_total: float = 174.0) 
         # 用本轮真实测得的非语音耗时（动作+间隙）推算下一轮尾长
         first_tail_s = (tail_ms / 1000.0) * len(CUES)
         measured_setup_total = max(5.0, narr_end - voice_sum - first_tail_s)
+        shutil.rmtree(wdir, ignore_errors=True)
         new_tail_ms = int(round(((target_narr_end - voice_sum - measured_setup_total) * 1000.0) / len(CUES)))
         if new_tail_ms < 150 or new_tail_ms > 4500:
             break
