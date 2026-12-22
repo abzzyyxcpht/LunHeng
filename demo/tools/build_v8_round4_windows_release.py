@@ -151,7 +151,8 @@ def precompile_runtime_sdk(runtime: Path, python_executable: Path | str | None =
     env.pop('PYTHONDONTWRITEBYTECODE', None)
     for target in targets:
         subprocess.run(
-            [str(exe), '-W', 'ignore', '-m', 'compileall', '-q', '-j', '4', str(target)],
+            [str(exe), '-W', 'ignore', '-m', 'compileall', '-q', '-j', '4', '-d', target.name, target.name],
+            cwd=str(runtime),
             check=True,
             capture_output=True,
             text=True,

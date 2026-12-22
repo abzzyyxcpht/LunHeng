@@ -213,7 +213,11 @@ class PackagingAndColdPathTests(unittest.TestCase):
             (mod / '__init__.py').write_text('VALUE = 42\n', encoding='utf-8')
             count = precompile_runtime_sdk(rt, python_executable=sys.executable)
             self.assertGreaterEqual(count, 1)
-            self.assertTrue(list((mod / '__pycache__').glob('*.pyc')))
+            pycs = list((mod / '__pycache__').glob('*.pyc'))
+            self.assertTrue(pycs)
+            for pyc in pycs:
+                raw = pyc.read_bytes()
+                self.assertNotIn(str(td).encode('utf-8'), raw)
 
 
 if __name__ == '__main__':

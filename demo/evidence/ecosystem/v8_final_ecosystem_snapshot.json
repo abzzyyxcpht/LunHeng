@@ -1,0 +1,339 @@
+{
+  "schema": "lunheng.v8-final-ecosystem-snapshot.v1",
+  "checked_at_utc": "2026-12-22T07:12:47.992112Z",
+  "hub_assets": [
+    {
+      "kind_label": "Skill",
+      "name": "research-source-audit",
+      "display_name": "科研源稿确定性一致性审计技能",
+      "plugin_type": "skill",
+      "version": "2.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "a26ea43e94e743128aa51dcee4bd94f3",
+      "url": "https://agentichub.openjiuwen.com/skills/a26ea43e94e743128aa51dcee4bd94f3",
+      "publisher_name": "yexinchen",
+      "install_count": 3,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 99684,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "with_repo",
+      "standalone_without_repo": false,
+      "verify_script": "outer/scripts/verify_asset.py",
+      "stdout_tail": "t-verification.v1\", \"verified_at_utc\": \"2026-12-22T07:11:54.046470+00:00\", \"consumer\": \"fresh temporary directory; no desktop UI or model credential\", \"provider_calls\": 0, \"cli\": {\"defect_exit_code\": 1, \"closed\": 1, \"verified\": true}, \"fastmcp\": {\"matches_direct\": true, \"survives_invalid_input\": true}, \"native_mcp\": {\"matches_direct\": true, \"survives_invalid_input\": true}, \"real_project\": \"QASPER 2105.03011v1 with labeled synthetic AuditProbe\", \"boundary\": \"工程与传输一致性证据；不是自然缺陷检出率、科学质量或真实作者收益证据。\"}\n",
+      "stderr_tail": "                │\n│                                                                             │\n└─────────────────────────────────────────────────────────────────────────────┘\n\n\n[12/22/26 15:11:48] INFO     Starting MCP server               transport.py:241\n                             'lunheng-audit' with transport                    \n                             'stdio'                                           \n[12/22/26 15:11:48] Error calling tool 'lunheng_check_numeric_consistency'     \n",
+      "elapsed_s": 9.26
+    },
+    {
+      "kind_label": "Skill",
+      "name": "scientific-quality-v2-skill",
+      "display_name": "五大学科科研质量核查技能",
+      "plugin_type": "skill",
+      "version": "1.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "13c86f1ebd0c4a1689d81f68d705083e",
+      "url": "https://agentichub.openjiuwen.com/skills/13c86f1ebd0c4a1689d81f68d705083e",
+      "publisher_name": "yexinchen",
+      "install_count": 3,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 101406,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "with_output",
+      "standalone_without_repo": true,
+      "verify_script": "outer/scripts/verify_skill.py",
+      "stdout_tail": "eParser for .png\n2026-12-22 15:12:02 | common | default_trace_id | INFO | Registered parser ImageParser for .jpg\n2026-12-22 15:12:02 | common | default_trace_id | INFO | Registered parser ImageParser for .jpeg\n2026-12-22 15:12:02 | common | default_trace_id | INFO | Registered parser ImageParser for .webp\n2026-12-22 15:12:02 | common | default_trace_id | INFO | Registered parser ImageParser for .gif\n2026-12-22 15:12:02 | common | default_trace_id | INFO | Registered parser ImageParser for .jfif\n",
+      "stderr_tail": "",
+      "elapsed_s": 4.03
+    },
+    {
+      "kind_label": "SwarmSkill",
+      "name": "evidence-gated-review-swarm",
+      "display_name": "证据闸门与一票否决双轨蜂群模板",
+      "plugin_type": "swarmskill",
+      "version": "2.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "dd9ae524b4344a958e6f83d9a99dc66b",
+      "url": "https://agentichub.openjiuwen.com/skills/dd9ae524b4344a958e6f83d9a99dc66b",
+      "publisher_name": "yexinchen",
+      "install_count": 4,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 99772,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "plain",
+      "standalone_without_repo": true,
+      "verify_script": "outer/scripts/verify_swarmskill.py",
+      "stdout_tail": "idence-gated-review-swarm\",\n  \"version\": \"2.0.0\",\n  \"verified_at_utc\": \"2026-12-22T07:12:12.936109+00:00\",\n  \"domain_fixture\": \"Enterprise Cloud MSA Legal Contract (cross-domain proof)\",\n  \"phase1_llm_calls\": 7,\n  \"wal_resume_llm_calls\": 0,\n  \"gate_stats\": {\n    \"total\": 3,\n    \"passed\": 2,\n    \"rejected_unbound\": 1\n  },\n  \"verified_findings\": 1,\n  \"disputed_findings_preserved\": 1,\n  \"budget\": {\n    \"total\": 10000,\n    \"spent\": 820,\n    \"remaining\": 9180,\n    \"capped\": false\n  },\n  \"ok\": true\n}\n",
+      "stderr_tail": "s'\n  for match in re.finditer('{0}\\s*'.format(re.escape(sent)), self.original_text):\nE:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\.workswarm-venv\\Lib\\site-packages\\pysbd\\lang\\arabic.py:29: SyntaxWarning: invalid escape sequence '\\.'\n  txt = re.sub('(?<={0})\\.'.format(am), '∯', txt)\nE:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\demo\\.workswarm-venv\\Lib\\site-packages\\pysbd\\lang\\persian.py:29: SyntaxWarning: invalid escape sequence '\\.'\n  txt = re.sub('(?<={0})\\.'.format(am), '∯', txt)\n",
+      "elapsed_s": 8.61
+    },
+    {
+      "kind_label": "Plugin",
+      "name": "verbatim-evidence-rail-plugin",
+      "display_name": "论衡逐字与多模态证据护栏插件",
+      "plugin_type": "agent-plugin",
+      "version": "2.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "37cbb0524cae49ef97198d91d467b489",
+      "url": "https://agentichub.openjiuwen.com/assets/37cbb0524cae49ef97198d91d467b489",
+      "publisher_name": "yexinchen",
+      "install_count": 2,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 104387,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "plain",
+      "standalone_without_repo": true,
+      "verify_script": "outer/scripts/verify_plugin.py",
+      "stdout_tail": "ified_at_utc\": \"2026-12-22T07:12:18.205131+00:00\",\n  \"inherits_openjiuwen_agent_rail\": true,\n  \"provider_calls\": 0,\n  \"checks\": {\n    \"tool_allowlist_enforced\": true,\n    \"tool_budget_cap_enforced\": true,\n    \"secret_redacted\": true,\n    \"verbatim_citation_verified\": 1,\n    \"span_unbound_quarantined\": 1,\n    \"figure_claims_verified\": 2,\n    \"figure_claims_quarantined\": 3,\n    \"ocr_untrusted_stamped\": 3,\n    \"authority_violations_caught\": 4,\n    \"context_tokens_captured\": 612\n  },\n  \"ok\": true\n}\n",
+      "stderr_tail": "",
+      "elapsed_s": 3.2
+    },
+    {
+      "kind_label": "Connector",
+      "name": "academic-citation-connector",
+      "display_name": "标准化开放学术引文与元数据连接器",
+      "plugin_type": "agent-mcp",
+      "version": "2.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "102e5780358f470395087b88f28feb07",
+      "url": "https://agentichub.openjiuwen.com/assets/102e5780358f470395087b88f28feb07",
+      "publisher_name": "yexinchen",
+      "install_count": 2,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 105087,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "plain",
+      "standalone_without_repo": true,
+      "verify_script": "outer/scripts/verify_connector.py",
+      "stdout_tail": "ch\": \"metadata_match\", \"crossref_mismatch_fields\": [\"year\"], \"anti_ssrf_blocked\": true, \"arxiv_atom_match\": \"metadata_match\", \"batch_summary\": {\"total\": 4, \"matched\": 2, \"mismatched\": 0, \"invalid_or_not_found\": 2}, \"epistemic_honesty_preserved\": true, \"five_tier_access_verified\": [\"open_fulltext\", \"user_authorized_fulltext\", \"abstract_only\", \"metadata_only\", \"restricted_access\"], \"paywall_non_bypass_enforced\": true, \"openjiuwen_tools_exported\": [\"verify_doi_metadata\", \"verify_arxiv_metadata\"]}}\n",
+      "stderr_tail": "",
+      "elapsed_s": 4.21
+    },
+    {
+      "kind_label": "Expert",
+      "name": "scientific-reproducibility-expert",
+      "display_name": "科研统计复算与可复现性审查专家",
+      "plugin_type": "agent-template",
+      "version": "2.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "e912ecc1afcf4ea1a41c148610f68808",
+      "url": "https://agentichub.openjiuwen.com/assets/e912ecc1afcf4ea1a41c148610f68808",
+      "publisher_name": "yexinchen",
+      "install_count": 2,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 113382,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "plain",
+      "standalone_without_repo": true,
+      "verify_script": "outer/scripts/verify_expert.py",
+      "stdout_tail": "ppress_naive_count_conflict\": true}, \"other_paired_qualifiers_count\": 6, \"plain_text_false_suppression_avoided\": true, \"reproducibility_8_facets_verified\": 8, \"statistical_boundary_tiers_verified\": [\"directly_recomputable\", \"requires_raw_data\", \"consistency_check_only\", \"requires_biostatistician_review\"], \"openjiuwen_tools_exported\": [\"recompute_confusion_metrics\", \"verify_split_conservation\", \"detect_subset_qualifiers\", \"audit_reproducibility_8_facets\"], \"openjiuwen_live_invoke_passed\": true}}\n",
+      "stderr_tail": "",
+      "elapsed_s": 4.35
+    },
+    {
+      "kind_label": "Expert Team",
+      "name": "research-audit-expert-team",
+      "display_name": "科研论文投稿前双轨证据预审专家团",
+      "plugin_type": "agent-group",
+      "version": "2.0.0",
+      "status": "APPROVED",
+      "publish_result": "publish_success",
+      "asset_id": "da997888fedf4310aa34f7081b010705",
+      "url": "https://agentichub.openjiuwen.com/assets/da997888fedf4310aa34f7081b010705",
+      "publisher_name": "yexinchen",
+      "install_count": 4,
+      "expected_version_match": true,
+      "online_package": {
+        "bytes": 96023,
+        "sha256_downloaded_at_check": true
+      },
+      "zip_crc_ok": true,
+      "verify_ok": true,
+      "verify_exit_code": 0,
+      "verify_mode": "plain",
+      "standalone_without_repo": true,
+      "verify_script": "outer/scripts/verify_expert_team.py",
+      "stdout_tail": "{\n  \"schema\": \"openjiuwen.expert-team-verification.v2\",\n  \"expert_team\": \"research-audit-expert-team\",\n  \"version\": \"2.0.0\",\n  \"verified_at_utc\": \"2026-12-22T07:12:39.973032+00:00\",\n  \"track_a_specialists\": 5,\n  \"track_b_specialists\": 4,\n  \"verbatim_gate_required\": true,\n  \"one_vote_veto_enforced\": true,\n  \"llm_cannot_close_deterministic\": true,\n  \"ok\": true\n}\n",
+      "stderr_tail": "",
+      "elapsed_s": 0.12
+    }
+  ],
+  "hub_all_approved": true,
+  "hub_online_verify_passed_count": 7,
+  "hub_online_verify_total": 7,
+  "upstream_pr_counts": {
+    "total_prs": 10,
+    "merged_prs": 1,
+    "open_prs": 8,
+    "closed_unmerged_prs": 1
+  },
+  "featured_prs": [
+    {
+      "repo": "openJiuwen-ai/agent-core",
+      "number": 4129,
+      "title": "feat(rail): add lightweight ToolBudgetAuditRail for allowlist, per-tool budget caps, and secret-redacted auditing",
+      "url": "https://github.com/openJiuwen-ai/agent-core/pull/4129",
+      "state": "closed",
+      "is_merged": true,
+      "merged_at": "2026-12-19T05:32:38Z",
+      "merge_commit_sha": "9e11bfe77bb08b9790be1a8d7ebeca83c97ae459",
+      "labels": [
+        "ci-successful",
+        "merged"
+      ],
+      "head_sha": "078ccc23971ce9c990c4a0fd4fa19f4fb2b4e8f7",
+      "status_label": "已合并（Merged · CI 全绿）",
+      "relevance": "原创通用 ToolBudgetAuditRail 已正式合入 agent-core 上游主干，对应 Issue #4128 已关闭（completed）",
+      "group": "merged"
+    },
+    {
+      "repo": "openJiuwen-ai/agent-core",
+      "number": 3731,
+      "title": "fix(logging): support configurable console_stream (stdout/stderr) in DefaultLogger",
+      "url": "https://github.com/openJiuwen-ai/agent-core/pull/3731",
+      "state": "open",
+      "is_merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "63becf3256538a6a547140b1c7d5aa412063d5b0",
+      "labels": [
+        "ci-successful"
+      ],
+      "head_sha": "8286be62e1307723ca32a79047a127b66031b568",
+      "status_label": "CI 全绿（待审）",
+      "relevance": "源于本作品 stdio MCP / JSON-IPC 被 stdout 日志污染的真实踩坑，为 DefaultLogger 增加 stderr 配置（关联 Issue #3730，status/ACCEPTED）",
+      "group": "featured_open"
+    },
+    {
+      "repo": "openJiuwen-ai/jiuwenswarm",
+      "number": 16395,
+      "title": "fix(cli): route swarmflow_human answers via chat.swarmflow_reply",
+      "url": "https://github.com/openJiuwen-ai/jiuwenswarm/pull/16395",
+      "state": "open",
+      "is_merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "a55c508ec07f96e91362871d91520c3aec97e52e",
+      "labels": [
+        "ci-successful"
+      ],
+      "head_sha": "e53a22a30d56c94362c802fff1e6bf2dc238f1f9",
+      "status_label": "CI 全绿（待审）",
+      "relevance": "源于长任务 SwarmFlow 人工关口联调：修复 CLI 把 human 回复错误发往普通聊天通道，已按评审意见补全上下文与告警",
+      "group": "featured_open"
+    },
+    {
+      "repo": "openJiuwen-ai/skillhub",
+      "number": 361,
+      "title": "fix(validation): use AST-based scanning for Python content security checks",
+      "url": "https://github.com/openJiuwen-ai/skillhub/pull/361",
+      "state": "open",
+      "is_merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "80da5fcfbf022cff64e885885063a50d1efb86db",
+      "labels": [
+        "ci-successful"
+      ],
+      "head_sha": "39a69d57275917e294c797f04920a962a33e50d5",
+      "status_label": "CI 全绿（待审）",
+      "relevance": "源于 Hub Skill 打包踩坑：修复 Python 安全扫描将正则/方法调用（如 model.eval()）误判为危险调用的 AST 检测（关联 Issue #360）",
+      "group": "featured_open"
+    }
+  ],
+  "curated_policy": "主展示精选 1 项已合并且 CI 全绿的通用护栏 PR + 3 项源于本作品真实集成痛点且 CI 全绿待审的 PR；不以数量堆砌得分。",
+  "all_core_evidence_verified": true,
+  "browser_verification": {
+    "all_hub_pages_rendered": true,
+    "hub_pages": [
+      {
+        "name": "research-source-audit",
+        "url": "https://agentichub.openjiuwen.com/skills/a26ea43e94e743128aa51dcee4bd94f3",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      },
+      {
+        "name": "scientific-quality-v2-skill",
+        "url": "https://agentichub.openjiuwen.com/skills/13c86f1ebd0c4a1689d81f68d705083e",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      },
+      {
+        "name": "evidence-gated-review-swarm",
+        "url": "https://agentichub.openjiuwen.com/skills/dd9ae524b4344a958e6f83d9a99dc66b",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      },
+      {
+        "name": "verbatim-evidence-rail-plugin",
+        "url": "https://agentichub.openjiuwen.com/assets/37cbb0524cae49ef97198d91d467b489",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      },
+      {
+        "name": "academic-citation-connector",
+        "url": "https://agentichub.openjiuwen.com/assets/102e5780358f470395087b88f28feb07",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      },
+      {
+        "name": "scientific-reproducibility-expert",
+        "url": "https://agentichub.openjiuwen.com/assets/e912ecc1afcf4ea1a41c148610f68808",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      },
+      {
+        "name": "research-audit-expert-team",
+        "url": "https://agentichub.openjiuwen.com/assets/da997888fedf4310aa34f7081b010705",
+        "http_status": 200,
+        "display_name_rendered": true,
+        "download_button_present": true,
+        "passed": true
+      }
+    ],
+    "github_pr4129_merged_rendered": true
+  }
+}
