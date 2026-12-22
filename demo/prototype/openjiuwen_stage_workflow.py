@@ -87,18 +87,22 @@ def run_stage_workflow(
     outputs: dict[str, Any] = {}
     node_trace: list[dict[str, Any]] = []
     original_errors: list[Exception] = []
+    components: list[Any] = []
 
     class _StageComponent(WorkflowComponent):
         def __init__(self, index: int, node_name: str, callback: Callable[[], Any]):
             super().__init__()
             self.index = index
             self.node_name = node_name
-            self.callback = callback
+            self.callback: Callable[[], Any] | None = callback
 
         async def invoke(self, inputs, session, context):
             t0 = time.perf_counter()
+            cb = self.callback
+            if cb is None:
+                raise RuntimeError('阶段回调已被释放。')
             try:
-                out = self.callback()
+                out = cb()
             except Exception as exc:
                 original_errors.append(exc)
                 raise
@@ -117,7 +121,9 @@ def run_stage_workflow(
         flow.set_start_comp('start', Start(), inputs_schema={'run_id': '${run_id}'})
         prev = 'start'
         for index, (name, fn) in enumerate(clean, start=1):
-            flow.add_workflow_comp(name, _StageComponent(index, name, fn), inputs_schema={'run_id': '${start.run_id}'})
+            comp = _StageComponent(index, name, fn)
+            components.append(comp)
+            flow.add_workflow_comp(name, comp, inputs_schema={'run_id': '${start.run_id}'})
             flow.add_connection(prev, name)
             prev = name
         flow.set_end_comp('end', End(), inputs_schema={'final_ack': f'${{{prev}.ack}}'})
@@ -125,12 +131,18 @@ def run_stage_workflow(
         session = create_workflow_session()
         session_id = session.get_session_id()
         trace_id = session.get_trace_id()
-        await flow.invoke({'run_id': workflow_id}, session)
+        try:
+            await flow.invoke({'run_id': workflow_id}, session)
+        finally:
+            for comp in components:
+                comp.callback = None
         return session_id, trace_id
 
     try:
         session_id, trace_id = _run_coro(_invoke())
     except Exception:
+        for comp in components:
+            comp.callback = None
         if original_errors:
             raise original_errors[0]
         raise

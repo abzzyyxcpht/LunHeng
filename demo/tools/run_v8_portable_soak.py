@@ -48,6 +48,13 @@ def run_portable_soak(
     old_temp = {k: os.environ.get(k) for k in ('TEMP', 'TMP', 'TMPDIR')}
     tmp_dir = stage / 'tmp'
     tmp_dir.mkdir(parents=True, exist_ok=True)
+    import sys as _sys
+    power_guard_active = False
+    if _sys.platform == 'win32':
+        import ctypes
+        # ES_CONTINUOUS | ES_SYSTEM_REQUIRED：长稳期间禁止系统进入睡眠/后台深度节电
+        if ctypes.windll.kernel32.SetThreadExecutionState(0x80000001):
+            power_guard_active = True
     try:
         with zipfile.ZipFile(zip_path) as zf:
             zf.extractall(stage)
@@ -74,6 +81,9 @@ def run_portable_soak(
             'extracted_inside_worktree': True,
         }
     finally:
+        if power_guard_active and _sys.platform == 'win32':
+            import ctypes
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
         for k, v in old_temp.items():
             if v is None:
                 os.environ.pop(k, None)

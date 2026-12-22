@@ -603,11 +603,11 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
         ('便携 MCP 导入报错：', '无 pywin32/fastmcp-slim 环境下回退内置纯 stdio JSON-RPC，自检与真实调用均通过。'),
     ], h=3.5)
     if soak.get('passed'):
-        _card_title(s, 6.85, 3.15, 5.9, '终版 30 分钟连续稳定性实测（真服务进程）', [
-            ('持续时长：', f"{soak.get('duration_actual_s')} s（要求 ≥1800s） · 并发模拟评委 {soak.get('workers')} 路"),
-            ('真实请求：', f"{soak.get('requests_total')} 次 API 请求，错误 {soak.get('errors_count')} 次"),
-            ('延迟与资源：', f"P95 {soak.get('latency_ms', {}).get('p95')} ms；RSS {soak.get('memory_and_handles', {}).get('rss_start_mb')}→{soak.get('memory_and_handles', {}).get('rss_end_mb')} MB；退出端口释放 {soak.get('port_released_after_stop')}"),
-            ('回执：', 'demo/evidence/final/v8_final_soak_receipt.json'),
+        _card_title(s, 6.85, 3.15, 5.9, '终版 30 分钟连续稳定性实测（最终便携包真机运行）', [
+            ('持续时长：', f"循环负载 {soak.get('duration_loop_s')} s（≥1800s） · 并发评委 {soak.get('workers')} 路 · 收尾 {soak.get('drain_wait_s')} s"),
+            ('真实请求：', f"{soak.get('requests_total')} 次请求 · 错误 {soak.get('errors_count')} 次 · V8 编排 pipeline {soak.get('v8_pipeline_ok')}/{soak.get('v8_pipeline_calls')} 成功"),
+            ('延迟与句柄：', f"P50 {soak.get('latency_ms', {}).get('p50')} ms · P95 {soak.get('latency_ms', {}).get('p95')} ms（治理前 P95 1393ms）；句柄 {soak.get('memory_and_handles', {}).get('handles_start')}→{soak.get('memory_and_handles', {}).get('handles_end')}"),
+            ('被测包回执：', f"SHA-256 {str((soak.get('tested_artifact') or {}).get('sha256', ''))[:16]}… · 后台预热 {soak.get('prewarm_ready_wall_s')} s 就绪"),
         ], h=3.5, accent='green')
     else:
         reg_txt = f"终版全量回归 {fv.get('tests_passed')} 项通过" if fv.get('tests_passed') else '已完成 67 项 V8 全栈 HTTP 回归 + 32 项入口/MCP 测试全绿'

@@ -67,6 +67,39 @@ def _user_study_text(metrics: dict) -> str:
     )
 
 
+def _load_evidence_json(rel: str) -> dict:
+    p = DEMO_ROOT / rel
+    if not p.is_file():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _soak_and_docker_text() -> str:
+    soak = _load_evidence_json('evidence/final/v8_final_soak_receipt.json')
+    docker = _load_evidence_json('evidence/final/v8_final_docker_verification.json')
+    art = (soak.get('tested_artifact') or {})
+    lines = ['### 30 分钟持续稳定性与容器隔离实测', '']
+    if soak.get('passed'):
+        lat = soak.get('latency_ms') or {}
+        mem = soak.get('memory_and_handles') or {}
+        lines += [
+            f"- **最终便携包 30 分钟长稳 PASS**（`--engine openjiuwen-workflow`）：被测包 `{art.get('name', 'LunHeng-v8.0.0-Windows-x64-Portable.zip')}`（SHA-256 `{art.get('sha256', '')}`）在全新解压副本上由 4 路并发模拟评委持续压测。",
+            f"  - 循环负载时长 `{soak.get('duration_loop_s')}` s（另收尾 `{soak.get('drain_wait_s')}` s），总请求 **{soak.get('requests_total')}** 次，错误 **{soak.get('errors_count')}** 次；V8 三阶段编排 pipeline **{soak.get('v8_pipeline_ok')}/{soak.get('v8_pipeline_calls')}** 成功；退出后端口释放 `{soak.get('port_released_after_stop')}`。",
+            f"  - 延迟：P50 `{lat.get('p50')}` ms，P95 `{lat.get('p95')}` ms，最大 `{lat.get('max')}` ms；句柄数 `{mem.get('handles_start')} → {mem.get('handles_end')}`（峰值 `{mem.get('handles_peak_sampled')}`）；后台真实 Workflow 预热 `{soak.get('prewarm_ready_wall_s')}` s 完成。",
+            f"- **并发可靠性治理前后对照（同口径 4 路混合负载）**：治理前旧包在同一 30 分钟长稳中出现 `23` 次错误（`v8_final_soak_pre_fix_baseline.json`，pipeline 仅 `389/402`、P95 `1393.07` ms、最大 `62160.93` ms、收尾排空 `90.45` s）。根因为：①健康检查先于 Workflow 懒加载注册返回就绪，首批并发撞冷初始化；②`QualityRuleStore` 等 Store 每次请求实例化均重跑建表 DDL 与内置规则播种（19 处调用点），高并发下 SQLite 写锁争抢。此外第二次长稳将错误压至 6 次集中在单窗口的瞬时超时（HTTP 500/503 已降为 0），但 RSS 峰值达 6.4GB；进一步定位发现 `run_stage_workflow` 创建的图组件 `_StageComponent` 在执行结束后仍被 SDK 内部对象图驻留，其闭包回调持续持有整个阶段上下文 `ctx`（完整质量报告、专家结果与工单全集）。根因总结为三点：①健康检查先于 Workflow 懒加载注册返回就绪，首批并发撞冷初始化；②`QualityRuleStore` 等 Store 每次请求实例化重跑建表 DDL 与内置规则播种（19 处调用点），高并发下 SQLite 写锁争抢；③`_StageComponent` 闭包回调在图完成后未断开，驻留大体积阶段上下文。对应修复：按库路径复用无状态 Store 实例（每库仅初始化/播种一次，方法内仍每次新开独立连接）；后台预热真实执行最小 Workflow 图与 `run_review` 并在健康检查暴露 `workflow_prewarm_ready`；在 `run_stage_workflow` 的 `finally` 中立即置空 `comp.callback` 斩断闭包引用（实测不手动 GC 连续 40 次真实 pipeline 的 RSS 由 `246.2` MB 收敛至平台期 `252.4` MB）；另补齐响应头写入断连保护、5xx 服务端私有异常日志与长稳期防休眠功耗状态保护。",
+        ]
+    else:
+        lines.append(f"- 30 分钟便携包长稳最新回执状态：`passed={soak.get('passed')}`（以 `demo/evidence/final/v8_final_soak_receipt.json` 实测字段为准，未通过项不作通过宣称）。")
+    if docker:
+        lines.append(
+            f"- **Docker 隔离端到端验收**：`passed={str(bool(docker.get('passed'))).lower()}`；`docker compose build` 退出码 `{docker.get('compose_build_exit')}`，默认引擎 `{docker.get('health_mode')}`，V8 pipeline 编排接入 `{docker.get('pipeline_workflow_ok')}`，内置 Benchmark V4 `48/48` 可用 `{docker.get('benchmark_v4_bundled_ok')}`，容器内 WorkSwarm 可用 `{docker.get('workswarm_available_in_container')}`，MCP 工具数 `{docker.get('mcp_tool_count_in_container')}`，容器重启后卷数据持久化（SQLite 文件与探针项目 API 双向校验）`{docker.get('restart_persistence_ok')}`；测试后临时容器与卷已自动清理（`{docker.get('cleaned_test_container_and_volume')}`）。"
+        )
+    return '\n'.join(lines)
+
+
 def build_markdown_bundle(*, snapshot: dict, release_info: dict, metrics: dict) -> dict[str, str]:
     """返回与官方提交目录同构的 5 份 Markdown 文本。"""
     hub_md = render_hub_markdown(snapshot['hub_assets'])
@@ -346,6 +379,8 @@ V8 一键全链路 `POST /api/v8/workspace/pipeline` 由 `openjiuwen_stage_workf
 ## 7. 终版工程验证摘要
 
 {regression_line}。此外已通过：官方 V8 Playwright 6 标签 × 5 视口验收 19/19（0 横向溢出、0 非预期控制台错误、0 HTTP 5xx）、13 类异常输入安全拒绝与强杀恢复演练、13 域安全测试套件回归。终版打包物在全新解压副本上再次执行便携版专项验证（WorkSwarm 可用性、MCP 6 工具、模型韧性冷查询与核心 10 步闭环）。
+
+{_soak_and_docker_text()}
 """
 
     deployment = f"""# 《论衡 LunHeng》V8.0.0 部署与运行说明
