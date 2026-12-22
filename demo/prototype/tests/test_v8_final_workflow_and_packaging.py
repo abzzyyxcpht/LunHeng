@@ -206,6 +206,7 @@ class PackagingAndColdPathTests(unittest.TestCase):
             self.assertTrue((base / 'v8_round4_benchmark_v4_cases.json').is_file())
             self.assertTrue((base / 'v8_round4_benchmark_v4_receipt.json').is_file())
             self.assertTrue((base / 'v8_round4_model_eval_receipt.json').is_file())
+            self.assertTrue((app / 'source' / 'tools' / 'serve_mcp.py').is_file())
 
             rt = Path(td) / 'runtime'
             mod = rt / 'studio-sdk' / 'tiny_pkg'

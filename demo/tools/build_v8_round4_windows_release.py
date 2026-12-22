@@ -98,7 +98,7 @@ def copy_v8_sources(app: Path) -> set[str]:
         if n.startswith(('prototype/', 'examples/', 'config/', 'ecosystem/'))
         and not n.startswith('prototype/tests/')
     }
-    names.update({'LICENSE', 'THIRD_PARTY.md', 'tools/windows_portable/runtime-lock.json'})
+    names.update({'LICENSE', 'THIRD_PARTY.md', 'tools/serve_mcp.py', 'tools/windows_portable/runtime-lock.json'})
     # Include the open-research public corpus snapshot if present so offline provenance works out of the box
     extra_evidence = {
         'evidence/benchmark/v8_open_research_corpus.json',
