@@ -79,13 +79,23 @@ def build_markdown_bundle(*, snapshot: dict, release_info: dict, metrics: dict) 
     i_sha = release_info['installer_sha256']
     p_mb = release_info['portable_bytes'] / (1024 * 1024)
     i_mb = release_info['installer_bytes'] / (1024 * 1024)
-    mv = (metrics.get('final_verification') or {}).get('tests_passed')
-    regression_line = (
-        f"终版分支全量回归 **{mv} 项通过**（详见 `demo/evidence/final/` 机读回执）"
-        if mv else
-        "本终版分支实测增量与核心回归：**32 项新增与入口测试通过、67 项 V8 全栈 HTTP 测试通过、19/19 官方 Playwright E2E 通过**"
-        "（历史 RC1 基线于 2026-12-18 录得 112 套件 / 1,252 用例全过，作为未变更底座参考）"
-    )
+    fv = metrics.get('final_verification') or {}
+    mv = fv.get('tests_passed')
+    if fv.get('tests_total') and fv.get('failures', 1) == 0 and fv.get('errors', 1) == 0 and mv:
+        regression_line = (
+            f"终版分支全量回归 **{mv}/{fv['tests_total']} 通过（0 失败 / 0 错误，跳过 {fv.get('skipped', 0)} 项如实统计）**"
+            "（详见 `demo/evidence/final/` 机读回执）"
+        )
+    elif fv.get('tests_total'):
+        regression_line = (
+            f"终版分支全量回归共 {fv['tests_total']} 项：通过 {fv.get('tests_passed')}、失败 {fv.get('failures')}、"
+            f"错误 {fv.get('errors')}、跳过 {fv.get('skipped')}（详见回执如实披露）"
+        )
+    else:
+        regression_line = (
+            "本终版分支实测增量与核心回归：**32 项新增与入口测试通过、67 项 V8 全栈 HTTP 测试通过、19/19 官方 Playwright E2E 通过**"
+            "（历史 RC1 基线于 2026-12-18 录得 112 套件 / 1,252 用例全过，作为未变更底座参考）"
+        )
 
     readme = f"""# 论衡 LunHeng — 基于 openJiuwen 的可信科研证据与投稿准备智能体
 
