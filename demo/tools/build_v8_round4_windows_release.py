@@ -131,15 +131,23 @@ def copy_v8_sources(app: Path) -> set[str]:
 
     (app / '本地测试.txt').write_bytes(
         (
-            '论衡 LunHeng V8.0 Round 4（独立发行版，与 V7.0.0 完全隔离）\r\n'
+            '论衡 LunHeng V8.0 正式竞赛版（独立发行版，与 V7.0.0 完全隔离）\r\n'
             '完整解压后双击“论衡.exe”，进入本机桌面工作台（支持中文路径、空格路径与非管理员运行）。\r\n'
-            '左侧“研究工作室”内置阅读器 V3、11 态工单 V2、动态专家与五阶段反证、科研质量驾驶舱、Agent 轨迹浏览器与 9 态长期任务中心。\r\n'
+            '默认直接进入 V8 研究工作台（阅读器 V3、11 态工单 V2、动态专家与五阶段反证、科研质量驾驶舱、Agent 轨迹浏览器与 9 态长期任务中心。\r\n'
             '无密钥即可完整运行离线确定性核查、QASPER/SciFact 真实公开论文演示与 WAL 断点恢复；在线模型须自行配置服务密钥并显式授权。\r\n'
             '程序目录与用户数据目录严格分离：卸载安装版仅移除程序文件，保留全部项目数据库、审计链与凭据。\r\n'
         ).encode('utf-8-sig')
     )
     shutil.copyfile(DEMO_ROOT / 'LICENSE', app / 'LICENSE')
     return names
+
+
+def customize_nsis_script(source_text: str, version: str, release_label: str) -> str:
+    """Return NSIS script text with final version/channel labels instead of Round 4 RC labels."""
+    out = source_text.replace('论衡 LunHeng V8.0 (Round 4)', '论衡 LunHeng V8.0')
+    out = out.replace('8.0.0-round4', version)
+    out = out.replace('V8.0 Round 4', release_label)
+    return out
 
 
 def precompile_runtime_sdk(runtime: Path, python_executable: Path | str | None = None) -> int:
@@ -210,6 +218,10 @@ def build_v8_release(
     stage_dir: Path,
     runtime_src: Path,
     sdk_site: Path,
+    version: str = VERSION_STRING,
+    release_label: str = 'V8.0 Round 4',
+    portable_name: str = PORTABLE_ZIP_NAME,
+    installer_name: str = INSTALLER_EXE_NAME,
 ) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     if stage_dir.exists():
@@ -240,8 +252,8 @@ def build_v8_release(
         manifest = {
             'schema_version': 'lunheng.release-manifest.v8r4',
             'product': 'LunHeng (论衡) V8.0',
-            'version': VERSION_STRING,
-            'channel': 'V8.0 Round 4 Release Readiness',
+            'version': version,
+            'channel': release_label,
             'git_branch': branch,
             'git_commit': commit,
             'built_at_utc': built_at,
@@ -274,9 +286,13 @@ def build_v8_release(
         rem_lines = [f'Delete "$INSTDIR\\{nsis_escape(p)}"' for p in files]
         rem_lines += [f'RMDir "$INSTDIR\\{nsis_escape(d)}"' for d in dirs]
         removal_nsh.write_text('\n'.join(rem_lines) + '\n', encoding='utf-8-sig')
+        (temp / 'installer_final.nsi').write_text(
+            customize_nsis_script((FILES / 'installer_v8.nsi').read_text(encoding='utf-8-sig'), version, release_label),
+            encoding='utf-8',
+        )
 
-        portable_tmp = temp / PORTABLE_ZIP_NAME
-        installer_tmp = temp / INSTALLER_EXE_NAME
+        portable_tmp = temp / portable_name
+        installer_tmp = temp / installer_name
 
         with ThreadPoolExecutor(max_workers=1) as pool:
             nsis_future = pool.submit(
@@ -290,7 +306,7 @@ def build_v8_release(
                     '/DSETUP=' + str(installer_tmp),
                     '/DICONFILE=' + str(temp / 'seal.ico'),
                     '/DREMOVAL=' + str(removal_nsh),
-                    str(FILES / 'installer_v8.nsi'),
+                    str(temp / 'installer_final.nsi'),
                 ],
                 check=True,
                 capture_output=True,
@@ -307,18 +323,18 @@ def build_v8_release(
                     raise ValueError(f'V8 Portable ZIP CRC failure on member: {bad}')
             nsis_res = nsis_future.result()
 
-        portable_out = output_dir / PORTABLE_ZIP_NAME
-        installer_out = output_dir / INSTALLER_EXE_NAME
+        portable_out = output_dir / portable_name
+        installer_out = output_dir / installer_name
         os.replace(portable_tmp, portable_out)
         os.replace(installer_tmp, installer_out)
 
     manifest['artifacts'] = {
-        PORTABLE_ZIP_NAME: {
+        portable_name: {
             'bytes': portable_out.stat().st_size,
             'sha256': sha256_file(portable_out),
             'entry_count': len(files),
         },
-        INSTALLER_EXE_NAME: {
+        installer_name: {
             'bytes': installer_out.stat().st_size,
             'sha256': sha256_file(installer_out),
         },
@@ -343,6 +359,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--stage', type=Path, default=DEFAULT_STAGE_DIR)
     parser.add_argument('--runtime-dir', type=Path, default=DEFAULT_RUNTIME_DIR)
     parser.add_argument('--sdk-site', type=Path, default=DEFAULT_SDK_SITE)
+    parser.add_argument('--version', default=VERSION_STRING)
+    parser.add_argument('--release-label', default='V8.0 Round 4')
+    parser.add_argument('--portable-name', default=PORTABLE_ZIP_NAME)
+    parser.add_argument('--installer-name', default=INSTALLER_EXE_NAME)
     args = parser.parse_args(argv)
 
     manifest = build_v8_release(
@@ -350,6 +370,10 @@ def main(argv: list[str] | None = None) -> int:
         stage_dir=args.stage.resolve(),
         runtime_src=args.runtime_dir.resolve(),
         sdk_site=args.sdk_site.resolve(),
+        version=args.version,
+        release_label=args.release_label,
+        portable_name=args.portable_name,
+        installer_name=args.installer_name,
     )
     print(json.dumps({
         'version': manifest['version'],

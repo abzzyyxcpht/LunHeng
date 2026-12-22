@@ -220,5 +220,17 @@ class PackagingAndColdPathTests(unittest.TestCase):
                 self.assertNotIn(str(td).encode('utf-8'), raw)
 
 
+
+    def test_customize_nsis_script_replaces_round4_metadata(self):
+        from tools.build_v8_round4_windows_release import customize_nsis_script
+
+        raw = 'DisplayVersion "8.0.0-round4"\nDisplayName "论衡 LunHeng V8.0 (Round 4)"\nV8.0 Round 4 独立安装'
+        out = customize_nsis_script(raw, '8.0.0', 'V8.0 正式竞赛版')
+        self.assertIn('DisplayVersion "8.0.0"', out)
+        self.assertIn('论衡 LunHeng V8.0"', out)
+        self.assertNotIn('Round 4', out)
+        self.assertNotIn('8.0.0-round4', out)
+
+
 if __name__ == '__main__':
     unittest.main()
