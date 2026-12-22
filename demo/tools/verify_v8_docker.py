@@ -24,7 +24,10 @@ def _docker(args: list[str], timeout: int = 1800, check: bool = True) -> subproc
 
 def _http(method: str, url: str, body: dict | None = None, timeout: float = 60.0) -> tuple[int, Any]:
     data = json.dumps(body, ensure_ascii=False).encode('utf-8') if body is not None else None
-    req = Request(url, data=data, headers={'Content-Type': 'application/json'} if data else {}, method=method)
+    headers = {'Host': '127.0.0.1:8770'}
+    if data is not None:
+        headers['Content-Type'] = 'application/json'
+    req = Request(url, data=data, headers=headers, method=method)
     with urlopen(req, timeout=timeout) as r:
         raw = r.read().decode('utf-8', errors='replace')
         try:
