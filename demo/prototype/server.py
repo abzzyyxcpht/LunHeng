@@ -8,6 +8,7 @@ import json
 import mimetypes
 import sqlite3
 import sys
+import traceback
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -127,8 +128,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options', 'nosniff')
         if filename is not None:
             self.send_header('Content-Disposition', "attachment; filename*=UTF-8''" + quote(filename, safe=''))
-        self.end_headers()
         try:
+            self.end_headers()
             self.wfile.write(data)
         except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):
             pass  # Browser navigated away while a read-only request completed.
@@ -138,12 +139,18 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             return self.handle_get()
-        except sqlite3.OperationalError:
+        except sqlite3.OperationalError as exc:
+            print(f'[lunheng-503] GET {urlsplit(self.path).path} OperationalError: {exc}', file=sys.stderr, flush=True)
             return self.send_payload(503, {'error': SESSION_STORAGE_UNAVAILABLE})
         except (ValueError, TypeError, KeyError):
             return self.send_payload(400, {'error': '查询参数不正确'})
-        except RuntimeError:
+        except RuntimeError as exc:
+            print(f'[lunheng-503] GET {urlsplit(self.path).path} RuntimeError: {exc}', file=sys.stderr, flush=True)
             return self.send_payload(503, {'error': '本机模型公开配置无法读取，请检查config/model.json'})
+        except Exception:
+            traceback.print_exc(file=sys.stderr)
+            sys.stderr.flush()
+            raise
 
     def handle_get(self):
         route = urlsplit(self.path).path
@@ -167,7 +174,8 @@ class Handler(BaseHTTPRequestHandler):
         if route == '/api/health':
             missing = missing_assets(WEB)
             health = {'ok': not missing, 'version': 'demo-1.0', 'mode': self.server.audit_mode,
-                      'llm_called': False, 'semantic_review': 'computed-facts-and-two-model-stages'}
+                      'llm_called': False, 'semantic_review': 'computed-facts-and-two-model-stages',
+                      'workflow_prewarm_ready': (self.server.audit_mode != 'openjiuwen-workflow' or _PREWARM_STATE['ready'])}
             if missing:
                 health.update(error='工作台资源不完整，无法正常打开。', missing=missing)
             return self.send_payload(503 if missing else 200, health)
@@ -1319,11 +1327,14 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 result = review(data)
             self.send_payload(200, result)
-        except sqlite3.OperationalError:
+        except sqlite3.OperationalError as exc:
+            print(f'[lunheng-503] POST {urlsplit(self.path).path} OperationalError: {exc}', file=sys.stderr, flush=True)
             self.send_payload(503, {'error': SESSION_STORAGE_UNAVAILABLE})
         except (ValueError, KeyError, TypeError, RecursionError) as exc:
             self.send_payload(400, {'error': str(exc)})
         except Exception:
+            traceback.print_exc(file=sys.stderr)
+            sys.stderr.flush()
             self.send_payload(500, {'error': '审计执行失败，请检查服务端运行环境；未返回成功报告'})
 
 
@@ -1354,6 +1365,8 @@ def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.
     server.task_store = ResearchTaskStore(server.session_store.path.parent / 'agent_tasks.sqlite3')
     server.v6_benchmark_store = BenchmarkHistoryStore(server.session_store.path.parent / 'v6_benchmarks.sqlite3')
     server.local_model_config_path = server.session_store.path.parent / 'model_config.json'
+    if mode == 'openjiuwen-workflow':
+        start_background_prewarm()
     return server
 
 
@@ -1366,25 +1379,43 @@ def build_arg_parser():
     return parser
 
 
+_PREWARM_STATE: dict[str, object] = {'started': False, 'ready': False, 'error': None, 'thread': None}
+_PREWARM_LOCK = Lock()
+
+
 def start_background_prewarm():
-    """Warm openJiuwen workflow imports and WorkSwarm worker status off the request path."""
+    """Warm openJiuwen Workflow imports and real graph invocations off the request path (once per process)."""
     from threading import Thread
 
     def _warm():
         try:
             import time as _time
-            _time.sleep(1.0)
+            _time.sleep(0.5)
             from prototype.privacy_logging import configure_private_sdk_logging
             configure_private_sdk_logging()
             from openjiuwen.core.workflow import Workflow  # noqa: F401
             from prototype.jiuwen_swarm import runtime_status
             runtime_status()
-        except Exception:
-            pass
+            from prototype.openjiuwen_stage_workflow import run_stage_workflow
+            run_stage_workflow('lunheng_prewarm_probe', [('warmup', lambda: {'ready': True})])
+            from prototype.jiuwen_adapter import run_review
+            asyncio.run(run_review(sample_input()))
+        except Exception as exc:
+            _PREWARM_STATE['error'] = f'{type(exc).__name__}: {exc}'
+            traceback.print_exc(file=sys.stderr)
+            sys.stderr.flush()
+        finally:
+            _PREWARM_STATE['ready'] = True
 
-    t = Thread(target=_warm, name='lunheng-sdk-prewarm', daemon=True)
-    t.start()
-    return t
+    with _PREWARM_LOCK:
+        existing = _PREWARM_STATE.get('thread')
+        if _PREWARM_STATE['started'] and existing is not None:
+            return existing
+        t = Thread(target=_warm, name='lunheng-sdk-prewarm', daemon=True)
+        _PREWARM_STATE['started'] = True
+        _PREWARM_STATE['thread'] = t
+        t.start()
+        return t
 
 
 def main():

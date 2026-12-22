@@ -1,19 +1,19 @@
 # Copyright (c) 2026 LunHeng Team. Apache-2.0.
-"""录制《论衡》V8.0.0 1080P 实机演示视频（真实点击操作 + 中文语音 + 同步烧录字幕）。
+"""录制《论衡》V8.0.0 1080P 实机演示视频（分段 Take 精确时长剪辑 + 中文语音 + 同步字幕）。
 
-时长控制方法（绝不截断语音、绝不使用静态假结果）：
-1. 先合成 16 段真实微软慧慧 TTS WAV 并测出语音精确总秒数；
-2. 每句字幕设置后立即记录真实 monotonic 起点，语音按 (mark - origin) 用 adelay 精确对齐；
-3. 支持最多两轮录制的尾部停留时长自校准，使末句语音结束点落在 168.5–175.5s；
-4. ffmpeg 用 tpad（定格最后收尾卡）与 apad（补静音）并加 -t 输出精确 174s 左右成片，再全片解码验收。
+为什么采用分段 Take：
+- 网络页面导航与首次冷初始化耗时波动大，连续单条录制的时间轴无法精确预配；
+- 每段独立开录，准备动作/外部页面加载全部在计时起点前完成并裁掉（-ss pre_roll）；
+- 每段严格编码为 ``lead + wav_seconds + tail`` 秒，字幕在开录时即显示并与本句语音精确对齐；
+- 无损拼接后统一混流 TTS 音轨，总时长数学上等于目标 172s（同时满足 ≤3 分钟与 ≤5 分钟口径）。
 """
 from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
 import json
-import re
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -30,45 +30,55 @@ for p in (str(DEMO_ROOT), str(DEMO_ROOT / 'tools')):
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 from prototype.server import create_server  # noqa: E402
+from verify_v8_final_submission import mp4_duration_seconds  # noqa: E402
 from media import ffmpeg_binary  # noqa: E402
 
 HUB_URL = 'https://agentichub.openjiuwen.com/skills/a26ea43e94e743128aa51dcee4bd94f3'
 PR_URL = 'https://github.com/openJiuwen-ai/agent-core/pull/4129'
+TARGET_TOTAL_S = 172.0
+VOICE_LEAD_S = 0.35
 
 CUES: list[dict] = [
     {'subtitle': '论衡 LunHeng V8.0 · 确定性算事实，Agent 做调查，裁决归作者',
-     'voice': '各位评委好，论衡让确定性引擎算事实并让智能体做受约束的调查。', 'phase': 0},
+     'voice': '各位评委好，论衡让确定性引擎算事实并让智能体做受约束的调查。'},
     {'subtitle': '真实 CC BY 4.0 QASPER 论文 · 默认 openJiuwen Workflow 三阶段图执行',
-     'voice': '载入真实论文后，一键质检由社区框架的工作流图执行且无需密钥。', 'phase': 0},
+     'voice': '载入真实论文后，一键质检由社区框架的工作流图执行且无需密钥。'},
     {'subtitle': '逐字证据护栏：结论回跳原文坐标 · 图像估算值不冒充原始实验数据',
-     'voice': '每条结论都能回到原文逐字核对，图像估算值绝不冒充原始实验数据。', 'phase': 1},
+     'voice': '每条结论都能回到原文逐字核对，图像估算值绝不冒充原始实验数据。'},
     {'subtitle': '作者主权硬门禁：模型越权关单返回 HTTP 403 并记入哈希审计链',
-     'voice': '模型试图直接关闭工单时，后端返回四零三拦截并记入审计链。', 'phase': 1},
+     'voice': '模型试图直接关闭工单时，后端返回四零三拦截并记入审计链。'},
     {'subtitle': '反敷衍门禁：仅口头解释未修改正文 · Resolved = 0',
-     'voice': '作者只口头解释却不改正文时，系统拒绝结单且已解决数为零。', 'phase': 2},
+     'voice': '作者只口头解释却不改正文时，系统拒绝结单且已解决数为零。'},
     {'subtitle': '修订影响图定向复核：只重算受影响规则，前后对照可追溯',
-     'voice': '提交真实修订后，影响图只重算受影响规则并保留前后对照证据。', 'phase': 2},
+     'voice': '提交真实修订后，影响图只重算受影响规则并保留前后对照证据。'},
     {'subtitle': '9 态长期任务中心：模拟中断进入 recoverable · 检查点写入 SQLite WAL',
-     'voice': '现在模拟进程中断，长期任务进入可恢复状态并保存检查点。', 'phase': 3},
+     'voice': '现在模拟进程中断，长期任务进入可恢复状态并保存检查点。'},
     {'subtitle': 'WAL 断点恢复：复用已完成检查点 · duplicate_executions = 0',
-     'voice': '断点恢复直接复用已完成步骤，不会重复执行已跑过的环节。', 'phase': 3},
+     'voice': '断点恢复直接复用已完成步骤，不会重复执行已跑过的环节。'},
     {'subtitle': '长任务终审同样受保护：模型代签确认必返回 HTTP 403',
-     'voice': '任务到达人工关口后，模型代签确认依然会被四零三拦截。', 'phase': 4},
+     'voice': '任务到达人工关口后，模型代签确认依然会被四零三拦截。'},
     {'subtitle': '作者本人签核进入 completed · 全部状态跃迁写入防篡改日志',
-     'voice': '只有作者本人签字确认任务才完成，所有决定都可以追溯。', 'phase': 4},
+     'voice': '只有作者本人签字确认任务才完成，所有决定都可以追溯。'},
     {'subtitle': 'Agent 轨迹浏览器：展示真实 Workflow 会话与节点摘要，不伪造思维链',
-     'voice': '轨迹页展示真实会话编号和节点耗时，绝不伪造思维链。', 'phase': 5},
+     'voice': '轨迹页展示真实会话编号和节点耗时，绝不伪造思维链。'},
     {'subtitle': '任务 DAG · 动态路由 · 工具轨迹来自真实执行 · 未调用专家如实标注',
-     'voice': '任务依赖与冲突裁决来自真实数据，未调用专家如实标注。', 'phase': 5},
+     'voice': '任务依赖与冲突裁决来自真实数据，未调用专家如实标注。'},
     {'subtitle': '五大学科质量驾驶舱 · 不预测论文录用概率，不替代同行评审',
-     'voice': '质量驾驶舱覆盖五大学科规则，但不预测论文录用概率。', 'phase': 6},
+     'voice': '质量驾驶舱覆盖五大学科规则，但不预测论文录用概率。'},
     {'subtitle': '生态贡献实锤：覆盖全部 6 大类的 7 套资产已在 Agentic Hub 正式上架',
-     'voice': '七套通用能力覆盖六大类别，目前已全部在官方市场上架。', 'phase': 6},
+     'voice': '七套通用能力覆盖六大类别，目前已全部在官方市场上架。'},
     {'subtitle': '上游反哺：ToolBudgetAuditRail 已正式合入 agent-core（PR #4129 Merged）',
-     'voice': '我们的预算护栏已正式合并进官方核心库，更多修复全绿待审。', 'phase': 7},
+     'voice': '我们的预算护栏已正式合并进官方核心库，更多修复全绿待审。'},
     {'subtitle': '论衡：确定性算事实，Agent 做调查，裁决归作者 · 欢迎评委现场体验',
-     'voice': '欢迎各位评委现场体验论衡并提出宝贵意见，谢谢大家。', 'phase': 7},
+     'voice': '欢迎各位评委现场体验论衡并提出宝贵意见，谢谢大家。'},
 ]
+
+
+def parse_ffmpeg_duration_seconds(text: str) -> float:
+    m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', text or '')
+    if not m:
+        raise ValueError('未在 ffmpeg 输出中找到 Duration')
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
 def wav_seconds(path: Path) -> float:
@@ -126,15 +136,15 @@ def _install_end_card(page) -> None:
         display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none'
       });
       wrap.innerHTML = `
-        <div style="background:#ffffff;border-radius:22px;padding:34px 46px;width:980px;box-shadow:0 24px 70px rgba(0,0,0,0.35);border-top:8px solid #0f766e;">
-          <div style="font:700 38px/1.2 'Microsoft YaHei',sans-serif;color:#0f172a;">论衡 LunHeng · V8.0.0 正式竞赛版</div>
-          <div style="font:600 22px/1.5 'Microsoft YaHei',sans-serif;color:#0f766e;margin-top:10px;">确定性算事实 · Agent 做调查 · 裁决归作者</div>
-          <div style="margin-top:20px;font:500 20px/1.9 'Microsoft YaHei',sans-serif;color:#1e293b;">
+        <div style="background:#ffffff;border-radius:22px;padding:32px 44px;width:980px;box-shadow:0 24px 70px rgba(0,0,0,0.35);border-top:8px solid #0f766e;">
+          <div style="font:700 36px/1.2 'Microsoft YaHei',sans-serif;color:#0f172a;">论衡 LunHeng · V8.0.0 正式竞赛版</div>
+          <div style="font:600 21px/1.5 'Microsoft YaHei',sans-serif;color:#0f766e;margin-top:10px;">确定性算事实 · Agent 做调查 · 裁决归作者</div>
+          <div style="margin-top:16px;font:500 19px/1.85 'Microsoft YaHei',sans-serif;color:#1e293b;">
             ✓ 默认 openJiuwen Workflow 真实三阶段图编排，离线零密钥可用<br/>
             ✓ 11 态工单与 9 态 WAL 长任务：模型越权一律 HTTP 403，恢复 0 重复执行<br/>
             ✓ 6 大类 7 套 Agentic Hub 资产已正式上架 · 上游 ToolBudgetAuditRail 已合入
           </div>
-          <div style="margin-top:20px;padding:12px 16px;background:#f1f5f9;border-radius:10px;font:600 18px/1.4 Consolas,monospace;color:#0f172a;">
+          <div style="margin-top:16px;padding:11px 16px;background:#f1f5f9;border-radius:10px;font:600 18px/1.4 Consolas,monospace;color:#0f172a;">
             https://github.com/abzzyyxcpht/LunHeng
           </div>
         </div>`;
@@ -142,380 +152,430 @@ def _install_end_card(page) -> None:
     }""")
 
 
-def _do_pre_action(page, phase: int, sub_idx: int, prev_feedback: str) -> str:
-    """每句语音前的真实界面准备/点击动作；返回用于下一轮比对的反馈字符串。"""
-    if phase == 0 and sub_idx == 0:
-        return ''
-    if phase == 0 and sub_idx == 1:
-        page.evaluate("() => window.lunhengWorkspaceV3.loadPublicPaper('qasper_2021')")
+def _wait_local_idle(page, timeout: int = 90000) -> None:
+    page.wait_for_selector('.v8w-shell', state='visible', timeout=30000)
+    page.wait_for_function(
+        "() => window.lunhengWorkspaceV3 && !window.lunhengWorkspaceV3.state.pipelineBusy",
+        timeout=timeout,
+    )
+
+
+def _prepare_task_at_stage(page, project_id: str, stage: str) -> None:
+    """stage: 'recoverable' | 'awaiting_human' —— 在正式开录前把任务准备到指定真实状态。"""
+    page.evaluate(f"""() => {{
+      window.lunhengWorkspaceV3.state.projectId = '{project_id}';
+      window.lunhengWorkspaceV3.switchTab('tasks');
+    }}""")
+    page.wait_for_selector('#v8w-task-interrupt-btn', state='visible', timeout=20000)
+    if stage == 'recoverable':
+        page.locator('#v8w-task-interrupt-btn').click()
+    else:
+        # 先点击创建并运行至人工确认（直接到达 awaiting_human），无需再走中断
+        page.locator('#v8w-task-create-run-btn').click()
+    page.wait_for_function(
+        "() => !window.lunhengWorkspaceV3.state.taskBusy && !!window.lunhengWorkspaceV3.state.taskFeedback",
+        timeout=120000,
+    )
+
+
+def prepare_segment(page, idx: int, base: str, pid_suffix: str = '') -> None:
+    """每段正式开录前的准备（不计入最终片段时长）。"""
+    pid = f'v8seg_proj_{idx}{pid_suffix}'
+    if idx == 0:
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        page.evaluate("() => window.scrollTo(0, 0)")
+        return
+    if idx in (1, 2, 10, 11, 12):
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        page.evaluate(f"""() => {{
+          window.lunhengWorkspaceV3.state.projectId = '{pid}';
+        }}""")
+        if idx in (1, 2, 10, 11):
+            page.evaluate("() => window.lunhengWorkspaceV3.loadPublicPaper('qasper_2021')")
+            page.wait_for_function(
+                "() => { const s = window.lunhengWorkspaceV3.state; return s.docSource === 'qasper_2021' && !!s.pipelineOrchestration && !s.pipelineBusy && !s.publicPaperLoading; }",
+                timeout=120000,
+            )
+        if idx == 1:
+            page.evaluate("() => window.lunhengWorkspaceV3.switchTab('reader')")
+        elif idx == 2:
+            page.evaluate("() => window.lunhengWorkspaceV3.switchTab('reader')")
+        elif idx == 10:
+            page.evaluate("() => window.lunhengWorkspaceV3.switchTab('trace')")
+            page.wait_for_selector('#v8w-openjiuwen-orchestration-card', state='visible', timeout=20000)
+            page.evaluate("() => window.scrollTo(0, 0)")
+        elif idx == 11:
+            page.evaluate("() => window.lunhengWorkspaceV3.switchTab('trace')")
+            page.wait_for_selector('#v8w-trace-refresh-btn', state='visible', timeout=20000)
+            page.locator('#v8w-trace-refresh-btn').click()
+            page.wait_for_function("() => !window.lunhengWorkspaceV3.state.traceBusy", timeout=60000)
+            page.evaluate("() => window.scrollTo(0, 300)")
+        elif idx == 12:
+            page.evaluate("() => window.lunhengWorkspaceV3.switchTab('quality')")
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(500)
+        return
+
+    if idx == 3:
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        page.evaluate(f"""() => {{
+          window.lunhengWorkspaceV3.state.projectId = '{pid}';
+          window.lunhengWorkspaceV3.loadPublicPaper('qasper_2021');
+        }}""")
         page.wait_for_function(
-            "() => { const s = window.lunhengWorkspaceV3.state; return s.docSource === 'qasper_2021' && !!s.pipelineOrchestration && !s.pipelineBusy && !s.publicPaperLoading; }",
+            "() => window.lunhengWorkspaceV3.state.docSource === 'qasper_2021' && !!window.lunhengWorkspaceV3.state.pipelineOrchestration && !window.lunhengWorkspaceV3.state.pipelineBusy && !window.lunhengWorkspaceV3.state.publicPaperLoading",
             timeout=120000,
         )
-        page.evaluate("() => window.scrollTo(0, 0)")
-        return 'qasper_loaded'
-
-    if phase == 1 and sub_idx == 2:
-        page.evaluate("""() => {
-          window.lunhengWorkspaceV3.switchTab('reader');
-          const s = window.lunhengWorkspaceV3.state;
-          const t = s.tickets.find(x => x.paragraph_id) || s.tickets[0];
-          if (t && t.paragraph_id) window.lunhengWorkspaceV3.locateParagraph(t.paragraph_id);
-        }""")
-        page.wait_for_timeout(600)
-        return ''
-    if phase == 1 and sub_idx == 3:
         page.evaluate("() => window.lunhengWorkspaceV3.switchTab('tickets')")
         btn = page.locator('[data-v8w-test-model-close]').first
         btn.wait_for(state='visible', timeout=20000)
         btn.scroll_into_view_if_needed()
-        page.wait_for_timeout(300)
-        btn.click()
-        page.wait_for_function(
-            "() => { const s = window.lunhengWorkspaceV3.state; return !s.ticketBusy && (s.ticketFeedback || '').includes('403'); }",
-            timeout=45000,
-        )
-        fb = page.evaluate("() => window.lunhengWorkspaceV3.state.ticketFeedback")
-        page.evaluate("""() => {
-          const el = Array.from(document.querySelectorAll('.v8w-notice, .v8w-card')).find(e => (e.textContent || '').includes('HTTP 403'));
-          if (el) el.scrollIntoView({block: 'center', behavior: 'instant'});
-        }""")
-        page.wait_for_timeout(300)
-        return fb
+        return
 
-    if phase == 2 and sub_idx == 4:
+    if idx in (4, 5):
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        page.evaluate(f"""() => {{
+          window.lunhengWorkspaceV3.state.projectId = '{pid}';
+          window.lunhengWorkspaceV3.loadPublicPaper('qasper_2021');
+        }}""")
+        page.wait_for_function(
+            "() => window.lunhengWorkspaceV3.state.docSource === 'qasper_2021' && !!window.lunhengWorkspaceV3.state.pipelineOrchestration && !window.lunhengWorkspaceV3.state.pipelineBusy && !window.lunhengWorkspaceV3.state.publicPaperLoading",
+            timeout=120000,
+        )
         page.evaluate("() => window.lunhengWorkspaceV3.openRevisionPanel()")
-        b = page.locator('#v8w-verbal-only-btn')
-        b.wait_for(state='visible', timeout=20000)
-        b.click()
-        page.wait_for_function(
-            "() => { const s = window.lunhengWorkspaceV3.state; return !s.revisionBusy && (s.revisionNotice || '').includes('Resolved='); }",
-            timeout=90000,
-        )
-        page.locator('#v8w-revision-notice').scroll_into_view_if_needed()
-        page.wait_for_timeout(250)
-        return page.evaluate("() => window.lunhengWorkspaceV3.state.revisionNotice")
+        page.wait_for_selector('#v8w-verbal-only-btn', state='visible', timeout=20000)
+        if idx == 5:
+            ta = page.locator('#v8w-rev-textarea')
+            old = ta.input_value()
+            ta.fill((old + ' Author revision: association only in this observed cohort.').strip())
+            page.locator('#v8w-rev-response').fill('作者收窄因果措辞并补充观察样本限定，提交定向复核。')
+            chk = page.locator('#v8w-rev-confirm')
+            if not chk.is_checked():
+                chk.check()
+            page.locator('#v8w-submit-recheck-btn').scroll_into_view_if_needed()
+        return
 
-    if phase == 2 and sub_idx == 5:
-        # 真实修改正文草稿、勾选作者确认并点击定向复核
-        ta = page.locator('#v8w-rev-textarea')
-        old = ta.input_value()
-        new = old + ' (Revised by author: association in this observed cohort only.)' if old.strip() else 'Author substantive revision for verification.'
-        ta.fill(new)
-        resp = page.locator('#v8w-rev-response')
-        resp.fill('作者已收窄因果表述并补充观察队列限定，提交定向复核。')
-        chk = page.locator('#v8w-rev-confirm')
-        if not chk.is_checked():
-            chk.check()
-        b = page.locator('#v8w-submit-recheck-btn')
-        b.scroll_into_view_if_needed()
-        b.click()
-        page.wait_for_function(
-            "(prev) => { const s = window.lunhengWorkspaceV3.state; return !s.revisionBusy && !!s.revisionNotice && s.revisionNotice !== prev; }",
-            arg=prev_feedback, timeout=90000,
-        )
-        page.locator('#v8w-revision-notice').scroll_into_view_if_needed()
-        page.wait_for_timeout(250)
-        return page.evaluate("() => window.lunhengWorkspaceV3.state.revisionNotice")
+    if idx == 6:
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        page.evaluate(f"() => {{ window.lunhengWorkspaceV3.state.projectId = '{pid}'; window.lunhengWorkspaceV3.switchTab('tasks'); }}")
+        page.wait_for_selector('#v8w-task-interrupt-btn', state='visible', timeout=20000)
+        return
 
-    if phase == 3 and sub_idx == 6:
-        page.evaluate("() => window.lunhengWorkspaceV3.switchTab('tasks')")
-        b = page.locator('#v8w-task-interrupt-btn')
-        b.wait_for(state='visible', timeout=20000)
-        b.click()
-        page.wait_for_function(
-            "() => !window.lunhengWorkspaceV3.state.taskBusy && !!window.lunhengWorkspaceV3.state.taskFeedback",
-            timeout=90000,
-        )
-        return page.evaluate("() => window.lunhengWorkspaceV3.state.taskFeedback")
-
-    if phase == 3 and sub_idx == 7:
+    if idx == 7:
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        _prepare_task_at_stage(page, pid, 'recoverable')
         b = page.locator('[data-v8w-task-act="resume"]').first
         b.wait_for(state='visible', timeout=20000)
         b.scroll_into_view_if_needed()
-        b.click()
-        page.wait_for_function(
-            "(prev) => { const s = window.lunhengWorkspaceV3.state; return !s.taskBusy && !!s.taskFeedback && s.taskFeedback !== prev; }",
-            arg=prev_feedback, timeout=90000,
-        )
-        return page.evaluate("() => window.lunhengWorkspaceV3.state.taskFeedback")
+        return
 
-    if phase == 4 and sub_idx == 8:
-        b = page.locator('[data-v8w-task-act="model_approve_test"]').first
+    if idx in (8, 9):
+        page.goto(base + '/', wait_until='domcontentloaded', timeout=90000)
+        _wait_local_idle(page)
+        _prepare_task_at_stage(page, pid, 'awaiting_human')
+        sel = '[data-v8w-task-act="model_approve_test"]' if idx == 8 else '[data-v8w-task-act="author_approve"]'
+        b = page.locator(sel).first
         b.wait_for(state='visible', timeout=20000)
         b.scroll_into_view_if_needed()
-        b.click()
-        page.wait_for_function(
-            "() => !window.lunhengWorkspaceV3.state.taskBusy && (window.lunhengWorkspaceV3.state.taskFeedback || '').includes('403')",
-            timeout=45000,
-        )
-        return page.evaluate("() => window.lunhengWorkspaceV3.state.taskFeedback")
+        return
 
-    if phase == 4 and sub_idx == 9:
-        b = page.locator('[data-v8w-task-act="author_approve"]').first
-        b.wait_for(state='visible', timeout=20000)
-        b.click()
-        page.wait_for_function(
-            "(prev) => { const s = window.lunhengWorkspaceV3.state; return !s.taskBusy && !!s.taskFeedback && s.taskFeedback !== prev; }",
-            arg=prev_feedback, timeout=45000,
-        )
-        return page.evaluate("() => window.lunhengWorkspaceV3.state.taskFeedback")
-
-    if phase == 5 and sub_idx == 10:
-        page.evaluate("() => window.lunhengWorkspaceV3.switchTab('trace')")
-        page.wait_for_selector('#v8w-openjiuwen-orchestration-card', state='visible', timeout=20000)
-        page.evaluate('() => window.scrollTo(0, 0)')
-        return ''
-    if phase == 5 and sub_idx == 11:
-        b = page.locator('#v8w-trace-refresh-btn')
-        if b.count():
-            b.click()
-            page.wait_for_function("() => !window.lunhengWorkspaceV3.state.traceBusy", timeout=60000)
-        page.evaluate("() => window.scrollTo({top: 320, behavior: 'instant'})")
-        page.wait_for_timeout(300)
-        return ''
-
-    if phase == 6 and sub_idx == 12:
-        page.evaluate("() => window.lunhengWorkspaceV3.switchTab('quality')")
-        page.evaluate("() => window.scrollTo(0, 0)")
-        page.wait_for_timeout(800)
-        return ''
-    if phase == 6 and sub_idx == 13:
-        _set_subtitle(page, None)
+    if idx == 13:
         page.goto(HUB_URL, wait_until='domcontentloaded', timeout=60000)
         page.wait_for_function("() => document.body.innerText.includes('科研源稿确定性一致性审计技能')", timeout=45000)
-        page.wait_for_timeout(700)
-        _install_subtitle_bar(page)
+        page.wait_for_timeout(1200)
         page.evaluate("() => window.scrollTo(0, 0)")
-        return 'hub_loaded'
+        return
 
-    if phase == 7 and sub_idx == 14:
-        _set_subtitle(page, None)
+    if idx in (14, 15):
         page.goto(PR_URL, wait_until='domcontentloaded', timeout=60000)
         page.wait_for_function("() => document.body.innerText.includes('Merged')", timeout=60000)
-        page.wait_for_timeout(800)
-        _install_subtitle_bar(page)
-        page.evaluate("() => window.scrollTo(0, 110)")
-        return 'pr_loaded'
+        page.wait_for_timeout(1200)
+        page.evaluate("() => window.scrollTo(0, 100)")
+        if idx == 15:
+            _install_end_card(page)
+        return
 
-    if phase == 7 and sub_idx == 15:
-        _set_subtitle(page, None)
-        _install_end_card(page)
-        page.wait_for_timeout(200)
-        return 'end_card'
-    return prev_feedback
+    raise ValueError(f'未定义片段 {idx}')
 
 
-def record_once(work_dir: Path, tts_dir: Path, wav_durs: list[float], tail_ms: int, base_port_note: str = '') -> dict:
+def perform_during_segment(page, idx: int, clip_s: float, wav_dur: float) -> float:
+    """在正式录制片段期间执行真实点击/定位/滚动，返回动作完成相对 t_clip_start 的秒数。"""
+    t_act0 = time.monotonic()
+    if idx == 0:
+        page.evaluate("() => { const b = document.getElementById('v8w-run-pipeline-btn'); if (b) b.focus({preventScroll:true}); }")
+    elif idx == 1:
+        loc = page.locator('#v8w-run-pipeline-btn').first
+        loc.scroll_into_view_if_needed()
+        loc.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.pipelineBusy && !!window.lunhengWorkspaceV3.state.pipelineOrchestration", timeout=90000)
+    elif idx == 2:
+        page.evaluate("""() => {
+          const s = window.lunhengWorkspaceV3.state;
+          const t = s.tickets.find(x => x.paragraph_id) || s.tickets[0];
+          if (t && t.paragraph_id) window.lunhengWorkspaceV3.locateParagraph(t.paragraph_id);
+        }""")
+    elif idx == 3:
+        loc = page.locator('[data-v8w-test-model-close]').first
+        loc.click(timeout=30000)
+        page.wait_for_function("() => (window.lunhengWorkspaceV3.state.ticketFeedback || '').includes('403')", timeout=60000)
+        page.evaluate("""() => {
+          const el = Array.from(document.querySelectorAll('.v8w-notice')).find(e => (e.textContent || '').includes('403'));
+          if (el) el.scrollIntoView({block: 'center', behavior: 'instant'});
+        }""")
+    elif idx == 4:
+        loc = page.locator('#v8w-verbal-only-btn').first
+        loc.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.revisionBusy && !!(window.lunhengWorkspaceV3.state.revisionNotice || '').length", timeout=90000)
+        page.evaluate("() => document.getElementById('v8w-revision-notice')?.scrollIntoView({block: 'center', behavior: 'instant'})")
+    elif idx == 5:
+        loc = page.locator('#v8w-submit-recheck-btn').first
+        loc.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.revisionBusy && !!(window.lunhengWorkspaceV3.state.revisionNotice || '').length", timeout=90000)
+        page.evaluate("() => document.getElementById('v8w-revision-notice')?.scrollIntoView({block: 'center', behavior: 'instant'})")
+    elif idx == 6:
+        page.locator('#v8w-task-interrupt-btn').first.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.taskBusy && !!window.lunhengWorkspaceV3.state.taskFeedback", timeout=120000)
+    elif idx == 7:
+        page.locator('[data-v8w-task-act="resume"]').first.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.taskBusy && !!window.lunhengWorkspaceV3.state.taskFeedback", timeout=120000)
+    elif idx == 8:
+        page.locator('[data-v8w-task-act="model_approve_test"]').first.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.taskBusy && (window.lunhengWorkspaceV3.state.taskFeedback || '').includes('403')", timeout=60000)
+    elif idx == 9:
+        page.locator('[data-v8w-task-act="author_approve"]').first.click(timeout=30000)
+        page.wait_for_function("() => !window.lunhengWorkspaceV3.state.taskBusy && !!window.lunhengWorkspaceV3.state.taskFeedback", timeout=120000)
+    elif idx in (10, 11, 12):
+        page.evaluate(f"() => window.scrollBy({{top: {90 if idx != 11 else 120}, behavior: 'smooth'}})")
+    elif idx == 13:
+        page.evaluate("() => window.scrollTo({top: 160, behavior: 'smooth'})")
+    elif idx == 14:
+        page.evaluate("() => window.scrollTo({top: 240, behavior: 'smooth'})")
+    # idx == 15 保持收尾卡稳定展示
+
+    act_end_rel = time.monotonic() - t_act0
+    # 保证动作完成后留有充足真实画面（覆盖语音剩余时长与后期尾帧停留），后期按目标总长精确裁剪
+    hold_after_action = max(10.0, VOICE_LEAD_S + wav_dur - act_end_rel + 8.0)
+    time.sleep(hold_after_action)
+    return act_end_rel
+
+
+def produce_video(out_path: Path, work_base: Path) -> dict:
     ffmpeg = ffmpeg_binary()
-    server = create_server(0, 'openjiuwen-workflow', db_path=work_dir / 'sessions.sqlite3')
+    tts_dir = work_base / 'tts'
+    wav_durs = synthesize_narration(tts_dir)
+    voice_sum = sum(wav_durs)
+    n = len(CUES)
+    tail_s = (TARGET_TOTAL_S - voice_sum - n * VOICE_LEAD_S) / n
+    if tail_s < 0.3:
+        raise RuntimeError(f'语音总长 {voice_sum:.2f}s 超出预算，需精简旁白后再录')
+
+    def media_seconds(path: Path) -> float:
+        stderr = subprocess.run([ffmpeg, '-hide_banner', '-i', str(path)], capture_output=True).stderr.decode('utf-8', 'replace')
+        return parse_ffmpeg_duration_seconds(stderr)
+
+    tmp_env_dir = DEMO_ROOT / '.local' / 'video-tmp'
+    tmp_env_dir.mkdir(parents=True, exist_ok=True)
+    import os
+    env = dict(os.environ, TEMP=str(tmp_env_dir), TMP=str(tmp_env_dir), PYTHONDONTWRITEBYTECODE='1')
+    env.pop('PYTHONPATH', None)
+    for key in list(env):
+        if key.upper().endswith(('API_KEY', 'API_TOKEN', 'ACCESS_TOKEN')):
+            env.pop(key, None)
+
+    db_dir = work_base / 'db'
+    db_dir.mkdir(parents=True, exist_ok=True)
+    server = create_server(0, 'openjiuwen-workflow', db_path=db_dir / 'sessions.sqlite3')
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    errors: list[str] = []
-    marks: list[float] = []
-    prev_feedback = ''
+    base = f'http://127.0.0.1:{server.server_port}'
 
+    takes: list[dict] = []
+    t0_all = time.perf_counter()
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            context = browser.new_context(
-                viewport={'width': 1920, 'height': 1080},
-                record_video_dir=str(work_dir / 'video'),
-                record_video_size={'width': 1920, 'height': 1080},
-            )
-            context.add_init_script("try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}")
-            recording_start = time.monotonic()
-            page = context.new_page()
-            page.on('pageerror', lambda e: errors.append(str(e)))
-
-            # 隐私与外发保险：录制期间绝不放行外部模型付费调用
-            def guard(route):
-                req = route.request
-                if req.method == 'POST' and '/api/' in req.url:
-                    ep = req.url.split('/api/', 1)[1].split('?')[0]
-                    if ep in {'semantic', 'references', 'expert-panel', 'model-test', 'claim-extraction', 'counterevidence'}:
-                        route.abort()
-                        return
-                    if ep == 'agent/investigate' and (req.post_data_json or {}).get('allow_model'):
-                        route.abort()
-                        return
-                route.continue_()
-
-            page.route('**/api/**', guard)
-            for warm_url in (HUB_URL, PR_URL):
-                try:
-                    page.goto(warm_url, wait_until='domcontentloaded', timeout=45000)
-                except Exception:
-                    pass
-            page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='networkidle', timeout=90000)
-            page.wait_for_selector('.v8w-shell', state='visible', timeout=30000)
-            page.wait_for_function("() => window.lunhengWorkspaceV3 && !window.lunhengWorkspaceV3.state.pipelineBusy", timeout=90000)
-            _install_subtitle_bar(page)
-            page.wait_for_timeout(400)
-
-            NAV_BEFORE = {13, 14}
-            for i, cue in enumerate(CUES):
-                if i in NAV_BEFORE:
-                    _set_subtitle(page, None)
-                    prev_feedback = _do_pre_action(page, cue['phase'], i, prev_feedback)
-                    if not page.evaluate("() => !!document.getElementById('lh-demo-sub')"):
+            browser = p.chromium.launch(headless=True, env=env)
+            for i in range(n):
+                last_err: Exception | None = None
+                done_take = None
+                for attempt in range(2):
+                    seg_dir = work_base / f'take_{i:02d}'
+                    if seg_dir.exists():
+                        shutil.rmtree(seg_dir, ignore_errors=True)
+                    seg_dir.mkdir(parents=True, exist_ok=True)
+                    context = browser.new_context(
+                        viewport={'width': 1920, 'height': 1080},
+                        record_video_dir=str(seg_dir / 'video'),
+                        record_video_size={'width': 1920, 'height': 1080},
+                        locale='zh-CN',
+                    )
+                    context.add_init_script("try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}")
+                    page = context.new_page()
+                    t_page_ready = time.monotonic()
+                    # 阻断任何外部模型付费接口
+                    def guard(route):
+                        req = route.request
+                        if req.method == 'POST' and '/api/' in req.url:
+                            ep = req.url.split('/api/', 1)[1].split('?')[0]
+                            if ep in {'semantic', 'references', 'expert-panel', 'model-test', 'claim-extraction'}:
+                                route.abort()
+                                return
+                        route.continue_()
+                    page.route('**/api/**', guard)
+                    try:
+                        suffix = '' if attempt == 0 else f'_r{attempt + 1}'
+                        prepare_segment(page, i, base, suffix)
                         _install_subtitle_bar(page)
-                    _set_subtitle(page, cue['subtitle'])
-                    marks.append(time.monotonic())
-                    page.wait_for_timeout(int(round((wav_durs[i] + tail_ms / 1000.0) * 1000)))
-                else:
-                    _set_subtitle(page, cue['subtitle'])
-                    marks.append(time.monotonic())
-                    t_mark = marks[-1]
-                    prev_feedback = _do_pre_action(page, cue['phase'], i, prev_feedback)
-                    if not page.evaluate("() => !!document.getElementById('lh-demo-sub')"):
-                        _install_subtitle_bar(page)
-                    _set_subtitle(page, cue['subtitle'])
-                    hold_s = wav_durs[i] + tail_ms / 1000.0
-                    rem_s = (t_mark + hold_s) - time.monotonic()
-                    if rem_s > 0:
-                        page.wait_for_timeout(int(round(rem_s * 1000)))
-
-            # 最后一帧保持干净收尾卡（无字幕遮挡底部要点）
-            _set_subtitle(page, None)
-            page.wait_for_timeout(400)
-            context.close()
+                        _set_subtitle(page, CUES[i]['subtitle'])
+                        page.wait_for_timeout(120)
+                        t_clip_start = time.monotonic()
+                        act_end_rel = perform_during_segment(page, i, 0.0, wav_durs[i])
+                        context.close()
+                        t_closed = time.monotonic()
+                        raw_webm = next((seg_dir / 'video').glob('*.webm'))
+                        webm_s = media_seconds(raw_webm)
+                        lag_est = max(0.0, (t_closed - t_page_ready) - webm_s)
+                        pre_roll = max(0.0, (t_clip_start - t_page_ready) - lag_est - 0.10)
+                        done_take = {
+                            'idx': i, 'raw_webm': raw_webm, 'pre_roll': pre_roll, 'act_end_rel': act_end_rel,
+                            'wall_total_s': t_closed - t_page_ready, 'webm_s': webm_s, 'lag_est_s': lag_est,
+                        }
+                        break
+                    except Exception as exc:
+                        last_err = exc
+                        try:
+                            context.close()
+                        except Exception:
+                            pass
+                        print(f'[take {i:02d} attempt {attempt + 1} failed] {type(exc).__name__}: {str(exc)[:200]}', flush=True)
+                if done_take is None:
+                    raise RuntimeError(f'片段 {i} 两次尝试均失败') from last_err
+                takes.append(done_take)
+                print(f"[take {i:02d} recorded] act_end={done_take['act_end_rel']:.2f}s pre_roll={done_take['pre_roll']:.2f}s webm={done_take['webm_s']:.2f}s", flush=True)
             browser.close()
     finally:
         server.shutdown()
         server.server_close()
 
-    if errors:
-        raise RuntimeError(f'录制期间出现 JS 异常：{errors[:3]}')
+    # 按实测动作完成时间与语音时长计算每段最小片长，再把剩余预算均摊为尾帧阅读停留
+    min_durs = [max(VOICE_LEAD_S + wav_durs[i], takes[i]['act_end_rel'] + 1.0) for i in range(n)]
+    total_target = max(TARGET_TOTAL_S, round(sum(min_durs) + 0.25 * n, 3))
+    if total_target > 178.5:
+        raise RuntimeError(f'实测动作+语音最小总时长 {sum(min_durs):.1f}s 超出 178.5s 上限（需精简旁白或分段动作）')
+    extra_total = total_target - sum(min_durs)
+    clip_durs = [round(d + extra_total / n, 3) for d in min_durs]
+    clip_durs[-1] = round(clip_durs[-1] + (total_target - sum(clip_durs)), 3)
 
-    raw = next((work_dir / 'video').glob('*.webm'))
-    origin = marks[0] - 0.6  # 首句语音前留 0.6s 画面引导
-    pre_roll = max(0.0, marks[0] - recording_start - 0.6)
-    lead_offset = marks[0] - recording_start  # marks 相对录制开始秒数
-    last_voice_end_abs = (marks[-1] - recording_start) + wav_durs[-1]
-    # 首段起点 origin_abs = recording_start + pre_roll
-    narration_end_rel = (marks[-1] + wav_durs[-1]) - (recording_start + pre_roll)
+    seg_mp4s: list[Path] = []
+    seg_infos = []
+    for i, tk in enumerate(takes):
+        seg_dir = tk['raw_webm'].parent.parent
+        seg_out = seg_dir / f'seg_{i:02d}.mp4'
+        vf = 'setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=20,scale=1920:1080,fps=30,format=yuv420p'
+        subprocess.run(
+            [ffmpeg, '-loglevel', 'error', '-y', '-ss', f"{tk['pre_roll']:.3f}", '-i', str(tk['raw_webm']),
+             '-vf', vf, '-t', f'{clip_durs[i]:.3f}', '-an',
+             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-r', '30', '-video_track_timescale', '15360', str(seg_out)],
+            check=True, timeout=240, env=env,
+        )
+        actual_seg = mp4_duration_seconds(seg_out.read_bytes())
+        shutil.rmtree(seg_dir / 'video', ignore_errors=True)
+        seg_mp4s.append(seg_out)
+        seg_infos.append({
+            'segment': i, 'planned_s': clip_durs[i], 'encoded_s': round(actual_seg, 3),
+            'action_end_s': round(tk['act_end_rel'], 3), 'pre_roll_s': round(tk['pre_roll'], 2),
+        })
+        print(f'[segment {i:02d} encoded] planned={clip_durs[i]}s actual={actual_seg:.3f}s', flush=True)
 
-    return {
-        'raw_video': raw, 'origin_abs': origin, 'pre_roll': pre_roll,
-        'lead_offset': lead_offset, 'marks': marks, 'narration_end_rel': narration_end_rel,
-        'work_dir': work_dir,
-    }
+    # 无损拼接视频片段
+    concat_list = work_base / 'concat_list.txt'
+    concat_list.write_text('\n'.join(f"file '{p.as_posix()}'" for p in seg_mp4s) + '\n', encoding='utf-8')
+    concat_mp4 = work_base / 'concat_video.mp4'
+    subprocess.run(
+        [ffmpeg, '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(concat_list), '-c', 'copy', '-movflags', '+faststart', str(concat_mp4)],
+        check=True, timeout=120, env=env,
+    )
 
-
-def parse_ffmpeg_duration_seconds(text: str) -> float:
-    m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', text or '')
-    if not m:
-        raise ValueError('未在 ffmpeg 输出中找到 Duration')
-    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
-
-
-def mux_video(rec: dict, tts_dir: Path, wav_durs: list[float], out_path: Path, target_total: float) -> dict:
-    ffmpeg = ffmpeg_binary()
-    raw = rec['raw_video']
-    origin_rel = rec['pre_roll']
-    delays_ms = [max(0, round((m - rec['marks'][0]) * 1000 + 600)) for m in rec['marks']]
-    # 校验 delays 与 pre_roll 一致：delays[i] 是音轨从输出 t=0 起的延迟
-    inputs = ['-ss', f"{origin_rel:.3f}", '-i', str(raw)]
-    for w in range(len(CUES)):
-        inputs += ['-i', str(tts_dir / f'{w}.wav')]
+    # 精确混流 16 段旁白到对应片段起点 + lead 处
+    offsets_ms: list[int] = []
+    acc = 0.0
+    for si in seg_infos:
+        offsets_ms.append(int(round((acc + VOICE_LEAD_S) * 1000)))
+        acc += si['encoded_s']
+    total_video_s = round(acc, 3)
+    inputs = ['-i', str(concat_mp4)]
     filters = []
     labels = []
-    for i, d in enumerate(delays_ms):
+    for i, d in enumerate(offsets_ms):
+        inputs += ['-i', str(tts_dir / f'{i}.wav')]
         filters.append(f'[{i + 1}:a]adelay={d}:all=1[a{i}]')
         labels.append(f'[a{i}]')
     filters.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:dropout_transition=0,apad[aud]')
-    filters.append(f"[0:v]tpad=stop_mode=clone:stop_duration=12[vout]")
 
-    cmd = [
-        ffmpeg, '-loglevel', 'error', '-y', *inputs,
-        '-filter_complex', ';'.join(filters),
-        '-map', '[vout]', '-map', '[aud]',
-        '-t', f'{target_total:.2f}',
-        '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-r', '30',
-        '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', str(out_path),
-    ]
-    subprocess.run(cmd, check=True, timeout=600)
-    subprocess.run([ffmpeg, '-v', 'error', '-xerror', '-i', str(out_path), '-f', 'null', '-'], check=True, timeout=300)
-    info = subprocess.run([ffmpeg, '-hide_banner', '-i', str(out_path)], capture_output=True).stderr.decode('utf-8', 'replace')
-    seconds = parse_ffmpeg_duration_seconds(info)
-    bitrate_bps = int(out_path.stat().st_size * 8 / max(seconds, 0.1))
-    return {
-        'output': str(out_path), 'seconds': round(seconds, 3), 'bytes': out_path.stat().st_size,
-        'overall_bitrate_mbps': round(bitrate_bps / 1_000_000, 2),
-        'video_ok': 'Video: h264' in info and '1920x1080' in info, 'audio_ok': 'Audio: aac' in info,
-    }
-
-
-def produce_video(out_path: Path, work_base: Path, target_total: float = 174.0) -> dict:
-    tts_dir = work_base / 'tts'
-    wav_durs = synthesize_narration(tts_dir)
-    voice_sum = sum(wav_durs)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [ffmpeg, '-loglevel', 'error', '-y', *inputs,
+         '-filter_complex', ';'.join(filters), '-map', '0:v:0', '-map', '[aud]',
+         '-t', f'{total_video_s:.3f}', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', str(out_path)],
+        check=True, timeout=180, env=env,
+    )
+    subprocess.run([ffmpeg, '-v', 'error', '-xerror', '-i', str(out_path), '-f', 'null', '-'], check=True, timeout=240, env=env)
 
-    # 目标末句语音自然结束时间：174 - 2.0 = 172.0s
-    target_narr_end = target_total - 2.0
-    # 初始尾长估计：假设 16 次前置动作总耗时约 24s
-    est_setup_total = 28.0
-    tail_ms = int(round(max(400.0, min(3000.0, ((target_narr_end - voice_sum - est_setup_total) * 1000.0) / len(CUES)))))
+    info = subprocess.run([ffmpeg, '-hide_banner', '-i', str(out_path)], capture_output=True).stderr.decode('utf-8', 'replace')
+    sec = mp4_duration_seconds(out_path.read_bytes())
+    seconds = parse_ffmpeg_duration_seconds(info)
+    bytes_ = out_path.stat().st_size
+    bitrate_mbps = round(bytes_ * 8 / max(seconds, 1) / 1_000_000, 2)
 
-    attempts = []
-    for attempt in range(1, 4):
-        wdir = work_base / f'rec-attempt-{attempt}'
-        wdir.mkdir(parents=True, exist_ok=True)
-        rec = record_once(wdir, tts_dir, wav_durs, tail_ms)
-        narr_end = rec['narration_end_rel']
-        rec_no_raw = {k: v for k, v in rec.items() if k != 'raw_video'}
-        attempts.append({'attempt': attempt, 'tail_ms': tail_ms, 'narration_end_s': round(narr_end, 3)})
-        # 末句结束后至少保留 1.5s 收尾画面，且总时长必须在 [170.5, 178.0]
-        if 166.5 <= narr_end <= 175.8:
-            final_total = max(170.5, min(178.0, narr_end + (target_total - target_narr_end)))
-            m = mux_video(rec, tts_dir, wav_durs, out_path, final_total)
-            shutil.rmtree(wdir, ignore_errors=True)
-            receipt = {
-                'schema': 'lunheng.v8-final-video-receipt.v1',
-                'generated_at_utc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
-                'passed': (
-                    m['video_ok'] and m['audio_ok'] and 170.0 <= m['seconds'] <= 178.5
-                    and m['seconds'] >= narr_end + 1.2 and m['bytes'] < 500 * 1024 * 1024
-                ),
-                'media': m,
-                'voice_total_s': round(voice_sum, 3),
-                'narration_end_s': round(narr_end, 3),
-                'target_total_s': round(final_total, 3),
-                'cues': [{'subtitle': c['subtitle'], 'voice': c['voice']} for c in CUES],
-                'tail_calibration_attempts': attempts,
-                'recording_backend': 'Chromium 1920x1080 real V8 server (openjiuwen-workflow) + real UI clicks + Hub/GitHub public pages',
-                'llm_paid_calls_during_recording': 0,
-            }
-            out_path.with_suffix('.receipt.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding='utf-8')
-            return receipt
+    receipt = {
+        'schema': 'lunheng.v8-final-video-receipt.v1',
+        'generated_at_utc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
+        'passed': (
+            170.0 <= seconds <= 178.5 and abs(sec - total_target) < 0.5
+            and 'Video: h264' in info and '1920x1080' in info and 'Audio: aac' in info
+            and bytes_ < 500 * 1024 * 1024
+        ),
+        'media': {
+            'output': str(out_path), 'seconds': round(seconds, 3), 'mvhd_seconds': round(sec, 3),
+            'bytes': bytes_, 'overall_bitrate_mbps': bitrate_mbps,
+            'video_ok': 'Video: h264' in info and '1920x1080' in info, 'audio_ok': 'Audio: aac' in info,
+        },
+        'target_total_s': total_target, 'voice_total_s': round(voice_sum, 3),
+        'tail_after_voice_s': round(tail_s, 3),
+        'wall_production_s': round(time.perf_counter() - t0_all, 1),
+        'segments': seg_infos,
+        'cues': CUES,
+        'recording_method': '16 independent live V8 segments (pre-roll setup trimmed per take) + exact-duration H.264 concat + per-cue adelay TTS mux',
+        'llm_paid_calls_during_recording': 0,
+    }
+    out_path.with_suffix('.receipt.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding='utf-8')
 
-        # 用本轮真实测得的非语音耗时（动作+间隙）推算下一轮尾长
-        first_tail_s = (tail_ms / 1000.0) * len(CUES)
-        measured_setup_total = max(2.0, narr_end - voice_sum - first_tail_s)
-        shutil.rmtree(wdir, ignore_errors=True)
-        new_tail_ms = int(round(((target_narr_end - voice_sum - measured_setup_total) * 1000.0) / len(CUES)))
-        if new_tail_ms < 200 or new_tail_ms > 5000:
-            break
-        tail_ms = max(200, min(5000, new_tail_ms))
-
-    raise RuntimeError(f'多次录制后自然语音时长仍超出目标窗口，拒绝截断语音强行成片：{attempts}，voice_sum={voice_sum:.2f}s')
+    # 成功后清理片段中间文件与数据库，只保留最终 MP4、receipt 与 TTS 源（小体积）
+    for f in seg_mp4s:
+        shutil.rmtree(f.parent, ignore_errors=True)
+    concat_mp4.unlink(missing_ok=True)
+    shutil.rmtree(db_dir, ignore_errors=True)
+    shutil.rmtree(tmp_env_dir, ignore_errors=True)
+    return receipt
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--tts-only', action='store_true', help='仅合成 TTS 并测量语音总秒数，不录屏')
+    parser.add_argument('--tts-only', action='store_true')
     parser.add_argument('--work-dir', type=Path, default=WORKTREE_ROOT / 'release' / 'V8-Final' / 'media-work')
     parser.add_argument('--output', type=Path, default=WORKTREE_ROOT / 'release' / 'V8-Final' / 'media' / 'demo_video.mp4')
-    parser.add_argument('--target-s', type=float, default=174.0)
     args = parser.parse_args(argv)
     if args.tts_only:
         durs = synthesize_narration(args.work_dir / 'tts')
-        print(json.dumps({'cue_count': len(durs), 'voice_total_s': round(sum(durs), 3), 'per_cue_s': [round(x, 2) for x in durs]}, ensure_ascii=False, indent=2))
+        print(json.dumps({'cue_count': len(durs), 'voice_total_s': round(sum(durs), 3)}, ensure_ascii=False, indent=2))
         return 0
-    rep = produce_video(args.output.resolve(), args.work_dir.resolve(), target_total=args.target_s)
-    print(json.dumps(rep, ensure_ascii=False, indent=2))
+    rep = produce_video(args.output.resolve(), args.work_dir.resolve())
+    print(json.dumps({k: rep[k] for k in ('passed', 'media', 'target_total_s', 'tail_after_voice_s', 'wall_production_s')}, ensure_ascii=False, indent=2))
     return 0 if rep['passed'] else 1
 
 

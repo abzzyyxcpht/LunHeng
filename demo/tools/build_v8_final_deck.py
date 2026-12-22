@@ -600,7 +600,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
     _card_title(s, 0.55, 3.15, 6.0, '便携版三项实测痛点（P2）的针对性根治', [
         ('模型韧性接口冷超时：', '重型 rail/专家类改延迟加载，状态接口实测 <5s 且不加载 rail 模块。'),
         ('WorkSwarm 首次超时：', '预编译热路径 .pyc（不写入构建机路径）+ 后台预热线程 + 180s 冷窗口。'),
-        ('便携 MCP 导入报错：', 'fastmcp-slim 环境下自动回退官方 mcp 1.30.0 服务端，6 工具自检通过。'),
+        ('便携 MCP 导入报错：', '无 pywin32/fastmcp-slim 环境下回退内置纯 stdio JSON-RPC，自检与真实调用均通过。'),
     ], h=3.5)
     if soak.get('passed'):
         _card_title(s, 6.85, 3.15, 5.9, '终版 30 分钟连续稳定性实测（真服务进程）', [
@@ -664,7 +664,7 @@ def build_deck(ctx: dict, out_pptx: Path, render_previews: bool = True) -> dict:
         ['LocalFunction ×7 + ToolCard', '0.1.19.post2', '供 ReAct 自主调用的原文/复算/反证/补丁/元数据工具', 'jiuwen_investigator.py'],
         ['ReActAgentEvolve + ContextEngine', '0.1.19.post2', '自主多步工具调查与上下文预算；LLMCallOperator 经验提案', 'jiuwen_investigator.py\naudit_experience.py'],
         ['WorkSwarm SwarmFlow', 'workswarm 0.2.7', 'map_parallel 并行、human 人工关口、WAL 恢复、一票否决', 'jiuwen_swarm.py\nswarm_worker.py'],
-        ['MCP（FastMCP / 官方 mcp）', '3.4.9 / 1.30.0', '6 个确定性工具对外服务，CLI 与 MCP 返回逐字段一致', 'mcp_service.py\nserve_mcp.py'],
+        ['MCP（FastMCP / 纯 stdio）', '3.4.9 / stdlib', '6 个确定性工具对外服务，CLI 与 MCP 返回逐字段一致', 'mcp_service.py\nserve_mcp.py'],
     ], row_h=0.62, font_size=10.8)
     _rect(s, 0.55, 6.0, 12.23, 0.72, fill='teal_bg', line=None)
     _text(s, 0.75, 6.08, 11.85, 0.56,

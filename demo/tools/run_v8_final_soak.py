@@ -134,6 +134,28 @@ def run_soak(
             }
 
         boot_wall_s = round(time.perf_counter() - boot_t0, 3)
+        prewarm_ready_wall_s = boot_wall_s
+        if engine == 'openjiuwen-workflow':
+            prewarm_deadline = time.perf_counter() + 240.0
+            prewarm_ok = False
+            while time.perf_counter() < prewarm_deadline:
+                try:
+                    st_h, raw_h = _http('GET', base + '/api/health', timeout=5.0)
+                    if st_h == 200 and json.loads(raw_h.decode('utf-8')).get('workflow_prewarm_ready') is True:
+                        prewarm_ok = True
+                        break
+                except Exception:
+                    pass
+                time.sleep(0.5)
+            prewarm_ready_wall_s = round(time.perf_counter() - boot_t0, 3)
+            if not prewarm_ok:
+                return {
+                    'schema': 'lunheng.v8-final-soak.v1',
+                    'passed': False, 'boot_ok': True, 'prewarm_ready': False,
+                    'prewarm_ready_wall_s': prewarm_ready_wall_s,
+                    'duration_s_requested': duration_s, 'errors_count': 1, 'errors_total': 1,
+                    'errors_sample': ['openJiuwen Workflow 后台预热 240s 内未完成'],
+                }
         code, raw = _http('GET', base + '/api/sample', timeout=30.0)
         sample_doc = json.loads(raw.decode('utf-8'))
         p0 = _process_stats(proc.pid)
@@ -142,6 +164,7 @@ def run_soak(
         lock = threading.Lock()
         latencies: dict[str, list[float]] = {}
         errors: list[str] = []
+        error_events: list[dict[str, Any]] = []
         errors_total = 0
         pipeline_calls = 0
         pipeline_ok = 0
@@ -185,8 +208,11 @@ def run_soak(
                                 pipeline_ok += 1
                         if st != 200 or not pipe_success:
                             errors_total += 1
+                            msg = f'{method} {path} HTTP {st}' + ('' if pipe_success else ' missing orchestration.engine')
                             if len(errors) < 50:
-                                errors.append(f'{method} {path} HTTP {st}' + ('' if pipe_success else ' missing orchestration.engine'))
+                                errors.append(msg)
+                            if len(error_events) < 100:
+                                error_events.append({'t_rel_s': round(time.monotonic() - t_start, 2), 'error': msg})
                         else:
                             ok_200_total += 1
                             latencies.setdefault(path, []).append(ms)
@@ -196,8 +222,11 @@ def run_soak(
                         errors_total += 1
                         if is_pipe:
                             pipeline_calls += 1
+                        msg = f'{method} {path} {type(exc).__name__}: {str(exc)[:120]}'
                         if len(errors) < 50:
-                            errors.append(f'{method} {path} {type(exc).__name__}: {str(exc)[:120]}')
+                            errors.append(msg)
+                        if len(error_events) < 100:
+                            error_events.append({'t_rel_s': round(time.monotonic() - t_start, 2), 'error': msg})
                 time.sleep(interval_s)
 
         t_start = time.monotonic()
@@ -244,6 +273,11 @@ def run_soak(
     except OSError:
         port_released = True
 
+    server_log_tail = ''
+    try:
+        server_log_tail = log_path.read_text(encoding='utf-8', errors='replace')[-12000:]
+    except OSError:
+        server_log_tail = ''
     all_lats = [v for vals in latencies.values() for v in vals]
     all_sorted = sorted(all_lats)
     p95 = round(all_sorted[int(len(all_sorted) * 0.95) - 1], 2) if all_sorted else None
@@ -261,12 +295,15 @@ def run_soak(
         'duration_loop_s': duration_loop,
         'drain_wait_s': drain_wait,
         'boot_wall_s': boot_wall_s,
+        'prewarm_ready_wall_s': prewarm_ready_wall_s,
         'workers': workers,
         'requests_total': requests_total,
         'requests_ok_200': ok_200_total,
         'errors_count': errors_total,
         'errors_total': errors_total,
         'errors_sample': errors[:50],
+        'error_events': error_events,
+        'server_log_tail': server_log_tail,
         'v8_pipeline_calls': pipeline_calls,
         'v8_pipeline_ok': pipeline_ok,
         'latency_ms': {'p50': p50, 'p95': p95, 'max': round(max(all_lats), 2) if all_lats else None},

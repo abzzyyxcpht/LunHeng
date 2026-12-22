@@ -28,6 +28,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import threading
 from typing import Any
 from uuid import uuid4
 
@@ -657,21 +658,39 @@ def detect_rule_conflicts(
 # SQLite WAL Quality Rule Store & Candidate Governance
 # ===========================================================================
 
+_STORE_INSTANCES: dict[tuple[str, str, bool], Any] = {}
+_STORE_INSTANCES_LOCK = threading.Lock()
+
+
 class QualityRuleStore:
     """Persistent SQLite WAL store for extensible 5-discipline scientific quality rules."""
 
+    def __new__(cls, db_path: Path | str | None = None, *, seed_builtin: bool = True):
+        path_key = str(Path(db_path or DEFAULT_RULES_DB_PATH).resolve())
+        key = (cls.__name__, path_key, bool(seed_builtin))
+        with _STORE_INSTANCES_LOCK:
+            inst = _STORE_INSTANCES.get(key)
+            if inst is None:
+                inst = super().__new__(cls)
+                _STORE_INSTANCES[key] = inst
+            return inst
+
     def __init__(self, db_path: Path | str | None = None, *, seed_builtin: bool = True):
         self.path = Path(db_path or DEFAULT_RULES_DB_PATH).resolve()
+        sig = (str(self.path), bool(seed_builtin))
+        if getattr(self, '_init_signature', None) == sig and self.path.is_file():
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
         if seed_builtin:
             self._seed_builtin_packs()
+        self._init_signature = sig
 
     @contextmanager
     def _connect(self):
-        conn = sqlite3.connect(self.path, timeout=15)
+        conn = sqlite3.connect(self.path, timeout=30)
         conn.row_factory = sqlite3.Row
-        conn.execute('PRAGMA busy_timeout=15000')
+        conn.execute('PRAGMA busy_timeout=30000')
         try:
             with conn:
                 yield conn

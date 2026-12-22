@@ -227,7 +227,8 @@ def verify_submission_zip(zip_path: Path, *, run_media_decode: bool = True) -> d
         inner = [n[len(prefix):] for n in names if n.startswith(prefix)]
         if set(inner) != EXPECTED_RELATIVE_FILES or len(inner) != len(EXPECTED_RELATIVE_FILES):
             errors.append('ZIP 内层文件集合与官方 7 文件要求不一致: ' + ', '.join(sorted(set(inner) ^ EXPECTED_RELATIVE_FILES)))
-        td = Path(tempfile.mkdtemp(prefix='lh-v8-zcheck-'))
+        (DEMO_ROOT / '.local').mkdir(exist_ok=True)
+        td = Path(tempfile.mkdtemp(prefix='.vz', dir=str(DEMO_ROOT / '.local')))
         try:
             z.extractall(td)
             drep = verify_package_dir(td / PACKAGE_ROOT_NAME, run_media_decode=run_media_decode)

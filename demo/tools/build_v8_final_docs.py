@@ -376,7 +376,7 @@ V8 一键全链路 `POST /api/v8/workspace/pipeline` 由 `openjiuwen_stage_workf
    .\\runtime\\python.exe -B -m prototype.server --host 127.0.0.1 --port 8770 --engine openjiuwen-workflow
    # 浏览器访问 http://127.0.0.1:8770
    ```
-   （若直接调用 `server` 模块未自动挂载 `studio-sdk`，优先双击 `论衡.exe` 或使用源码 `.venv`；`论衡.exe` 启动器已内置完整环境。）
+   上述命令已实测随包 `python313._pth` 配置直接可用；推荐评委优先双击 `论衡.exe` 进入图形工作台。
 
 SHA-256 校验命令（PowerShell）：
 ```powershell
@@ -502,7 +502,7 @@ docker compose ps
 | `ReActAgentEvolve` + `ContextEngineConfig` + `LLMCallOperator` | `0.1.19.post2` | 用户点击“AI 调查员”并开启联网授权 → `investigate_workspace` → ReAct 循环 | 多步自主工具规划与调用、上下文 token 预算、基于已审签经验的系统提示动态演进 | `test_jiuwen_investigator.py`；在线需有效 Key（当前外部条件见下） |
 | WorkSwarm `SwarmFlow` 与 `openjiuwen.agent_teams.workflow.engine` | `workswarm==0.2.7` + `openjiuwen==0.1.19` | `jiuwen_swarm.py` / `AgenticSwarmRunner` 经 JSON-stdio 调用隔离解释器 `prototype.swarm_worker` | 五角色 `map_parallel`、阶段流转、`human()` 人工回应关口、journal/WAL 断点恢复与 `verify()` 一票否决 | `test_agentic_swarm_flow.py`、`test_swarmflow_review.py`；便携版实测 `available: true` |
 | 隐私日志配置与 `ProviderType` 映射 | `0.1.19.post2` | `privacy_logging.configure_private_sdk_logging()` + `llm_bridge.build_openjiuwen_model_configs` | 防止 SDK 默认 stdout 日志污染 stdio MCP/IPC 协议帧；统一 6 供应商协议客户端配置 | `test_v8_round4_model_resilience.py`（21/21） |
-| FastMCP 与官方 `mcp` SDK 双服务实现 | `fastmcp==3.4.9`、`mcp==1.30.0` | `mcp_service.build_server()` + `tools/serve_mcp.py` stdio | 向外部 Agent / Claude / Cursor 等客户端暴露 6 个确定性核查工具，CLI 与 MCP 返回逐字段一致 | `test_mcp_service.py`、`test_v5_cli_mcp_parity.py` 及便携 slim 回退测试 |
+| FastMCP / 官方 `mcp` / 内置纯 stdio 三层回退 | `fastmcp==3.4.9`、stdlib JSON-RPC | `mcp_service.build_server()` + `tools/serve_mcp.py` stdio | 向外部 Agent / Claude / Cursor 等客户端暴露 6 个确定性核查工具，CLI 与 MCP 返回逐字段一致 | `test_mcp_service.py`、`test_v5_cli_mcp_parity.py` 及便携 slim 回退测试 |
 
 ### 接入深度改进与效果对比（本轮真实改造）
 
@@ -511,7 +511,7 @@ docker compose ps
 | V8 一键全链路接口编排 | 纯 Python 函数顺序直调，响应中无框架图 session 证据 | 由真实 `openjiuwen.core.workflow.Workflow` 三节点图执行，返回 `session_id` 与每节点耗时/哈希，前端可查看 |
 | 评委默认入口引擎 | `desktop_web.py`、`quickstart.py`、CLI 默认均为 `offline-rules`，绕过 Workflow | 桌面、quickstart（有 SDK 时）、server CLI 默认全部走 `openjiuwen-workflow`；`start.ps1` 与 Docker 一致 |
 | 桌面首屏与导航 | 启动后先落 Tk 旧核查视图，侧栏 13 个按钮平铺、模型徽标在离线时仍显示具体模型名易误导 | 桌面自动进入 V8 工作台；Web 根路径默认 V8；高级旧入口折叠；模型徽标明确显示“模型未调用” |
-| 便携版 MCP 服务 | 导入 `from fastmcp import FastMCP` 在 `fastmcp-slim` 下直接抛 `ImportError` | 自动回退到包内已安装的官方 `mcp` 服务端，6 工具自检与 stdio 服务可用 |
+| 便携版 MCP 服务 | 导入 `from fastmcp import FastMCP` 在 `fastmcp-slim` 下直接抛 `ImportError` | 自动回退到内置纯 stdio JSON-RPC 服务端（无 pywin32 依赖），6 工具自检与真实 stdio 调用均实测通过 |
 | 便携版冷启动与回执 | SDK 未预编译 `.pyc` 导致首次导入数十秒；模型韧性接口顶层加载重 rail 且找不到包外回执路径 | 打包预编译 `.pyc`（无构建机路径泄漏）+ 后台预热线程 + 180s 冷窗口；模型韧性状态接口 <5s 且不加载 rail，回执随包内置 |
 | 生态贡献证明可核验性 | 报告写“已上传待审核”“PR OPEN”，无公开详情 URL | 7/7 已 `APPROVED` 公开上架 + 线上 ZIP 下载实跑 verify **7/7 通过** + 浏览器详情页 **7/7 渲染通过**；PR `#4129` **已合并** |
 
@@ -621,6 +621,7 @@ def assemble_package(bundle: dict[str, str], *, pptx_path: Path, video_path: Pat
             if p.is_file():
                 z.write(p, p.relative_to(pkg_dir.parent).as_posix())
     report = verify_submission_zip(zip_path, run_media_decode=run_media_decode)
+    shutil.rmtree(staging_root, ignore_errors=True)
     (out_dir / 'SHA256SUMS.txt').write_text(
         f"{report['sha256']}  {zip_path.name}\n", encoding='utf-8'
     )

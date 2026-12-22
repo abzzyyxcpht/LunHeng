@@ -131,6 +131,9 @@ def verify_docker() -> dict[str, Any]:
         out['mcp_check_ok'] = out['mcp_tool_count_in_container'] == 6
 
         ls_before = _docker(['exec', name, 'sh', '-c', 'ls /app/.local/*.sqlite3 2>/dev/null | wc -l'], check=False).stdout.strip()
+        st, created_proj = _http('POST', base + '/api/projects', {'name': 'docker-persist-probe', 'venue_target': 'ACL'}, timeout=30)
+        probe_id = (created_proj.get('project') or {}).get('id') if st == 200 and isinstance(created_proj, dict) else None
+        out['persist_probe_project_id'] = probe_id
         _docker(['restart', name], timeout=120)
         reboot_ok = False
         r_t0 = time.perf_counter()
@@ -143,7 +146,14 @@ def verify_docker() -> dict[str, Any]:
             except Exception:
                 time.sleep(1.0)
         ls_after = _docker(['exec', name, 'sh', '-c', 'ls /app/.local/*.sqlite3 2>/dev/null | wc -l'], check=False).stdout.strip()
-        out['restart_persistence_ok'] = reboot_ok and ls_before.isdigit() and int(ls_before) >= 3 and ls_before == ls_after
+        probe_found = False
+        if probe_id and reboot_ok:
+            st_p, snap = _http('GET', base + '/api/projects', timeout=20)
+            probe_found = st_p == 200 and probe_id in json.dumps(snap, ensure_ascii=False)
+        out['restart_probe_found_via_api'] = probe_found
+        out['restart_persistence_ok'] = (
+            reboot_ok and probe_found and ls_before.isdigit() and int(ls_before) >= 3 and ls_before == ls_after
+        )
 
         out['passed'] = all([
             out.get('compose_build_exit') == 0,

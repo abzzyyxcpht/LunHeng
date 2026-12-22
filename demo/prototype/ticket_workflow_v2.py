@@ -570,20 +570,37 @@ def _compute_dedupe_fingerprint(
 # Ticket Workflow Store V2 (SQLite WAL + Immutable SHA-256 Audit Chain)
 # ---------------------------------------------------------------------------
 
+_TICKET_STORE_INSTANCES: dict[tuple[str, str], 'TicketWorkflowStoreV2'] = {}
+_TICKET_STORE_INSTANCES_LOCK = threading.Lock()
+
+
 class TicketWorkflowStoreV2:
     """Persistent SQLite WAL store implementing the 11-state V8 Ticket Lifecycle Engine."""
 
+    def __new__(cls, db_path: Path | str | None = None) -> 'TicketWorkflowStoreV2':
+        path_key = str(Path(db_path or DEFAULT_V8_DB_PATH).resolve())
+        key = (cls.__name__, path_key)
+        with _TICKET_STORE_INSTANCES_LOCK:
+            inst = _TICKET_STORE_INSTANCES.get(key)
+            if inst is None:
+                inst = super().__new__(cls)
+                _TICKET_STORE_INSTANCES[key] = inst
+            return inst
+
     def __init__(self, db_path: Path | str | None = None) -> None:
         self.path = Path(db_path or DEFAULT_V8_DB_PATH).resolve()
+        if getattr(self, '_init_done_path', None) == str(self.path) and self.path.is_file():
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
         self._init_schema()
+        self._init_done_path = str(self.path)
 
     @contextmanager
     def _connect(self):
-        conn = sqlite3.connect(self.path, timeout=15)
+        conn = sqlite3.connect(self.path, timeout=30)
         conn.row_factory = sqlite3.Row
-        conn.execute('PRAGMA busy_timeout=15000')
+        conn.execute('PRAGMA busy_timeout=30000')
         try:
             with conn:
                 yield conn

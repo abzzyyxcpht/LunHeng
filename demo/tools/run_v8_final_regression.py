@@ -17,12 +17,22 @@ def run_regression(output: Path) -> dict:
     output.parent.mkdir(parents=True, exist_ok=True)
     xml_path = output.parent / 'v8_final_regression_junit.xml'
     log_path = output.parent / 'v8_final_regression_console.log'
-    env = dict(__import__('os').environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8')
+    import os
+    import shutil
+    import tempfile
+    local_base = DEMO_ROOT / '.local'
+    local_base.mkdir(exist_ok=True)
+    tmp_base = Path(tempfile.mkdtemp(prefix='.pytest-tmp', dir=str(local_base)))
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8',
+               TEMP=str(tmp_base), TMP=str(tmp_base))
     # 全量运行 prototype/tests（与历史 112 套件同口径），工具链新增测试单独由门禁单测覆盖
     targets = ['prototype/tests']
     cmd = [sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', f'--junitxml={xml_path}', *targets]
-    with log_path.open('w', encoding='utf-8') as lf:
-        proc = subprocess.run(cmd, cwd=str(DEMO_ROOT), env=env, stdout=lf, stderr=subprocess.STDOUT, timeout=3600)
+    try:
+        with log_path.open('w', encoding='utf-8') as lf:
+            proc = subprocess.run(cmd, cwd=str(DEMO_ROOT), env=env, stdout=lf, stderr=subprocess.STDOUT, timeout=3600)
+    finally:
+        shutil.rmtree(tmp_base, ignore_errors=True)
 
     root = ET.parse(xml_path).getroot()
     suites = list(root.iter('testsuite'))
