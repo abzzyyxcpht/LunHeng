@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -283,7 +284,7 @@ def _do_pre_action(page, phase: int, sub_idx: int, prev_feedback: str) -> str:
         _set_subtitle(page, None)
         page.goto(HUB_URL, wait_until='domcontentloaded', timeout=60000)
         page.wait_for_function("() => document.body.innerText.includes('科研源稿确定性一致性审计技能')", timeout=45000)
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(700)
         _install_subtitle_bar(page)
         page.evaluate("() => window.scrollTo(0, 0)")
         return 'hub_loaded'
@@ -292,7 +293,7 @@ def _do_pre_action(page, phase: int, sub_idx: int, prev_feedback: str) -> str:
         _set_subtitle(page, None)
         page.goto(PR_URL, wait_until='domcontentloaded', timeout=60000)
         page.wait_for_function("() => document.body.innerText.includes('Merged')", timeout=60000)
-        page.wait_for_timeout(3000)
+        page.wait_for_timeout(800)
         _install_subtitle_bar(page)
         page.evaluate("() => window.scrollTo(0, 110)")
         return 'pr_loaded'
@@ -341,21 +342,39 @@ def record_once(work_dir: Path, tts_dir: Path, wav_durs: list[float], tail_ms: i
                 route.continue_()
 
             page.route('**/api/**', guard)
+            for warm_url in (HUB_URL, PR_URL):
+                try:
+                    page.goto(warm_url, wait_until='domcontentloaded', timeout=45000)
+                except Exception:
+                    pass
             page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='networkidle', timeout=90000)
             page.wait_for_selector('.v8w-shell', state='visible', timeout=30000)
             page.wait_for_function("() => window.lunhengWorkspaceV3 && !window.lunhengWorkspaceV3.state.pipelineBusy", timeout=90000)
             _install_subtitle_bar(page)
             page.wait_for_timeout(400)
 
+            NAV_BEFORE = {13, 14}
             for i, cue in enumerate(CUES):
-                _set_subtitle(page, None)
-                prev_feedback = _do_pre_action(page, cue['phase'], i, prev_feedback)
-                _install_subtitle_bar(page) if not page.evaluate("() => !!document.getElementById('lh-demo-sub')") else None
-                _set_subtitle(page, cue['subtitle'])
-                marks.append(time.monotonic())
-                page.wait_for_timeout(max(250, int(round(wav_durs[i] * 1000)) + tail_ms))
-                if i < len(CUES) - 1:
-                    page.wait_for_timeout(180)
+                if i in NAV_BEFORE:
+                    _set_subtitle(page, None)
+                    prev_feedback = _do_pre_action(page, cue['phase'], i, prev_feedback)
+                    if not page.evaluate("() => !!document.getElementById('lh-demo-sub')"):
+                        _install_subtitle_bar(page)
+                    _set_subtitle(page, cue['subtitle'])
+                    marks.append(time.monotonic())
+                    page.wait_for_timeout(int(round((wav_durs[i] + tail_ms / 1000.0) * 1000)))
+                else:
+                    _set_subtitle(page, cue['subtitle'])
+                    marks.append(time.monotonic())
+                    t_mark = marks[-1]
+                    prev_feedback = _do_pre_action(page, cue['phase'], i, prev_feedback)
+                    if not page.evaluate("() => !!document.getElementById('lh-demo-sub')"):
+                        _install_subtitle_bar(page)
+                    _set_subtitle(page, cue['subtitle'])
+                    hold_s = wav_durs[i] + tail_ms / 1000.0
+                    rem_s = (t_mark + hold_s) - time.monotonic()
+                    if rem_s > 0:
+                        page.wait_for_timeout(int(round(rem_s * 1000)))
 
             # 最后一帧保持干净收尾卡（无字幕遮挡底部要点）
             _set_subtitle(page, None)
@@ -382,6 +401,13 @@ def record_once(work_dir: Path, tts_dir: Path, wav_durs: list[float], tail_ms: i
         'lead_offset': lead_offset, 'marks': marks, 'narration_end_rel': narration_end_rel,
         'work_dir': work_dir,
     }
+
+
+def parse_ffmpeg_duration_seconds(text: str) -> float:
+    m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', text or '')
+    if not m:
+        raise ValueError('未在 ffmpeg 输出中找到 Duration')
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
 def mux_video(rec: dict, tts_dir: Path, wav_durs: list[float], out_path: Path, target_total: float) -> dict:
@@ -412,8 +438,7 @@ def mux_video(rec: dict, tts_dir: Path, wav_durs: list[float], out_path: Path, t
     subprocess.run(cmd, check=True, timeout=600)
     subprocess.run([ffmpeg, '-v', 'error', '-xerror', '-i', str(out_path), '-f', 'null', '-'], check=True, timeout=300)
     info = subprocess.run([ffmpeg, '-hide_banner', '-i', str(out_path)], capture_output=True).stderr.decode('utf-8', 'replace')
-    m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', info)
-    seconds = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
+    seconds = parse_ffmpeg_duration_seconds(info)
     bitrate_bps = int(out_path.stat().st_size * 8 / max(seconds, 0.1))
     return {
         'output': str(out_path), 'seconds': round(seconds, 3), 'bytes': out_path.stat().st_size,
@@ -431,8 +456,8 @@ def produce_video(out_path: Path, work_base: Path, target_total: float = 174.0) 
     # 目标末句语音自然结束时间：174 - 2.0 = 172.0s
     target_narr_end = target_total - 2.0
     # 初始尾长估计：假设 16 次前置动作总耗时约 24s
-    est_setup_total = 24.0
-    tail_ms = int(round(max(400.0, min(2500.0, ((target_narr_end - voice_sum - est_setup_total) * 1000.0) / len(CUES)))))
+    est_setup_total = 28.0
+    tail_ms = int(round(max(400.0, min(3000.0, ((target_narr_end - voice_sum - est_setup_total) * 1000.0) / len(CUES)))))
 
     attempts = []
     for attempt in range(1, 4):
@@ -443,7 +468,7 @@ def produce_video(out_path: Path, work_base: Path, target_total: float = 174.0) 
         rec_no_raw = {k: v for k, v in rec.items() if k != 'raw_video'}
         attempts.append({'attempt': attempt, 'tail_ms': tail_ms, 'narration_end_s': round(narr_end, 3)})
         # 末句结束后至少保留 1.5s 收尾画面，且总时长必须在 [170.5, 178.0]
-        if 167.5 <= narr_end <= 175.8:
+        if 166.5 <= narr_end <= 175.8:
             final_total = max(170.5, min(178.0, narr_end + (target_total - target_narr_end)))
             m = mux_video(rec, tts_dir, wav_durs, out_path, final_total)
             shutil.rmtree(wdir, ignore_errors=True)
@@ -468,12 +493,12 @@ def produce_video(out_path: Path, work_base: Path, target_total: float = 174.0) 
 
         # 用本轮真实测得的非语音耗时（动作+间隙）推算下一轮尾长
         first_tail_s = (tail_ms / 1000.0) * len(CUES)
-        measured_setup_total = max(5.0, narr_end - voice_sum - first_tail_s)
+        measured_setup_total = max(2.0, narr_end - voice_sum - first_tail_s)
         shutil.rmtree(wdir, ignore_errors=True)
         new_tail_ms = int(round(((target_narr_end - voice_sum - measured_setup_total) * 1000.0) / len(CUES)))
-        if new_tail_ms < 150 or new_tail_ms > 4500:
+        if new_tail_ms < 200 or new_tail_ms > 5000:
             break
-        tail_ms = max(150, min(4500, new_tail_ms))
+        tail_ms = max(200, min(5000, new_tail_ms))
 
     raise RuntimeError(f'多次录制后自然语音时长仍超出目标窗口，拒绝截断语音强行成片：{attempts}，voice_sum={voice_sum:.2f}s')
 

@@ -37,7 +37,7 @@ def _online_eval_text(metrics: dict) -> str:
         return (
             f"已完成 2 个独立供应商真实在线对照评测（执行来源 `{online.get('execution_source', 'live_online_call')}`，"
             f"回执：`{online.get('receipt_path')}`）：任务完成率 `{online.get('task_completion_rate')}`、"
-            f"逐字引文命中率 `{online.get('verbatim_quote_hit_rate')}`、实际 Token `{online.get('actual_tokens')}`、"
+            f"引文准确率 `{online.get('citation_accuracy')}`、实际 Token `{online.get('actual_tokens')}`、"
             f"实际成本 `${online.get('actual_cost_usd')}`。所有数值均来自真实付费接口回执。"
         )
     return (
@@ -424,7 +424,7 @@ macOS / Linux：
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 python3 -m venv .workswarm-venv
-.venv/bin/python -m pip install -r requirements-workswarm.txt
+.workswarm-venv/bin/python -m pip install -r requirements-workswarm.txt
 .venv/bin/python -m prototype.server --host 127.0.0.1 --port 8765 --engine openjiuwen-workflow
 ```
 
@@ -637,7 +637,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--video', type=Path, default=DEFAULT_VIDEO)
     parser.add_argument('--out-dir', type=Path, default=DEFAULT_SUBMISSION_OUT)
     parser.add_argument('--metrics-json', type=Path, default=DEMO_ROOT / 'evidence' / 'final' / 'v8_final_metrics_summary.json')
-    parser.add_argument('--package-only', action='store_true', help='仅写提交包与更新仓库文档，不跳过视频解码')
     parser.add_argument('--skip-media-decode', action='store_true')
     args = parser.parse_args(argv)
 

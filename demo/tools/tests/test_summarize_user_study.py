@@ -37,5 +37,17 @@ class SummarizeUserStudyTests(unittest.TestCase):
         self.assertIsNone(out['mean_usefulness_1_5'])
 
 
+
+    def test_duplicate_ids_and_negative_assist_rejected(self):
+        row = {'participant_id': 'P01', 'consent': 'yes', 'duration_min': '20', 'assist_count': '1',
+               'usefulness_1_5': '4', 'trust_q_correct': '4',
+               **{f't{i}_done': '1' for i in range(1, 7)}}
+        with self.assertRaises(ValueError):
+            summarize_feedback([row, dict(row)])
+        bad = dict(row, participant_id='P02', assist_count='-1')
+        with self.assertRaises(ValueError):
+            summarize_feedback([row, bad])
+
+
 if __name__ == '__main__':
     unittest.main()

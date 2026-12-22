@@ -18,6 +18,9 @@ import time
 from typing import Any
 from urllib.request import Request, urlopen
 
+DEMO_ROOT = Path(__file__).resolve().parents[1]
+
+
 GET_ENDPOINTS = (
     '/api/health',
     '/api/sample',
@@ -88,6 +91,7 @@ def run_soak(
     engine: str = 'openjiuwen-workflow',
     workers: int = 4,
     interval_s: float = 0.08,
+    pipeline_every: int = 32,
 ) -> dict[str, Any]:
     """启动隔离服务并在 duration_s 内由 workers 并发执行混合 API 负载。"""
     db_dir = Path(db_dir)
@@ -138,35 +142,60 @@ def run_soak(
         lock = threading.Lock()
         latencies: dict[str, list[float]] = {}
         errors: list[str] = []
+        errors_total = 0
+        pipeline_calls = 0
+        pipeline_ok = 0
         requests_total = 0
         ok_200_total = 0
         rss_samples: list[float] = []
         handles_samples: list[int] = []
 
         def worker(wid: int):
-            nonlocal requests_total, ok_200_total
-            idx = wid % (len(GET_ENDPOINTS) + 1)
+            nonlocal requests_total, ok_200_total, errors_total, pipeline_calls, pipeline_ok
+            n = 0
             while time.monotonic() < stop_at:
-                if idx % (len(GET_ENDPOINTS) + 1) == 0:
+                is_pipe = pipeline_every > 0 and n >= 4 + wid * 8 and (n - wid * 8) % pipeline_every == 4
+                if is_pipe:
+                    method, path = 'POST', '/api/v8/workspace/pipeline'
+                    body = {
+                        'stage': 'analyze', 'project_id': f'judge_soak_w{wid}',
+                        'manuscript_key': f'judge_soak_ms_{wid}_{n}', 'document': sample_doc,
+                    }
+                elif n % (len(GET_ENDPOINTS) + 1) == 0:
                     method, path, body = 'POST', '/api/review', sample_doc
                 else:
-                    method, path, body = 'GET', GET_ENDPOINTS[(idx - 1) % len(GET_ENDPOINTS)], None
-                idx += 1
+                    method, path, body = 'GET', GET_ENDPOINTS[n % len(GET_ENDPOINTS)], None
+                n += 1
                 t0 = time.perf_counter()
                 try:
-                    st, _ = _http(method, base + path, body, timeout=45.0)
+                    st, raw_body = _http(method, base + path, body, timeout=90.0 if is_pipe else 45.0)
                     ms = (time.perf_counter() - t0) * 1000.0
+                    pipe_success = True
+                    if is_pipe and st == 200:
+                        try:
+                            pdata = json.loads(raw_body.decode('utf-8'))
+                            pipe_success = bool((pdata.get('orchestration') or {}).get('engine'))
+                        except Exception:
+                            pipe_success = False
                     with lock:
                         requests_total += 1
-                        if st != 200:
+                        if is_pipe:
+                            pipeline_calls += 1
+                            if st == 200 and pipe_success:
+                                pipeline_ok += 1
+                        if st != 200 or not pipe_success:
+                            errors_total += 1
                             if len(errors) < 50:
-                                errors.append(f'{method} {path} HTTP {st}')
+                                errors.append(f'{method} {path} HTTP {st}' + ('' if pipe_success else ' missing orchestration.engine'))
                         else:
                             ok_200_total += 1
                             latencies.setdefault(path, []).append(ms)
                 except Exception as exc:
                     with lock:
                         requests_total += 1
+                        errors_total += 1
+                        if is_pipe:
+                            pipeline_calls += 1
                         if len(errors) < 50:
                             errors.append(f'{method} {path} {type(exc).__name__}: {str(exc)[:120]}')
                 time.sleep(interval_s)
@@ -188,9 +217,12 @@ def run_soak(
                 if st['handles'] is not None:
                     handles_samples.append(int(st['handles']))
                 last_sample = now
+        loop_stop_wall = time.monotonic()
+        duration_loop = round(min(float(duration_s), max(0.0, loop_stop_wall - t_start)), 2)
         for t in threads:
-            t.join(timeout=5)
+            t.join(timeout=95)
         duration_actual = round(time.monotonic() - t_start, 2)
+        drain_wait = round(max(0.0, duration_actual - duration_loop), 2)
         p_end = _process_stats(proc.pid)
         proc.terminate()
         try:
@@ -216,7 +248,7 @@ def run_soak(
     all_sorted = sorted(all_lats)
     p95 = round(all_sorted[int(len(all_sorted) * 0.95) - 1], 2) if all_sorted else None
     p50 = round(statistics.median(all_lats), 2) if all_lats else None
-    passed = bool(boot_ok and duration_actual >= float(duration_s) - 0.2 and not errors and port_released)
+    passed = bool(boot_ok and duration_loop >= float(duration_s) - 0.1 and errors_total == 0 and port_released and (engine != 'openjiuwen-workflow' or pipeline_every <= 0 or pipeline_ok == pipeline_calls))
     return {
         'schema': 'lunheng.v8-final-soak.v1',
         'passed': passed,
@@ -226,12 +258,17 @@ def run_soak(
         'completed_at_utc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
         'duration_s_requested': duration_s,
         'duration_actual_s': duration_actual,
+        'duration_loop_s': duration_loop,
+        'drain_wait_s': drain_wait,
         'boot_wall_s': boot_wall_s,
         'workers': workers,
         'requests_total': requests_total,
         'requests_ok_200': ok_200_total,
-        'errors_count': len(errors),
-        'errors_sample': errors[:20],
+        'errors_count': errors_total,
+        'errors_total': errors_total,
+        'errors_sample': errors[:50],
+        'v8_pipeline_calls': pipeline_calls,
+        'v8_pipeline_ok': pipeline_ok,
         'latency_ms': {'p50': p50, 'p95': p95, 'max': round(max(all_lats), 2) if all_lats else None},
         'per_endpoint_avg_ms': {k: round(sum(v) / len(v), 2) for k, v in sorted(latencies.items()) if v},
         'memory_and_handles': {
@@ -245,24 +282,30 @@ def run_soak(
     }
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_arg_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--python-exe', type=Path, default=Path(sys.executable))
     parser.add_argument('--source-dir', type=Path, default=DEMO_ROOT)
     parser.add_argument('--duration-s', type=float, default=1815.0)
     parser.add_argument('--engine', default='openjiuwen-workflow', choices=('openjiuwen-workflow', 'offline-rules'))
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--pipeline-every', type=int, default=32)
     parser.add_argument('--output', type=Path, default=DEMO_ROOT / 'evidence' / 'final' / 'v8_final_soak_receipt.json')
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
     (DEMO_ROOT / '.local').mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='lh-v8-soak-', dir=DEMO_ROOT / '.local') as td:
         rep = run_soak(
             python_exe=args.python_exe.resolve(), source_dir=args.source_dir.resolve(),
             db_dir=Path(td), duration_s=args.duration_s, engine=args.engine, workers=args.workers,
+            pipeline_every=args.pipeline_every,
         )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(json.dumps({k: rep.get(k) for k in ('passed', 'engine', 'duration_actual_s', 'requests_total', 'errors_count', 'latency_ms', 'port_released_after_stop')}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: rep.get(k) for k in ('passed', 'engine', 'duration_actual_s', 'requests_total', 'errors_count', 'v8_pipeline_calls', 'latency_ms', 'port_released_after_stop')}, ensure_ascii=False, indent=2))
     return 0 if rep['passed'] else 1
 
 

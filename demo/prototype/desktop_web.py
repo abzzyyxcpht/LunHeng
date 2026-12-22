@@ -114,7 +114,7 @@ class DesktopStudio:
         params = {'embed': '1', 'theme': self._studio_theme()}
         if session_id:
             params['session'] = session_id
-        if tab and tab != 'review':
+        if tab:
             params['tab'] = tab
         return self.url + '?' + urlencode(params)
 

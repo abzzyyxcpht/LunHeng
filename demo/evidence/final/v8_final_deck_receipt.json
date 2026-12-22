@@ -1,0 +1,14 @@
+{
+  "schema": "lunheng.v8-final-deck-receipt.v1",
+  "pptx_path": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-round4-worktree\\presentation\\defense.pptx",
+  "pptx_bytes": 2656060,
+  "pptx_sha256": "e4e1ce32ccb13574e92eb9dcc4922e8b15ab9a8d777ee33ed75107cef792756e",
+  "pdf_path": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-round4-worktree\\presentation\\defense.pdf",
+  "slide_count": 20,
+  "rendered_pages": 20,
+  "render_error": null,
+  "preview_dir": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-round4-worktree\\release\\V8-Final\\assets\\deck_slides",
+  "hyperlink_count": 11,
+  "forbidden_hits": [],
+  "passed": true
+}

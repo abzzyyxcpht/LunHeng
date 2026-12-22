@@ -33,7 +33,8 @@ class OnlineComparisonRunnerTests(unittest.TestCase):
         self.assertEqual(s['execution_source'], 'live_online_call')
         self.assertEqual(s['actual_tokens'], 2400)
         self.assertAlmostEqual(s['actual_cost_usd'], 0.004, places=6)
-        self.assertEqual(s['verbatim_quote_hit_rate'], 0.9)
+        self.assertEqual(s['citation_accuracy'], 0.9)
+        self.assertIsNone(s['verbatim_quote_hit_rate'])
 
         res['online_results']['qwen_plus']['status'] = 'blocked_insufficient_balance'
         s2 = summarize_online_eval(res)

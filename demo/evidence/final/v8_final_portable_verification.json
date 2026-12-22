@@ -1,0 +1,42 @@
+{
+  "zip_path": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-round4-worktree\\release\\V8-Final\\windows_release\\LunHeng-v8.0.0-Windows-x64-Portable.zip",
+  "extract_dir": "E:\\machinedeeplearning\\HUAWEI云\\openJiuwen智能体创新大赛\\v8-round4-worktree\\demo\\.local\\portable-verify-extract",
+  "extract_s": 22.26,
+  "mcp_module_import_ok": true,
+  "mcp_stderr_tail": "",
+  "mcp_tool_count": 6,
+  "mcp_build_server_ok": true,
+  "mcp_backend": "pure-stdio-jsonrpc",
+  "mcp_cli_check_ok": true,
+  "mcp_cli_stderr_tail": "",
+  "model_resilience_get_s": 0.008,
+  "model_resilience_receipt_available": true,
+  "model_resilience_heavy_rail_loaded": false,
+  "workswarm_probe_stdout": "WSRES={\"available\": true, \"s_first\": \"awaiting_author\", \"s_second\": \"completed\", \"reason\": null}\n",
+  "workswarm_probe_stderr": "",
+  "workswarm_runtime_available": true,
+  "workswarm_flow_verified": true,
+  "http_health_ok": true,
+  "http_health_mode": "openjiuwen-workflow",
+  "http_root_html_ok": true,
+  "http_review_workflow_ok": true,
+  "http_pipeline_workflow_ok": true,
+  "http_pipeline_session_id": "fd692e4d-d71b-46b1-a455-128cc30f9b2d",
+  "http_pipeline_elapsed_ms": 852.92,
+  "port_released_after_stop": true,
+  "program_dir_sqlite_count_after": 0,
+  "evaluation": {
+    "passed": true,
+    "checks": {
+      "mcp_module_import_and_6_tools": true,
+      "mcp_server_builds": true,
+      "mcp_cli_selfcheck_runs": true,
+      "model_resilience_fast_and_bundled": true,
+      "workswarm_available_and_flow_runs": true,
+      "http_server_default_command_and_workflow": true,
+      "program_dir_zero_sqlite_writes": true,
+      "port_released_after_stop": true
+    }
+  },
+  "passed": true
+}

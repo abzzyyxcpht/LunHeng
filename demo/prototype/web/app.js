@@ -1611,8 +1611,13 @@ if (entryQuery.has('session')) {
 } else {
   reset();
   const initialHash = location.hash.slice(1);
-  const landing = ROUTES.includes(initialHash) ? initialHash : 'workspace-v3';
-  history.replaceState(null, '', '#' + landing);
-  showTab(landing, {history:false});
+  const queryTab = entryQuery.get('tab');
+  if (!initialHash) {
+    const landing = ROUTES.includes(queryTab) ? queryTab : 'workspace-v3';
+    history.replaceState(null, '', '#' + landing);
+    showTab(landing, {history:false});
+  } else if (ROUTES.includes(initialHash)) {
+    showTab(initialHash, {history:false});
+  }
 }
 window.lunhengApp = {showTab};

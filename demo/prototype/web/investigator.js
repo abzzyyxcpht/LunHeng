@@ -237,6 +237,9 @@
     input.value = '';
     sendBtn.disabled = true;
     const card = appendLoading();
+    const invBadge = $('inv-engine-badge');
+    if (invBadge) invBadge.textContent = allowModel ? '在线 ReAct 调查中…' : '本地确定性调查中…';
+    if (allowModel) window.lunhengSetModelActivity?.(true, 'ReAct 调查员');
     try {
       const payload = {
         session: state.review ? authorSessionPayload() : {},
@@ -260,10 +263,14 @@
       if (!current()) return;
       if (!resp.ok) throw new Error(data?.error || ('HTTP ' + resp.status));
       renderTurn(card, data, payload.finding_id);
+      if (invBadge) invBadge.textContent = data.mode === 'openjiuwen-react-agent'
+        ? `${data.model || '模型'} · 在线已调用`
+        : '本地确定性降级 · 模型未调用';
     } catch (err) {
       if (!current()) return;
       card.innerHTML = `<p class="error-text" style="margin:0;">调查未完成：${esc(err.message)}。当前工作区与工单未被修改。</p>`;
     } finally {
+      if (allowModel) window.lunhengSetModelActivity?.(false);
       if (current()) {
         request = null; sendBtn.disabled = false;
         if (drawer.classList.contains('open')) input.focus();

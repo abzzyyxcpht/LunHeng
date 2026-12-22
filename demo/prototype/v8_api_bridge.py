@@ -1670,6 +1670,12 @@ def handle_v8_workspace_explain(data: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+def _stage_digest(value: Any) -> str:
+    import hashlib as _h
+    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, default=str, separators=(',', ':'))
+    return _h.sha256(raw.encode('utf-8')).hexdigest()
+
+
 def handle_v8_workspace_pipeline(
     data: dict[str, Any],
     *,
@@ -1737,7 +1743,7 @@ def handle_v8_workspace_pipeline(
                 high_risks[0].get('title') if high_risks else
                 (q_findings[0].get('title') if q_findings else '全面科研质量与证据核查')
             )
-            return {'finding_count': len(q_findings), 'risk_level': ctx['risk_level']}
+            return {'finding_count': len(q_findings), 'risk_level': ctx['risk_level'], 'result_sha256': _stage_digest(quality)}
 
         def stage_experts():
             expert_run = execute_expert_collaboration_v2(
@@ -1753,7 +1759,7 @@ def handle_v8_workspace_pipeline(
                 allow_live_model=False,
             )
             ctx['expert_run'] = expert_run
-            return {'run_id': expert_run.get('run_id'), 'stage': 'expert_collaboration'}
+            return {'run_id': expert_run.get('run_id'), 'stage': 'expert_collaboration', 'result_sha256': _stage_digest(expert_run)}
 
         def stage_tickets():
             ticket_store = ctx['ticket_store']
@@ -1800,7 +1806,7 @@ def handle_v8_workspace_pipeline(
                 'decision_memory_summary': mem_store.summarize_project_memory(pid),
                 'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
             }
-            return {'tickets': len(all_tickets)}
+            return {'tickets': len(all_tickets), 'result_sha256': _stage_digest(ctx['result'])}
 
     else:
         orig_doc = data.get('original_document')
@@ -1838,7 +1844,7 @@ def handle_v8_workspace_pipeline(
             ctx['impact'] = impact
             ctx['changed_pids'] = changed_pids
             ctx['rechecked_quality'] = rechecked_quality
-            return {'changed_paragraphs': len(changed_pids)}
+            return {'changed_paragraphs': len(changed_pids), 'result_sha256': _stage_digest(rechecked_quality)}
 
         def stage_experts():
             rechecked_quality = ctx['rechecked_quality']
@@ -1858,7 +1864,7 @@ def handle_v8_workspace_pipeline(
                 allow_live_model=False,
             )
             ctx['rechecked_experts'] = rechecked_experts
-            return {'run_id': rechecked_experts.get('run_id'), 'stage': 'expert_recheck'}
+            return {'run_id': rechecked_experts.get('run_id'), 'stage': 'expert_recheck', 'result_sha256': _stage_digest(rechecked_experts)}
 
         def stage_tickets():
             ticket_store = ctx['ticket_store']
@@ -1962,7 +1968,7 @@ def handle_v8_workspace_pipeline(
                 'decision_memory_summary': mem_store.summarize_project_memory(pid),
                 'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
             }
-            return {'updated_tickets': len(updated_tickets)}
+            return {'updated_tickets': len(updated_tickets), 'result_sha256': _stage_digest(ctx['result'])}
 
     run = run_stage_workflow(
         f'lunheng_v8_pipeline_{stage}',
@@ -2498,24 +2504,64 @@ def handle_v8_tasks_experience_rollback(
     }
 
 
+def build_live_readiness_from_metadata(status_info: dict[str, Any], env_present: dict[str, bool]) -> dict[str, Any]:
+    """从当前机器脱敏元数据计算配置就绪状态（不读取明文密钥、不发网络探针）。"""
+    mapping = {
+        'DEEPSEEK_API_KEY': 'DeepSeek', 'DASHSCOPE_API_KEY': 'DashScope',
+        'MODELARTS_API_KEY': 'ModelArts', 'ANTHROPIC_API_KEY': 'Anthropic',
+    }
+    providers = {prov for env_key, prov in mapping.items() if env_present.get(env_key)}
+    active_provider = str(status_info.get('provider') or '').strip()
+    if status_info.get('configured') and active_provider:
+        providers.add(active_provider)
+    count = len(providers)
+    enough_configured = count >= 2
+    return {
+        'online_comparative_eval_status': (
+            'Pending External API Credentials' if not enough_configured
+            else 'Configured (>=2 providers present; billing unprobed)'
+        ),
+        'configured_unprobed': enough_configured,
+        'ready_for_multi_model_comparison': False,
+        'minimum_distinct_funded_providers_required': 2,
+        'distinct_configured_providers_count': count,
+        'distinct_funded_providers_count': 0,
+        'configured_providers': sorted(providers),
+        'live_network_calls_made': 0,
+        'money_spent_usd': 0.0,
+        'actual_tokens': None,
+        'actual_cost_usd': None,
+        'safe_active_config_metadata': {
+            k: status_info.get(k) for k in ('provider', 'protocol', 'base_url', 'model', 'configured', 'key_mask')
+            if k in status_info
+        },
+    }
+
+
 def handle_v8_model_resilience_get() -> dict[str, Any]:
-    """Return persisted verified model-eval readiness and receipt with zero heavy SDK imports."""
+    """Return live current-machine masked config readiness plus historical receipt separately."""
+    import os as _os
+    from prototype.llm_bridge import detailed_model_status
+
     candidates = [
         DEMO_ROOT / 'evidence' / 'benchmark' / 'v8_round4_model_eval_receipt.json',
         DEMO_ROOT.parent / 'release' / 'V8-Round4' / 'validation' / 'v8-round4-model-eval-receipt.json',
     ]
     receipt = next((_load_json_safe(p) for p in candidates if p.is_file()), None)
-    cached = dict((receipt or {}).get('part_b2_live_eval_readiness') or {})
-    if not cached:
-        cached = {
-            'online_comparative_eval_status': (receipt or {}).get('online_comparative_eval_status') or 'Pending External API Credentials',
-        }
+    live = build_live_readiness_from_metadata(
+        detailed_model_status(),
+        {
+            k: bool(_os.environ.get(k, '').strip())
+            for k in ('DEEPSEEK_API_KEY', 'DASHSCOPE_API_KEY', 'MODELARTS_API_KEY', 'ANTHROPIC_API_KEY')
+        },
+    )
     return {
         'schema': 'lunheng.v8-round4-model-resilience-view.v4',
         'receipt_available': receipt is not None,
-        'live_readiness': cached,
-        'live_readiness_source': 'persisted_verified_receipt_snapshot',
-        'live_readiness_note': '只读已验证回执快照；实时零扣费配置探针可运行 v8-model-eval --mode readiness。',
+        'live_readiness': live,
+        'live_readiness_source': 'live_masked_metadata_probe',
+        'live_readiness_note': '当前机器实时脱敏探测（仅查密钥是否存在，不解密、不发网络请求）；historical receipt 字段为独立历史评测回执。',
+        'historical_receipt_generated_at_utc': (receipt or {}).get('generated_at_utc'),
         'receipt': receipt,
     }
 

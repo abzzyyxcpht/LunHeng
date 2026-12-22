@@ -433,7 +433,11 @@
       }
       const reqTab = params.get('tab');
       if (reqTab && window.lunhengApp?.showTab) {
-        queueMicrotask(() => window.lunhengApp.showTab(reqTab));
+        queueMicrotask(() => {
+          const h = location.hash.slice(1);
+          const target = (window.lunhengRoutes || []).includes(h) ? h : reqTab;
+          window.lunhengApp.showTab(target, {history: false});
+        });
       }
     }
   }

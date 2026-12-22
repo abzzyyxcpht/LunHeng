@@ -18,20 +18,27 @@
     return true;
   }
 
+  let liveActivityModel = null;
+  window.lunhengSetModelActivity = (active, modelName) => {
+    liveActivityModel = active ? (modelName || currentStatus?.model || '模型') : null;
+    if (currentStatus) renderTopbar(currentStatus);
+  };
+
   function renderTopbar(data) {
     const badge = $('cmd-model-badge');
     const label = $('cmd-model-label');
     if (!badge || !label) return;
     const configured = Boolean(data && data.configured);
-    badge.classList.toggle('is-live', false);
-    label.textContent = configured ? 'Workflow 离线编排 · 模型未调用' : 'openJiuwen 离线编排';
-    badge.title = configured
-      ? `openJiuwen 模型已就绪：${data.provider} · ${data.model}（${data.protocol}）`
-      : '当前零密钥离线模式；点击配置 openJiuwen 多协议模型引擎';
-    const invBadge = $('inv-engine-badge');
-    if (invBadge) {
-      invBadge.textContent = configured ? `openJiuwen Workflow · 模型未调用（已配置 ${data.model}）` : 'openJiuwen Workflow · 0 模型调用';
+    if (liveActivityModel) {
+      badge.classList.toggle('is-live', true);
+      label.textContent = `${liveActivityModel} · 在线调用中`;
+    } else {
+      badge.classList.toggle('is-live', false);
+      label.textContent = configured ? '模型已配置 · 当前空闲' : 'openJiuwen 离线编排';
     }
+    badge.title = configured
+      ? `openJiuwen 模型已配置：${data.provider} · ${data.model}（${data.protocol}）；在线调用时此处显示实时状态`
+      : '当前零密钥离线模式；点击配置 openJiuwen 多协议模型引擎';
   }
 
   function renderSettings(data) {

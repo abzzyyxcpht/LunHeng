@@ -1553,7 +1553,7 @@
       const openTickets = ws.tickets.filter(t => !['Resolved', 'Rejected with Evidence'].includes(t.status)).length;
       const chainOk = ws.ticketAuditChain ? (ws.ticketAuditChain.valid ? 'SHA-256 审计链完好' : '审计链异常') : '待运行';
       const orch = ws.pipelineOrchestration;
-      const orchPill = orch ? `<span class="v8w-pill tone-success v8w-orch-pill" title="Workflow: ${esc(orch.workflow_id || '')} · Session: ${esc(orch.session_id || '')}">openJiuwen Workflow · ${esc(orch.node_count || 0)} 节点 · 0 模型调用</span>` : '';
+      const orchPill = orch ? `<span class="v8w-pill tone-success v8w-orch-pill" title="Workflow: ${esc(orch.workflow_id || '')} · Session: ${esc(orch.session_id || '')}">openJiuwen Workflow · ${esc(orch.node_count || 0)} 节点 · ${esc(orch.model_calls ?? 0)} 模型调用</span>` : '';
       const discText = ws.qualityAnalysis?.discipline || ws.disciplineOverride || 'auto';
       const indepLabel = ws.expertResult?.independence_label_zh || '待执行专家核查';
       statusSlot.innerHTML = `
@@ -2681,9 +2681,9 @@
               <span class="v8w-kpi-sub">external_training=false · 严禁跨项目共享</span>
             </div>
             <div class="v8w-kpi">
-              <span class="v8w-kpi-label">异构模型诚实就绪状态</span>
+              <span class="v8w-kpi-label">异构模型当前机器配置（实时脱敏探测）</span>
               <span class="v8w-kpi-value" style="font-size:13px;">${esc(mr?.online_comparative_eval_status || 'Pending External API Credentials')}</span>
-              <span class="v8w-kpi-sub">已配置 ${mr?.distinct_configured_providers_count ?? 0} / 需 ≥2 独立有余额供应商</span>
+              <span class="v8w-kpi-sub">本机已配置 ${mr?.distinct_configured_providers_count ?? 0} / 需 ≥2 · 仅探测存在性未联网</span>
             </div>
           </div>
 

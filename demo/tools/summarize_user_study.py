@@ -34,6 +34,7 @@ def summarize_feedback(rows: list[dict[str, Any]]) -> dict[str, Any]:
             'mean_usefulness_1_5': None, 'trust_calibration_rate': None,
         }
 
+    seen_ids: set[str] = set()
     durations: list[float] = []
     assists: list[float] = []
     usefulness: list[float] = []
@@ -43,6 +44,9 @@ def summarize_feedback(rows: list[dict[str, Any]]) -> dict[str, Any]:
         pid = str(r.get('participant_id') or '').strip()
         if not pid:
             raise ValueError('存在缺少匿名 participant_id 的已同意记录。')
+        if pid in seen_ids:
+            raise ValueError(f'匿名编号 {pid} 重复出现。')
+        seen_ids.add(pid)
         dur = float(r['duration_min'])
         use = float(r['usefulness_1_5'])
         tc = int(r['trust_q_correct'])
@@ -54,8 +58,11 @@ def summarize_feedback(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if v not in (0, 1):
                 raise ValueError(f'参与者 {pid} 的 t{i}_done 只能为 0 或 1。')
             done_sum += v
+        assist_val = float(r.get('assist_count') or 0)
+        if assist_val < 0 or assist_val != int(assist_val):
+            raise ValueError(f'参与者 {pid} 的 assist_count 必须为非负整数。')
         durations.append(dur)
-        assists.append(float(r.get('assist_count') or 0))
+        assists.append(assist_val)
         usefulness.append(use)
         trust_correct.append(tc)
         completed_tasks += done_sum

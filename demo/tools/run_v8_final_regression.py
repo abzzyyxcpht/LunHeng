@@ -18,7 +18,7 @@ def run_regression(output: Path) -> dict:
     xml_path = output.parent / 'v8_final_regression_junit.xml'
     log_path = output.parent / 'v8_final_regression_console.log'
     env = dict(__import__('os').environ, PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8')
-    # 禁用浏览器重 UI 脚本之外的失败先汇总看真实清单；全量运行 prototype/tests + tools/tests 中核心测试
+    # 全量运行 prototype/tests（与历史 112 套件同口径），工具链新增测试单独由门禁单测覆盖
     targets = ['prototype/tests']
     cmd = [sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', f'--junitxml={xml_path}', *targets]
     with log_path.open('w', encoding='utf-8') as lf:

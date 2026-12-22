@@ -19,6 +19,12 @@ def _run_coro(coro):
         return pool.submit(asyncio.run, coro).result()
 
 
+def _out_digest(out: Any) -> str:
+    if isinstance(out, dict) and out.get('result_sha256'):
+        return str(out['result_sha256'])
+    return _digest(out)
+
+
 def _digest(value: Any) -> str:
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, default=str, separators=(',', ':'))
     return hashlib.sha256(raw.encode('utf-8')).hexdigest()
@@ -60,7 +66,7 @@ def run_stage_workflow(
                 'node': name,
                 'index': index,
                 'duration_ms': round((time.perf_counter() - t0) * 1000.0, 2),
-                'output_sha256': _digest(out),
+                'output_sha256': _out_digest(out),
                 'status': 'ok',
             })
         return {
@@ -80,6 +86,7 @@ def run_stage_workflow(
 
     outputs: dict[str, Any] = {}
     node_trace: list[dict[str, Any]] = []
+    original_errors: list[Exception] = []
 
     class _StageComponent(WorkflowComponent):
         def __init__(self, index: int, node_name: str, callback: Callable[[], Any]):
@@ -90,13 +97,17 @@ def run_stage_workflow(
 
         async def invoke(self, inputs, session, context):
             t0 = time.perf_counter()
-            out = self.callback()
+            try:
+                out = self.callback()
+            except Exception as exc:
+                original_errors.append(exc)
+                raise
             outputs[self.node_name] = out
             node_trace.append({
                 'node': self.node_name,
                 'index': self.index,
                 'duration_ms': round((time.perf_counter() - t0) * 1000.0, 2),
-                'output_sha256': _digest(out),
+                'output_sha256': _out_digest(out),
                 'status': 'ok',
             })
             return {'ack': json.dumps({'node': self.node_name, 'index': self.index}, ensure_ascii=False)}
@@ -117,7 +128,12 @@ def run_stage_workflow(
         await flow.invoke({'run_id': workflow_id}, session)
         return session_id, trace_id
 
-    session_id, trace_id = _run_coro(_invoke())
+    try:
+        session_id, trace_id = _run_coro(_invoke())
+    except Exception:
+        if original_errors:
+            raise original_errors[0]
+        raise
     return {
         'engine': 'openjiuwen-workflow',
         'sdk': 'openjiuwen.core.workflow.Workflow',

@@ -805,7 +805,7 @@
   const restoreRoute = () => {
     let name;
     try { name = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-    if (routes.has(name) || !name) { showTab(name || 'workspace-v3', {history: false}); return; }
+    if (routes.has(name) || !name) { const qt = new URLSearchParams(location.search).get('tab'); showTab(name || (routes.has(qt) ? qt : 'workspace-v3'), {history: false}); return; }
     const target = document.getElementById(name);
     const section = target?.closest('main > section');
     const route = section?.id.replace(/-tab$/, '');

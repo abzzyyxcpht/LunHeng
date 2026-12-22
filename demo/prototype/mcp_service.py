@@ -14,6 +14,8 @@ network guards are opt-in and live in ``demo/tools/serve_mcp.py``.
 from __future__ import annotations
 
 import copy
+from contextlib import redirect_stdout
+import io
 import json
 import os
 import socket
@@ -288,8 +290,15 @@ def _facts(payload: Any) -> dict[str, Any]:
         raise ToolError(f'计算失败：{type(exc).__name__}') from None
 
 
+SUPPORTED_MCP_PROTOCOL_VERSIONS = ('2024-11-05', '2025-03-26')
+
+
 def _mcp_input_schema() -> dict[str, Any]:
-    return {'type': 'object', 'properties': {'input': DOCUMENT_SCHEMA}, 'required': ['input']}
+    return {'type': 'object', 'properties': {'input': DOCUMENT_SCHEMA}, 'required': ['input'], 'additionalProperties': False}
+
+
+def _mcp_output_schema() -> dict[str, Any]:
+    return {'type': 'object'}
 
 
 class _PureToolInfo:
@@ -299,11 +308,11 @@ class _PureToolInfo:
 
     def to_mcp_tool(self):
         from types import SimpleNamespace
-        return SimpleNamespace(inputSchema=_mcp_input_schema(), outputSchema=None)
+        return SimpleNamespace(inputSchema=_mcp_input_schema(), outputSchema=_mcp_output_schema())
 
 
 class PureStdioMCPServer:
-    """Zero-dependency newline-delimited JSON-RPC MCP server for minimal embedded runtimes."""
+    """Zero-dependency UTF-8 newline-delimited JSON-RPC MCP server for minimal embedded runtimes."""
 
     def __init__(self):
         self.name = SERVER_NAME
@@ -317,10 +326,16 @@ class PureStdioMCPServer:
         spec = next((t for t in TOOL_SPECS if t['name'] == name), None)
         if spec is None:
             return {'content': [{'type': 'text', 'text': f'未知工具: {name}'}], 'isError': True}
-        args = params.get('arguments') or {}
-        payload = args.get('input') if isinstance(args, dict) and 'input' in args else args
+        args = params.get('arguments')
+        if not isinstance(args, dict) or set(args.keys()) != {'input'}:
+            return {
+                'content': [{'type': 'text', 'text': 'MCP 参数约定要求 arguments 为仅含 "input" 的对象。'}],
+                'isError': True,
+            }
+        payload = args['input']
         try:
-            out = _facts(payload) if spec['role'] == 'facts' else _audit(spec['role'], payload)
+            with redirect_stdout(io.StringIO()):
+                out = _facts(payload) if spec['role'] == 'facts' else _audit(spec['role'], payload)
             return {
                 'content': [{'type': 'text', 'text': json.dumps(out, ensure_ascii=False)}],
                 'structuredContent': out,
@@ -328,52 +343,85 @@ class PureStdioMCPServer:
             }
         except ToolError as exc:
             return {'content': [{'type': 'text', 'text': str(exc)}], 'isError': True}
+        except Exception as exc:
+            return {'content': [{'type': 'text', 'text': f'核验异常：{type(exc).__name__}'}], 'isError': True}
 
-    def _dispatch(self, msg: dict[str, Any]) -> dict[str, Any] | None:
-        if not isinstance(msg, dict) or msg.get('jsonrpc') != '2.0':
-            return None
-        method = msg.get('method')
+    def _dispatch(self, msg: Any) -> dict[str, Any] | None:
+        if not isinstance(msg, dict) or msg.get('jsonrpc') != '2.0' or not isinstance(msg.get('method'), str):
+            mid = msg.get('id') if isinstance(msg, dict) else None
+            if isinstance(msg, dict) and mid is None and isinstance(msg.get('method'), str) and msg['method'].startswith('notifications/'):
+                return None
+            return {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32600, 'message': 'Invalid Request'}}
+        method = msg['method']
         mid = msg.get('id')
-        if method == 'initialize':
-            params = msg.get('params') or {}
-            body = {
-                'protocolVersion': params.get('protocolVersion') or '2024-11-05',
-                'capabilities': {'tools': {'listChanged': False}},
-                'serverInfo': {'name': self.name, 'version': self.version},
-            }
-        elif method == 'ping':
-            body = {}
-        elif method == 'tools/list':
-            body = {
-                'tools': [
-                    {'name': t['name'], 'description': t['description'], 'inputSchema': _mcp_input_schema()}
-                    for t in TOOL_SPECS
-                ]
-            }
-        elif method == 'tools/call':
-            body = self._call_tool(msg.get('params') or {})
-        else:
+        params = msg.get('params', {})
+        if params is not None and not isinstance(params, dict):
             if mid is None:
                 return None
-            return {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32601, 'message': f'Method not found: {method}'}}
+            return {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32602, 'message': 'Invalid params: expected object'}}
+        params = params or {}
+        try:
+            if method == 'initialize':
+                req_ver = params.get('protocolVersion')
+                ver = req_ver if req_ver in SUPPORTED_MCP_PROTOCOL_VERSIONS else SUPPORTED_MCP_PROTOCOL_VERSIONS[0]
+                body = {
+                    'protocolVersion': ver,
+                    'capabilities': {'tools': {'listChanged': False}},
+                    'serverInfo': {'name': self.name, 'version': self.version},
+                }
+            elif method == 'ping':
+                body = {}
+            elif method == 'tools/list':
+                body = {
+                    'tools': [
+                        {
+                            'name': t['name'], 'description': t['description'],
+                            'inputSchema': _mcp_input_schema(), 'outputSchema': _mcp_output_schema(),
+                        }
+                        for t in TOOL_SPECS
+                    ]
+                }
+            elif method == 'tools/call':
+                body = self._call_tool(params)
+            else:
+                if mid is None:
+                    return None
+                return {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32601, 'message': f'Method not found: {method}'}}
+        except Exception as exc:
+            if mid is None:
+                return None
+            return {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32603, 'message': f'Internal error ({type(exc).__name__})'}}
         if mid is None:
             return None
         return {'jsonrpc': '2.0', 'id': mid, 'result': body}
 
+    @staticmethod
+    def _write_message(stream: Any, payload: dict[str, Any]) -> None:
+        data = (json.dumps(payload, ensure_ascii=False) + '\n').encode('utf-8')
+        try:
+            stream.write(data)
+        except TypeError:
+            stream.write(data.decode('utf-8'))
+        stream.flush()
+
     def run(self, transport: str = 'stdio') -> None:
         import sys as _sys
-        for raw in _sys.stdin:
-            text = raw.strip()
-            if not text:
+        in_stream = getattr(_sys.stdin, 'buffer', _sys.stdin)
+        out_stream = getattr(_sys.stdout, 'buffer', _sys.stdout)
+        for raw in in_stream:
+            try:
+                text = raw.decode('utf-8') if isinstance(raw, (bytes, bytearray)) else str(raw)
+                msg = json.loads(text.strip())
+            except Exception:
+                self._write_message(out_stream, {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': 'Parse error'}})
                 continue
             try:
-                msg = json.loads(text)
-            except ValueError:
-                continue
-            res = self._dispatch(msg)
+                res = self._dispatch(msg)
+            except Exception as exc:
+                mid = msg.get('id') if isinstance(msg, dict) else None
+                res = {'jsonrpc': '2.0', 'id': mid, 'error': {'code': -32603, 'message': type(exc).__name__}}
             if res is not None:
-                _sys.stdout.write(json.dumps(res, ensure_ascii=False) + '\n')
-                _sys.stdout.flush()
+                self._write_message(out_stream, res)
 
 
 def build_server() -> Any:

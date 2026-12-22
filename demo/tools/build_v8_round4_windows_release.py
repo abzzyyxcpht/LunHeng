@@ -166,7 +166,7 @@ def precompile_runtime_sdk(
         rel_targets.append('vendor/openjiuwen')
     for rel in rel_targets:
         subprocess.run(
-            [str(exe), '-W', 'ignore', '-m', 'compileall', '-q', '-j', '4', '-d', rel, rel],
+            [str(exe), '-W', 'ignore', '-m', 'compileall', '--invalidation-mode', 'unchecked-hash', '-q', '-j', '4', '-d', rel, rel],
             cwd=str(runtime),
             check=True,
             capture_output=True,
