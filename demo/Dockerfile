@@ -27,6 +27,7 @@ COPY config/model.json ./config/model.json
 COPY examples/ ./examples/
 COPY prototype/ ./prototype/
 COPY ecosystem/ ./ecosystem/
+COPY evidence/benchmark/ ./evidence/benchmark/
 COPY tools/serve_mcp.py ./tools/serve_mcp.py
 
 RUN mkdir -p /app/.local

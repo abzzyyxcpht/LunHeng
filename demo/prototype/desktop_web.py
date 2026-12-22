@@ -22,7 +22,10 @@ from .desktop_webview2 import EmbeddedWebView2, webview2_available
 SOURCE = Path(__file__).resolve().parents[1]
 RUNTIME = SOURCE.parent / 'runtime'
 
+STUDIO_SERVER_ENGINE = 'openjiuwen-workflow'
+
 STUDIO_TABS = (
+    ('workspace-v3', 'V8 研究工作台'),
     ('review', '证据预审'),
     ('workflow', '双轨蜂群'),
     ('ecosystem', '生态沙盒'),
@@ -47,8 +50,9 @@ def serve(profile):
             raise RuntimeError('研究工作室运行环境不完整')
         sys.path.insert(0, str(sdk))
         os.environ['LUNHENG_WORKSWARM_PYTHON'] = str(RUNTIME / 'python.exe')
-    from prototype.server import create_server
-    server = create_server(0, 'offline-rules', host='127.0.0.1', db_path=profile / 'sessions.sqlite3')
+    from prototype.server import create_server, start_background_prewarm
+    server = create_server(0, STUDIO_SERVER_ENGINE, host='127.0.0.1', db_path=profile / 'sessions.sqlite3')
+    start_background_prewarm()
     print(server.server_port, flush=True)
     sys.stdout = sys.stderr  # stdout is reserved for the startup handshake.
 
@@ -84,7 +88,7 @@ class DesktopStudio:
         self.tab_buttons: dict[str, ttk.Button] = {}
         self.sync_btn: ttk.Button | None = None
         self.webview: EmbeddedWebView2 | None = None
-        self.active_tab = 'review'
+        self.active_tab = 'workspace-v3'
         self._shown = False
         self._overlay_paused = False
         self._embed_error = ''

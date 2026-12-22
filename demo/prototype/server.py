@@ -1357,17 +1357,48 @@ def create_server(port=8769, mode='offline-rules', *, db_path=None, host='127.0.
     return server
 
 
-def main():
+def build_arg_parser():
     parser = argparse.ArgumentParser()
     parser.add_argument('--host', default='127.0.0.1', help='Bind address (default 127.0.0.1; use 0.0.0.0 inside containers)')
     parser.add_argument('--port', type=int, default=8770)
-    parser.add_argument('--engine', choices=('offline-rules', 'openjiuwen-workflow'), default='offline-rules')
+    parser.add_argument('--engine', choices=('offline-rules', 'openjiuwen-workflow'), default='openjiuwen-workflow')
     parser.add_argument('--db-path', help='Optional local session database path')
+    return parser
+
+
+def start_background_prewarm():
+    """Warm openJiuwen workflow imports and WorkSwarm worker status off the request path."""
+    from threading import Thread
+
+    def _warm():
+        try:
+            import time as _time
+            _time.sleep(1.0)
+            from prototype.privacy_logging import configure_private_sdk_logging
+            configure_private_sdk_logging()
+            from openjiuwen.core.workflow import Workflow  # noqa: F401
+            from prototype.jiuwen_swarm import runtime_status
+            runtime_status()
+        except Exception:
+            pass
+
+    t = Thread(target=_warm, name='lunheng-sdk-prewarm', daemon=True)
+    t.start()
+    return t
+
+
+def main():
+    import importlib.util
+    parser = build_arg_parser()
     args = parser.parse_args()
+    if args.engine == 'openjiuwen-workflow' and importlib.util.find_spec('openjiuwen') is None:
+        print('openJiuwen SDK 未安装，自动回退 offline-rules。', file=sys.stderr, flush=True)
+        args.engine = 'offline-rules'
     try:
         server = create_server(args.port, args.engine, db_path=args.db_path, host=args.host)
     except ValueError as exc:
         parser.error(str(exc))
+    start_background_prewarm()
     print(f'LunHeng listening on http://{args.host}:{server.server_port} ({args.engine})', flush=True)
     try:
         server.serve_forever()

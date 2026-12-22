@@ -1252,19 +1252,24 @@ class Desktop:
                      "path": self.task_path, "csv": self.task_csv}, self.task_loaded)
 
 
+def should_open_studio_on_launch(classic_home: bool = False) -> bool:
+    return not bool(classic_home)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, help="本机复审记录与任务目录")
     parser.add_argument("--sample", action="store_true", help="启动后直接核查随包 Word 稿例")
-    parser.add_argument("--studio", action="store_true", help="同时打开本机研究工作室")
+    parser.add_argument("--studio", action="store_true", help="进入 V8 研究工作室（默认行为，保留参数兼容）")
+    parser.add_argument("--classic-home", action="store_true", help="启动后停留在经典 Tk 稿件核查视图")
     options = parser.parse_args(argv)
     if sys.platform == "win32":
         import ctypes
         ctypes.windll.user32.SetProcessDPIAware()
     root = tk.Tk()
     app = Desktop(root, options.data_dir, options.sample)
-    if options.studio:
-        root.after(100, app.open_studio)
+    if should_open_studio_on_launch(options.classic_home):
+        root.after(100, lambda: app.open_studio(tab='workspace-v3'))
     root.mainloop()
 
 

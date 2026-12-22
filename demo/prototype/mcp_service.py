@@ -26,18 +26,26 @@ from typing import Annotated, Any
 os.environ.setdefault('FASTMCP_CHECK_FOR_UPDATES', 'off')
 os.environ.setdefault('FASTMCP_SHOW_CLI_BANNER', 'false')
 
-import fastmcp
-from fastmcp import FastMCP
-from fastmcp.exceptions import ToolError
+try:
+    import fastmcp
+    from fastmcp import FastMCP
+    from fastmcp.exceptions import ToolError
+    MCP_BACKEND = 'fastmcp'
+except ImportError:
+    fastmcp = None
+    from mcp.server.fastmcp import FastMCP
+    from mcp.server.fastmcp.exceptions import ToolError
+    MCP_BACKEND = 'official-mcp-sdk'
 
 from prototype.computed_facts import compute_facts
 from prototype.engine import audit_role, validate_input
 from prototype.json_values import transport_numbers
 
-try:  # Belt and braces: the setting is also disabled in-process.
-    fastmcp.settings.check_for_updates = 'off'
-except Exception:  # pragma: no cover - depends on the FastMCP settings object
-    pass
+if fastmcp is not None:
+    try:  # Belt and braces: the setting is also disabled in-process.
+        fastmcp.settings.check_for_updates = 'off'
+    except Exception:  # pragma: no cover - depends on the FastMCP settings object
+        pass
 
 SERVER_NAME = 'lunheng-audit'
 SERVER_VERSION = '1.1.0'
@@ -274,7 +282,10 @@ def _facts(payload: Any) -> dict[str, Any]:
 
 def build_server() -> FastMCP:
     """Create the MCP server with the six LunHeng review tools registered."""
-    server = FastMCP(name=SERVER_NAME, version=SERVER_VERSION, instructions=SERVER_INSTRUCTIONS)
+    if MCP_BACKEND == 'fastmcp':
+        server = FastMCP(name=SERVER_NAME, version=SERVER_VERSION, instructions=SERVER_INSTRUCTIONS)
+    else:
+        server = FastMCP(name=SERVER_NAME, instructions=SERVER_INSTRUCTIONS)
 
     @server.tool(name='lunheng_check_data_integrity',
                  description=TOOL_SPECS[0]['description'])

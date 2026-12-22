@@ -57,11 +57,12 @@ async def _tool_manifest(server) -> list[dict]:
     tools = await server.list_tools()
     manifest = []
     for tool in tools:
-        mcp_tool = tool.to_mcp_tool()
+        mcp_tool = tool.to_mcp_tool() if hasattr(tool, 'to_mcp_tool') else tool
+        input_schema = getattr(mcp_tool, 'inputSchema', None) or getattr(mcp_tool, 'input_schema', None)
         manifest.append({
             'name': tool.name,
             'description': tool.description,
-            'input_schema': mcp_tool.inputSchema,
+            'input_schema': input_schema,
             'output_schema': getattr(mcp_tool, 'outputSchema', None),
         })
     return manifest

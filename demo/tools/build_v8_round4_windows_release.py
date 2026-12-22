@@ -100,10 +100,15 @@ def copy_v8_sources(app: Path) -> set[str]:
     }
     names.update({'LICENSE', 'THIRD_PARTY.md', 'tools/windows_portable/runtime-lock.json'})
     # Include the open-research public corpus snapshot if present so offline provenance works out of the box
-    extra_evidence = (
+    extra_evidence = {
         'evidence/benchmark/v8_open_research_corpus.json',
-    )
-    for rel in extra_evidence:
+        *(
+            p.relative_to(DEMO_ROOT).as_posix()
+            for p in (DEMO_ROOT / 'evidence' / 'benchmark').glob('*.json')
+            if p.is_file()
+        ),
+    }
+    for rel in sorted(extra_evidence):
         if (DEMO_ROOT / rel).is_file():
             names.add(rel)
 
@@ -135,6 +140,27 @@ def copy_v8_sources(app: Path) -> set[str]:
     )
     shutil.copyfile(DEMO_ROOT / 'LICENSE', app / 'LICENSE')
     return names
+
+
+def precompile_runtime_sdk(runtime: Path, python_executable: Path | str | None = None) -> int:
+    """Byte-compile staged SDK packages so first-run portable cold import avoids mass compilation."""
+    runtime = Path(runtime)
+    targets = [p for p in (runtime / 'studio-sdk', runtime / 'vendor') if p.is_dir()]
+    exe = Path(python_executable or (runtime / 'python.exe'))
+    env = dict(os.environ)
+    env.pop('PYTHONDONTWRITEBYTECODE', None)
+    for target in targets:
+        subprocess.run(
+            [str(exe), '-W', 'ignore', '-m', 'compileall', '-q', '-j', '4', str(target)],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='replace',
+            env=env,
+            timeout=600,
+        )
+    return sum(1 for p in (runtime / 'studio-sdk').rglob('*.pyc') if p.is_file())
 
 
 def stage_runtime(runtime_src: Path, app: Path, sdk_site: Path) -> None:
@@ -173,6 +199,8 @@ def stage_runtime(runtime_src: Path, app: Path, sdk_site: Path) -> None:
         if 'studio-sdk' not in lines:
             lines.append('studio-sdk')
             pth.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    precompile_runtime_sdk(dest)
+
 
 
 def build_v8_release(

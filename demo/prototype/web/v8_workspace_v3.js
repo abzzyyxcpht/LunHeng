@@ -277,6 +277,7 @@
     efficiencyAuditData: null,
     demo12ActMode: 'normal_offline_deterministic',
     demo12ActResult: null,
+    pipelineOrchestration: null,
     traceBusy: false,
     traceFeedback: '',
     demoMarkdownOpen: false,
@@ -590,6 +591,7 @@
       });
       ws.lastPipelineStage = 'analyze';
       ws.lastElapsedMs = res.elapsed_ms;
+      ws.pipelineOrchestration = res.orchestration || null;
       ws.qualityAnalysis = res.quality_analysis;
       ws.qualityReport = res.quality_report;
       ws.expertResult = res.expert_collaboration;
@@ -883,6 +885,7 @@
       }
       ws.lastPipelineStage = 'revise_recheck';
       ws.lastElapsedMs = res.elapsed_ms;
+      ws.pipelineOrchestration = res.orchestration || null;
       ws.revisionImpact = res.revision_impact;
       ws.qualityAnalysis = res.quality_recheck;
       ws.qualityReport = res.quality_report;
@@ -1476,8 +1479,8 @@
       <div class="v8w-shell" data-v8w-shell="persistent">
         <header class="v8w-topbar">
           <div class="v8w-topbar-left">
-            <span class="v8w-eyebrow">${ICO.quality} LunHeng V8.0 Round 4 · Release Readiness 科研智能工作空间 V3</span>
-            <h1 class="v8w-title">科研质量智能引擎 × 动态专家独立反证 × 双栏阅读器 V3 × 长期科研任务中心</h1>
+            <span class="v8w-eyebrow">${ICO.quality} LunHeng V8.0 · openJiuwen 双轨科研工作空间</span>
+            <h1 class="v8w-title">可信科研核查 × 动态专家反证 × 长期任务与证据追溯</h1>
             <p class="v8w-sub">完整科研闭环：公开长论文导入 → 5 大学科质检 → 动态专家与五阶段反证 → 11 态工单 V2 → 9 态 WAL 长期任务与受治理经验沉淀。</p>
           </div>
           <div class="v8w-topbar-controls">
@@ -1549,6 +1552,8 @@
     if (statusSlot) {
       const openTickets = ws.tickets.filter(t => !['Resolved', 'Rejected with Evidence'].includes(t.status)).length;
       const chainOk = ws.ticketAuditChain ? (ws.ticketAuditChain.valid ? 'SHA-256 审计链完好' : '审计链异常') : '待运行';
+      const orch = ws.pipelineOrchestration;
+      const orchPill = orch ? `<span class="v8w-pill tone-success v8w-orch-pill" title="Workflow: ${esc(orch.workflow_id || '')} · Session: ${esc(orch.session_id || '')}">openJiuwen Workflow · ${esc(orch.node_count || 0)} 节点 · 0 模型调用</span>` : '';
       const discText = ws.qualityAnalysis?.discipline || ws.disciplineOverride || 'auto';
       const indepLabel = ws.expertResult?.independence_label_zh || '待执行专家核查';
       statusSlot.innerHTML = `
@@ -1559,6 +1564,7 @@
             <span class="v8w-pill ${openTickets ? 'tone-warning' : 'tone-success'}">待处理工单：${openTickets}/${ws.tickets.length}</span>
             <span class="v8w-pill ${indepLabel.includes('未充分确认') ? 'tone-warning' : 'tone-info'}">专家独立性：${esc(indepLabel)}</span>
             <span class="v8w-pill ${ws.ticketAuditChain?.valid ? 'tone-success' : ''}">${esc(chainOk)}</span>
+            ${orchPill}
           </div>
           <div class="v8w-status-strip-right">
             <span>快捷键：<span class="v8w-mono">Ctrl+F</span> 稿内搜索 · <span class="v8w-mono">Ctrl+K / Ctrl+Shift+F</span> 全局检索 · <span class="v8w-mono">Alt+←/→</span> 跳转历史 · <span class="v8w-mono">Esc</span> 关闭浮层</span>
@@ -2422,7 +2428,26 @@
     const activeTicket = ws.tickets.find(t => t.ticket_id === ws.selectedTicketId) || ws.tickets[0] || null;
     const activePanel = (activeTicket && ws.judgmentPanelsByTicket[activeTicket.ticket_id]) || demoPanel || null;
 
-    return `
+    const orch = ws.pipelineOrchestration;
+    const orchCard = orch ? `
+      <div class="v8w-card" id="v8w-openjiuwen-orchestration-card">
+        <div class="v8w-card-head">
+          <div>
+            <h2>openJiuwen Workflow 真实编排回执（默认主链路）</h2>
+            <p>由 <span class="v8w-mono">openjiuwen.core.workflow.Workflow.invoke</span> 执行确定性阶段图；离线零密钥也走框架节点，0 次模型调用。</p>
+          </div>
+          <span class="v8w-pill tone-success">${esc(orch.engine)}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:10px;">
+          <div><b>Workflow ID</b><div class="v8w-mono">${esc(orch.workflow_id)}</div></div>
+          <div><b>Session ID</b><div class="v8w-mono">${esc(orch.session_id || '—')}</div></div>
+          <div><b>模型调用 / Token</b><div class="v8w-mono">${esc(orch.model_calls)} / 0（确定性节点）</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          ${(orch.node_trace || []).map(n => `<div class="v8w-pill" title="SHA-256: ${esc(n.output_sha256)}">#${esc(n.index)} ${esc(n.node)} · ${esc(n.duration_ms)} ms · ${esc(String(n.output_sha256 || '').slice(0, 10))}…</div>`).join('')}
+        </div>
+      </div>` : '';
+    return `${orchCard}
       <div class="v8w-card">
         <div class="v8w-card-head">
           <div>

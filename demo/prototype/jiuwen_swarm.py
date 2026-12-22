@@ -60,7 +60,7 @@ def _request(payload: dict, storage_root: Path, python_executable=None) -> Any:
         proc = subprocess.run(
             [str(interpreter), '-B', '-X', 'utf8', '-m', 'prototype.swarm_worker', '--storage-root', str(storage_root)],
             input=json.dumps(payload, ensure_ascii=False, allow_nan=False), text=True,
-            encoding='utf-8', capture_output=True, timeout=90, cwd=ROOT, env=env,
+            encoding='utf-8', capture_output=True, timeout=180, cwd=ROOT, env=env,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
         )
     except subprocess.TimeoutExpired as exc:

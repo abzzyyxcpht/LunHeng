@@ -1675,15 +1675,10 @@ def handle_v8_workspace_pipeline(
     *,
     storage_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Section 6 Full End-to-End Closed Loop:
-    stage='analyze': Document -> Quality V2 -> Dynamic Expert Router & Independent Counter-Review
-                     -> Ticket V2 Hub -> Explainable Decisions -> Readiness -> Evidence Network V2
-    stage='revise_recheck': Original + Revised -> Scientific Revision Impact Graph (Diff + minimal recheck)
-                     -> Targeted Quality V2 Recheck -> Targeted Expert Re-verification -> Ticket V2 Update
-                     -> Updated Evidence Network V2 -> Research Decision Memory -> Readiness & Report.
-    """
+    """Run the V8 closed loop as a real openJiuwen Workflow graph (zero LLM offline)."""
     from prototype.cross_paper_network_v2 import build_evidence_network_v2
     from prototype.expert_collaboration_v2 import execute_expert_collaboration_v2, get_expert_budget_and_model_status
+    from prototype.openjiuwen_stage_workflow import run_stage_workflow
     from prototype.quality_rules import QualityRuleStore
     from prototype.research_innovations_v2 import (
         ResearchDecisionMemoryStore,
@@ -1703,257 +1698,285 @@ def handle_v8_workspace_pipeline(
 
     t0 = time.perf_counter()
     stage = str(data.get('stage') or 'analyze').strip().lower()
+    if stage not in ('analyze', 'revise_recheck'):
+        raise ValueError(f'不支持的工作流阶段：{stage!r}（仅支持 analyze 或 revise_recheck）')
+
     pid = str(data.get('project_id') or 'default_v8_project').strip() or 'default_v8_project'
     venue_id = str(data.get('venue_template_id') or 'generic_preprint_v1')
     dbs = _resolve_db_paths(storage_dir)
-    rule_store = QualityRuleStore(dbs['quality_rules'])
-    ticket_store = TicketWorkflowStoreV2(dbs['workspace_v2'])
-    mem_store = ResearchDecisionMemoryStore(dbs['workspace_v2'])
+    ctx: dict[str, Any] = {
+        'pid': pid,
+        'venue_id': venue_id,
+        'dbs': dbs,
+        'rule_store': QualityRuleStore(dbs['quality_rules']),
+        'ticket_store': TicketWorkflowStoreV2(dbs['workspace_v2']),
+        'mem_store': ResearchDecisionMemoryStore(dbs['workspace_v2']),
+    }
 
     if stage == 'analyze':
         doc = data.get('document')
         if not isinstance(doc, dict) or not isinstance(doc.get('manuscript'), dict):
             raise ValueError('全链路分析需要提供 document.manuscript')
-        mkey = str(data.get('manuscript_key') or doc.get('manuscript', {}).get('title') or 'manuscript')[:120]
+        ctx['doc'] = doc
+        ctx['mkey'] = str(data.get('manuscript_key') or doc.get('manuscript', {}).get('title') or 'manuscript')[:120]
 
-        # 1. Direction D: Scientific Quality V2
-        quality = analyze_scientific_quality_v2(
-            doc,
-            discipline=str(data.get('discipline') or '').strip() or None,
-            study_type=str(data.get('study_type') or '').strip() or None,
-            rule_store=rule_store,
-            project_id=pid,
-        )
-        q_findings = _extract_quality_risk_items(quality)
-        high_risks = [f for f in q_findings if f.get('risk_level') in ('high', 'critical')]
-        risk_level = 'high' if high_risks or quality.get('has_substantive_quality_risk') else 'medium'
+        def stage_quality():
+            quality = analyze_scientific_quality_v2(
+                doc,
+                discipline=str(data.get('discipline') or '').strip() or None,
+                study_type=str(data.get('study_type') or '').strip() or None,
+                rule_store=ctx['rule_store'],
+                project_id=pid,
+            )
+            q_findings = _extract_quality_risk_items(quality)
+            high_risks = [f for f in q_findings if f.get('risk_level') in ('high', 'critical')]
+            ctx['quality'] = quality
+            ctx['q_findings'] = q_findings
+            ctx['risk_level'] = 'high' if high_risks or quality.get('has_substantive_quality_risk') else 'medium'
+            ctx['top_issue'] = (
+                high_risks[0].get('title') if high_risks else
+                (q_findings[0].get('title') if q_findings else '全面科研质量与证据核查')
+            )
+            return {'finding_count': len(q_findings), 'risk_level': ctx['risk_level']}
 
-        # 2. Direction E: Dynamic Expert Router + Independent Counter-Review on high risk
-        top_issue = (
-            high_risks[0].get('title') if high_risks else
-            (q_findings[0].get('title') if q_findings else '全面科研质量与证据核查')
-        )
-        expert_run = execute_expert_collaboration_v2(
-            research_question=str(data.get('research_question') or f'针对稿件《{doc.get("manuscript", {}).get("title", "")}》执行科研质量、统计与结论边界核查'),
-            issue=str(top_issue or ''),
-            document=doc,
-            discipline=str(quality.get('discipline') or 'general'),
-            study_type=str(quality.get('study_type') or 'unspecified'),
-            existing_evidence=q_findings,
-            risk_level=risk_level,
-            budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
-            db_path=dbs['expert_runs'],
-            allow_live_model=False,
-        )
+        def stage_experts():
+            expert_run = execute_expert_collaboration_v2(
+                research_question=str(data.get('research_question') or f'针对稿件《{doc.get("manuscript", {}).get("title", "")}》执行科研质量、统计与结论边界核查'),
+                issue=str(ctx.get('top_issue') or ''),
+                document=doc,
+                discipline=str(ctx['quality'].get('discipline') or 'general'),
+                study_type=str(ctx['quality'].get('study_type') or 'unspecified'),
+                existing_evidence=ctx['q_findings'],
+                risk_level=ctx['risk_level'],
+                budget=data.get('budget') if isinstance(data.get('budget'), dict) else None,
+                db_path=dbs['expert_runs'],
+                allow_live_model=False,
+            )
+            ctx['expert_run'] = expert_run
+            return {'run_id': expert_run.get('run_id'), 'stage': 'expert_collaboration'}
 
-        # 3. Direction F: Auto-generate Ticket V2 items
-        ticket_gen = ticket_store.create_tickets_from_quality_and_experts(
-            pid,
-            mkey,
-            quality,
-            expert_result=expert_run,
-            initial_status='Awaiting Author',
-        )
-        all_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
-        aggregation = ticket_store.aggregate_and_cluster_tickets(pid)
+        def stage_tickets():
+            ticket_store = ctx['ticket_store']
+            mem_store = ctx['mem_store']
+            quality = ctx['quality']
+            expert_run = ctx['expert_run']
+            mkey = ctx['mkey']
+            ticket_gen = ticket_store.create_tickets_from_quality_and_experts(
+                pid,
+                mkey,
+                quality,
+                expert_result=expert_run,
+                initial_status='Awaiting Author',
+            )
+            all_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
+            explain_cards = [
+                build_explainable_decision_card(t, source_kind='ticket', document=doc)
+                for t in all_tickets[:12]
+            ]
+            readiness = evaluate_submission_readiness_v2(
+                document=doc,
+                quality_report=quality,
+                tickets=all_tickets,
+                discipline=str(quality.get('discipline') or 'general'),
+                venue_template_id=venue_id,
+                project_id=pid,
+                venue_db_path=dbs['projects'],
+            )
+            ctx['result'] = {
+                'schema': 'lunheng.v8-round2-pipeline.v8',
+                'stage': 'analyze',
+                'project_id': pid,
+                'manuscript_key': mkey,
+                'quality_analysis': quality,
+                'quality_report': build_quality_report_v2(quality),
+                'expert_collaboration': expert_run,
+                'budget_and_model_status': get_expert_budget_and_model_status(db_path=dbs['expert_runs'], probe_workswarm=False),
+                'tickets_generated': ticket_gen,
+                'tickets': all_tickets,
+                'ticket_aggregation': ticket_store.aggregate_and_cluster_tickets(pid),
+                'explainable_decisions': explain_cards,
+                'evidence_network_summary': build_evidence_network_v2(doc).get('summary') or {},
+                'submission_readiness': readiness,
+                'decision_memory_summary': mem_store.summarize_project_memory(pid),
+                'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
+            }
+            return {'tickets': len(all_tickets)}
 
-        # 4. Explainable Decision Cards (Section 10.4)
-        explain_cards = [
-            build_explainable_decision_card(t, source_kind='ticket', document=doc)
-            for t in all_tickets[:12]
-        ]
-
-        # 5. Cross-Paper Evidence Network V2 (Round 1 reuse)
-        ev_net = build_evidence_network_v2(doc)
-
-        # 6. Submission Readiness Intelligence (Section 10.3)
-        readiness = evaluate_submission_readiness_v2(
-            document=doc,
-            quality_report=quality,
-            tickets=all_tickets,
-            discipline=str(quality.get('discipline') or 'general'),
-            venue_template_id=venue_id,
-            project_id=pid,
-            venue_db_path=dbs['projects'],
-        )
-
-        return {
-            'schema': 'lunheng.v8-round2-pipeline.v8',
-            'stage': 'analyze',
-            'project_id': pid,
-            'manuscript_key': mkey,
-            'elapsed_ms': round((time.perf_counter() - t0) * 1000.0, 2),
-            'quality_analysis': quality,
-            'quality_report': build_quality_report_v2(quality),
-            'expert_collaboration': expert_run,
-            'budget_and_model_status': get_expert_budget_and_model_status(db_path=dbs['expert_runs'], probe_workswarm=False),
-            'tickets_generated': ticket_gen,
-            'tickets': all_tickets,
-            'ticket_aggregation': aggregation,
-            'explainable_decisions': explain_cards,
-            'evidence_network_summary': ev_net.get('summary') or {},
-            'submission_readiness': readiness,
-            'decision_memory_summary': mem_store.summarize_project_memory(pid),
-            'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
-        }
-
-    if stage == 'revise_recheck':
+    else:
         orig_doc = data.get('original_document')
         rev_doc = data.get('revised_document')
         prev_quality = data.get('previous_quality_report')
         if not isinstance(orig_doc, dict) or not isinstance(rev_doc, dict):
             raise ValueError('修订定向复核需要提供 original_document 与 revised_document')
-        if not isinstance(prev_quality, dict):
-            prev_quality = analyze_scientific_quality_v2(orig_doc, rule_store=rule_store, project_id=pid)
+        ctx['orig_doc'] = orig_doc
+        ctx['rev_doc'] = rev_doc
+        ctx['mkey'] = str(data.get('manuscript_key') or rev_doc.get('manuscript', {}).get('title') or 'manuscript')[:120]
 
-        mkey = str(data.get('manuscript_key') or rev_doc.get('manuscript', {}).get('title') or 'manuscript')[:120]
-        existing_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
-
-        # 1. Section 10.2: Scientific Revision Impact Graph & minimal recheck plan
-        impact = compute_scientific_revision_impact(
-            orig_doc,
-            rev_doc,
-            tickets=existing_tickets,
-            quality_report=prev_quality,
-            expert_result=data.get('previous_expert_result') if isinstance(data.get('previous_expert_result'), dict) else None,
-        )
-        changed_pids = [p['paragraph_id'] for p in (impact.get('changed_paragraphs') or []) if isinstance(p, dict) and p.get('paragraph_id')]
-
-        # 2. Targeted Quality V2 Recheck (only impacted rules/sections!)
-        rechecked_quality = recheck_scientific_quality_v2(
-            prev_quality,
-            rev_doc,
-            changed_paragraph_ids=changed_pids,
-            discipline=str(prev_quality.get('discipline') or '').strip() or None,
-            study_type=str(prev_quality.get('study_type') or '').strip() or None,
-            rule_store=rule_store,
-            project_id=pid,
-        )
-
-        # 3. Targeted Expert Re-verification (only if impacted tickets/sections exist)
-        rc_diff = rechecked_quality.get('recheck_diff') if isinstance(rechecked_quality.get('recheck_diff'), dict) else {}
-        rechecked_findings = _extract_quality_risk_items(rechecked_quality)
-        target_issue = f'针对修订段落 {", ".join(changed_pids) or "正文改动"} 执行定向复核'
-        rechecked_experts = execute_expert_collaboration_v2(
-            research_question=target_issue,
-            issue=target_issue,
-            document=rev_doc,
-            discipline=str(rechecked_quality.get('discipline') or 'general'),
-            study_type=str(rechecked_quality.get('study_type') or 'unspecified'),
-            existing_evidence=rechecked_findings,
-            risk_level='high' if (rc_diff.get('persistent_findings') or []) else 'low',
-            budget={'max_experts': 3, 'max_tool_calls': 8, 'max_model_calls': 0, 'max_retries': 1, 'max_wall_s': 20},
-            db_path=dbs['expert_runs'],
-            allow_live_model=False,
-        )
-
-        # 4. Update affected Ticket V2 items ONLY when evidence verified + author confirmed
-        author_confirmed = bool(data.get('author_confirmed', False))
-        author_response = str(data.get('author_response') or '')
-        resolved_rule_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('resolved_findings') or []) if isinstance(f, dict) and (f.get('rule_id') or f.get('id'))}
-        persistent_rule_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('persistent_findings') or []) if isinstance(f, dict) and (f.get('rule_id') or f.get('id'))}
-        orig_para_map = {str(p.get('id')): str(p.get('text') or '') for p in (orig_doc.get('manuscript', {}).get('paragraphs') or []) if isinstance(p, dict)}
-        rev_para_map = {str(p.get('id')): str(p.get('text') or '') for p in (rev_doc.get('manuscript', {}).get('paragraphs') or []) if isinstance(p, dict)}
-
-        updated_tickets: list[dict[str, Any]] = []
-        for tk in existing_tickets:
-            tk_pid = str(tk.get('paragraph_id') or '')
-            tk_rules = set(tk.get('triggered_rules') or [])
-            if tk.get('status') not in ('Awaiting Author', 'Unresolved'):
-                continue
-            # Also evaluate verbal-only attempts if target_ticket_ids specified or any open ticket when no paragraph changed
-            target_ids = set(data.get('target_ticket_ids') or [])
-            touched = (
-                (tk['ticket_id'] in target_ids)
-                or (tk_pid in changed_pids)
-                or bool(tk_rules & resolved_rule_ids)
-                or (not changed_pids and bool(author_response.strip()) and not target_ids)
+        def stage_quality():
+            nonlocal prev_quality
+            if not isinstance(prev_quality, dict):
+                prev_quality = analyze_scientific_quality_v2(orig_doc, rule_store=ctx['rule_store'], project_id=pid)
+            existing_tickets = ctx['ticket_store'].list_tickets(pid, manuscript_key=ctx['mkey'])
+            impact = compute_scientific_revision_impact(
+                orig_doc,
+                rev_doc,
+                tickets=existing_tickets,
+                quality_report=prev_quality,
+                expert_result=data.get('previous_expert_result') if isinstance(data.get('previous_expert_result'), dict) else None,
             )
-            if not touched:
-                continue
-            orig_txt = orig_para_map.get(tk_pid, tk.get('verbatim_quote') or '')
-            rev_txt = rev_para_map.get(tk_pid, orig_txt)
-            # Only pass if text genuinely changed AND no targeted rule still fails
-            substantive_change = bool(changed_pids) and (orig_txt.strip() != rev_txt.strip() or bool(tk_rules & resolved_rule_ids))
-            still_failing = bool(tk_rules & persistent_rule_ids)
-            passed = substantive_change and (not still_failing)
-
-            def _mk_recheck(ok: bool):
-                return lambda t_obj, orig_s, rev_s, diff_obj: {
-                    'passed': ok,
-                    'evidence_verified': ok,
-                    'author_confirmed': author_confirmed,
-                    'summary': '定向质量复核确认对应问题已解决。' if ok else '定向复核未通过或缺少实质修订证据，保持未解决。',
-                }
-
-            res_tk = ticket_store.submit_revision_and_recheck(
-                tk['ticket_id'],
-                revised_text=rev_txt,
-                original_text=orig_txt,
-                author_response=author_response,
-                recheck_fn=_mk_recheck(passed),
-                actor='author',
-                author_confirmed=author_confirmed,
+            changed_pids = [p['paragraph_id'] for p in (impact.get('changed_paragraphs') or []) if isinstance(p, dict) and p.get('paragraph_id')]
+            rechecked_quality = recheck_scientific_quality_v2(
+                prev_quality,
+                rev_doc,
+                changed_paragraph_ids=changed_pids,
+                discipline=str(prev_quality.get('discipline') or '').strip() or None,
+                study_type=str(prev_quality.get('study_type') or '').strip() or None,
+                rule_store=ctx['rule_store'],
                 project_id=pid,
             )
-            updated_tickets.append(res_tk['ticket'])
+            ctx['existing_tickets'] = existing_tickets
+            ctx['impact'] = impact
+            ctx['changed_pids'] = changed_pids
+            ctx['rechecked_quality'] = rechecked_quality
+            return {'changed_paragraphs': len(changed_pids)}
 
-            # Record author revision outcome in project-isolated Research Decision Memory
-            fp = mem_store.compute_issue_fingerprint(
-                section=tk.get('section', ''),
-                rule_ids=tk.get('triggered_rules') or [],
-                verbatim_quote=tk.get('verbatim_quote', ''),
-                title=tk.get('title', ''),
+        def stage_experts():
+            rechecked_quality = ctx['rechecked_quality']
+            changed_pids = ctx['changed_pids']
+            rc_diff = rechecked_quality.get('recheck_diff') if isinstance(rechecked_quality.get('recheck_diff'), dict) else {}
+            target_issue = f'针对修订段落 {", ".join(changed_pids) or "正文改动"} 执行定向复核'
+            rechecked_experts = execute_expert_collaboration_v2(
+                research_question=target_issue,
+                issue=target_issue,
+                document=rev_doc,
+                discipline=str(rechecked_quality.get('discipline') or 'general'),
+                study_type=str(rechecked_quality.get('study_type') or 'unspecified'),
+                existing_evidence=_extract_quality_risk_items(rechecked_quality),
+                risk_level='high' if (rc_diff.get('persistent_findings') or []) else 'low',
+                budget={'max_experts': 3, 'max_tool_calls': 8, 'max_model_calls': 0, 'max_retries': 1, 'max_wall_s': 20},
+                db_path=dbs['expert_runs'],
+                allow_live_model=False,
             )
-            mem_store.record_decision(
-                pid,
-                issue_fingerprint=fp,
-                author_action='adopted_revision' if res_tk['ticket']['status'] == 'Resolved' else 'overturned_on_recheck',
-                rule_ids=tk.get('triggered_rules') or [],
-                ticket_id=tk['ticket_id'],
-                adopted_evidence=[{'changed_paragraphs': changed_pids, 'recheck_passed': passed}],
-                rule_effectiveness='validated_useful' if passed else 'context_dependent',
-                overturned_prior_judgment=not passed,
-                rationale=author_response or '作者提交修订并执行定向复核',
+            ctx['rechecked_experts'] = rechecked_experts
+            return {'run_id': rechecked_experts.get('run_id'), 'stage': 'expert_recheck'}
+
+        def stage_tickets():
+            ticket_store = ctx['ticket_store']
+            mem_store = ctx['mem_store']
+            changed_pids = ctx['changed_pids']
+            rechecked_quality = ctx['rechecked_quality']
+            rc_diff = rechecked_quality.get('recheck_diff') if isinstance(rechecked_quality.get('recheck_diff'), dict) else {}
+            author_confirmed = bool(data.get('author_confirmed', False))
+            author_response = str(data.get('author_response') or '')
+            resolved_rule_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('resolved_findings') or []) if isinstance(f, dict) and (f.get('rule_id') or f.get('id'))}
+            persistent_rule_ids = {f.get('rule_id') or f.get('id') for f in (rc_diff.get('persistent_findings') or []) if isinstance(f, dict) and (f.get('rule_id') or f.get('id'))}
+            orig_para_map = {str(p.get('id')): str(p.get('text') or '') for p in (orig_doc.get('manuscript', {}).get('paragraphs') or []) if isinstance(p, dict)}
+            rev_para_map = {str(p.get('id')): str(p.get('text') or '') for p in (rev_doc.get('manuscript', {}).get('paragraphs') or []) if isinstance(p, dict)}
+
+            updated_tickets: list[dict[str, Any]] = []
+            for tk in ctx['existing_tickets']:
+                tk_pid = str(tk.get('paragraph_id') or '')
+                tk_rules = set(tk.get('triggered_rules') or [])
+                if tk.get('status') not in ('Awaiting Author', 'Unresolved'):
+                    continue
+                target_ids = set(data.get('target_ticket_ids') or [])
+                touched = (
+                    (tk['ticket_id'] in target_ids)
+                    or (tk_pid in changed_pids)
+                    or bool(tk_rules & resolved_rule_ids)
+                    or (not changed_pids and bool(author_response.strip()) and not target_ids)
+                )
+                if not touched:
+                    continue
+                orig_txt = orig_para_map.get(tk_pid, tk.get('verbatim_quote') or '')
+                rev_txt = rev_para_map.get(tk_pid, orig_txt)
+                substantive_change = bool(changed_pids) and (orig_txt.strip() != rev_txt.strip() or bool(tk_rules & resolved_rule_ids))
+                still_failing = bool(tk_rules & persistent_rule_ids)
+                passed = substantive_change and (not still_failing)
+
+                def _mk_recheck(ok: bool):
+                    return lambda t_obj, orig_s, rev_s, diff_obj: {
+                        'passed': ok,
+                        'evidence_verified': ok,
+                        'author_confirmed': author_confirmed,
+                        'summary': '定向质量复核确认对应问题已解决。' if ok else '定向复核未通过或缺少实质修订证据，保持未解决。',
+                    }
+
+                res_tk = ticket_store.submit_revision_and_recheck(
+                    tk['ticket_id'],
+                    revised_text=rev_txt,
+                    original_text=orig_txt,
+                    author_response=author_response,
+                    recheck_fn=_mk_recheck(passed),
+                    actor='author',
+                    author_confirmed=author_confirmed,
+                    project_id=pid,
+                )
+                updated_tickets.append(res_tk['ticket'])
+                fp = mem_store.compute_issue_fingerprint(
+                    section=tk.get('section', ''),
+                    rule_ids=tk.get('triggered_rules') or [],
+                    verbatim_quote=tk.get('verbatim_quote', ''),
+                    title=tk.get('title', ''),
+                )
+                mem_store.record_decision(
+                    pid,
+                    issue_fingerprint=fp,
+                    author_action='adopted_revision' if res_tk['ticket']['status'] == 'Resolved' else 'overturned_on_recheck',
+                    rule_ids=tk.get('triggered_rules') or [],
+                    ticket_id=tk['ticket_id'],
+                    adopted_evidence=[{'changed_paragraphs': changed_pids, 'recheck_passed': passed}],
+                    rule_effectiveness='validated_useful' if passed else 'context_dependent',
+                    overturned_prior_judgment=not passed,
+                    rationale=author_response or '作者提交修订并执行定向复核',
+                )
+
+            refreshed_tickets = ticket_store.list_tickets(pid, manuscript_key=ctx['mkey'])
+            readiness = evaluate_submission_readiness_v2(
+                document=rev_doc,
+                quality_report=rechecked_quality,
+                tickets=refreshed_tickets,
+                revision_progress={
+                    'changed_paragraphs': len(changed_pids),
+                    'resolved_tickets': sum(1 for t in refreshed_tickets if t.get('status') == 'Resolved'),
+                    'total_tickets': len(refreshed_tickets),
+                },
+                discipline=str(rechecked_quality.get('discipline') or 'general'),
+                venue_template_id=venue_id,
+                project_id=pid,
+                venue_db_path=dbs['projects'],
             )
+            ctx['result'] = {
+                'schema': 'lunheng.v8-round2-pipeline.v8',
+                'stage': 'revise_recheck',
+                'project_id': pid,
+                'manuscript_key': ctx['mkey'],
+                'revision_impact': ctx['impact'],
+                'quality_recheck': rechecked_quality,
+                'quality_report': build_quality_report_v2(rechecked_quality),
+                'expert_recheck': ctx['rechecked_experts'],
+                'updated_tickets': updated_tickets,
+                'tickets': refreshed_tickets,
+                'evidence_network_summary': build_evidence_network_v2(rev_doc).get('summary') or {},
+                'submission_readiness': readiness,
+                'decision_memory_summary': mem_store.summarize_project_memory(pid),
+                'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
+            }
+            return {'updated_tickets': len(updated_tickets)}
 
-        # 5. Update Cross-Paper Evidence Network V2 + Submission Readiness + Final Report
-        updated_ev_net = build_evidence_network_v2(rev_doc)
-        refreshed_tickets = ticket_store.list_tickets(pid, manuscript_key=mkey)
-        readiness = evaluate_submission_readiness_v2(
-            document=rev_doc,
-            quality_report=rechecked_quality,
-            tickets=refreshed_tickets,
-            revision_progress={
-                'changed_paragraphs': len(changed_pids),
-                'resolved_tickets': sum(1 for t in refreshed_tickets if t.get('status') == 'Resolved'),
-                'total_tickets': len(refreshed_tickets),
-            },
-            discipline=str(rechecked_quality.get('discipline') or 'general'),
-            venue_template_id=venue_id,
-            project_id=pid,
-            venue_db_path=dbs['projects'],
-        )
-
-        return {
-            'schema': 'lunheng.v8-round2-pipeline.v8',
-            'stage': 'revise_recheck',
-            'project_id': pid,
-            'manuscript_key': mkey,
-            'elapsed_ms': round((time.perf_counter() - t0) * 1000.0, 2),
-            'revision_impact': impact,
-            'quality_recheck': rechecked_quality,
-            'quality_report': build_quality_report_v2(rechecked_quality),
-            'expert_recheck': rechecked_experts,
-            'updated_tickets': updated_tickets,
-            'tickets': refreshed_tickets,
-            'evidence_network_summary': updated_ev_net.get('summary') or {},
-            'submission_readiness': readiness,
-            'decision_memory_summary': mem_store.summarize_project_memory(pid),
-            'ticket_audit_chain': ticket_store.verify_ticket_audit_chain(pid),
-        }
-
-    raise ValueError(f'不支持的工作流阶段：{stage!r}（仅支持 analyze 或 revise_recheck）')
+    run = run_stage_workflow(
+        f'lunheng_v8_pipeline_{stage}',
+        [
+            ('quality_v2', stage_quality),
+            ('expert_collaboration', stage_experts),
+            ('ticket_readiness', stage_tickets),
+        ],
+        workflow_version='1.0',
+    )
+    payload = ctx['result']
+    payload['elapsed_ms'] = round((time.perf_counter() - t0) * 1000.0, 2)
+    payload['orchestration'] = {k: v for k, v in run.items() if k != 'outputs'}
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -2479,8 +2502,11 @@ def handle_v8_model_resilience_get() -> dict[str, Any]:
     """Return honest live model readiness status (0 secret reads, 0 network calls) and latest Round 4 model-eval receipt."""
     from prototype.model_resilience_v4 import probe_live_model_eval_readiness
 
-    receipt_path = DEMO_ROOT.parent / 'release' / 'V8-Round4' / 'validation' / 'v8-round4-model-eval-receipt.json'
-    receipt = _load_json_safe(receipt_path)
+    candidates = [
+        DEMO_ROOT / 'evidence' / 'benchmark' / 'v8_round4_model_eval_receipt.json',
+        DEMO_ROOT.parent / 'release' / 'V8-Round4' / 'validation' / 'v8-round4-model-eval-receipt.json',
+    ]
+    receipt = next((_load_json_safe(p) for p in candidates if p.is_file()), None)
     readiness = probe_live_model_eval_readiness(allow_live_probe=False)
     return {
         'schema': 'lunheng.v8-round4-model-resilience-view.v4',

@@ -23,14 +23,14 @@
     const label = $('cmd-model-label');
     if (!badge || !label) return;
     const configured = Boolean(data && data.configured);
-    badge.classList.toggle('is-live', configured);
-    label.textContent = configured ? `${data.model || '已配置模型'}` : '离线确定性';
+    badge.classList.toggle('is-live', false);
+    label.textContent = configured ? 'Workflow 离线编排 · 模型未调用' : 'openJiuwen 离线编排';
     badge.title = configured
       ? `openJiuwen 模型已就绪：${data.provider} · ${data.model}（${data.protocol}）`
       : '当前零密钥离线模式；点击配置 openJiuwen 多协议模型引擎';
     const invBadge = $('inv-engine-badge');
     if (invBadge) {
-      invBadge.textContent = configured ? `openJiuwen · ${data.model}` : 'openJiuwen · 离线确定性';
+      invBadge.textContent = configured ? `openJiuwen Workflow · 模型未调用（已配置 ${data.model}）` : 'openJiuwen Workflow · 0 模型调用';
     }
   }
 

@@ -410,6 +410,13 @@ function showTab(tab, options = {}) {
     else button.removeAttribute('aria-current');
   });
   document.querySelectorAll('[data-tab]').forEach(button => button.classList.toggle('active',button.dataset.tab===tab));
+  const activeNavBtn = document.querySelector(`.sidebar .nav[data-tab="${tab}"]`);
+  const advGroup = $('nav-advanced-group');
+  if (activeNavBtn && activeNavBtn.closest('.nav-advanced-group')) {
+    activeNavBtn.closest('.nav-advanced-group').open = true;
+  } else if (advGroup) {
+    advGroup.open = false;
+  }
   const active = document.querySelector('.sidebar .nav.active');
   if (active && matchMedia('(max-width: 650px)').matches) {
     const nav = active.parentElement;
@@ -1603,5 +1610,9 @@ if (entryQuery.has('session')) {
   document.addEventListener('DOMContentLoaded', () => openRequestedExample(requestedExample), {once:true});
 } else {
   reset();
+  const initialHash = location.hash.slice(1);
+  const landing = ROUTES.includes(initialHash) ? initialHash : 'workspace-v3';
+  history.replaceState(null, '', '#' + landing);
+  showTab(landing, {history:false});
 }
 window.lunhengApp = {showTab};

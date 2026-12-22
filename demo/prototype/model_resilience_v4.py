@@ -60,16 +60,35 @@ from .privacy_logging import configure_private_sdk_logging
 
 configure_private_sdk_logging()
 
-from .expert_collaboration_v2 import (
-    execute_expert_collaboration_v2,
-    resume_expert_run_v2,
-    verify_verbatim_quote_v2,
-)
-from .jiuwen_rails import (
-    VerbatimEvidenceRail,
-    check_authority_boundary,
-    verify_verbatim_citation,
-)
+def execute_expert_collaboration_v2(*args, **kwargs):
+    from .expert_collaboration_v2 import execute_expert_collaboration_v2 as _fn
+    return _fn(*args, **kwargs)
+
+
+def resume_expert_run_v2(*args, **kwargs):
+    from .expert_collaboration_v2 import resume_expert_run_v2 as _fn
+    return _fn(*args, **kwargs)
+
+
+def verify_verbatim_quote_v2(*args, **kwargs):
+    from .expert_collaboration_v2 import verify_verbatim_quote_v2 as _fn
+    return _fn(*args, **kwargs)
+
+
+class VerbatimEvidenceRail:
+    def __new__(cls, *args, **kwargs):
+        from .jiuwen_rails import VerbatimEvidenceRail as _cls
+        return _cls(*args, **kwargs)
+
+
+def check_authority_boundary(*args, **kwargs):
+    from .jiuwen_rails import check_authority_boundary as _fn
+    return _fn(*args, **kwargs)
+
+
+def verify_verbatim_citation(*args, **kwargs):
+    from .jiuwen_rails import verify_verbatim_citation as _fn
+    return _fn(*args, **kwargs)
 from .llm_bridge import (
     DEFAULT_CONFIG,
     MAX_PROMPT_CHARS,

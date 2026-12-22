@@ -1047,3 +1047,15 @@
     transition: none;
   }
 }
+
+/* Judge-facing sidebar grouping */
+.nav-advanced-group { margin: 4px 0; }
+.nav-advanced-group > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 16px; font-size: 12px; color: #64748b; border-radius: 6px; user-select: none;
+}
+.nav-advanced-group > summary::-webkit-details-marker { display: none; }
+.nav-advanced-group > summary::after { content: '+'; font-size: 15px; line-height: 1; }
+.nav-advanced-group[open] > summary::after { content: '−'; }
+.nav-advanced-group > summary:hover { background: rgba(15, 23, 42, 0.04); color: #334155; }
+.nav-advanced-items { display: flex; flex-direction: column; gap: 2px; padding: 0 0 4px 6px; }
