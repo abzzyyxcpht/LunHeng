@@ -328,7 +328,12 @@ def build_v8_release(
                 bad = bundle.testzip()
                 if bad is not None:
                     raise ValueError(f'V8 Portable ZIP CRC failure on member: {bad}')
-            nsis_res = nsis_future.result()
+            try:
+                nsis_res = nsis_future.result()
+            except subprocess.CalledProcessError as exc:
+                raise RuntimeError(
+                    f'makensis 编译失败（exit={exc.returncode}）：{(exc.stderr or exc.stdout or "")[-1500:]}'
+                ) from exc
 
         portable_out = output_dir / portable_name
         installer_out = output_dir / installer_name
