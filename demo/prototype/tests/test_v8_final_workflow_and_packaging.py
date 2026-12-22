@@ -211,7 +211,7 @@ class PackagingAndColdPathTests(unittest.TestCase):
             mod = rt / 'studio-sdk' / 'tiny_pkg'
             mod.mkdir(parents=True)
             (mod / '__init__.py').write_text('VALUE = 42\n', encoding='utf-8')
-            count = precompile_runtime_sdk(rt, python_executable=sys.executable)
+            count = precompile_runtime_sdk(rt, python_executable=sys.executable, packages=('tiny_pkg',))
             self.assertGreaterEqual(count, 1)
             pycs = list((mod / '__pycache__').glob('*.pyc'))
             self.assertTrue(pycs)

@@ -1,0 +1,35 @@
+name: v8-core-ci
+
+on:
+  push:
+    branches: [main, release/v8.0.0-final, release/v8.0.0-rc1]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+      - name: Run openJiuwen workflow and core deterministic tests
+        run: >-
+          python -m pytest -q -p no:cacheprovider
+          prototype/tests/test_jiuwen.py
+          prototype/tests/test_v8_round4_long_task_center.py
+          --rootdir .
+      - name: Package gate unit tests
+        run: python -m pytest -q -p no:cacheprovider tools/tests/test_verify_v8_final_submission.py tools/tests/test_snapshot_v8_ecosystem.py

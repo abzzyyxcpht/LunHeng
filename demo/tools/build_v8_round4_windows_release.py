@@ -150,16 +150,23 @@ def customize_nsis_script(source_text: str, version: str, release_label: str) ->
     return out
 
 
-def precompile_runtime_sdk(runtime: Path, python_executable: Path | str | None = None) -> int:
-    """Byte-compile staged SDK packages so first-run portable cold import avoids mass compilation."""
+def precompile_runtime_sdk(
+    runtime: Path,
+    python_executable: Path | str | None = None,
+    *,
+    packages: tuple[str, ...] = ('openjiuwen', 'pysbd', 'anthropic'),
+) -> int:
+    """Byte-compile hot SDK packages without embedding build-host absolute paths."""
     runtime = Path(runtime)
-    targets = [p for p in (runtime / 'studio-sdk', runtime / 'vendor') if p.is_dir()]
     exe = Path(python_executable or (runtime / 'python.exe'))
     env = dict(os.environ)
     env.pop('PYTHONDONTWRITEBYTECODE', None)
-    for target in targets:
+    rel_targets = [f'studio-sdk/{name}' for name in packages if (runtime / 'studio-sdk' / name).is_dir()]
+    if (runtime / 'vendor' / 'openjiuwen').is_dir():
+        rel_targets.append('vendor/openjiuwen')
+    for rel in rel_targets:
         subprocess.run(
-            [str(exe), '-W', 'ignore', '-m', 'compileall', '-q', '-j', '4', '-d', target.name, target.name],
+            [str(exe), '-W', 'ignore', '-m', 'compileall', '-q', '-j', '4', '-d', rel, rel],
             cwd=str(runtime),
             check=True,
             capture_output=True,
