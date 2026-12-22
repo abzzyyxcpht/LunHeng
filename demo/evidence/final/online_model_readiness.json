@@ -1,0 +1,48 @@
+{
+  "completed_with_two_providers": false,
+  "ready_for_online_comparison": false,
+  "selected_profiles": [
+    "minimax_flash_single_medium"
+  ],
+  "selected_distinct_providers": [
+    "MiniMax"
+  ],
+  "configured_profiles_catalog": [
+    {
+      "profile_id": "minimax_flash_single_low",
+      "provider": "MiniMax",
+      "configured": true
+    },
+    {
+      "profile_id": "minimax_flash_single_medium",
+      "provider": "MiniMax",
+      "configured": true
+    },
+    {
+      "profile_id": "minimax_flash_workswarm_multi",
+      "provider": "MiniMax",
+      "configured": true
+    },
+    {
+      "profile_id": "deepseek_chat",
+      "provider": "DeepSeek",
+      "configured": false
+    },
+    {
+      "profile_id": "qwen_plus",
+      "provider": "DashScope",
+      "configured": false
+    },
+    {
+      "profile_id": "claude_sonnet",
+      "provider": "Anthropic",
+      "configured": false
+    },
+    {
+      "profile_id": "modelarts_deepseek",
+      "provider": "ModelArts",
+      "configured": false
+    }
+  ],
+  "note": "就绪检查仅读取脱敏配置元数据，0 次模型调用、$0.00 支出。"
+}
